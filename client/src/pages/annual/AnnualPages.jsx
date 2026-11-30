@@ -35,6 +35,12 @@ import {
   workspaceShare,
   driveLink,
   clubsInfo,
+  instaCompare,
+  instaBars,
+  instaBarMax,
+  instaNow,
+  instaTop,
+  instaAccount,
 } from '../../data/annualContent'
 
 const about = snap.settings.about
@@ -1486,7 +1492,7 @@ export const pages = [
     render: () => (
       <>
         <Head title="디자인 통일" sub="@hallym_lucid" />
-        <p className="ap-body">모집 공지부터 동아리 홍보까지 모든 게시물을 LUCID 디자인 하나로 맞췄습니다.</p>
+        <p className="ap-body">모집 공지부터 동아리 홍보까지 모든 게시물의 LUCID 디자인 통일</p>
         <Grid cols={3}>
           {['insta/recruit-1.webp', 'insta/gaechong-1.webp', 'insta/character-1.webp', 'insta/event-1.webp', 'insta/fair-1.webp', 'insta/closing-1.webp'].map((s) => (
             <Cell key={s} s={s} ratio="3 / 4" />
@@ -1522,6 +1528,48 @@ export const pages = [
             <Cell key={s} s={s} ratio="3 / 4" />
           ))}
         </Grid>
+      </>
+    ),
+  },
+  {
+    id: 'br-insta-1',
+    ch: 'brand',
+    alt: '인스타그램 성과 2025와 2026 비교',
+    render: () => (
+      <>
+        <Head title="인스타그램 성과" sub="2025 이전 학생회 게시물 24개와 2026 LUCID 게시물 35개 비교" />
+        <Table head={['항목', '2025 학생회', '2026 LUCID', '증가']} cols={['34%', '22%', '22%', '22%']} rows={instaCompare} small />
+        <H3>게시물당 조회</H3>
+        <div className="ap-bars">
+          {instaBars.map((g) => (
+            <div key={g.label} className="ap-bars__grp">
+              <span className="ap-bars__label">{g.label}</span>
+              {g.rows.map((r) => (
+                <div key={r.year} className="ap-bars__row">
+                  <span>{r.year}</span>
+                  <i style={{ width: `${(r.v / instaBarMax) * 100}%` }} className={r.year === '2026' ? 'is-on' : ''} />
+                  <b>{r.text}</b>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <H3>현재 계정</H3>
+        <Table head={['항목', '값']} cols={['34%', '66%']} rows={instaNow} small dense />
+      </>
+    ),
+  },
+  {
+    id: 'br-insta-2',
+    ch: 'brand',
+    alt: '인스타그램 2026 조회 상위 게시물과 계정 인사이트',
+    render: () => (
+      <>
+        <Head title="인스타그램 성과" sub="2026 조회 상위 게시물과 계정 인사이트" />
+        <H3>조회 상위 게시물</H3>
+        <Table head={['날짜', '게시물', '조회', '반응']} cols={['16%', '46%', '16%', '22%']} rows={instaTop} small dense />
+        <H3>계정 인사이트</H3>
+        <Table head={['기간', '지표', '값']} cols={['26%', '28%', '46%']} rows={instaAccount} small dense />
       </>
     ),
   },

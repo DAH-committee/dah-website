@@ -1941,3 +1941,41 @@
   font-weight: 400;
   color: inherit;
 }
+
+/* 인스타그램 성과: 연도별 막대 비교 */
+.ap-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1.5px solid var(--strong);
+  padding-top: 10px;
+}
+.ap-bars__label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--strong);
+  margin-bottom: 4px;
+}
+.ap-bars__row {
+  display: grid;
+  grid-template-columns: 36px 1fr 78px;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  line-height: 20px;
+  color: var(--meta);
+}
+.ap-bars__row i {
+  display: block;
+  height: 10px;
+  background: var(--line);
+}
+.ap-bars__row i.is-on {
+  background: var(--accent-strong);
+}
+.ap-bars__row b {
+  font-weight: 400;
+  color: var(--strong);
+  text-align: right;
+}

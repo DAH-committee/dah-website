@@ -1,6 +1,6 @@
 // 자동 생성: /annual-report/render 가 내보낸 쪽 목록. 쪽 이미지를 다시 구운 뒤 갱신한다.
 export const manifest = {
- "count": 102,
+ "count": 104,
  "chapters": [
   {
    "id": "about",
@@ -63,21 +63,21 @@ export const manifest = {
    "no": "09",
    "en": "Outreach",
    "title": "행사와 대외 활동",
-   "page": 81
+   "page": 83
   },
   {
    "id": "achievements",
    "no": "10",
    "en": "Achievements",
    "title": "학생 성과",
-   "page": 85
+   "page": 87
   },
   {
    "id": "clubs",
    "no": "11",
    "en": "Activities",
    "title": "전공 동아리",
-   "page": 93
+   "page": 95
   }
  ],
  "alts": [
@@ -94,8 +94,8 @@ export const manifest = {
   "교과목 편성표 공통기초와 디자인 트랙",
   "교과목 편성표 AI 트랙과 엔터컬쳐 트랙",
   "2025에서 2026으로 바뀐 교과목 구성",
-  "나노디그리 1",
-  "나노디그리 2",
+  "나노디그리 과정 목록",
+  "나노디그리 과정별 인정 교과목",
   "코드쉐어링 안내",
   "코드쉐어링 인정 교과목과 학과",
   "03 Faculty 교수진",
@@ -162,6 +162,8 @@ export const manifest = {
   "인스타그램 디자인 통일",
   "전시 안내 게시물 시리즈",
   "동아리 홍보 게시물",
+  "인스타그램 성과 2025와 2026 비교",
+  "인스타그램 2026 조회 상위 게시물과 계정 인사이트",
   "09 Outreach 행사와 대외 활동",
   "전공 행사와 일정",
   "대외 활동",
