@@ -16,7 +16,7 @@ export const annualReportResource = {
   body: {
     type: 'doc',
     content: [
-      paragraph('디지털인문예술전공의 2026년 한 해를 담은 리포트입니다. 전공 소개부터 전시회와 공모전 그리고 학생 성과까지 94쪽에 실었습니다.'),
+      paragraph('디지털인문예술전공 2026년 한 해 기록. 전공 소개부터 전시회와 공모전 그리고 학생 성과까지 106쪽.'),
       paragraph('로그인 없이 누구나 웹에서 책처럼 넘겨 볼 수 있습니다.'),
     ],
   },
