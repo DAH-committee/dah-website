@@ -15,6 +15,33 @@
   gap: 12px;
   padding: 12px 18px;
 }
+.ar-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ar-back {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+}
+.ar-back:hover {
+  background: rgb(var(--dah-text-pri) / 0.1);
+}
+.ar-back:active {
+  transform: scale(0.94);
+}
+.ar-back:focus-visible {
+  outline: 2px solid rgb(var(--dah-purple-light));
+  outline-offset: 2px;
+}
 .ar-bar__brand {
   display: flex;
   align-items: baseline;

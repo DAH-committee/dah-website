@@ -337,7 +337,7 @@ export const clubsInfo = [
     nameEn: 'The in Studio',
     field: 'UX, UI',
     logo: 'clubs/logo-theins.webp',
-    lead: 'UI와 UX 디자인 직무를 희망하는 학우가 모여 전공 역량을 키웁니다.',
+    lead: 'UI와 UX 디자인 직무 희망 학우의 전공 역량 강화',
     items: ['정기 모임에서 UX 스터디와 아티클 공유', 'UX 디자인 대회 참가와 팀 프로젝트', 'HCI 논문 투고와 학술회 참여', '자격증 준비'],
     info: [
       ['UX와 UI 프로젝트', '인문사회융합인재양성사업단(HUSS) 지원으로 지역사회 문제를 분석하고 UX 해결안 도출'],
@@ -353,7 +353,7 @@ export const clubsInfo = [
     nameEn: 'I-SO',
     field: '시각디자인',
     logo: 'clubs/logo-iso.webp',
-    lead: 'Isometric Design을 모티브로 여러 분야의 시각디자인 활동을 합니다.',
+    lead: 'Isometric Design 모티브 시각디자인 활동',
     items: ['디자인 툴 학습과 기초 역량 강화', '장서표 공모전과 전시회 포스터 공모전 참가', '교외 공모전 참가', '개인 프로젝트와 팀 프로젝트'],
     info: [
       ['지도교수', '김성우 교수'],
@@ -369,7 +369,7 @@ export const clubsInfo = [
     nameEn: 'CON:NECT',
     field: '콘텐츠',
     logo: 'clubs/logo-connect.webp',
-    lead: '콘텐츠를 기획하고 만들어 지역 행사와 공모전에 참여합니다.',
+    lead: '콘텐츠 기획과 제작 및 지역 행사와 공모전 참여',
     items: ['창의적인 팀 프로젝트 기획과 실행', '인스타그램 매거진 제작', '지역 축제 부스 기획과 운영'],
     info: [
       ['활동 기록', ['지역 행사 참가(강원콘텐츠페스타와 춘천 북페어)', '공모전 참가와 인스타그램 매거진', '고교 연계 교육 활동']],
@@ -384,7 +384,7 @@ export const clubsInfo = [
     nameEn: 'Data Science For the Humanities',
     field: '데이터',
     logo: 'clubs/logo-ds4h.webp',
-    lead: '비전공자도 데이터 분석을 배우고 인문 주제로 데이터 프로젝트를 합니다.',
+    lead: '비전공자 대상 데이터 분석 학습과 인문 주제 데이터 프로젝트',
     items: ['데이터 분석과 시각화 워크숍', 'ChatGPT를 활용한 간단한 코드 작성', '자연어 처리와 머신러닝 스터디'],
     info: [
       ['지도교수', '김용수 교수'],

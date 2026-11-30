@@ -309,28 +309,8 @@ const commonNames = (sem) =>
     .sort((a, b) => a.sort - b.sort)
     .map((c) => c.name_ko)
 
-const NanoBlock = ({ p, i }) => (
-  <section className="ap-nano">
-    <h3>
-      <span>{i}</span> {p.name}
-    </h3>
-    <dl>
-      <div>
-        <dt>이수기준</dt>
-        <dd>{p.criteria}</dd>
-      </div>
-      <div>
-        <dt>유관기관</dt>
-        <dd>{p.partner}</dd>
-      </div>
-      <div>
-        <dt>수료</dt>
-        <dd>{p.completion}</dd>
-      </div>
-    </dl>
-    <Table head={['과목번호', '교과목명', '학점']} cols={['22%', '56%', '22%']} rows={p.courses.map((c) => [c.code, c.name, c.credit])} small dense />
-  </section>
-)
+const deptList = snap.codesharing[0].depts || csData.departments
+const deptRows = Array.from({ length: Math.ceil(deptList.length / 3) }, (_, r) => [0, 1, 2].map((k) => deptList[r * 3 + k] || ''))
 
 const SiteShot = ({ k, cap, h = 296 }) => <Photo s={`site/${k}.webp`} h={h} cap={cap} shot />
 
@@ -362,11 +342,9 @@ export const pages = [
       <>
         <Head title="발간사" />
         <div className="ap-prose">
-          <p>한림대학교 디지털인문예술전공 제1대 운영위원회 LUCID는 2026년 한 해의 활동과 성과를 이 리포트에 담았습니다.</p>
-          <p>
-            2026년 운영위원회는 프로젝트 전시회 두 번과 공모전 다섯 번을 운영했습니다.
-            신규 캐릭터 공모전을 열었고 전공 웹사이트에서 전시회 접수를 받았습니다.
-          </p>
+          <p>한림대학교 디지털인문예술전공 제1대 운영위원회 LUCID의 2026년 한 해 활동과 성과 수록</p>
+          <p>2026년 운영: 프로젝트 전시회 두 번과 공모전 다섯 번</p>
+          <p>신규 캐릭터 공모전 개최와 전공 웹사이트 전시회 접수</p>
           <p className="ap-sign">{reportMeta.council}</p>
         </div>
         <div className="ap-qr">
@@ -391,7 +369,7 @@ export const pages = [
     alt: '전공 소개',
     render: () => (
       <>
-        <Head title="전공 소개" sub="“한림대학교 디지털인문예술전공을 소개합니다”" />
+        <Head title="전공 소개" sub="한림대학교 디지털인문예술전공 소개" />
         <Photo s="gaechong/5.webp" h={250} cap="2026.03.11 개강 총회" />
         <H3 en="What is DAH?">전공 정의</H3>
         <p className="ap-body">{about.what}</p>
@@ -425,22 +403,16 @@ export const pages = [
     render: () => (
       <>
         <Head title="트랙 소개" />
-        <div className="ap-tracks">
-          {tracks.map((t) => (
-            <section key={t.id}>
-              <h3>
-                <span>{t.no.replace('TRACK ', '')}</span> {t.name}
-              </h3>
-              <p>{t.summary}</p>
-              <dl className="ap-trk">
-                <dt>키워드</dt>
-                <dd>
-                  <Names v={t.keywords} />
-                </dd>
-              </dl>
-            </section>
-          ))}
-        </div>
+        <Table
+          head={['트랙', '키워드', '관련 교과목']}
+          cols={['20%', '22%', '58%']}
+          rows={tracks.map((t) => [
+            `${t.no.replace('TRACK ', '')}  ${t.name}`,
+            t.keywords,
+            <Names key="c" v={t.courses} />,
+          ])}
+          small
+        />
       </>
     ),
   },
@@ -559,14 +531,14 @@ export const pages = [
   {
     id: 'nano-1',
     ch: 'curriculum',
-    alt: '나노디그리 1',
+    alt: '나노디그리 과정 목록',
     render: () => (
       <>
         <Head title="나노디그리" sub="디지털인문예술전공 나노디그리 안내" />
         <dl className="ap-def">
           <div>
             <dt>정의</dt>
-            <dd>{nanodegree.intro}</dd>
+            <dd>전공 심화역량 함양과 전공별 현장 실무 중심 역량 배양을 위한 집중 교육과정</dd>
           </div>
           <div>
             <dt>기준</dt>
@@ -577,22 +549,30 @@ export const pages = [
             <dd>{nanodegree.programs.length}개 과정</dd>
           </div>
         </dl>
-        {nanodegree.programs.slice(0, 2).map((p, i) => (
-          <NanoBlock key={p.name} p={p} i={i + 1} />
-        ))}
+        <H3>과정 목록</H3>
+        <Table
+          head={['과정', '유관기관', '이수기준', '수료']}
+          cols={['28%', '20%', '14%', '38%']}
+          rows={nanodegree.programs.map((p, i) => [`${i + 1}  ${p.name}`, p.partner, p.criteria, p.completion])}
+          small
+        />
       </>
     ),
   },
   {
     id: 'nano-2',
     ch: 'curriculum',
-    alt: '나노디그리 2',
+    alt: '나노디그리 과정별 인정 교과목',
     render: () => (
       <>
         <Head title="나노디그리" sub="과정별 인정 교과목" />
-        {nanodegree.programs.slice(2).map((p, i) => (
-          <NanoBlock key={p.name} p={p} i={i + 3} />
-        ))}
+        <Table
+          head={['과정', '과목번호', '교과목명', '학점']}
+          cols={['28%', '16%', '42%', '14%']}
+          rows={nanodegree.programs.flatMap((p, i) => p.courses.map((c, k) => [k === 0 ? `${i + 1}  ${p.name}` : '', c.code, c.name, c.credit]))}
+          small
+          dense
+        />
       </>
     ),
   },
@@ -604,19 +584,19 @@ export const pages = [
       <>
         <Head title="코드쉐어링" sub="타과 교과목 인정 안내" />
         <p className="ap-body">{codesharing.definition}</p>
-        <p className="ap-note">{codesharing.note.trim()}</p>
+        <p className="ap-note">조건: 이미 취득한 학점만 가능. 졸업 전까지 코드쉐어링 인정원 작성 후 미래융합스쿨 교학팀 승인 필요</p>
         <H3>승인 절차</H3>
-        <Table cols={['48px', '400px']} rows={codesharing.steps.map((t, i) => [String(i + 1).padStart(2, '0'), t])} small dense />
+        <Table head={['단계', '내용']} cols={['20%', '80%']} rows={codesharing.steps.map((t, i) => [String(i + 1).padStart(2, '0'), t])} small dense />
         <H3>인정 한도</H3>
-        <p className="ap-body">두 유형을 따로 인정해 최대 18학점까지 가능합니다. 타과교과목 인정형에서 9학점, 학점인정형에서 9학점을 각각 따로 인정받을 수 있습니다.</p>
         <Table
-          cols={['34%', '66%']}
+          head={['유형', '한도', '대상']}
+          cols={['34%', '24%', '42%']}
           dense
           rows={[
-            ['교과목 대체형', '없음'],
-            ['타과교과목 인정형', ['최대 9학점', '타과교과목 표의 교과목']],
-            ['학점인정형', ['최대 9학점', '인정 학과의 교과목']],
-            ['두 유형 합계', '최대 18학점'],
+            ['교과목 대체형', '해당 없음', ''],
+            ['타과교과목 인정형', '최대 9학점', '타과교과목 표의 교과목'],
+            ['학점인정형', '최대 9학점', '인정 학과의 교과목'],
+            ['두 유형 합계', '최대 18학점', '유형별로 따로 인정'],
           ]}
           small
         />
@@ -641,10 +621,9 @@ export const pages = [
           dense
         />
         <H3>학점인정형 인정 학과</H3>
-        <p className="ap-body">해당 학과의 교과목을 최대 9학점 이내에서 전공으로 인정합니다.</p>
-        <p className="ap-depts">
-          <Names v={snap.codesharing[0].depts || csData.departments} />
-        </p>
+        <div className="ap-deptT">
+          <Table head={['인정 학과', '', '']} cols={['34%', '33%', '33%']} rows={deptRows} small dense />
+        </div>
       </>
     ),
   },
@@ -695,7 +674,7 @@ export const pages = [
       <>
         <Head title="학생회 역사" sub="2017년 전공 설립과 함께 시작한 학생 조직" />
         <Table head={['연도', '학생 조직']} cols={['22%', '78%']} rows={councils.map((c) => [c.year_label, c.name])} />
-        <p className="ap-note">2017년 전공 설립과 함께 학생 조직이 시작되었습니다.</p>
+        <p className="ap-note">2017년 전공 설립과 함께 학생 조직 시작</p>
       </>
     ),
   },
@@ -707,8 +686,8 @@ export const pages = [
       <>
         <Head title="학생회에서 운영위원회로" sub="이름과 구조가 바뀐 2026년" />
         <div className="ap-prose">
-          <p>전공 학생 대표 조직의 이름이 학생회에서 운영위원회 LUCID로 바뀌었습니다.</p>
-          <p>위원회는 학생회 역할을 이어받아 전시회 접수와 공모전 운영을 맡습니다. 전공 웹사이트도 위원회가 직접 운영합니다.</p>
+          <p>전공 학생 대표 조직 명칭: 학생회에서 운영위원회 LUCID로 변경</p>
+          <p>위원회 역할: 학생회 역할 계승과 전시회 접수 및 공모전 운영 그리고 전공 웹사이트 직접 운영</p>
         </div>
         <Table
           head={['', '2026 운영위원회']}
@@ -754,7 +733,7 @@ export const pages = [
             </div>
           ))}
         </dl>
-        <p className="ap-note">운영 방향: 여러 전공에서 온 학생이 함께 전공 행사를 만듭니다.</p>
+        <p className="ap-note">운영 방향: 여러 전공 학생이 함께 만드는 전공 행사</p>
       </>
     ),
   },
@@ -823,7 +802,7 @@ export const pages = [
     render: () => (
       <>
         <Head title="전공 웹사이트" sub="구글 사이트에서 자체 개발 사이트로 전환" />
-        <p className="ap-body">구글 사이트로 운영하던 전공 웹사이트를 직접 개발한 사이트로 바꿨습니다. 한국어와 영어를 함께 지원합니다.</p>
+        <p className="ap-body">전공 웹사이트: 구글 사이트에서 직접 개발한 사이트로 전환과 한국어 영어 동시 지원</p>
         <Table
           cols={['24%', '76%']}
           rows={[
@@ -889,7 +868,7 @@ export const pages = [
         />
         <H3>새 기능</H3>
         <Table head={['기능', '내용']} cols={['28%', '72%']} rows={axNew} />
-        <p className="ap-note">전시 원본은 인쇄용 파일 그대로 구글 드라이브에 보관합니다. 웹에는 용량을 줄인 이미지를 따로 만들어 올립니다.</p>
+        <p className="ap-note">전시 원본 보관: 구글 드라이브에 인쇄용 파일 그대로 보관과 웹용 용량 축소 이미지 별도 제작</p>
       </>
     ),
   },
@@ -900,7 +879,7 @@ export const pages = [
     render: () => (
       <>
         <Head title="DAH 워크스페이스" sub="전공 웹사이트 안 문서 작업 공간" />
-        <p className="ap-body">운영위원회가 쓰던 구글 독스와 구글 시트를 전공 웹사이트 안으로 옮겼습니다. 위원은 구글 계정으로 로그인해 문서를 만들고 함께 고칩니다.</p>
+        <p className="ap-body">운영위원회 구글 독스와 구글 시트의 전공 웹사이트 이전: 구글 계정 로그인 후 문서 작성과 공동 편집</p>
         <Table head={['도구', '하는 일']} cols={['24%', '76%']} rows={workspaceTools} small />
         <SiteShot k="workspace-docs" cap="DAH Docs 새 문서 화면" h={152} />
       </>
@@ -914,7 +893,7 @@ export const pages = [
       <>
         <Head title="공유와 협업" sub="DAH 워크스페이스 권한과 팀 공간" />
         <Table head={['항목', '내용']} cols={['24%', '76%']} rows={workspaceShare} />
-        <p className="ap-note">운영위원회 인수인계 문서도 DAH Docs로 만들어 다음 위원회에 넘깁니다.</p>
+        <p className="ap-note">인수인계 문서: DAH Docs로 작성해 다음 위원회에 전달</p>
       </>
     ),
   },
@@ -925,7 +904,7 @@ export const pages = [
     render: () => (
       <>
         <Head title="구글 드라이브 연결" sub="사이트로 들어온 파일을 운영위원회 드라이브에 저장" />
-        <p className="ap-body">관리 화면의 파일 보관함에서 운영위원회 구글 계정을 한 번 연결합니다. 그 뒤로 전시회 접수와 신청 폼에 올라온 파일이 지정한 폴더에 쌓입니다.</p>
+        <p className="ap-body">파일 보관함 연결: 관리 화면에서 운영위원회 구글 계정을 한 번 연결하면 전시회 접수와 신청 폼 업로드 파일이 지정 폴더에 저장</p>
         <Table head={['항목', '내용']} cols={['24%', '76%']} rows={driveLink} small />
         <Photo s="site/drive.webp" h={168} shot contain />
         <p className="ap-note">관리 화면 파일 보관함(구글 드라이브)의 연결 상태 카드</p>
@@ -943,8 +922,8 @@ export const pages = [
         <H3>2학기에 달라진 점</H3>
         <Bullets
           items={[
-            '접수 기간에는 작품 정보만 받고 작품 제출 기간에 파일을 받습니다.',
-            '작품이 여러 개이면 작품마다 따로 접수합니다.',
+            '접수 기간 작품 정보 수집과 작품 제출 기간 파일 수집',
+            '작품이 여러 개이면 작품별 개별 접수',
           ]}
         />
         <Photo s="site/exhibition-settings.webp" h={144} shot contain />
@@ -1089,7 +1068,7 @@ export const pages = [
     alt: '전시 포스터 설치 현장',
     render: () => (
       <>
-        <Head title="전시 현장" sub="전시회 포스터 공모전 수상작이 전시 포스터로 쓰였습니다" />
+        <Head title="전시 현장" sub="전시회 포스터 공모전 수상작의 전시 포스터 활용" />
         <Grid cols={2}>
           <Cell s="poster-photos/4.webp" ratio="1 / 1" />
           <Cell s="poster-photos/7.webp" ratio="1 / 1" />
@@ -1124,9 +1103,13 @@ export const pages = [
     render: () => (
       <>
         <Head title="작품과 참여" sub="제19회 프로젝트 전시회 제출 작품 68점" />
-        <p className="ap-body">
-          접수 {exhibition262Stats.entries}건 가운데 {exhibition262Stats.total}점이 작품 파일까지 제출했습니다. 참여 학생 {exhibition262Stats.people}명 중 {exhibition262Stats.other}명이 다른 전공 학생입니다. 작품 {exhibition262Stats.links}점은 포스터 QR로 웹사이트와 영상을 바로 엽니다.
-        </p>
+        <Bullets
+          items={[
+            `접수 ${exhibition262Stats.entries}건 중 작품 파일 제출 ${exhibition262Stats.total}점`,
+            `참여 학생 ${exhibition262Stats.people}명 중 다른 전공 학생 ${exhibition262Stats.other}명`,
+            `포스터 QR로 웹사이트와 영상 연결 ${exhibition262Stats.links}점`,
+          ]}
+        />
         <Table
           head={['과목', '작품', '참여']}
           cols={['60%', '20%', '20%']}
@@ -1207,7 +1190,7 @@ export const pages = [
         <Table head={['학기', '전시', '접수', '작품', '부문', '참여']} cols={['17%', '33%', '12%', '12%', '12%', '14%']} rows={exhibitionYears} small dense />
         <H3>작년 같은 학기 대비</H3>
         <Table head={['항목', '2025', '2026', '증가']} cols={['34%', '18%', '18%', '30%']} rows={exhibitionGrowth} small />
-        <p className="ap-note">참여는 학기마다 학번 중복을 뺀 학생 수입니다. 출처: 학기별 전시 신청 응답과 심사채점표, 전공 웹사이트 전시회 접수 기록</p>
+        <p className="ap-note">참여: 학기별 학번 중복 제외 학생 수</p>
       </>
     ),
   },
@@ -1328,7 +1311,7 @@ export const pages = [
             ['공모', ['2026학년도 1학기 디지털인문예술전공 전시회 포스터 공모전', '2026.05.02 공지']],
             ['주관', '인문사회 융합인재양성사업단(L-HUSS)'],
             ['수상', ['최우수상 1점과 우수상 3점', '장려상 1점']],
-            ['활용', '최우수상 포스터는 1학기 전시회의 포스터로 쓰였습니다'],
+            ['활용', '최우수상 포스터의 1학기 전시회 포스터 활용'],
           ]}
         />
       </>
@@ -1617,7 +1600,7 @@ export const pages = [
           <section>
             <b>4년 연속</b>
             <strong>세계일류 디자이너 양성사업(KDM+) 선발</strong>
-            <p>2023년부터 4년 연속 선발자를 냈습니다. 2026년 7기에는 두 명이 함께 선발되었습니다.</p>
+            <p>2023년부터 4년 연속 선발과 2026년 7기 두 명 동시 선발</p>
           </section>
           <section>
             <b>이사장상 2회</b>
@@ -1687,7 +1670,7 @@ export const pages = [
     alt: '전공 동아리 4곳',
     render: () => (
       <>
-        <Head title="전공 동아리" sub="4개 분야 동아리를 학생들이 직접 기획하고 운영합니다" />
+        <Head title="전공 동아리" sub="학생이 직접 기획하고 운영하는 4개 분야 동아리" />
         <div className="ap-clubs">
           {clubsInfo.map((c) => (
             <article key={c.id}>
@@ -1757,7 +1740,7 @@ export const pages = [
       <>
         <Head title="맺음말" />
         <div className="ap-prose">
-          <p>2026년은 전공 운영이 웹으로 옮겨 간 해입니다.</p>
+          <p>2026년: 전공 운영이 웹으로 옮겨 간 해</p>
           <p className="ap-sign">{reportMeta.council}</p>
         </div>
         <H3>제작 정보</H3>

@@ -257,6 +257,11 @@ export default function AnnualReport() {
     document.addEventListener('fullscreenchange', on)
     return () => document.removeEventListener('fullscreenchange', on)
   }, [])
+  // 브라우저 기록이 있으면 이전 화면으로, 없으면 사이트 홈으로
+  const goBack = () => {
+    if (window.history.length > 1) window.history.back()
+    else window.location.assign('/')
+  }
   const toggleFull = () => {
     if (document.fullscreenElement) document.exitFullscreen()
     else document.documentElement.requestFullscreen?.().catch(() => {})
@@ -276,10 +281,15 @@ export default function AnnualReport() {
   return (
     <div className="ar-root" data-full={full || undefined}>
       <header className="ar-bar">
-        <a className="ar-bar__brand" href="/" aria-label="전공 웹사이트로 돌아가기">
-          <span>DAH</span>
-          <b>2026 Digital Annual Report</b>
-        </a>
+        <div className="ar-bar__left">
+          <button type="button" className="ar-back" onClick={goBack} aria-label="뒤로 가기">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <a className="ar-bar__brand" href="/" aria-label="전공 웹사이트로 돌아가기">
+            <span>DAH</span>
+            <b>2026 Digital Annual Report</b>
+          </a>
+        </div>
         <div className="ar-bar__right">
           <span className="ar-bar__chap">{chapter ? `${chapter.no} ${chapter.title}` : ''}</span>
           <button type="button" className="ar-btn" onClick={() => setTocOpen((v) => !v)} aria-expanded={tocOpen}>

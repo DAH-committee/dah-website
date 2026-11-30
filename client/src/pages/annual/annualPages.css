@@ -1935,3 +1935,9 @@
 .ap-opener__ring--c {
   background: radial-gradient(circle, rgb(var(--dah-purple-light) / 0.26), transparent 66%);
 }
+
+/* 인정 학과 표: 첫 열도 같은 서체 */
+.ap-deptT .ap-table td:first-child {
+  font-weight: 400;
+  color: inherit;
+}
