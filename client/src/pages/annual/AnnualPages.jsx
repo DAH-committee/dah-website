@@ -41,6 +41,13 @@ import {
   instaNow,
   instaTop,
   instaAccount,
+  searchSummary,
+  monthlyViews,
+  monthlyMax,
+  popularPages,
+  entryPaths,
+  searchQueries,
+  searchPagesDevices,
 } from '../../data/annualContent'
 
 const about = snap.settings.about
@@ -819,6 +826,47 @@ export const pages = [
           ]}
         />
         <SiteShot k="home" cap="전공 웹사이트 첫 화면" h={272} />
+      </>
+    ),
+  },
+  {
+    id: 'ax-search-1',
+    ch: 'ax',
+    alt: '검색 노출과 방문 요약과 월별 조회수',
+    render: () => (
+      <>
+        <Head title="검색 노출과 방문" sub="전공 웹사이트 검색 노출 기록과 방문 기록" />
+        <Table head={['구분', '지표', '값']} cols={['34%', '30%', '36%']} rows={searchSummary} small dense />
+        <H3>월별 조회수</H3>
+        <div className="ap-mbars">
+          {monthlyViews.map((m) => (
+            <div key={m.label} className="ap-mbars__row">
+              <span>{m.label}</span>
+              <i style={{ width: `${(m.v / monthlyMax) * 100}%` }} className={m.v === monthlyMax ? 'is-on' : ''} />
+              <b>{m.text}</b>
+            </div>
+          ))}
+        </div>
+      </>
+    ),
+  },
+  {
+    id: 'ax-search-2',
+    ch: 'ax',
+    alt: '인기 페이지와 유입 경로와 검색어',
+    render: () => (
+      <>
+        <Head title="검색 노출과 방문" sub="인기 페이지와 유입 경로와 검색어" />
+        <H3>인기 페이지와 첫 방문 경로</H3>
+        <Table
+          head={['인기 페이지', '조회수', '첫 방문 경로', '활성 사용자']}
+          cols={['34%', '14%', '34%', '18%']}
+          rows={popularPages.map((p, i) => [p[0], p[1], entryPaths[i] ? entryPaths[i][0] : '', entryPaths[i] ? entryPaths[i][1] : ''])}
+          small
+          dense
+        />
+        <H3>검색어와 검색 노출 페이지와 기기</H3>
+        <Table head={['구분', '클릭', '노출', 'CTR', '순위']} cols={['44%', '14%', '14%', '14%', '14%']} rows={[...searchQueries.map((q) => ['검색어 ' + q[0], ...q.slice(1)]), ...searchPagesDevices]} small dense />
       </>
     ),
   },

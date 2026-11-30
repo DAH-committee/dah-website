@@ -1979,3 +1979,34 @@
   color: var(--strong);
   text-align: right;
 }
+
+/* 검색 노출과 방문: 월별 막대와 두 칸 배치 */
+.ap-mbars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1.5px solid var(--strong);
+  padding-top: 10px;
+}
+.ap-mbars__row {
+  display: grid;
+  grid-template-columns: 112px 1fr 104px;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  line-height: 22px;
+  color: var(--meta);
+}
+.ap-mbars__row i {
+  display: block;
+  height: 10px;
+  background: var(--line);
+}
+.ap-mbars__row i.is-on {
+  background: var(--accent-strong);
+}
+.ap-mbars__row b {
+  font-weight: 400;
+  color: var(--strong);
+  text-align: right;
+}

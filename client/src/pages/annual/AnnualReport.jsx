@@ -2,6 +2,7 @@
 // 텍스트는 이미지에 들어 있으므로 접근성 대체 문구는 목차 패널과 쪽 목록(sr-only)으로 제공한다.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageFlip } from 'page-flip'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { manifest } from './annualManifest'
 import links from './annualLinks.json'
 import './annualReport.css'
@@ -19,6 +20,8 @@ export default function AnnualReport() {
   const [full, setFull] = useState(false)
   const [loaded, setLoaded] = useState(0)
   const total = manifest.count
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     document.title = '2026 디지털 애뉴얼 리포트 | 디지털인문예술전공'
@@ -257,10 +260,14 @@ export default function AnnualReport() {
     document.addEventListener('fullscreenchange', on)
     return () => document.removeEventListener('fullscreenchange', on)
   }, [])
-  // 브라우저 기록이 있으면 이전 화면으로, 없으면 사이트 홈으로
+  // 사이트 안에서 들어왔으면 이전 화면으로, 바깥(QR, 인스타그램, 새 탭)에서 들어왔으면 리포트 소개 쪽으로
   const goBack = () => {
-    if (window.history.length > 1) window.history.back()
-    else window.location.assign('/')
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
+    let sameSite = false
+    try { sameSite = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin && !/\/annual-report/.test(new URL(document.referrer).pathname) } catch { sameSite = false }
+    if (location.key && location.key !== 'default') navigate(-1)
+    else if (sameSite && window.history.length > 1) window.history.back()
+    else navigate('/resources/annual-report-2026')
   }
   const toggleFull = () => {
     if (document.fullscreenElement) document.exitFullscreen()
