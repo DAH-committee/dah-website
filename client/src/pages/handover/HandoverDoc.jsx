@@ -618,7 +618,8 @@ export default function HandoverDoc() {
   const [showComments, setShowComments] = useState(true)
   const [showResolved, setShowResolved] = useState(false)
   const [showSidebar, setShowSidebar] = useState(() => window.innerWidth > 1100)
-  const [outlineCollapsed, setOutlineCollapsed] = useState(false)
+  // 구글 문서처럼 다른 탭으로 옮기면 개요는 접힌 채로 시작하고, 선택한 탭의 화살표를 눌러 펼친다
+  const [outlineCollapsed, setOutlineCollapsed] = useState(true)
   const [zoom, setZoom] = useState(() => (window.innerWidth >= 1440 || window.innerWidth <= 1100 ? 100 : 90))
   const [outline, setOutline] = useState([])
   const [positions, setPositions] = useState({})
@@ -1849,7 +1850,7 @@ export default function HandoverDoc() {
                     onSelect={() => {
                       if (sel) setOutlineCollapsed((v) => !v)
                       else {
-                        setOutlineCollapsed(false)
+                        setOutlineCollapsed(true)
                         nav(`${base}/${t.id}`)
                       }
                     }}
