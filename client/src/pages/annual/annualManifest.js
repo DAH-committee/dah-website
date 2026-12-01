@@ -1,6 +1,6 @@
 // 자동 생성: /annual-report/render 가 내보낸 쪽 목록. 쪽 이미지를 다시 구운 뒤 갱신한다.
 export const manifest = {
- "count": 106,
+ "count": 108,
  "chapters": [
   {
    "id": "about",
@@ -42,42 +42,42 @@ export const manifest = {
    "no": "06",
    "en": "Events",
    "title": "프로젝트 전시회",
-   "page": 45
+   "page": 47
   },
   {
    "id": "contest",
    "no": "07",
    "en": "Contests",
    "title": "공모전",
-   "page": 63
+   "page": 65
   },
   {
    "id": "brand",
    "no": "08",
    "en": "Branding",
    "title": "인스타그램과 브랜딩",
-   "page": 79
+   "page": 81
   },
   {
    "id": "outreach",
    "no": "09",
    "en": "Outreach",
    "title": "행사와 대외 활동",
-   "page": 85
+   "page": 87
   },
   {
    "id": "achievements",
    "no": "10",
    "en": "Achievements",
    "title": "학생 성과",
-   "page": 89
+   "page": 91
   },
   {
    "id": "clubs",
    "no": "11",
    "en": "Activities",
    "title": "전공 동아리",
-   "page": 97
+   "page": 99
   }
  ],
  "alts": [
@@ -117,6 +117,8 @@ export const manifest = {
   "전공 웹사이트",
   "검색 노출과 방문 요약과 월별 조회수",
   "인기 페이지와 유입 경로와 검색어",
+  "방문 지표 세션과 월별 세션",
+  "방문 지표 유입 경로별 참여율",
   "전시회 접수 폼",
   "신청 폼",
   "DAH 워크스페이스 도구",

@@ -3,6 +3,7 @@
 // 사이트 데이터는 라이브 API 스냅샷(siteSnapshot.json, scripts/annual-snapshot.mjs로 갱신)만 쓴다.
 // 트랙 요약과 키워드는 사이트 홈과 교육과정 화면이 직접 렌더하는 data/tracks.js를 그대로 쓴다.
 import snap from './siteSnapshot.json'
+import { tocMetrics } from './annualToc'
 import { history as siteHistory } from '../../data/history'
 import { tracks, codeSharing as csData } from '../../data/tracks'
 import { exAwards } from '../../data/annualAwards'
@@ -48,6 +49,10 @@ import {
   entryPaths,
   searchQueries,
   searchPagesDevices,
+  sessionSummary,
+  monthlySessions,
+  sessionGrowth,
+  channelEngage,
 } from '../../data/annualContent'
 
 const about = snap.settings.about
@@ -867,6 +872,49 @@ export const pages = [
         />
         <H3>검색어와 검색 노출 페이지와 기기</H3>
         <Table head={['구분', '클릭', '노출', 'CTR', '순위']} cols={['44%', '14%', '14%', '14%', '14%']} rows={[...searchQueries.map((q) => ['검색어 ' + q[0], ...q.slice(1)]), ...searchPagesDevices]} small dense />
+      </>
+    ),
+  },
+  {
+    id: 'ax-search-3',
+    ch: 'ax',
+    alt: '방문 지표 세션과 월별 세션',
+    render: () => (
+      <>
+        <Head title="검색 노출과 방문" sub="세션과 참여율" />
+        <Table head={['지표', '값']} cols={['44%', '56%']} rows={sessionSummary} small dense />
+        <H3>월별 세션과 참여율</H3>
+        <div className="ap-mbars">
+          {monthlySessions.map((m) => (
+            <div key={m.label} className="ap-mbars__row">
+              <span>{m.label}</span>
+              <i style={{ width: `${(m.v / 1532) * 100}%` }} className={m.v === 1532 ? 'is-on' : ''} />
+              <b>{m.text}</b>
+            </div>
+          ))}
+        </div>
+        <Table head={['비교', '값']} cols={['44%', '56%']} rows={sessionGrowth} small dense />
+      </>
+    ),
+  },
+  {
+    id: 'ax-search-4',
+    ch: 'ax',
+    alt: '방문 지표 유입 경로별 참여율',
+    render: () => (
+      <>
+        <Head title="검색 노출과 방문" sub="유입 경로별 참여율" />
+        <Table head={['유입 경로', '세션', '참여율']} cols={['44%', '28%', '28%']} rows={channelEngage.map((c) => [c.label, c.sessions, c.rate])} small dense />
+        <H3>유입 경로별 참여율 비교</H3>
+        <div className="ap-mbars">
+          {channelEngage.map((c) => (
+            <div key={c.label} className="ap-mbars__row">
+              <span>{c.label}</span>
+              <i style={{ width: `${c.v}%` }} className={c.v === Math.max(...channelEngage.map((x) => x.v)) ? 'is-on' : ''} />
+              <b>{c.rate}</b>
+            </div>
+          ))}
+        </div>
       </>
     ),
   },
@@ -1921,6 +1969,15 @@ function Toc({ toc }) {
               <p>
                 <Names v={c.items} />
               </p>
+              {tocMetrics[c.id] && (
+                <p className="ap-toc__kpi">
+                  {tocMetrics[c.id].map(([k, v]) => (
+                    <span key={k}>
+                      {k} <b>{v}</b>
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
             <span className="ap-toc__page">{String(c.page).padStart(2, '0')}</span>
           </li>

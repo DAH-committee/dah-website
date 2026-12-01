@@ -7,6 +7,13 @@
   background: radial-gradient(900px 500px at 50% 0%, rgb(var(--dah-purple-deep) / 0.35), transparent 70%), rgb(var(--dah-bg-base));
   color: rgb(var(--dah-text-pri));
   overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.23s ease;
+  animation: ar-enter 0.3s ease-out backwards;
+}
+.ar-root[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
 }
 .ar-bar {
   display: flex;
@@ -106,16 +113,29 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
   filter: drop-shadow(0 26px 40px rgb(0 0 0 / 0.55));
 }
 .ar-book img {
   user-select: none;
   -webkit-user-drag: none;
 }
-.ar-loading {
+.ar-book[data-on] {
+  opacity: 1;
+}
+.ar-skel {
   position: absolute;
-  font-size: 13px;
-  color: rgb(var(--dah-text-sec));
+  border-radius: 4px;
+  background: rgb(var(--dah-text-pri) / 0.06);
+  animation: ar-pulse 1.4s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.ar-skel[data-hide] {
+  opacity: 0;
+  animation: none;
 }
 .ar-arrow {
   position: absolute;
@@ -162,32 +182,61 @@
 .ar-foot__hint {
   text-align: right;
 }
-.ar-range {
-  appearance: none;
-  width: 100%;
+.ar-foot__label {
+  animation: ar-fade 0.25s ease-out;
+}
+.ar-rangebox {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+.ar-range__track,
+.ar-range__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
   height: 4px;
   border-radius: 99px;
-  background: linear-gradient(to right, rgb(var(--dah-purple-light)) var(--p), rgb(var(--dah-text-pri) / 0.18) var(--p));
-  cursor: pointer;
 }
-.ar-range::-webkit-slider-thumb {
-  appearance: none;
+.ar-range__track {
+  background: rgb(var(--dah-text-pri) / 0.18);
+}
+.ar-range__fill {
+  background: rgb(var(--dah-purple-light));
+  width: 100%;
+  clip-path: inset(0 calc(100% - var(--p)) 0 0 round 99px);
+  transition: clip-path 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ar-range__thumb {
+  position: absolute;
+  left: 0;
+  top: 50%;
   width: 16px;
   height: 16px;
+  margin: -8px 0 0 -8px;
   border-radius: 50%;
   background: rgb(var(--dah-text-pri));
   border: 3px solid rgb(var(--dah-purple-primary));
-  transition: transform 0.15s;
+  box-sizing: border-box;
+  left: var(--p);
+  transition: left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.15s;
+  pointer-events: none;
 }
-.ar-range:active::-webkit-slider-thumb {
-  transform: scale(1.25);
+.ar-rangebox:active .ar-range__thumb {
+  scale: 1.25;
 }
-.ar-range::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgb(var(--dah-text-pri));
-  border: 3px solid rgb(var(--dah-purple-primary));
+.ar-rangebox:focus-within .ar-range__thumb {
+  outline: 2px solid rgb(var(--dah-purple-light));
+  outline-offset: 2px;
+}
+.ar-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
 .ar-toc {
   position: fixed;
@@ -202,17 +251,27 @@
   background: rgb(0 0 0 / 0.5);
   border: 0;
   cursor: default;
-  animation: ar-fade 0.2s ease-out;
+  opacity: 0;
+  transition: opacity 0.24s ease;
 }
 .ar-toc__panel {
   position: relative;
-  width: min(380px, 92vw);
+  width: min(400px, 92vw);
   height: 100%;
   overflow-y: auto;
   padding: 28px 22px;
   background: rgb(var(--dah-bg-elev));
   border-left: 1px solid rgb(var(--dah-text-pri) / 0.12);
-  animation: ar-slide 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateX(28px);
+  opacity: 0;
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
+}
+.ar-toc[data-open] .ar-toc__scrim {
+  opacity: 1;
+}
+.ar-toc[data-open] .ar-toc__panel {
+  transform: none;
+  opacity: 1;
 }
 .ar-toc__panel h2 {
   margin: 0 0 14px;
@@ -228,6 +287,7 @@
   display: grid;
   grid-template-columns: 34px 1fr auto;
   align-items: baseline;
+  row-gap: 4px;
   gap: 8px;
   padding: 13px 8px;
   border: 0;
@@ -237,11 +297,28 @@
   text-align: left;
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.15s, padding-left 0.18s;
+  transition: background 0.15s;
 }
 .ar-toc li button:hover {
   background: rgb(var(--dah-purple-primary) / 0.18);
-  padding-left: 14px;
+}
+.ar-toc li button small {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgb(var(--dah-text-sec));
+}
+.ar-toc li button small span {
+  font-size: inherit;
+  color: inherit;
+}
+.ar-toc li button small em {
+  font-style: normal;
+  font-weight: 600;
+  color: rgb(var(--dah-purple-light));
 }
 .ar-toc li[data-on] button b {
   color: rgb(var(--dah-purple-light));
@@ -259,8 +336,11 @@
 @keyframes ar-fade {
   from { opacity: 0; }
 }
-@keyframes ar-slide {
-  from { transform: translateX(24px); opacity: 0; }
+@keyframes ar-enter {
+  from { opacity: 0; }
+}
+@keyframes ar-pulse {
+  50% { opacity: 0.5; }
 }
 .sr-only {
   position: absolute;
@@ -278,7 +358,7 @@
   .ar-foot__hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ar-toc__scrim, .ar-toc__panel { animation: none; }
+  .ar-root, .ar-book, .ar-skel, .ar-toc__scrim, .ar-toc__panel, .ar-range__fill, .ar-range__thumb, .ar-foot__label, .ar-arrow, .ar-btn { animation: none !important; transition: none !important; }
 }
 .ar-book .stf__parent,
 .ar-book .stf__wrapper,
