@@ -21,7 +21,7 @@ export const site = {
   since: 2017,
   address: '한림대학교 미래융합스쿨',
   links: {
-    exhibition: 'https://26-1-dah-exhibition.vercel.app',
+    exhibition: '/programs/exhibitions', // 최신 전시는 관리자 화면에서 올린 프로젝트 전시회 페이지 맨 위
     instagram: 'https://www.instagram.com/hallym_lucid/',
     hallym: 'https://www.hallym.ac.kr',
   },
@@ -61,7 +61,7 @@ export const hero = {
   bodyEn: 'Digital Arts and Humanities is a new convergence program that unites digital and information technologies driving global innovation, design that realizes human-centered value, and humanistic insight into people and society, educating students who will lead the future.',
   ctas: [
     { label: '트랙 살펴보기', to: '/tracks', external: false },
-    { label: '전시회 보러가기', href: 'https://26-1-dah-exhibition.vercel.app', external: true },
+    { label: '전시회 보러가기', to: '/programs/exhibitions', external: false },
   ],
 };
 
@@ -71,8 +71,8 @@ export const hero = {
  */
 export const newsbar = {
   label: 'NOW SHOWING',
-  title: '26-1 전공 프로젝트 전시회 Against the Flow',
-  href: 'https://26-1-dah-exhibition.vercel.app',
+  title: '전공 프로젝트 전시회',
+  href: '/programs/exhibitions',
 };
 
 /**
@@ -84,7 +84,7 @@ export const finalCta = {
   titleEn: "BUILD WHAT'S NEXT.",
   subKr: '인간에 대한 깊은 이해와 창의적인 디지털 역량을 결합하여, 세상에 없던 새로운 가치를 창조한다.',
   ctas: [
-    { label: '전시회', href: 'https://26-1-dah-exhibition.vercel.app', external: true },
+    { label: '전시회', href: '/programs/exhibitions', external: false },
     { label: 'Instagram', href: 'https://www.instagram.com/hallym_lucid/', external: true },
   ],
 };

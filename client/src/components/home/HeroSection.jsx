@@ -53,14 +53,28 @@ function HeroSection({ settings }) {
 
   if (!hero) return null
 
+  // 서버가 늦거나(슬립, 느린 와이파이) 꺼져 있을 때의 기본 버튼: 지난 학기 사이트 주소를 코드에 두지 않고
+  // 우리 사이트의 프로젝트 전시회 페이지(관리자가 올린 최신 전시가 맨 위)로 보낸다
   const defaultCtas = [
     { label: t('hero.ctaAbout'), to: '/about', external: false },
-    { label: t('hero.ctaExhibition'), href: site.links.exhibition, external: true },
+    { label: t('hero.ctaExhibition'), to: '/programs/exhibitions', external: false },
   ]
   // /settings/public 응답은 { settings, exhibition } — hero는 settings.settings.hero
-  const remoteCtas = (settings?.settings?.hero ?? settings?.hero)?.ctas
+  const fetchedCtas = (settings?.settings?.hero ?? settings?.hero)?.ctas
+  // 한 번 받은 관리자 설정은 이 브라우저에 기억해 두고, 다음 방문 때 서버 응답 전에도 같은 버튼을 보인다
+  if (Array.isArray(fetchedCtas) && fetchedCtas.length > 0) {
+    try { localStorage.setItem('dah.heroCtas', JSON.stringify(fetchedCtas)) } catch { /* 저장 불가 브라우저 */ }
+  }
+  let cachedCtas = null
+  if (!fetchedCtas) {
+    try { cachedCtas = JSON.parse(localStorage.getItem('dah.heroCtas') || 'null') } catch { cachedCtas = null }
+  }
+  const remoteCtas = fetchedCtas ?? cachedCtas
   const ctas =
     Array.isArray(remoteCtas) && remoteCtas.length > 0 ? remoteCtas : defaultCtas
+  // 전시회 버튼을 주 버튼(primary)으로: 라벨이나 링크로 전시회 버튼을 알아본다
+  const isExhibition = cta => /전시|exhibition/i.test(`${cta.label ?? ''} ${cta.labelEn ?? ''} ${cta.href ?? ''} ${cta.to ?? ''}`)
+  const hasExhibition = ctas.some(isExhibition)
   // 렌더 라벨은 언어별로 선택 — EN: labelEn > 동일 인덱스 i18n 기본 라벨(EN) > label,
   // KR: label. 링크(href/to/external)는 remote 값을 그대로 써 관리자 커스텀 링크를 보존.
   const ctaLabel = (cta, i) =>
@@ -111,14 +125,14 @@ function HeroSection({ settings }) {
             {lang === 'en' && hero.bodyEn ? hero.bodyEn : hero.body}
           </p>
           <div className="mt-40 flex flex-wrap items-center gap-16">
-            {/* Y1-3: 히어로 버튼은 1=primary·2=secondary, 둘 다 텍스트만.
+            {/* 히어로 버튼: 전시회 버튼이 primary, 나머지는 secondary. 둘 다 텍스트만.
                 외부 링크 동작(target=_blank)은 그대로 두되 Button이 붙이는 ArrowUpRight만
                 감춘다. 공용 Button은 X2 산출물이라 수정할 수 없어 display:contents 래퍼로
                 아이콘만 비활성화한다(버튼은 여전히 부모 flex의 직접 아이템). */}
             {ctas.map((cta, i) => (
               <span key={cta.label} className="contents [&_svg]:hidden">
                 <Button
-                  variant={i === 0 ? 'primary' : 'secondary'}
+                  variant={(hasExhibition ? isExhibition(cta) : i === 0) ? 'primary' : 'secondary'}
                   href={cta.href || cta.to}
                   external={Boolean(cta.external)}
                 >
