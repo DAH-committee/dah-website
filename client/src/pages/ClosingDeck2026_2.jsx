@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ExternalLink, LayoutGrid, X } from 'lucide-react'
+import { LayoutGrid, X } from 'lucide-react'
 import Link from '../components/common/LangLink'
 import {
   closingAnnual,
@@ -479,7 +479,7 @@ function ClosingDeck2026_2() {
             href={closingExhibition.awardsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${closingExhibition.exhibitionTitle} 시상 결과 새 탭에서 열기`}
+            aria-label={`${closingExhibition.exhibitionTitle} 전시 사이트 홈 새 탭에서 열기`}
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.5, ease: EASE }}
@@ -500,7 +500,6 @@ function ClosingDeck2026_2() {
               className="mt-[clamp(28px,5dvh,56px)] inline-flex h-56 items-center gap-12 rounded-md bg-purple-primary px-24 text-body-l-m font-bold text-text-pri shadow-btn transition-colors duration-fast ease-out hover:bg-purple-light md:text-body-l-d"
             >
               {closingExhibition.button}
-              <ExternalLink size={18} aria-hidden="true" />
             </a>
           </div>
         </div>

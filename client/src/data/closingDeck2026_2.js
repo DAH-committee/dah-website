@@ -2,7 +2,7 @@
 //
 // 화면 엔진은 전공 나침반(MajorCompassExperience)과 같은 방식을 쓰고, 문구와 수상작만 여기에 둔다.
 // 수상작 이미지는 수상작 발표 카드(1080x1440)에서 작품 영역만 잘라 WebP로 넣었다.
-// 포스터 최우수작(poster-1)만 공모전 사이트 원본(works/17-full.jpg)을 1600px로 줄여 썼다.
+// 포스터 최우수작(poster-1)은 실제 전시에 쓴 최종 포스터(2026. 11. 26. 수정본)를 1600px로 줄여 썼다.
 
 const IMG = '/images/closing-2026-2'
 
@@ -125,8 +125,8 @@ export const closingExhibition = {
   exhibitionTitle: 'One Star per House',
   counts: '최우수상 1팀, 우수상 13팀',
   poster: `${IMG}/exhibition-poster.webp`,
-  awardsUrl: 'https://26-2-dah-exhibition.vercel.app/awards',
-  button: '시상 결과 열기',
+  awardsUrl: 'https://26-2-dah-exhibition.vercel.app/',
+  button: '전시 사이트 열기',
 }
 
 export const closingThanks = {
