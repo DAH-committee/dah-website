@@ -12,8 +12,8 @@ export const closingDeckResource = {
   title: '2026-2 디지털인문예술전공 종강총회 및 시상식 발표 자료',
   title_ko: '2026-2 디지털인문예술전공 종강총회 및 시상식 발표 자료',
   title_en: '2026-2 Closing Ceremony and Awards Presentation',
-  poster_url: '/images/closing-2026-2/exhibition-poster.webp',
-  poster_alt: '제19회 디지털인문예술전공 프로젝트 전시회 One Star per House 포스터',
+  poster_url: '/images/closing-2026-2/cover-preview.webp',
+  poster_alt: '디지털인문예술전공 종강총회 및 시상식 발표 자료 표지',
   body: {
     type: 'doc',
     content: [
