@@ -49,6 +49,7 @@ import NotFound from './pages/NotFound'
 // 어드민(Tiptap 포함)은 코드 분할 — 공개 방문자는 다운로드하지 않는다
 const AdminRoutes = lazy(() => import('./pages/AdminRoutes'))
 const MajorCompassExperience = lazy(() => import('./pages/MajorCompassExperience'))
+const ClosingDeck2026_2 = lazy(() => import('./pages/ClosingDeck2026_2'))
 const AnnualReport = lazy(() => import('./pages/annual/AnnualReport'))
 const AnnualRender = lazy(() => import('./pages/annual/AnnualRender'))
 const HandoverDoc = lazy(() => import('./pages/handover/HandoverDoc'))
@@ -95,7 +96,7 @@ function AppChrome({ children }) {
   const { pathname } = useLocation()
   // 자료실 상세에서 진입하지만 전공 나침반 자체는 독립 프레젠테이션 화면이다.
   // 사이트 헤더·푸터·상세 본문 틀을 겹치지 않게 해 슬라이드 구조만 남긴다.
-  if (/^(?:\/en)?\/(?:major-compass|annual-report(?:\/render)?)$/.test(pathname) || /^\/(?:handover|docs|sheets|boards|slides|hwp|s)\/[^/]+$/.test(pathname) || /^\/form\/(?:new|[^/]+\/(?:edit|responses))$/.test(pathname) || /^\/workspace(?:\/[^/]+)?$/.test(pathname) || pathname === '/auth/finish') return children
+  if (/^(?:\/en)?\/(?:major-compass|closing-2026-2|annual-report(?:\/render)?)$/.test(pathname) || /^\/(?:handover|docs|sheets|boards|slides|hwp|s)\/[^/]+$/.test(pathname) || /^\/form\/(?:new|[^/]+\/(?:edit|responses))$/.test(pathname) || /^\/workspace(?:\/[^/]+)?$/.test(pathname) || pathname === '/auth/finish') return children
   const workSurface = /^\/admin\/(?:exhibition-entries\/sheet|forms\/(?:new|[^/]+\/(?:edit|responses\/sheet)))$/.test(pathname)
 
   return (
@@ -144,6 +145,14 @@ const PUBLIC_ROUTES = [
     element: (
       <Suspense fallback={<p className="px-gutter-m py-section-m font-mono text-caption-m text-text-meta">로딩 중</p>}>
         <MajorCompassExperience />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/closing-2026-2',
+    element: (
+      <Suspense fallback={<p className="px-gutter-m py-section-m font-mono text-caption-m text-text-meta">로딩 중</p>}>
+        <ClosingDeck2026_2 />
       </Suspense>
     ),
   },
