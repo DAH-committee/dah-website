@@ -3,6 +3,7 @@
 import { useParams } from 'react-router-dom'
 import Container from '../../components/layout/Container'
 import Button from '../../components/common/Button'
+import MetaRow from '../../components/common/MetaRow'
 import ImageFrame from '../../components/common/ImageFrame'
 import RichBody from '../../components/content/RichBody'
 import StateMessage from '../../components/common/StateMessage'
@@ -172,20 +173,10 @@ function ExhibitionDetail() {
                     to={`/admin/posts/exhibitions/${id}/edit`}
                   />
                 </div>
-                <dl className="grid w-full max-w-[640px] gap-12 sm:grid-cols-2">
-                  {item.semester_label && (
-                    <div className="rounded-md border border-border-subtle bg-bg-elev px-16 py-12">
-                      <dt className="font-mono text-caption-m text-text-meta">{t('meta.semester')}</dt>
-                      <dd className="mt-4 text-body-m text-text-pri md:text-body-d">{item.semester_label}</dd>
-                    </div>
-                  )}
+                <dl className="w-full max-w-[560px] border-t border-border-subtle">
+                  {item.semester_label && <MetaRow label={t('meta.semester')}>{item.semester_label}</MetaRow>}
                   {periodText(item.start_date, item.end_date, item.held_at) && (
-                    <div className="rounded-md border border-border-subtle bg-bg-elev px-16 py-12">
-                      <dt className="font-mono text-caption-m text-text-meta">{t('meta.period')}</dt>
-                      <dd className="mt-4 text-body-m text-text-pri md:text-body-d">
-                        {periodText(item.start_date, item.end_date, item.held_at)}
-                      </dd>
-                    </div>
+                    <MetaRow label={t('meta.period')}>{periodText(item.start_date, item.end_date, item.held_at)}</MetaRow>
                   )}
                 </dl>
                 {hasBody ? (

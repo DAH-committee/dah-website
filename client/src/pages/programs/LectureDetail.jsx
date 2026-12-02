@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
 import Button from '../../components/common/Button'
+import MetaRow from '../../components/common/MetaRow'
 import Tag from '../../components/common/Tag'
 import RichBody from '../../components/content/RichBody'
 import { EditPencil } from '../../components/content/EditControls'
@@ -10,15 +11,6 @@ import { useApi, itemOf } from '../../hooks/useApi'
 import { useSeo, plainText } from '../../hooks/useSeo'
 import { breadcrumbJsonLd, SITE_NAME } from '../../data/seo'
 import { useLang, KoreanOnlyBadge } from '../../i18n/LangContext'
-
-function MetaRow({ label, children }) {
-  return (
-    <div className="flex items-baseline gap-24 border-b border-border-subtle py-16">
-      <dt className="w-96 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
-      <dd className="min-w-0 flex-1 whitespace-pre-line text-body-m text-text-pri md:text-body-d">{children}</dd>
-    </div>
-  )
-}
 
 function LectureDetail() {
   const { lang, t } = useLang()
@@ -69,7 +61,7 @@ function LectureDetail() {
         nebulaX="80%"
         nebulaY="34%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-32 lg:pb-section-d lg:pt-40">
         {loading ? (
           <p className="py-64 font-mono text-caption-m text-text-meta">{t('common.loading')}</p>
         ) : !item ? (

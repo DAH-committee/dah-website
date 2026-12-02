@@ -99,7 +99,7 @@ function ResourceDetail() {
         nebulaX="28%"
         nebulaY="22%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-32 lg:pb-section-d lg:pt-40">
         {loading ? (
           <p className="py-64 font-mono text-caption-m text-text-meta">{t('common.loading')}</p>
         ) : !post ? (

@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
 import Button from '../../components/common/Button'
+import MetaRow from '../../components/common/MetaRow'
 import ImageFrame from '../../components/common/ImageFrame'
 import Tag from '../../components/common/Tag'
 import StateMessage from '../../components/common/StateMessage'
@@ -14,15 +15,6 @@ import { breadcrumbJsonLd, SITE_NAME } from '../../data/seo'
 import { useLang, KoreanOnlyBadge } from '../../i18n/LangContext'
 import { semesterLabelOf } from '../../utils/format'
 import { contestSiteLabel, contestSiteUrl } from '../../data/contestLinks'
-
-function MetaRow({ label, children }) {
-  return (
-    <div className="flex items-baseline gap-24 border-b border-border-subtle py-16">
-      <dt className="w-96 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
-      <dd className="min-w-0 flex-1 whitespace-pre-line text-body-m text-text-pri md:text-body-d">{children}</dd>
-    </div>
-  )
-}
 
 // 주최 원문: 배열이면 줄바꿈 join, 문자열이면 그대로(whitespace-pre-line로 여러 줄 보존)
 function hostText(host) {
@@ -90,7 +82,7 @@ function ContestDetail() {
         nebulaX="46%"
         nebulaY="14%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-32 lg:pb-section-d lg:pt-40">
         {loading ? (
           <p className="py-64 font-mono text-caption-m text-text-meta">{t('common.loading')}</p>
         ) : error && !offline ? (

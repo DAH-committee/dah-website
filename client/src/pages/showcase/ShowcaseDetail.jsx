@@ -4,21 +4,13 @@ import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
 import ImageFrame from '../../components/common/ImageFrame'
 import Button from '../../components/common/Button'
+import MetaRow from '../../components/common/MetaRow'
 import Tag from '../../components/common/Tag'
 import { EditPencil } from '../../components/content/EditControls'
 import { useApi, itemOf } from '../../hooks/useApi'
 import { useSeo } from '../../hooks/useSeo'
 import { breadcrumbJsonLd, SITE_NAME } from '../../data/seo'
 import { useLang } from '../../i18n/LangContext'
-
-function MetaRow({ label, children }) {
-  return (
-    <div className="flex items-baseline gap-24 border-b border-border-subtle py-16">
-      <dt className="w-96 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
-      <dd className="min-w-0 flex-1 whitespace-pre-line text-body-m text-text-pri md:text-body-d">{children}</dd>
-    </div>
-  )
-}
 
 function ShowcaseDetail() {
   const { lang, t } = useLang()
@@ -62,7 +54,7 @@ function ShowcaseDetail() {
         nebulaX="70%"
         nebulaY="42%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-32 lg:pb-section-d lg:pt-40">
         {loading ? (
           <p className="py-64 font-mono text-caption-m text-text-meta">{t('common.loading')}</p>
         ) : !item ? (
@@ -94,14 +86,14 @@ function ShowcaseDetail() {
                 {item.topic && <MetaRow label={t('meta.topic')}>{item.topic}</MetaRow>}
                 {item.creator && <MetaRow label={t('meta.team')}>{item.creator}</MetaRow>}
                 {item.description && (
-                  <MetaRow label={t('meta.description')}>
+                  <MetaRow top label={t('meta.description')}>
                     <span className="leading-relaxed text-text-sec">
                       {item.description}
                     </span>
                   </MetaRow>
                 )}
                 {tools.length > 0 && (
-                  <MetaRow label={t('meta.tools')}>
+                  <MetaRow top label={t('meta.tools')}>
                     <span className="flex flex-wrap gap-8">
                       {tools.map((tool) => (
                         <Tag key={tool}>{tool}</Tag>
