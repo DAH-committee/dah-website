@@ -100,11 +100,11 @@ function AboutAdmin() {
           <p className="text-small-m text-text-meta">항목마다 날짜, 국문 내용, 영문 내용을 한 줄씩 입력합니다. 날짜와 국문 내용이 비어 있는 줄은 저장되지 않습니다. 최신 항목은 화면에서 자동으로 위에 표시됩니다.</p>
           <ul className="flex flex-col gap-12">
             {history.map((row, index) => (
-              <li key={row.key} className="grid min-w-0 gap-8 rounded-md bg-bg-elev p-16 md:grid-cols-[160px_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end md:gap-12">
+              <li key={row.key} className="grid min-w-0 gap-8 rounded-md bg-bg-elev p-16 md:grid-cols-[160px_minmax(0,1fr)_auto] md:items-end md:gap-x-12 md:gap-y-12">
                 <Field label={`날짜 ${index + 1}`}><Input value={row.date} placeholder="2026.09.01." onChange={(e) => updateHistory(row.key, 'date', e.target.value)} /></Field>
                 <Field label="국문 내용"><Input value={row.text} onChange={(e) => updateHistory(row.key, 'text', e.target.value)} /></Field>
-                <Field label="영문 내용"><Input value={row.textEn} onChange={(e) => updateHistory(row.key, 'textEn', e.target.value)} /></Field>
-                <GhostButton onClick={() => removeHistory(row.key)} aria-label={`연혁 ${index + 1}번 삭제`}>삭제</GhostButton>
+                <GhostButton onClick={() => removeHistory(row.key)} aria-label={`연혁 ${index + 1}번 삭제`} className="md:col-start-3 md:row-start-1">삭제</GhostButton>
+                <div className="md:col-span-3"><Field label="영문 내용"><Input value={row.textEn} onChange={(e) => updateHistory(row.key, 'textEn', e.target.value)} /></Field></div>
               </li>
             ))}
           </ul>
