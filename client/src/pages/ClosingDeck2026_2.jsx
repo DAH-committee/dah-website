@@ -114,7 +114,7 @@ function AwardCard({ work, revealed, index, reducedMotion, onOpen }) {
           onOpen(work)
         }}
         aria-label={revealed ? `${work.rank} ${work.title} 크게 보기` : `${work.rank} 공개 전`}
-        className="relative mt-12 block aspect-[632/896] w-[min(100%,calc(34dvh*0.7054))] overflow-hidden rounded-md bg-bg-panel shadow-glass disabled:cursor-default"
+        className="relative mt-12 block aspect-[632/896] w-full max-w-[calc(46dvh*0.7054)] overflow-hidden rounded-md bg-bg-panel shadow-glass disabled:cursor-default"
       >
         <motion.img
           src={work.img}
@@ -422,7 +422,7 @@ function ClosingDeck2026_2() {
           <SlideTitle label={closingHussPhoto.label} title={closingHussPhoto.title} sub={closingHussPhoto.sub} />
           <div className="mt-[clamp(20px,3.4dvh,40px)] grid gap-y-[clamp(14px,2.4dvh,28px)]">
             {closingHussPhoto.rows.map((row, rowIndex) => (
-              <div key={row.key} className="grid grid-cols-[clamp(120px,12vw,220px)_repeat(5,minmax(0,1fr))] items-start gap-x-[clamp(12px,1.4vw,24px)]">
+              <div key={row.key} className="grid grid-cols-[clamp(120px,12vw,220px)_repeat(5,auto)] items-start justify-between gap-x-[clamp(12px,1.4vw,24px)]">
                 <p className="break-keep pt-4 font-mono text-deck-meta-m font-bold leading-[1.5] text-text-meta md:text-deck-meta-d">{row.label}</p>
                 {closingShowcases[row.key].works.map((work, index) => (
                   <motion.figure
@@ -430,9 +430,9 @@ function ClosingDeck2026_2() {
                     initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : 0.08 + (rowIndex * 5 + index) * 0.04, ease: EASE }}
-                    className="min-w-0"
+                    className="min-w-0 w-[calc(24dvh*0.7054)] max-w-full"
                   >
-                    <img src={work.img} alt={`${work.rank} ${work.title.replace(/\n/g, ' ')}`} className="aspect-[632/896] w-[min(100%,calc(24dvh*0.7054))] rounded-md object-cover shadow-glass" />
+                    <img src={work.img} alt={`${work.rank} ${work.title.replace(/\n/g, ' ')}`} className="aspect-[632/896] w-full rounded-md object-cover shadow-glass" />
                     <figcaption className="mt-8 truncate text-[length:clamp(11px,1.3dvh,15px)] leading-[1.45] text-text-sec">
                       <span className="font-bold text-purple-light">{work.rank}</span> {work.names}
                     </figcaption>
@@ -454,9 +454,9 @@ function ClosingDeck2026_2() {
       // 같은 상끼리 묶어 순서대로 지연을 준다(우수상 세 작품이 왼쪽부터 차례로 뜬다).
       const orderInGroup = (work, index) => show.works.slice(0, index).filter((item) => item.reveal === work.reveal).length
       return (
-        <div className="flex h-full min-h-0 flex-col">
+        <div className="flex h-full min-h-0 flex-col justify-center">
           <SlideTitle label={show.label} title={show.title} sub={show.sub} />
-          <div className="mt-[clamp(20px,4dvh,44px)] grid min-h-0 flex-1 grid-cols-5 items-start gap-[clamp(16px,1.9vw,32px)]">
+          <div className="mt-[clamp(20px,4dvh,44px)] grid min-h-0 grid-cols-5 items-start gap-[clamp(16px,1.9vw,32px)]">
             {show.works.map((work, index) => (
               <AwardCard
                 key={work.img}
