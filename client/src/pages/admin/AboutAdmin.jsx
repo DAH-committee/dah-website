@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, useApi } from '../../hooks/useApi'
 import { ABOUT_COPY } from '../About'
 import { history as defaultHistory } from '../../data/history'
-import { ErrorText, Field, PageHead, PrimaryButton, TextArea } from '../../components/admin/FormControls'
+import { ErrorText, Field, GhostButton, Input, PageHead, PrimaryButton, TextArea } from '../../components/admin/FormControls'
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const PANEL = 'flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
@@ -18,21 +18,24 @@ function parseVision(value) {
   })
 }
 
-function historyText(items) {
-  return (items || []).map((item) => `${item.date || ''} | ${item.text || ''} | ${item.textEn || ''}`).join('\n')
+// 연혁은 항목마다 입력 줄 하나(날짜, 국문, 영문)로 편집한다. key는 줄을 지우고 더해도 입력이 섞이지 않게 하는 번호다.
+let historyKey = 0
+const newHistoryRow = (item = {}) => ({ key: ++historyKey, date: item.date || '', text: item.text || '', textEn: item.textEn || '' })
+
+function toHistoryRows(items) {
+  return (items || []).map((item) => newHistoryRow(item))
 }
 
-function parseHistory(value) {
-  return String(value || '').split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
-    const [date, text, ...english] = line.split('|')
-    return { date: date.trim(), text: text?.trim() || '', textEn: english.join('|').trim() || '' }
-  }).filter((item) => item.date && item.text)
+function toHistoryItems(rows) {
+  return rows
+    .map((row) => ({ date: row.date.trim(), text: row.text.trim(), textEn: row.textEn.trim() }))
+    .filter((item) => item.date && item.text)
 }
 
 function AboutAdmin() {
   const result = useApi('/settings/public')
   const [content, setContent] = useState(() => clone(ABOUT_COPY))
-  const [history, setHistory] = useState('')
+  const [history, setHistory] = useState([])
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
@@ -45,13 +48,25 @@ function AboutAdmin() {
       ko: { ...clone(ABOUT_COPY.ko), ...(remote?.ko || {}), vision: Array.isArray(remote?.ko?.vision) ? remote.ko.vision : clone(ABOUT_COPY.ko.vision) },
       en: { ...clone(ABOUT_COPY.en), ...(remote?.en || {}), vision: Array.isArray(remote?.en?.vision) ? remote.en.vision : clone(ABOUT_COPY.en.vision) },
     })
-    setHistory(historyText(result.data.settings?.aboutHistory || defaultHistory))
+    setHistory(toHistoryRows(result.data.settings?.aboutHistory || defaultHistory))
     setReady(true)
   }, [ready, result.data])
 
   const setField = (lang, key, value) => {
     setSaved(false)
     setContent((prev) => ({ ...prev, [lang]: { ...prev[lang], [key]: value } }))
+  }
+  const updateHistory = (key, field, value) => {
+    setSaved(false)
+    setHistory((prev) => prev.map((row) => (row.key === key ? { ...row, [field]: value } : row)))
+  }
+  const removeHistory = (key) => {
+    setSaved(false)
+    setHistory((prev) => prev.filter((row) => row.key !== key))
+  }
+  const addHistory = () => {
+    setSaved(false)
+    setHistory((prev) => [...prev, newHistoryRow()])
   }
   const save = async (event) => {
     event.preventDefault()
@@ -60,7 +75,7 @@ function AboutAdmin() {
       await api.put('/admin/settings', {
         settings: {
           aboutContent: content,
-          aboutHistory: parseHistory(history),
+          aboutHistory: toHistoryItems(history),
         },
       })
       setSaved(true)
@@ -82,7 +97,18 @@ function AboutAdmin() {
         </div>)}
         <div className={PANEL}>
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">연혁</h3>
-          <Field label="연혁 전체" hint="한 줄에 ‘날짜 | 국문 내용 | 영문 내용’ 형식으로 입력합니다. 최신 항목은 화면에서 자동으로 위에 표시됩니다."><TextArea rows={14} value={history} onChange={(e) => { setSaved(false); setHistory(e.target.value) }} /></Field>
+          <p className="text-small-m text-text-meta">항목마다 날짜, 국문 내용, 영문 내용을 한 줄씩 입력합니다. 날짜와 국문 내용이 비어 있는 줄은 저장되지 않습니다. 최신 항목은 화면에서 자동으로 위에 표시됩니다.</p>
+          <ul className="flex flex-col gap-12">
+            {history.map((row, index) => (
+              <li key={row.key} className="grid min-w-0 gap-8 rounded-md bg-bg-elev p-16 md:grid-cols-[160px_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end md:gap-12">
+                <Field label={`날짜 ${index + 1}`}><Input value={row.date} placeholder="2026.09.01." onChange={(e) => updateHistory(row.key, 'date', e.target.value)} /></Field>
+                <Field label="국문 내용"><Input value={row.text} onChange={(e) => updateHistory(row.key, 'text', e.target.value)} /></Field>
+                <Field label="영문 내용"><Input value={row.textEn} onChange={(e) => updateHistory(row.key, 'textEn', e.target.value)} /></Field>
+                <GhostButton onClick={() => removeHistory(row.key)} aria-label={`연혁 ${index + 1}번 삭제`}>삭제</GhostButton>
+              </li>
+            ))}
+          </ul>
+          <div><GhostButton onClick={addHistory}>연혁 추가</GhostButton></div>
         </div>
         <ErrorText>{error}</ErrorText>{saved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
         <div><PrimaryButton type="submit" disabled={busy}>{busy ? '저장 중' : '저장'}</PrimaryButton></div>
