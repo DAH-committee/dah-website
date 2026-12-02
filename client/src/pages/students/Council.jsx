@@ -333,11 +333,27 @@ function Council() {
                   <EditPencil type="council" to="/admin/council" />
                 </div>
               </div>
-              {introText && (
-                <p className="max-w-lead whitespace-pre-line text-body-l-m leading-relaxed text-text-sec md:text-body-l-d">
-                  {introText}
-                </p>
-              )}
+              {/* 소개문은 모든 연도 글을 같은 칸에 겹쳐 두고 현재 연도만 보인다. 칸 높이가 가장 긴 글에 맞춰
+                  고정되어, 연도 탭을 바꿔도 아래 "운영위원회 구성"이 움직이지 않는다. 글자는 크게,
+                  줄 끝은 구절 단위로 끊고 마지막 줄에 한두 글자만 남지 않게 한다. */}
+              <div className="grid max-w-[60rem]">
+                {items.map((c) => {
+                  const match = councils.find((x) => String(x.year) === String(c.year_label))
+                  const text = lang === 'en' ? match?.introEn ?? c.intro : c.intro
+                  const isActive = c.id === active.id
+                  return (
+                    <p
+                      key={c.id ?? c.year_label}
+                      aria-hidden={isActive ? undefined : true}
+                      className={`col-start-1 row-start-1 whitespace-pre-line break-keep text-[17px] leading-[1.85] text-text-sec [text-wrap:pretty] md:text-[20px] ${
+                        isActive ? '' : 'invisible'
+                      }`}
+                    >
+                      {text}
+                    </p>
+                  )
+                })}
+              </div>
             </div>
 
             {/* J6: 구성 — eyebrow + 제목 + 부서별 행 리스트(좌 라벨 / 우 이름, 헤어라인) */}

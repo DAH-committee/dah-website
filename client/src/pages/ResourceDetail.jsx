@@ -5,7 +5,6 @@ import { useParams } from 'react-router-dom'
 import { Download, ExternalLink, Paperclip } from 'lucide-react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
-import ShareButton from '../components/common/ShareButton'
 import Button from '../components/common/Button'
 import RichBody from '../components/content/RichBody'
 import { EditPencil } from '../components/content/EditControls'
@@ -216,7 +215,6 @@ function ResourceDetail() {
               <Button variant="secondary" href="/resources">
                 {t('common.backToList')}
               </Button>
-              <ShareButton title={title} />
             </footer>
           </article>
         )}

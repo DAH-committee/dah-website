@@ -2,7 +2,6 @@
 // 좌 포스터 2:3 / 우 메타 표 / RichBody / 하단 현장·작품 갤러리(라이트박스 없이 원본 새탭) / 공유.
 import { useParams } from 'react-router-dom'
 import Container from '../../components/layout/Container'
-import ShareButton from '../../components/common/ShareButton'
 import Button from '../../components/common/Button'
 import ImageFrame from '../../components/common/ImageFrame'
 import RichBody from '../../components/content/RichBody'
@@ -202,7 +201,6 @@ function ExhibitionDetail() {
                       {exhibitionSiteLabel(item.semester_label) || t('actions.exhibitionSite')}
                     </Button>
                   )}
-                  <ShareButton title={item.title} />
                 </div>
               </div>
             </div>

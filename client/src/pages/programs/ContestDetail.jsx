@@ -3,7 +3,6 @@
 import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
-import ShareButton from '../../components/common/ShareButton'
 import Button from '../../components/common/Button'
 import ImageFrame from '../../components/common/ImageFrame'
 import Tag from '../../components/common/Tag'
@@ -18,9 +17,9 @@ import { contestSiteLabel, contestSiteUrl } from '../../data/contestLinks'
 
 function MetaRow({ label, children }) {
   return (
-    <div className="flex gap-16 border-b border-border-subtle py-12">
-      <dt className="w-80 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
-      <dd className="min-w-0 flex-1 text-body-m text-text-pri md:text-body-d">{children}</dd>
+    <div className="flex items-baseline gap-24 border-b border-border-subtle py-16">
+      <dt className="w-96 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
+      <dd className="min-w-0 flex-1 whitespace-pre-line text-body-m text-text-pri md:text-body-d">{children}</dd>
     </div>
   )
 }
@@ -132,18 +131,8 @@ function ContestDetail() {
                   </div>
                   <EditPencil type="contest" to={`/admin/posts/contest/${id}/edit`} />
                 </div>
-                {host && (
-                  <div className="flex min-w-0 flex-col gap-4">
-
-                    <p className="font-mono text-caption-m uppercase tracking-label text-text-meta">
-                      {t('meta.host')}
-                    </p>
-                    <p className="whitespace-pre-line text-body-m leading-relaxed text-text-sec md:text-body-d">
-                      {host}
-                    </p>
-                  </div>
-                )}
-                <dl className="w-max max-w-full border-t border-border-subtle">
+                <dl className="w-full max-w-[560px] border-t border-border-subtle">
+                  {host && <MetaRow label={t('meta.host')}>{host}</MetaRow>}
                   {semester && <MetaRow label={t('meta.semester')}>{semester}</MetaRow>}
                   {(item.period || start || end) && (
                     <MetaRow label={t('meta.period')}>
@@ -159,7 +148,6 @@ function ContestDetail() {
                       {contestSiteLabel(item)}
                     </Button>
                   )}
-                  <ShareButton title={title} />
                 </div>
               </div>
             </div>

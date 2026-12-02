@@ -2,7 +2,6 @@
 import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
-import ShareButton from '../../components/common/ShareButton'
 import Button from '../../components/common/Button'
 import Tag from '../../components/common/Tag'
 import RichBody from '../../components/content/RichBody'
@@ -14,9 +13,9 @@ import { useLang, KoreanOnlyBadge } from '../../i18n/LangContext'
 
 function MetaRow({ label, children }) {
   return (
-    <div className="flex gap-16 border-b border-border-subtle py-12">
-      <dt className="w-80 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
-      <dd className="min-w-0 flex-1 text-body-m text-text-pri md:text-body-d">{children}</dd>
+    <div className="flex items-baseline gap-24 border-b border-border-subtle py-16">
+      <dt className="w-96 shrink-0 font-mono text-caption-m text-text-meta">{label}</dt>
+      <dd className="min-w-0 flex-1 whitespace-pre-line text-body-m text-text-pri md:text-body-d">{children}</dd>
     </div>
   )
 }
@@ -125,7 +124,6 @@ function LectureDetail() {
                       {t('actions.applyLecture')}
                     </Button>
                   )}
-                  <ShareButton title={title} />
                 </div>
               </div>
             </div>
