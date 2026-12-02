@@ -345,7 +345,7 @@ function Council() {
                     <p
                       key={c.id ?? c.year_label}
                       aria-hidden={isActive ? undefined : true}
-                      className={`col-start-1 row-start-1 whitespace-pre-line break-keep text-[17px] leading-[1.85] text-text-sec [text-wrap:pretty] md:text-[20px] ${
+                      className={`col-start-1 row-start-1 whitespace-pre-line break-keep text-[17px] leading-[1.85] text-text-sec [text-wrap:balance] md:text-[20px] ${
                         isActive ? '' : 'invisible'
                       }`}
                     >
