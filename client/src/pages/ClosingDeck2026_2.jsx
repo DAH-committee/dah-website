@@ -4,6 +4,7 @@ import { LayoutGrid, X } from 'lucide-react'
 import Link from '../components/common/LangLink'
 import {
   closingAnnual,
+  closingBuilt,
   closingCommittee,
   closingContents,
   closingEvent,
@@ -24,6 +25,7 @@ const SLIDES = [
   { id: 'committee', label: '운영위원회 소개', steps: 1 },
   { id: 'annual-exhibition', label: '2026 전시회 기록', steps: 1 },
   { id: 'annual-digital', label: '2026 웹사이트와 SNS 기록', steps: 1 },
+  { id: 'built', label: '2026-2 전시회 제작 기록', steps: 1 },
   { id: 'with', label: '함께한 분들', steps: 1 },
   { id: 'message', label: '교수님 말씀', steps: 1 },
   // 0단계는 자리만, 1단계 장려상, 2단계 우수상, 3단계 최우수상
@@ -363,6 +365,33 @@ function ClosingDeck2026_2() {
               ))}
             </ol>
           </div>
+        </div>
+      )
+    }
+
+    if (slide.id === 'built') {
+      return (
+        <div className="flex h-full min-h-0 flex-col justify-center">
+          <SlideTitle label={closingBuilt.label} title={closingBuilt.title} sub={closingBuilt.sub} />
+          <ul className="mt-[clamp(20px,4dvh,44px)] grid grid-cols-[repeat(3,auto)] justify-between gap-y-[clamp(16px,3dvh,32px)]">
+            {closingBuilt.items.map((item, index) => (
+              <motion.li
+                key={item.img}
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.36, delay: reducedMotion ? 0 : 0.06 + index * 0.05, ease: EASE }}
+                className="min-w-0"
+              >
+                <img
+                  src={item.img}
+                  alt={`${item.title} 화면`}
+                  className="h-[clamp(112px,23dvh,300px)] w-auto max-w-full rounded-md object-contain shadow-glass"
+                />
+                <p className="mt-12 text-deck-body-m font-bold leading-[1.4] text-text-pri md:text-[length:clamp(16px,2.2dvh,24px)]">{item.title}</p>
+                <p className="mt-4 break-keep text-small-m leading-[1.5] text-text-sec md:text-[length:clamp(13px,1.7dvh,18px)]">{item.detail}</p>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       )
     }

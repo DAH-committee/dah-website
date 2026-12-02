@@ -18,6 +18,7 @@ export const closingEvent = {
 export const closingContents = [
   '운영위원회 소개',
   '2026 기록',
+  '2026-2 전시회 제작 기록',
   '교수님 말씀',
   '장서표 디자인 공모전 시상',
   '전시회 포스터 공모전 시상',
@@ -59,6 +60,22 @@ export const closingAnnual = {
     footnote: '',
     source: '출처: 디지털인문예술전공, 2026 애뉴얼 리포트',
   },
+}
+
+// 2학기 전시회를 위해 만든 화면과 게시글. 이미지는 실제 화면을 브라우저에서 그대로 캡처했다(1600px JPG).
+// 디인예 워크스페이스는 아직 공개 전이라 넣지 않는다.
+export const closingBuilt = {
+  label: 'Making of 2026-2',
+  title: '2026-2 전시회 제작 기록',
+  sub: '전시회를 위해 만든 사이트와 폼, 외부 소개 게시글',
+  items: [
+    { img: `${IMG}/built-1.jpg`, title: '전시 사이트', detail: '전시 소개와 관람 안내를 한곳에' },
+    { img: `${IMG}/built-2.jpg`, title: '작품 지도', detail: '과목별 불빛으로 보는 출품작 68점' },
+    { img: `${IMG}/built-3.jpg`, title: '접수와 작품 제출 폼', detail: '접수부터 작품 파일 제출까지 한 번에' },
+    { img: `${IMG}/built-4.jpg`, title: '종강 총회 신청 폼', detail: '참석과 뒷풀이 신청 28건' },
+    { img: `${IMG}/built-5.jpg`, title: '시상 결과 공개', detail: '시상식 현장에서 수상작 바로 반영' },
+    { img: `${IMG}/built-6.jpg`, title: '코리아 아트 가이드 게시', detail: '외부 전시 안내 채널에 소개글과 사진 등록' },
+  ],
 }
 
 // 장서표와 포스터 시상이 끝나면 두 공모전 수상자가 함께 사진을 찍는다.
