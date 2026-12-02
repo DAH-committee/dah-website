@@ -259,7 +259,8 @@ export const EXHIBIT_AUTO_SCHEMA = [
      created_by     TEXT,
      created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
    )`,
-  'CREATE UNIQUE INDEX IF NOT EXISTS uq_exhibition_awards_course ON exhibition_awards (semester_label, course)',
+  // 과목당 수상 수는 라우트에서 과목별 한도로 검사한다(자율과 디지털 디자인 2는 2개까지). 예전 과목당 1개 고유 인덱스는 지운다
+  'DROP INDEX IF EXISTS uq_exhibition_awards_course',
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_exhibition_awards_slot ON exhibition_awards (semester_label, rank, slot)',
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_exhibition_awards_entry ON exhibition_awards (semester_label, entry_id)',
   `CREATE TABLE IF NOT EXISTS exhibition_rubrics (

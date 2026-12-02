@@ -460,7 +460,6 @@ CREATE TABLE IF NOT EXISTS exhibition_awards (
   created_by     TEXT,
   created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE UNIQUE INDEX IF NOT EXISTS uq_exhibition_awards_course ON exhibition_awards (semester_label, course);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_exhibition_awards_slot ON exhibition_awards (semester_label, rank, slot);
 CREATE UNIQUE INDEX IF NOT EXISTS uq_exhibition_awards_entry ON exhibition_awards (semester_label, entry_id);
 CREATE TABLE IF NOT EXISTS exhibition_rubrics (

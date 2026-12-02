@@ -2,7 +2,8 @@
 //
 //   GET  /exhibition-site/data?semester=2026-2      작품·과목·시상 (공개 전에는 관리자만 작품을 본다)
 //   POST /exhibition-site/admin/login               관리자 로그인 → Bearer 토큰 (쿠키 없음, 다른 도메인에서 쓰기 위해)
-//   PUT  /exhibition-site/admin/awards              시상 등록 (과목당 1개, 자리당 1개)
+//   POST /exhibition-site/admin/pin                 시상식 진행용 숫자 비밀번호 → 시상 등록만 하는 토큰
+//   PUT  /exhibition-site/admin/awards              시상 등록 (과목별 한도, 자리당 1개)
 //   DELETE /exhibition-site/admin/awards/:id        시상 취소
 //   그 밖에 공개 설정, 드라이브 재전송, 채점기준표, 교수님 공유
 //
@@ -35,6 +36,12 @@ router.use(cors({ origin: true, credentials: false, allowedHeaders: ['Content-Ty
 router.use(express.json({ limit: '200kb' }))
 
 const TOKEN_TYP = 'exhibit-admin'
+const PIN_TYP = 'exhibit-pin'
+// 시상식 진행용 숫자 비밀번호. Render 환경 변수 EXHIBIT_AWARD_PIN으로 바꿀 수 있다
+const AWARD_PIN = () => String(process.env.EXHIBIT_AWARD_PIN || '1203')
+// 과목당 수상 한도. 2026-2는 캡스톤과 경험 디자인 특강 출품이 없어 자율과 디지털 디자인 2가 2개까지 받는다
+const COURSE_AWARD_LIMIT = { '자율': 2, '디지털 디자인 2': 2 }
+const courseLimit = (course) => COURSE_AWARD_LIMIT[course] || 1
 const TOKEN_TTL = 12 * 60 * 60 // 시상식 당일 하루면 충분하다
 const ADMIN_ROLES = ['owner', 'admin']
 
@@ -76,6 +83,29 @@ async function adminFromToken(req) {
   }
 }
 
+// 시상 등록과 취소만: 관리자 토큰 또는 숫자 비밀번호 토큰
+async function pinFromToken(req) {
+  const m = /^Bearer (.+)$/.exec(req.get('authorization') || '')
+  if (!m) return null
+  try {
+    const p = jwt.verify(m[1], jwtSecret())
+    return p.typ === PIN_TYP ? { id: null, email: 'pin', name: '시상식 진행', role: 'pin' } : null
+  } catch {
+    return null
+  }
+}
+
+async function requireAwardEditor(req, res, next) {
+  try {
+    const who = (await adminFromToken(req)) || (await pinFromToken(req))
+    if (!who) return res.status(401).json({ error: '비밀번호를 다시 입력해 주세요' })
+    req.admin = who
+    next()
+  } catch (err) {
+    next(err)
+  }
+}
+
 async function requireAdmin(req, res, next) {
   try {
     const admin = await adminFromToken(req)
@@ -101,6 +131,17 @@ router.post(
     if (!ADMIN_ROLES.includes(u.role)) return res.status(403).json({ error: '관리자(admin 이상) 계정만 로그인할 수 있습니다' })
     const token = jwt.sign({ typ: TOKEN_TYP, uid: u.id }, jwtSecret(), { expiresIn: TOKEN_TTL })
     res.json({ token, expiresIn: TOKEN_TTL, user: { name: u.name, email: u.email, role: u.role } })
+  })
+)
+
+router.post(
+  '/admin/pin',
+  wrap(async (req, res) => {
+    if (loginLimited(req.ip)) return res.status(429).json({ error: '시도가 너무 많습니다. 10분 뒤 다시 시도하세요' })
+    const pin = String(req.body?.pin || '').trim()
+    if (!pin || pin !== AWARD_PIN()) return res.status(401).json({ error: '비밀번호가 맞지 않습니다' })
+    const token = jwt.sign({ typ: PIN_TYP }, jwtSecret(), { expiresIn: TOKEN_TTL })
+    res.json({ token, expiresIn: TOKEN_TTL, user: { name: '시상식 진행', role: 'pin' } })
   })
 )
 
@@ -162,6 +203,7 @@ export async function buildSiteData(semester, { includeWorks }) {
   const item = (a) => (a ? { id: a.id, workId: String(a.entry_id), subjectId: a.course, subjectName: a.course, rank: a.rank, slot: a.slot } : null)
   const awards = {
     excellenceSlots,
+    courseLimits: COURSE_AWARD_LIMIT,
     grand: item(rows.find((a) => a.rank === 'grand')),
     excellence: Array.from({ length: excellenceSlots }, (_, i) => item(rows.find((a) => a.rank === 'excellence' && a.slot === i))),
   }
@@ -227,7 +269,7 @@ router.get(
 
 router.put(
   '/admin/awards',
-  requireAdmin,
+  requireAwardEditor,
   wrap(async (req, res) => {
     const semester = semesterOf(req)
     const rank = req.body?.rank
@@ -244,14 +286,17 @@ router.put(
     const course = String(rows[0].fields?.course || '').trim()
     const existing = await awardsFor(semester)
     if (existing.some((a) => a.rank === rank && a.slot === slot)) return res.status(409).json({ error: '이미 채워진 자리입니다. 먼저 취소하세요' })
-    if (existing.some((a) => a.course === course)) return res.status(409).json({ error: `${course} 과목은 이미 수상했습니다` })
+    if (existing.some((a) => a.entry_id === entryId)) return res.status(409).json({ error: '이미 수상한 작품입니다' })
+    if (existing.filter((a) => a.course === course).length >= courseLimit(course)) {
+      return res.status(409).json({ error: `${course} 과목은 ${courseLimit(course)}개까지 수상할 수 있습니다` })
+    }
     try {
       await query(
         'INSERT INTO exhibition_awards (semester_label, rank, slot, entry_id, course, created_by) VALUES ($1,$2,$3,$4,$5,$6)',
         [semester, rank, slot, entryId, course, req.admin.email]
       )
     } catch (err) {
-      if (err.code === '23505') return res.status(409).json({ error: '같은 과목이나 자리에 이미 수상작이 있습니다' })
+      if (err.code === '23505') return res.status(409).json({ error: '같은 자리나 작품에 이미 수상이 있습니다' })
       throw err
     }
     res.json({ awards: (await buildSiteData(semester, { includeWorks: false })).awards })
@@ -260,7 +305,7 @@ router.put(
 
 router.delete(
   '/admin/awards/:id',
-  requireAdmin,
+  requireAwardEditor,
   wrap(async (req, res) => {
     const semester = semesterOf(req)
     await query('DELETE FROM exhibition_awards WHERE id = $1 AND semester_label = $2', [Number(req.params.id), semester])
@@ -272,11 +317,15 @@ router.delete(
 
 router.put(
   '/admin/settings',
-  requireAdmin,
+  requireAwardEditor,
   wrap(async (req, res) => {
     const semester = semesterOf(req)
     const patch = {}
-    if (typeof req.body?.public === 'boolean') patch.public = req.body.public
+    // 숫자 비밀번호 토큰은 우수상 자리 수만 바꿀 수 있다. 공개 여부는 관리자만
+    if (typeof req.body?.public === 'boolean') {
+      if (req.admin.role === 'pin') return res.status(403).json({ error: '공개 설정은 관리자만 바꿀 수 있습니다' })
+      patch.public = req.body.public
+    }
     if (req.body?.excellenceSlots !== undefined) {
       const n = Number(req.body.excellenceSlots)
       if (!Number.isInteger(n) || n < 0 || n > 40) return res.status(400).json({ error: '우수상 자리 수는 0~40입니다' })
