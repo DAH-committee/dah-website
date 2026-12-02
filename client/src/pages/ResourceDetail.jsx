@@ -15,6 +15,7 @@ import { breadcrumbJsonLd, SITE_NAME } from '../data/seo'
 import { useLang, KoreanOnlyBadge } from '../i18n/LangContext'
 import { majorCompassResource } from '../data/majorCompass'
 import { annualReportResource } from '../data/annualReportResource'
+import { closingDeckResource } from '../data/closingDeckResource'
 
 const ATTACH_LINK =
   'inline-flex min-h-11 items-center gap-4 rounded-sm border border-border-subtle bg-bg-base px-12 py-8 text-caption-m text-text-sec transition duration-fast ease-out hover:border-border-strong hover:bg-glass-strong hover:text-text-pri md:min-h-0'
@@ -49,10 +50,11 @@ function ResourceDetail() {
   const { lang, t } = useLang()
   const isMajorCompass = id === MAJOR_COMPASS_ID
   const isAnnualReport = id === annualReportResource.id
-  const isFixed = isMajorCompass || isAnnualReport
+  const isClosingDeck = id === closingDeckResource.id
+  const isFixed = isMajorCompass || isAnnualReport || isClosingDeck
   const { data, loading } = useApi(isFixed ? null : `/content/resource/${id}`)
 
-  const post = isMajorCompass ? majorCompassResource : isAnnualReport ? annualReportResource : itemOf(data)
+  const post = isMajorCompass ? majorCompassResource : isAnnualReport ? annualReportResource : isClosingDeck ? closingDeckResource : itemOf(data)
 
   // R1(27_I18N): EN 모드는 영문 본문·제목 우선(자료실은 영문 필수 — 없으면 국문 폴백 뱃지)
   const isEn = lang === 'en'
@@ -159,6 +161,13 @@ function ResourceDetail() {
                     <div className="mt-32 flex flex-wrap gap-12">
                       <Button variant="primary" href="/annual-report">
                         {isEn ? 'Open the report' : '리포트 보기'}
+                      </Button>
+                    </div>
+                  )}
+                  {isClosingDeck && (
+                    <div className="mt-32 flex flex-wrap gap-12">
+                      <Button variant="primary" href="/closing-2026-2">
+                        {isEn ? 'Open the presentation' : '발표 자료 보기'}
                       </Button>
                     </div>
                   )}
