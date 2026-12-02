@@ -310,26 +310,31 @@ function Council() {
                 타이틀은 "{연도} {기수라벨 포함 이름}" 한 줄 합성. 로고 없으면 미표시(빈 박스 금지). */}
             <div className="flex min-w-0 flex-col gap-24">
               <div className="flex min-w-0 flex-wrap items-center gap-24 md:gap-32">
-                {active.logo_url &&
-                  (active.has_bg ? (
-                    // Q4: 배경 토글 on — 투명 PNG를 중성 배경 프레임 위에 표시(검은 배경에서 안 보이던 문제 해결)
-                    <div className="w-[144px] shrink-0 md:w-[200px]">
+                {/* 모든 연도가 같은 로고 칸(147x120, 데스크톱 176x144)을 쓴다. 로고 비율과 크기가 달라도
+                    제목 시작 위치가 연도마다 움직이지 않는다. 로고가 없는 해도 데스크톱에서는 칸을 비워 둔다. */}
+                {active.logo_url ? (
+                  <div className="h-[120px] w-[147px] shrink-0 md:h-[144px] md:w-[176px]">
+                    {active.has_bg ? (
+                      // Q4: 배경 토글 on — 투명 PNG를 중성 배경 프레임 위에 표시
                       <ImageFrame
                         src={active.logo_url}
                         alt={`${active.name} 로고`}
-                        ratio="3/2"
+                        ratio="176/144"
                         contain
                         bg
                       />
-                    </div>
-                  ) : (
-                    <img
-                      src={active.logo_url}
-                      alt={`${active.name} 로고`}
-                      loading="lazy"
-                      className="h-96 w-auto shrink-0 object-contain md:h-144"
-                    />
-                  ))}
+                    ) : (
+                      <img
+                        src={active.logo_url}
+                        alt={`${active.name} 로고`}
+                        loading="lazy"
+                        className="h-full w-full object-contain"
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <div aria-hidden="true" className="hidden h-[144px] w-[176px] shrink-0 md:block" />
+                )}
                 <div className="flex min-w-0 flex-wrap items-center gap-12">
                   <h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">
                     <TitleWithAccents text={titleText} />
