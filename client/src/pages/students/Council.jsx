@@ -314,23 +314,14 @@ function Council() {
                     제목 시작 위치가 연도마다 움직이지 않는다. 로고가 없는 해도 데스크톱에서는 칸을 비워 둔다. */}
                 {active.logo_url ? (
                   <div className="h-[120px] w-[147px] shrink-0 md:h-[144px] md:w-[176px]">
-                    {active.has_bg ? (
-                      // Q4: 배경 토글 on — 투명 PNG를 중성 배경 프레임 위에 표시
-                      <ImageFrame
-                        src={active.logo_url}
-                        alt={`${active.name} 로고`}
-                        ratio="176/144"
-                        contain
-                        bg
-                      />
-                    ) : (
-                      <img
-                        src={active.logo_url}
-                        alt={`${active.name} 로고`}
-                        loading="lazy"
-                        className="h-full w-full object-contain"
-                      />
-                    )}
+                    {/* 배경 토글과 상관없이 모든 연도가 같은 배경 칸 안에 로고 전체를 넣는다 */}
+                    <ImageFrame
+                      src={active.logo_url}
+                      alt={`${active.name} 로고`}
+                      ratio="176/144"
+                      contain
+                      bg
+                    />
                   </div>
                 ) : (
                   <div aria-hidden="true" className="hidden h-[144px] w-[176px] shrink-0 md:block" />
