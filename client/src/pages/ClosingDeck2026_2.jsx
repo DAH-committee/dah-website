@@ -7,6 +7,7 @@ import {
   closingBuilt,
   closingCommittee,
   closingContents,
+  closingDept,
   closingEvent,
   closingExhibition,
   closingHussPhoto,
@@ -27,6 +28,7 @@ const SLIDES = [
   { id: 'annual-digital', label: '2026 웹사이트와 SNS 기록', steps: 1 },
   { id: 'built', label: '2026-2 전시회 제작 기록', steps: 1 },
   { id: 'with', label: '함께한 분들', steps: 1 },
+  { id: 'dept', label: '학과 소개', steps: 1 },
   { id: 'message', label: '교수님 말씀', steps: 1 },
   // 0단계는 자리만, 1단계 장려상, 2단계 우수상, 3단계 최우수상
   { id: 'bookplate', label: '장서표 디자인 공모전 시상', steps: 4 },
@@ -470,6 +472,31 @@ function ClosingDeck2026_2() {
                 ))}
               </div>
             ))}
+          </div>
+        </div>
+      )
+    }
+
+    if (slide.id === 'dept') {
+      // 영상은 슬라이드 안에서 재생한다. 영상에 초점이 머물면 방향키가 영상 탐색으로 먹히므로
+      // 클릭 뒤 초점을 바로 풀어 슬라이드 넘김 키가 계속 동작하게 한다.
+      return (
+        <div className="flex h-full min-h-0 flex-col justify-center">
+          <SlideTitle label={closingDept.label} title={closingDept.title} />
+          <div className="mt-[clamp(16px,3dvh,32px)] flex min-h-0 flex-1 items-center justify-center">
+            <video
+              src={closingDept.video}
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              tabIndex={-1}
+              onMouseUp={(event) => event.currentTarget.blur()}
+              onFocus={(event) => event.currentTarget.blur()}
+              className="max-h-full w-auto max-w-full rounded-md bg-bg-base shadow-glass"
+              style={{ maxHeight: 'calc(100dvh - 2*clamp(48px,8dvh,88px) - clamp(120px,18dvh,190px))' }}
+            />
           </div>
         </div>
       )

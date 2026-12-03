@@ -19,6 +19,7 @@ export const closingContents = [
   '운영위원회 소개',
   '2026 기록',
   '2026-2 전시회 제작 기록',
+  '학과 소개',
   '교수님 말씀',
   '장서표 디자인 공모전 시상',
   '전시회 포스터 공모전 시상',
@@ -100,6 +101,13 @@ export const closingCommittee = {
     { date: '2026.11.18', title: '전공박람회', detail: '전공 소개와 홍보' },
     { date: '2026.12.01 ~ 12.03', title: '제19회 프로젝트 전시회', detail: 'One Star per House\n일송기념도서관 4층 C.Square' },
   ],
+}
+
+// 교수님 말씀 앞 학과 소개 영상. 한수미 교수님이 만든 소개 영상(sumihan.github.io)의 mp4를 슬라이드 안에서 바로 재생한다.
+export const closingDept = {
+  label: 'Department',
+  title: '학과 소개',
+  video: 'https://sumihan.github.io/DAE_at_Hallym_University/dah-major-fair.mp4',
 }
 
 export const closingPartners = {
