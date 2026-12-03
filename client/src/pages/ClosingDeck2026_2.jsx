@@ -324,7 +324,7 @@ function ClosingDeck2026_2() {
                 transition={{ duration: reducedMotion ? 0 : 0.36, delay: reducedMotion ? 0 : 0.08 + index * 0.05, ease: EASE }}
                 className="grid grid-cols-[clamp(48px,6vw,88px)_minmax(0,1fr)] items-baseline"
               >
-                <span className="font-mono text-deck-body-m font-bold text-purple-light md:text-deck-body-d">0{index + 1}</span>
+                <span className="font-mono text-deck-body-m font-bold text-purple-light md:text-deck-body-d">{String(index + 1).padStart(2, '0')}</span>
                 <span className="text-deck-title-m font-bold leading-[1.3] text-text-pri md:text-deck-title-d">{item}</span>
               </motion.li>
             ))}
