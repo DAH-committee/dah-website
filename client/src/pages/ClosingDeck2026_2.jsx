@@ -315,7 +315,7 @@ function ClosingDeck2026_2() {
       return (
         <div className="grid h-full content-center items-start gap-64 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
           <SlideTitle label="Contents" title="목차" />
-          <ol className="grid gap-[clamp(14px,2.6dvh,28px)]">
+          <ol className="grid gap-[clamp(8px,1.6dvh,18px)]">
             {closingContents.map((item, index) => (
               <motion.li
                 key={item}
@@ -325,7 +325,7 @@ function ClosingDeck2026_2() {
                 className="grid grid-cols-[clamp(48px,6vw,88px)_minmax(0,1fr)] items-baseline"
               >
                 <span className="font-mono text-deck-body-m font-bold text-purple-light md:text-deck-body-d">{String(index + 1).padStart(2, '0')}</span>
-                <span className="text-deck-title-m font-bold leading-[1.3] text-text-pri md:text-deck-title-d">{item}</span>
+                <span className="text-deck-body-m font-bold leading-[1.3] text-text-pri md:text-[length:clamp(20px,3.2dvh,36px)]">{item}</span>
               </motion.li>
             ))}
           </ol>
