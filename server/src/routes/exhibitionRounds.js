@@ -108,16 +108,22 @@ router.post(
     const { rows: cur } = await query("SELECT * FROM exhibition_rounds WHERE status = 'current' ORDER BY id DESC LIMIT 1", [])
     const current = cur[0]
     if (!current) return res.status(409).json({ error: '진행 중 회차가 없습니다' })
+    // 연달아 누르기 방지: 진행 중 회차가 만들어진 지 10분 안이면 거부
+    if (current.created_at && Date.now() - new Date(current.created_at).getTime() < 10 * 60 * 1000) {
+      const { rows: cnt } = await query('SELECT COUNT(*)::int AS n FROM exhibition_rounds', [])
+      if (cnt[0].n > 1) return res.status(409).json({ error: '방금 새 회차를 만들었습니다. 잠시 뒤 다시 시도해 주세요' })
+    }
     const next = nextRound(current.label, current.ordinal)
     const { rows: dup } = await query('SELECT 1 FROM exhibition_rounds WHERE label = $1', [next.label])
     if (dup.length) return res.status(409).json({ error: `${next.label} 회차가 이미 있습니다` })
 
     // 1) 진행 중 회차의 마지막 설정을 얼려서 지난 회차로 보관
     const snap = await snapshotCurrent()
-    await query(
-      `UPDATE exhibition_rounds SET status = 'archived', settings = $2::jsonb, archived_at = now() WHERE id = $1`,
+    const claimed = await query(
+      `UPDATE exhibition_rounds SET status = 'archived', settings = $2::jsonb, archived_at = now() WHERE id = $1 AND status = 'current' RETURNING id`,
       [current.id, JSON.stringify(snap)]
     )
+    if (!claimed.rows.length) return res.status(409).json({ error: '다른 요청이 먼저 새 회차를 만들었습니다' })
     // 2) 새 회차: 과목과 문구, 폼 구성, 드라이브는 그대로 복사. 일정은 비우고 접수 버튼은 끈다
     const fresh = {
       exhibition: { ...snap.exhibition, submit_open: null, submit_close: null, files_open: null, edit_close: null, header_visible: false },

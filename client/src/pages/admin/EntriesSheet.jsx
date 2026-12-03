@@ -164,6 +164,16 @@ function EntriesSheet() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [updatedAt, setUpdatedAt] = useState(null)
+  // 지난 회차 시트는 보기 전용: 주소의 ?round= 가 진행 중 회차가 아니면 편집과 행 추가, 삭제를 막는다
+  const roundParam = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('round') : null
+  const [pastRound, setPastRound] = useState(false)
+  useEffect(() => {
+    if (!roundParam) return
+    api.get('/admin/exhibition/rounds').then((r) => {
+      const cur = (r?.items || []).find((x) => x.status === 'current')
+      setPastRound(Boolean(cur && cur.label !== roundParam))
+    }).catch(() => {})
+  }, [roundParam])
 
   const load = useCallback(async () => {
     try {
@@ -371,11 +381,11 @@ function EntriesSheet() {
 
   const sheets = useMemo(
     () => [
-      { id: 'entries', label: SHEET_LABELS.entries, columns: entryColumns, rows, editable: true, allowCustom: true, unit: '건' },
+      { id: 'entries', label: SHEET_LABELS.entries, columns: entryColumns, rows, editable: !pastRound, allowCustom: !pastRound, unit: '건' },
       { id: 'people', label: SHEET_LABELS.people, columns: peopleColumns, rows: peopleRows, editable: false, allowCustom: false, unit: '명' },
       { id: 'summary', label: SHEET_LABELS.summary, columns: summaryColumns, rows: summaryRows, editable: false, allowCustom: false, unit: '행' },
     ],
-    [entryColumns, peopleColumns, summaryColumns, rows, peopleRows, summaryRows]
+    [entryColumns, peopleColumns, summaryColumns, rows, peopleRows, summaryRows, pastRound]
   )
 
   // DAH Sheet와 같은 "마지막으로 수정" 표시와 이동
@@ -393,16 +403,16 @@ function EntriesSheet() {
 
   return (
     <SheetWorkspace
-      title="접수 관리 시트"
+      title={pastRound ? `접수 관리 시트 (${roundParam} 지난 회차, 보기만 가능)` : '접수 관리 시트'}
       stateKey="exhibition-entries"
       sheets={sheets}
       loading={loading}
       error={error}
       updatedAt={updatedAt ? formatDateTime24(updatedAt) : ''}
       onRefresh={load}
-      onEditCell={onEditCell}
-      onInsertRow={onInsertRow}
-      onDeleteRows={onDeleteRows}
+      onEditCell={pastRound ? undefined : onEditCell}
+      onInsertRow={pastRound ? undefined : onInsertRow}
+      onDeleteRows={pastRound ? undefined : onDeleteRows}
       exportName="접수"
       homeHref="/workspace/sheets"
       lastEdit={lastEdit}
