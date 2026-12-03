@@ -40,8 +40,8 @@ const PIN_TYP = 'exhibit-pin'
 // 시상식 진행용 숫자 비밀번호. Render 환경 변수 EXHIBIT_AWARD_PIN으로 바꿀 수 있다
 const AWARD_PIN = () => String(process.env.EXHIBIT_AWARD_PIN || '1203')
 // 과목당 수상 한도. 2026-2는 캡스톤과 경험 디자인 특강 출품이 없어 자율과 디지털 디자인 2가 2개까지 받는다
-const COURSE_AWARD_LIMIT = { '자율': 2, '디지털 디자인 2': 2 }
-const courseLimit = (course) => COURSE_AWARD_LIMIT[course] || 1
+// 과목별 수상 개수 제한 없음(2026-2 시상식 결정). 같은 작품 중복 수상만 막는다.
+const COURSE_AWARD_LIMIT = {}
 const TOKEN_TTL = 12 * 60 * 60 // 시상식 당일 하루면 충분하다
 const ADMIN_ROLES = ['owner', 'admin']
 
@@ -287,9 +287,6 @@ router.put(
     const existing = await awardsFor(semester)
     if (existing.some((a) => a.rank === rank && a.slot === slot)) return res.status(409).json({ error: '이미 채워진 자리입니다. 먼저 취소하세요' })
     if (existing.some((a) => a.entry_id === entryId)) return res.status(409).json({ error: '이미 수상한 작품입니다' })
-    if (existing.filter((a) => a.course === course).length >= courseLimit(course)) {
-      return res.status(409).json({ error: `${course} 과목은 ${courseLimit(course)}개까지 수상할 수 있습니다` })
-    }
     try {
       await query(
         'INSERT INTO exhibition_awards (semester_label, rank, slot, entry_id, course, created_by) VALUES ($1,$2,$3,$4,$5,$6)',
