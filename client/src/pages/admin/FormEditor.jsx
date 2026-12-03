@@ -391,7 +391,7 @@ function FileStorageCard({
           <div>
             <p className="text-small-m font-bold text-text-pri">이 파일 질문의 저장 위치</p>
             <p className="text-caption-m text-text-sec">
-              {isDrive ? '구글 드라이브: 올린 원본을 그대로 보관합니다.' : '웹 전시용 임시 저장소: 사이트에 보여주기 좋게 줄여서 보관합니다. 드라이브에는 쌓이지 않습니다.'}
+              {isDrive ? '구글 드라이브: 올린 원본을 그대로 보관합니다.' : '사이트 전시용: 화면에 맞게 줄여서 보관합니다.'}
             </p>
           </div>
         </div>

@@ -236,7 +236,11 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
     <article className={`${CARD} border-border-purple`}>
       <header className="flex flex-wrap items-start justify-between gap-16">
         <div className="flex min-w-0 items-start gap-12">
-          <GoogleDriveIcon />
+          {/* 제목 첫 줄과 같은 줄 높이 안에서 아이콘을 세로 가운데에 둔다 */}
+          <span className={`${H3} flex shrink-0 items-center`} aria-hidden="true">
+            <span className="invisible w-0 overflow-hidden">가</span>
+            <GoogleDriveIcon size={20} />
+          </span>
           <div className="min-w-0">
             <h3 className={H3}>{connection.label}</h3>
             <p className="mt-4 text-small-m text-text-meta">
