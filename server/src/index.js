@@ -3,7 +3,7 @@ import 'dotenv/config'
 import { createApp } from './app.js'
 import { runAutoTasks, ensureExhibitAutoSchema } from './lib/exhibitionPipeline.js'
 import { ensureHwpSchema } from './lib/hwpSchema.js'
-import { isConfigured, ensurePublicAuthSchema, ensureDriveSchema, ensureSheetStateSchema, ensureHandoverSchema } from './db.js'
+import { isConfigured, ensurePublicAuthSchema, ensureDriveSchema, ensureRoundSchema, ensureSheetStateSchema, ensureHandoverSchema } from './db.js'
 import { ensureMcpSchema } from './lib/mcpSchema.js'
 
 const PORT = process.env.PORT || 4000
@@ -20,6 +20,7 @@ app.listen(PORT, async () => {
   console.log('[dah-server] public auth 스키마 확인 완료')
   // 53_DRIVE_STORAGE: Drive 연결 프로필·업로드 기록 스키마도 재배포만으로 자가 복구한다.
   await ensureDriveSchema()
+  await ensureRoundSchema()
   await ensureSheetStateSchema()
   await ensureHandoverSchema()
   await ensureExhibitAutoSchema()

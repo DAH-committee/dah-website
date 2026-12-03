@@ -11,6 +11,7 @@ import { useApi, api } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
 import SegmentControl from '../../components/common/SegmentControl'
 import { exhibitionFullTitle } from '../../data/exhibitionTitle'
+import { confirmDialog } from '../../components/common/AppDialog'
 import { EXHIBITION_COPY_DEFAULT } from '../../data/exhibitionCopy'
 import {
   ErrorText,
@@ -47,6 +48,31 @@ function ExhibitionAdmin() {
   // 요약 카드는 건수만 쓴다 — 상세 열람은 전용 시트(/admin/exhibition-entries/sheet).
   // total은 서버가 전체 COUNT로 계산하므로 페이지 크기와 무관하다.
   const entries = useApi('/admin/exhibition/entries', { params: { page: 1, pageSize: 1 } })
+  // 회차: 진행 중 회차 하나와 지난 회차 목록. 지난 회차는 보기만 한다
+  const rounds = useApi('/admin/exhibition/rounds')
+  const [viewRound, setViewRound] = useState(null)
+  const [cycleBusy, setCycleBusy] = useState(false)
+  const [cycleError, setCycleError] = useState(null)
+  const roundItems = rounds.data?.items ?? []
+  const currentRound = roundItems.find((r) => r.status === 'current') || null
+  const shownRound = roundItems.find((r) => r.label === viewRound) || currentRound
+  const isPastRound = Boolean(shownRound && shownRound.status !== 'current')
+  const createRound = async () => {
+    if (!currentRound) return
+    const ok = await confirmDialog({
+      title: '새 회차 만들기',
+      message: `${currentRound.label} 회차를 지난 회차로 보관하고 다음 회차를 엽니다. 과목과 안내 문구는 그대로 옮기고 접수 일정은 비웁니다.`,
+      confirmLabel: '새 회차 만들기',
+    })
+    if (!ok) return
+    setCycleBusy(true); setCycleError(null)
+    try {
+      await api.post('/admin/exhibition/rounds')
+      setViewRound(null)
+      await Promise.all([rounds.refetch(), settings.refetch(), entries.refetch()])
+      window.location.reload()
+    } catch (err) { setCycleError(err.message) } finally { setCycleBusy(false) }
+  }
 
   const [form, setForm] = useState({ submit_open: '', submit_close: '', files_open: '', edit_close: '' })
   const [hydrated, setHydrated] = useState(false)
@@ -280,8 +306,62 @@ function ExhibitionAdmin() {
     <section className="flex flex-col gap-32">
       <PageHead
         title="전시회 설정"
-        desc="접수 일정과 접수 현황을 관리합니다."
+        desc="회차마다 접수 일정과 접수 현황을 관리합니다."
       />
+
+      {/* 회차: 구글 폼처럼 학기마다 새 회차를 열고 지난 회차는 보관 */}
+      <div className={PANEL}>
+        <div className="flex flex-wrap items-center justify-between gap-16">
+          <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">회차</h3>
+          <PrimaryButton onClick={createRound} disabled={cycleBusy || !currentRound}>
+            <Plus size={16} aria-hidden="true" />
+            {cycleBusy ? '만드는 중' : '새 회차 만들기'}
+          </PrimaryButton>
+        </div>
+        {rounds.error && <ErrorText>{rounds.error.message}</ErrorText>}
+        <ErrorText>{cycleError}</ErrorText>
+        <ul className="flex flex-wrap gap-8" aria-label="회차 목록">
+          {roundItems.map((r) => {
+            const active = shownRound?.label === r.label
+            return (
+              <li key={r.id}>
+                <button
+                  type="button"
+                  onClick={() => setViewRound(r.label)}
+                  aria-pressed={active}
+                  className={`flex h-11 items-center gap-8 rounded-sm px-16 text-body-m font-semibold transition-colors duration-fast ease-out ${
+                    active ? 'bg-purple-primary text-text-pri' : 'bg-bg-elev text-text-sec hover:text-text-pri'
+                  }`}
+                >
+                  {r.ordinal ? `제${r.ordinal}회 ` : ''}{r.label}
+                  <span className="font-mono text-caption-m">{r.status === 'current' ? '진행 중' : `${r.entry_count}건`}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+        {isPastRound && (
+          <div className="flex flex-col gap-8 rounded-md bg-bg-elev p-16">
+            <p className="text-body-m text-text-pri">{shownRound.label} 회차는 지난 회차라 보기만 할 수 있습니다.</p>
+            <p className="font-mono text-caption-m text-text-meta">
+              접수 {shownRound.entry_count}건
+              {shownRound.settings?.exhibition?.submit_open ? ` / 접수 시작 ${toLocalInput(shownRound.settings.exhibition.submit_open).replace('T', ' ')}` : ''}
+              {shownRound.settings?.exhibition?.edit_close ? ` / 수정 마감 ${toLocalInput(shownRound.settings.exhibition.edit_close).replace('T', ' ')}` : ''}
+            </p>
+            <div>
+              <a
+                href={`/admin/exhibition-entries/sheet?round=${shownRound.label}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-8 rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-pri transition duration-fast ease-out hover:border-border-strong"
+              >
+                <ExternalLink size={16} aria-hidden="true" />
+                이 회차 접수 보기
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* 일정 편집 */}
       <form
@@ -330,7 +410,7 @@ function ExhibitionAdmin() {
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">접수 현황</h3>
           {/* Y3-2: 전용 관리 시트 — 새 탭으로 전체화면 열람 */}
           <a
-            href="/admin/exhibition-entries/sheet"
+            href={currentRound ? `/admin/exhibition-entries/sheet?round=${currentRound.label}` : '/admin/exhibition-entries/sheet'}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-pri transition duration-fast ease-out hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
@@ -341,7 +421,7 @@ function ExhibitionAdmin() {
         </div>
         {entries.error && <ErrorText>{entries.error.message}</ErrorText>}
         <p className="font-mono text-caption-m text-text-meta">
-          {entries.loading ? '불러오는 중' : `현재 접수 ${total}건`}
+          {entries.loading ? '불러오는 중' : currentRound ? `${currentRound.label} 접수 ${currentRound.entry_count}건` : `현재 접수 ${total}건`}
         </p>
       </div>
 

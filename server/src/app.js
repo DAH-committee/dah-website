@@ -3,6 +3,7 @@
 // 서빙)만 동작하고 나머지는 명확한 JSON 에러(완료 조건).
 import express from 'express'
 import exhibitionSiteRouter from './routes/exhibitionSite.js'
+import exhibitionRoundsRoutes from './routes/exhibitionRounds.js'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import { isConfigured, setDb } from './db.js'
@@ -89,6 +90,7 @@ export function createApp(options = {}) {
   app.use(exportRoutes) // GET /export/all
   app.use(adminExtraRoutes) // /admin/users, /admin/exhibition/entries (13_CMS 6절)
   app.use(relayRoutes) // 릴레이(Apps Script)가 가져가는 백업, 비밀키 인증
+  app.use(exhibitionRoundsRoutes) // 전시회 회차: 목록, 새 회차 만들기
   app.use(sheetsRoutes) // 관리자 시트: 접수 칸 편집, 화면 상태, 구글 시트로 내보내기
   app.use(tagsRoutes) // GET /tags, POST /admin/tags, DELETE /admin/tags/:name (Phase 9 K1-1)
   app.use(consultRoutes) // POST /consult, GET /admin/consultations (Phase 9 K1-9)

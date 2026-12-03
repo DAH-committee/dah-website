@@ -170,11 +170,17 @@ router.get(
     const p = Math.max(1, parseInt(req.query.page, 10) || 1)
     // Y3-2(33_PHASE18): 접수 관리 시트가 전량을 한 화면에서 정렬·검색하므로 상한 500
     const ps = Math.min(500, Math.max(1, parseInt(req.query.pageSize, 10) || 50))
-    const countRes = await query('SELECT COUNT(*)::int AS total FROM exhibition_entries', [])
+    // 회차별 시트: ?round=2026-2 이면 그 회차 접수만. 없으면 예전처럼 전체(기존 화면 호환)
+    const round = typeof req.query.round === 'string' && /^\d{4}-[12]$/.test(req.query.round) ? req.query.round : null
+    const where = round ? 'WHERE semester_label = $3' : ''
+    const countRes = await query(
+      `SELECT COUNT(*)::int AS total FROM exhibition_entries ${round ? 'WHERE semester_label = $1' : ''}`,
+      round ? [round] : []
+    )
     const { rows } = await query(
       `SELECT id, semester_label, entry_type, fields, email, images, created_at, updated_at
-       FROM exhibition_entries ORDER BY created_at DESC, id DESC LIMIT $1 OFFSET $2`,
-      [ps, (p - 1) * ps]
+       FROM exhibition_entries ${where} ORDER BY created_at DESC, id DESC LIMIT $1 OFFSET $2`,
+      round ? [ps, (p - 1) * ps, round] : [ps, (p - 1) * ps]
     )
     res.json({ items: rows, total: countRes.rows[0]?.total ?? 0, page: p, pageSize: ps })
   })

@@ -167,7 +167,9 @@ function EntriesSheet() {
 
   const load = useCallback(async () => {
     try {
-      const res = await api.get('/admin/exhibition/entries', { page: 1, pageSize: 500 })
+      // 회차별 시트: 주소의 ?round=2026-2 를 그대로 서버에 넘긴다. 없으면 전체
+      const round = new URLSearchParams(window.location.search).get('round')
+      const res = await api.get('/admin/exhibition/entries', round ? { page: 1, pageSize: 500, round } : { page: 1, pageSize: 500 })
       setRows(res?.items || [])
       setError(null)
       setUpdatedAt(new Date())

@@ -74,6 +74,20 @@ export async function ensurePublicAuthSchema() {
 // 관리자가 Render 셸에서 마이그레이션을 돌리지 못하는 상황(운영진 교체 직후)에도 재배포만으로
 // 저장소 화면이 살아나야 하므로 ensurePublicAuthSchema와 같은 self-heal 규칙을 따른다.
 // DDL 본문은 lib/driveSchema.js 하나에만 있다(마이그레이션 스크립트와 공유).
+// 전시회 회차 보관 테이블. 다른 self-heal과 같은 규칙(IF NOT EXISTS, 실패해도 기동 계속)
+export async function ensureRoundSchema() {
+  const impl = injected || pool
+  if (!impl) return
+  const { ROUND_SCHEMA_STATEMENTS } = await import('./routes/exhibitionRounds.js')
+  for (const sql of ROUND_SCHEMA_STATEMENTS) {
+    try {
+      await impl.query(sql)
+    } catch (err) {
+      console.error('[schema] ensureRoundSchema 문장 실패(계속 진행):', err.message)
+    }
+  }
+}
+
 export async function ensureDriveSchema() {
   const impl = injected || pool
   if (!impl) return
