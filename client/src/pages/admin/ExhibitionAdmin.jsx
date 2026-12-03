@@ -280,7 +280,7 @@ function ExhibitionAdmin() {
     <section className="flex flex-col gap-32">
       <PageHead
         title="전시회 설정"
-        desc="접수 일정과 접수 현황을 관리합니다. 기간 검증은 서버 기준입니다."
+        desc="접수 일정과 접수 현황을 관리합니다."
       />
 
       {/* 일정 편집 */}
@@ -311,7 +311,7 @@ function ExhibitionAdmin() {
           <Field label="작품 제출 시작" hint="이 시각부터 수정 마감까지 작품 파일 제출 가능">
             <DateInput withTime value={form.files_open} onChange={set('files_open')} />
           </Field>
-          <Field label="수정 마감" hint="이후 수정·작품 제출 전면 차단">
+          <Field label="수정 마감" hint="이후 수정과 작품 제출 불가">
             <DateInput withTime value={form.edit_close} onChange={set('edit_close')} />
           </Field>
         </div>
@@ -349,9 +349,7 @@ function ExhibitionAdmin() {
       <form onSubmit={saveDrive} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">작품 원본 파일을 모을 드라이브</h3>
         <p className="text-small-m text-text-sec">
-          접수자가 올린 작품 원본이 쌓일 구글 드라이브를 고르는 곳입니다. 저장 폴더 안에
-          <span className="font-semibold"> 과목 이름 / 원본 </span>
-          순서로 폴더가 저절로 만들어지고, 파일은 올린 그대로 보관됩니다. 드라이브를 새로 연결하거나 잘 되는지 확인하는 일은
+          작품 원본을 모을 구글 드라이브입니다. 과목별 폴더가 자동으로 만들어집니다. 드라이브 연결은
           <a href="/admin/storage/drive" className="underline underline-offset-4"> 파일 보관함 (구글 드라이브) </a>
           화면에서 합니다.
         </p>
@@ -361,7 +359,7 @@ function ExhibitionAdmin() {
             hint={
               driveSetting.data?.connection
                 ? `지금은 ${driveSetting.data.connection.root_folder_name || driveSetting.data.connection.root_folder_id || '저장 폴더를 아직 정하지 않았습니다'}`
-                : '드라이브를 고르지 않으면 접수자가 원본 파일을 올릴 수 없습니다'
+                : '드라이브를 골라야 작품 파일을 받을 수 있습니다'
             }
           >
             <Select
@@ -391,10 +389,9 @@ function ExhibitionAdmin() {
 
       {/* H2-2·H2-4: 회차·접수 대상 학기 — 접수 안내 제목과 접수 폼 과목 기본 학기가 이 값을 읽는다 */}
       <form onSubmit={saveRound} className={PANEL}>
-        <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">회차·접수 대상 학기</h3>
+        <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">회차와 접수 학기</h3>
         <p className="text-small-m text-text-sec">
-          회차를 지정하면 접수 안내·접수 폼 제목이 「제N회 디지털인문예술전공 프로젝트 전시회」로
-          표시됩니다. 접수 대상 학기의 과목이 접수 폼에 기본으로 나타납니다.
+          접수 페이지 제목에 회차가 붙고 이 학기 과목이 접수 폼에 나옵니다.
         </p>
         <div className="flex flex-wrap items-start gap-24">
           <div className="w-160">
@@ -402,7 +399,7 @@ function ExhibitionAdmin() {
               label="회차"
               hint={
                 exhibitionFullTitle(ordinal) ||
-                '비워 두면 회차 없이 「디지털인문예술전공 프로젝트 전시회」로 표시됩니다'
+                '비우면 회차 없이 표시됩니다'
               }
             >
               <Input
@@ -440,7 +437,7 @@ function ExhibitionAdmin() {
         {roundSaved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
         <div>
           <PrimaryButton type="submit" disabled={roundBusy || !hydrated}>
-            {roundBusy ? '저장 중' : '회차·학기 저장'}
+            {roundBusy ? '저장 중' : '회차와 학기 저장'}
           </PrimaryButton>
         </div>
       </form>
@@ -449,10 +446,10 @@ function ExhibitionAdmin() {
       <form onSubmit={saveCopy} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">접수 안내 문구</h3>
         <p className="text-small-m text-text-sec">
-          공개 접수 페이지의 온보딩과 접수 폼에 그대로 나갑니다. 비워 두면 기본 문구가 표시됩니다.
+          접수 페이지에 그대로 나갑니다. 비우면 기본 문구가 보입니다.
         </p>
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
-          <Field label="온보딩 라벨" hint="제목 위 작은 문구">
+          <Field label="안내 작은 제목" hint="제목 위 작은 글자">
             <Input
               value={copy.onboardingEyebrow}
               onChange={(e) => setCopy((p) => ({ ...p, onboardingEyebrow: e.target.value }))}
@@ -465,7 +462,7 @@ function ExhibitionAdmin() {
             />
           </Field>
           <div className="md:col-span-2">
-            <Field label="온보딩 안내 본문" hint="접수 대상·범위 등. 줄바꿈이 그대로 보입니다">
+            <Field label="안내 본문" hint="접수 대상과 범위. 줄바꿈이 그대로 보입니다">
               <TextArea
                 rows={3}
                 value={copy.onboardingLead}
@@ -512,7 +509,7 @@ function ExhibitionAdmin() {
             </Field>
           </div>
           <div className="md:col-span-2">
-            <Field label="작품 설명 안내 문구" hint="작품 설명 입력칸의 placeholder">
+            <Field label="작품 설명 안내 문구" hint="작품 설명 칸에 흐리게 보이는 안내">
               <Input
                 value={copy.workDescPlaceholder}
                 onChange={(e) => setCopy((p) => ({ ...p, workDescPlaceholder: e.target.value }))}
@@ -533,8 +530,7 @@ function ExhibitionAdmin() {
       <form onSubmit={saveSubjects} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">과목 관리</h3>
         <p className="text-small-m text-text-sec">
-          학기별 과목 목록입니다. 접수 폼의 과목 선택지로 그대로 쓰입니다. 예: UX디자인,
-          디지털디자인1
+          학기별 과목 목록입니다. 접수 폼의 과목 선택지로 쓰입니다.
         </p>
         <div className="grid grid-cols-1 gap-24 md:grid-cols-2">
           {[1, 2].map((semester) => {
@@ -590,8 +586,7 @@ function ExhibitionAdmin() {
       <form onSubmit={saveButton} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">접수 버튼 노출</h3>
         <p className="text-small-m text-text-sec">
-          스위치를 켜면 전시회 페이지와 헤더에 접수 버튼이 노출됩니다. 기간 검증은 제출 시점에
-          서버가 적용합니다.
+          켜면 전시회 페이지와 상단 메뉴에 접수 버튼이 보입니다.
         </p>
         <div className="flex flex-wrap items-start gap-24">
           <Field label="노출 허용">

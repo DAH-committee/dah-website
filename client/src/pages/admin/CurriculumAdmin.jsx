@@ -196,7 +196,7 @@ function CurriculumAdmin() {
       })
       refetchOfferings()
       refetchSemesters()
-      toast(`${course.name_ko} · ${semLabel(selected)} 개설`)
+      toast(`${course.name_ko} ${semLabel(selected)} 개설`)
     } catch (err) {
       toast(err.status === 409 ? `${semLabel(selected)}에 이미 있는 과목입니다` : err.message)
     }
@@ -352,7 +352,7 @@ function CurriculumAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="교과목"
-        desc="좌측은 전체 과목(수준·트랙·학점), 우측은 학기별 개설 목록입니다. 과목을 학기 박스로 끌어 놓거나 + 버튼을 누르면 그 학기에 개설됩니다. 원본 과목은 그대로 남습니다."
+        desc="왼쪽은 전체 과목(수준과 트랙, 학점), 우측은 학기별 개설 목록입니다. 과목을 학기 박스로 끌어 놓거나 + 버튼을 누르면 그 학기에 개설됩니다. 원본 과목은 그대로 남습니다."
         offline={offline}
         actions={
           <GhostButton onClick={openNew}>
@@ -413,8 +413,8 @@ function CurriculumAdmin() {
                       <Trash2 size={14} />
                     </button>
                     <span className="ml-auto shrink-0 pl-8 font-mono text-caption-m text-text-meta">
-                      수준 {item.grade} · {TRACK_LABEL[item.track] || item.track}
-                      {item.credit ? ` · ${item.credit}` : ''}
+                      수준 {item.grade} / {TRACK_LABEL[item.track] || item.track}
+                      {item.credit ? ` / ${item.credit}` : ''}
                     </span>
                     {/* H3-2: 터치·키보드용 동일 동작 경로 */}
                     <button
@@ -491,7 +491,7 @@ function CurriculumAdmin() {
 
           <p className="font-mono text-caption-m text-text-meta">
             {semLabel(selected)} 개설 {offerings.length}과목
-            {!coarsePointer && ' · 좌측 과목을 이 박스로 끌어 놓으세요'}
+            {!coarsePointer && '. 왼쪽 과목을 끌어 놓으세요'}
           </p>
 
           {offLoading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
@@ -511,7 +511,7 @@ function CurriculumAdmin() {
                     {o.name_ko}
                   </span>
                   <span className="ml-auto shrink-0 font-mono text-caption-m text-text-meta">
-                    수준 {o.grade} · {TRACK_LABEL[o.track] || o.track}
+                    수준 {o.grade} / {TRACK_LABEL[o.track] || o.track}
                   </span>
                   <button
                     type="button"

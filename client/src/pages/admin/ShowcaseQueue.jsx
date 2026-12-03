@@ -59,7 +59,7 @@ function ShowcaseQueue() {
 
   return (
     <section className="flex flex-col gap-24">
-      <PageHead title="웹&앱 쇼케이스" desc="pending 제출물 승인·반려" offline={offline} />
+      <PageHead title="웹&앱 쇼케이스" desc="새 제출물을 승인하거나 반려합니다." offline={offline} />
 
       <div role="tablist" aria-label="쇼케이스 상태" className="flex items-center gap-8">
         {TABS.map((t) => (
@@ -113,7 +113,7 @@ function ShowcaseQueue() {
                   {item.title}
                 </p>
                 <p className="mt-4 truncate font-mono text-caption-m text-text-meta">
-                  {[item.creator, item.topic, item.semester_label].filter(Boolean).join(' · ')}
+                  {[item.creator, item.topic, item.semester_label].filter(Boolean).join(' / ')}
                 </p>
                 {item.description && (
                   <p className="mt-8 text-small-m leading-relaxed text-text-sec">
@@ -122,7 +122,7 @@ function ShowcaseQueue() {
                 )}
                 {Array.isArray(item.tools) && item.tools.length > 0 && (
                   <p className="mt-8 font-mono text-caption-m text-text-meta">
-                    {item.tools.join(' · ')}
+                    {item.tools.join(' / ')}
                   </p>
                 )}
               </div>

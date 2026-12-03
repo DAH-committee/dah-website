@@ -1467,7 +1467,7 @@ function FormEditor() {
       if (!acked) {
         const ok = await confirmDialog({
           title: '응답 글을 AI에게 보여 주기',
-          message: '단답형과 서술형 응답 글(최대 30개씩, 이메일·전화 모양은 가림)이 내가 연결한 AI 제공업체로 전송됩니다. 이름, 연락처, 학번, 파일은 어떤 경우에도 보내지 않습니다. 켤까요?',
+          message: '단답형과 서술형 응답 글(최대 30개씩, 이메일과 전화번호는 가림)이 내가 연결한 AI 제공업체로 전송됩니다. 이름, 연락처, 학번, 파일은 어떤 경우에도 보내지 않습니다. 켤까요?',
           confirmLabel: '켜기',
         })
         if (!ok) return

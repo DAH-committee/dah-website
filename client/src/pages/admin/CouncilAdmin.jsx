@@ -57,7 +57,7 @@ function CouncilAdmin() {
         title: `${item.ordinal ? `${item.ordinal}기 ` : ''}${item.name}`,
         meta: [item.year_label, item.members?.length ? `구성원 ${item.members.length}명` : null]
           .filter(Boolean)
-          .join(' · '),
+          .join(' / '),
         thumb: item.logo_url,
       })}
     />

@@ -77,7 +77,7 @@ function SettingsAdmin() {
         <div className={PANEL}>
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">히어로 버튼</h3>
           <p className="text-small-m text-text-sec">
-            비워 두면 홈은 기본 버튼(전공 소개·전시회)을 렌더합니다. 내부 경로(/about)와 외부
+            비워 두면 기본 버튼(전공 소개와 전시회)이 보입니다. 내부 경로(/about)와 외부
             URL(https://) 모두 가능합니다.
           </p>
           {ctas.map((cta, i) => (

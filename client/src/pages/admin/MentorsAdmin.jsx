@@ -22,7 +22,7 @@ function MentorsAdmin() {
       fields={FIELDS}
       display={(item) => ({
         title: item.name,
-        meta: [item.company, item.title].filter(Boolean).join(' · '),
+        meta: [item.company, item.title].filter(Boolean).join(' / '),
       })}
     />
   )

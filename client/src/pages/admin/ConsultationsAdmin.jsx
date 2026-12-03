@@ -84,7 +84,7 @@ function ConsultationsAdmin() {
               </div>
               {/* H2-5(37_SHEET_ROADMAP) 통합: 이메일이 필수 수집 항목이 되어 연락처와 함께 노출 */}
               <p className="font-mono text-small-m text-text-sec">
-                {[item.contact, item.email].filter(Boolean).join(' · ')}
+                {[item.contact, item.email].filter(Boolean).join(' / ')}
               </p>
               {item.message && (
                 <p className="whitespace-pre-wrap text-body-m leading-relaxed text-text-sec">
@@ -93,7 +93,7 @@ function ConsultationsAdmin() {
               )}
               <div className="flex flex-wrap items-center justify-between gap-8">
                 <span className="font-mono text-caption-m text-text-meta">
-                  개인정보 수집·이용 동의: {item.agreed ? '동의함' : '동의 안 함'}
+                  개인정보 수집 동의: {item.agreed ? '동의함' : '동의 안 함'}
                 </span>
                 <GhostButton onClick={() => toggleRead(item)} disabled={busyId === item.id}>
                   {item.is_read ? '미읽음으로 변경' : '읽음 처리'}

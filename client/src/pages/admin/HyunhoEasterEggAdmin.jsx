@@ -47,7 +47,7 @@ function HyunhoEasterEggAdmin() {
     <section className="flex flex-col gap-32">
       <PageHead
         title="주현호 이스터에그"
-        desc={`발견자 ${items.length} / ${limit}명 · 개인정보는 이 화면에서만 열람할 수 있습니다.`}
+        desc={`발견자 ${items.length} / ${limit}명. 개인정보는 이 화면에서만 볼 수 있습니다.`}
         actions={<PrimaryButton onClick={() => setConfirming(true)} disabled={items.length === 0}>초기화</PrimaryButton>}
       />
       {message && <p role="status" className="text-small-m text-text-sec">{message}</p>}

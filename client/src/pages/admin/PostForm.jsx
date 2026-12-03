@@ -974,7 +974,7 @@ function PostForm() {
               label="게시"
               hint={
                 template === 'achievement'
-                  ? '발행하려면 국·영문 본문과 수상자(국·영)를 모두 입력하세요'
+                  ? '발행하려면 국문과 영문 본문, 수상자를 모두 입력하세요'
                   : config.enRequired
                     ? '발행하려면 영문 제목이 필요합니다'
                     : undefined

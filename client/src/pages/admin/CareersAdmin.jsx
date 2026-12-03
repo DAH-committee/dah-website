@@ -8,9 +8,9 @@ import { useTitle } from '../../hooks/useTitle'
 const CAREER_FIELDS = [
   { key: 'grad_name', label: '이름' },
   { key: 'majors', label: '전공 조합', placeholder: '예: 철학 / 디지털인문예술' },
-  { key: 'company', label: '회사·기관' },
+  { key: 'company', label: '회사와 기관' },
   { key: 'company_url', label: '회사 URL', kind: 'url' },
-  { key: 'position', label: '직무·설명' },
+  { key: 'position', label: '직무와 설명' },
   { key: 'year', label: '연도', kind: 'number' },
   { key: 'sort', label: '정렬 순서', kind: 'number' },
 ]
@@ -66,7 +66,7 @@ function CareersAdmin() {
           })}
           display={(item) => ({
             title: item.grad_name,
-            meta: [item.company, item.position].filter(Boolean).join(' · '),
+            meta: [item.company, item.position].filter(Boolean).join(' / '),
           })}
         />
       ) : (
@@ -81,7 +81,7 @@ function CareersAdmin() {
           })}
           display={(item) => ({
             title: item.name,
-            meta: [item.student_no, item.majors].filter(Boolean).join(' · '),
+            meta: [item.student_no, item.majors].filter(Boolean).join(' / '),
           })}
         />
       )}

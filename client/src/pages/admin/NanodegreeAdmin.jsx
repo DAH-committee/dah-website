@@ -127,7 +127,7 @@ function NanodegreeAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="나노디그리"
-        desc="단일 문서입니다. 소개·인증 안내와 프로그램 목록을 관리합니다."
+        desc="나노디그리 소개와 프로그램 목록을 고칩니다."
         offline={offline}
       />
 

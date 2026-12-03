@@ -1094,7 +1094,7 @@ export default function SheetWorkspace({
             </p>
             {lastEdit ? (
               <button type="button" className="sh-lastedit" onClick={() => setJump(lastEdit)} title="수정한 칸으로 이동">
-                {lastEdit.by} 님이 마지막으로 수정 · {formatDateTime24(lastEdit.at, { year: false })}
+                {lastEdit.by} 님이 마지막으로 수정 {formatDateTime24(lastEdit.at, { year: false })}
               </button>
             ) : (
               updatedAt && <p className="text-caption-m text-reading-textMeta">마지막 갱신 {updatedAt}</p>

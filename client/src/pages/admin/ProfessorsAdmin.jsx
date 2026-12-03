@@ -57,12 +57,12 @@ function ProfessorsAdmin() {
     <EntityCrud
       type="professors"
       title="교수진"
-      desc="추가·수정·삭제·정렬. 사진 미보유 교수는 이니셜 플레이스홀더로 렌더됩니다."
+      desc="교수진을 추가하고 순서를 정합니다. 사진이 없으면 이름 첫 글자가 보입니다."
       fields={FIELDS}
       fromItem={fromItem}
       display={(item) => ({
         title: item.name_ko,
-        meta: [item.title_ko, item.email].filter(Boolean).join(' · '),
+        meta: [item.title_ko, item.email].filter(Boolean).join(' / '),
         thumb: item.photo_url,
       })}
     />

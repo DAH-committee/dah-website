@@ -291,7 +291,7 @@ function Dashboard() {
                   <span className="block truncate text-body-m text-text-pri">{item.title}</span>
                   <span className="block truncate font-mono text-caption-m text-text-meta">
                     {item.creator}
-                    {item.topic ? ` · ${item.topic}` : ''}
+                    {item.topic ? ` / ${item.topic}` : ''}
                   </span>
                 </span>
                 <button

@@ -22,7 +22,7 @@ const ICON_BTN =
   'flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-text-sec transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus disabled:cursor-default disabled:opacity-40 md:h-32 md:w-32'
 
 const ROLE_OPTIONS = [
-  { value: 'manager', label: 'manager (지정 유형 작성·수정)' },
+  { value: 'manager', label: '매니저 (맡은 메뉴만 작성과 수정)' },
   { value: 'admin', label: 'admin (콘텐츠 전 유형)' },
   { value: 'owner', label: 'owner (전체 관리)' },
 ]

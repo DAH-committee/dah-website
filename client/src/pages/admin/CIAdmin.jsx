@@ -120,7 +120,7 @@ function CIAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="CI"
-        desc="단일 문서입니다. 소개·심벌·다운로드·구성요소·로고가이드·시그니처·전용색상·그래픽모티브를 관리합니다."
+        desc="CI 페이지의 로고와 색상, 내려받기 파일을 고칩니다."
         offline={offline}
       />
 
