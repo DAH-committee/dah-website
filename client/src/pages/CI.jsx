@@ -30,7 +30,10 @@ function CI() {
   const source = body && typeof body === 'object' ? { ...ci, ...body } : ci
   const intro = source.intro
   const symbol = source.symbol || null
-  const downloads = Array.isArray(source.downloads) ? source.downloads : []
+  // 관리자 저장값 중 주소가 있는 항목만 쓰고, 하나도 없으면 기본 목록을 쓴다
+  const savedDownloads = Array.isArray(body?.downloads) ? body.downloads.filter((d) => d && d.url) : []
+  const downloads = savedDownloads.length > 0 ? savedDownloads : ci.downloads
+  const downloadSet = Array.isArray(source.downloadSet) && source.downloadSet.length > 0 ? source.downloadSet : ci.downloadSet
   const elements = Array.isArray(source.elements) ? source.elements : []
   const logoGuide = Array.isArray(source.logoGuide) ? source.logoGuide : []
   const logoGuideNote = source.logoGuideNote || ''
@@ -138,6 +141,36 @@ function CI() {
                         </span>
                       )
                     })}
+                  </div>
+                )}
+                {downloadSet.length > 0 && (
+                  <div className="flex flex-col gap-24 pt-8">
+                    {downloadSet.map((g) => (
+                      <div key={g.group} className="flex flex-col gap-12">
+                        <p className="font-mono text-label-m uppercase tracking-label text-text-meta md:text-label-d">{g.group}</p>
+                        <ul className="grid grid-cols-1 gap-x-32 gap-y-12 sm:grid-cols-2">
+                          {g.items.map((it) => (
+                            <li key={it.file} className="flex min-w-0 items-center justify-between gap-16 rounded-sm bg-glass-bg px-16 py-12">
+                              <span className="min-w-0 truncate text-body-m font-semibold text-text-pri md:text-body-d">{it.name}</span>
+                              <span className="flex shrink-0 items-center gap-4">
+                                {['ai', 'svg', 'png'].map((ext) => (
+                                  <a
+                                    key={ext}
+                                    href={`/ci/downloads/${it.file}.${ext}`}
+                                    download={`DAH_${g.group}_${it.name.replace(/ /g, '_')}.${ext}`}
+                                    aria-label={`${g.group} ${it.name} ${ext.toUpperCase()} 내려받기`}
+                                    className="inline-flex h-9 min-w-[52px] items-center justify-center gap-4 rounded-sm px-8 font-mono text-caption-m font-semibold text-text-sec transition-colors duration-fast ease-out hover:bg-glass-strong hover:text-text-pri md:text-caption-d"
+                                  >
+                                    <Download size={14} aria-hidden="true" />
+                                    {ext.toUpperCase()}
+                                  </a>
+                                ))}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
