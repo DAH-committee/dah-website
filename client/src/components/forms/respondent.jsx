@@ -88,8 +88,8 @@ function withLinks(text) {
       <a
         key={m.index}
         href={m[2]}
-        {...(isFile ? { download: `${m[1]}${m[2].slice(m[2].lastIndexOf('.'))}` } : { target: '_blank', rel: 'noopener noreferrer' })}
-        className="font-semibold text-purple-primary hover:opacity-80"
+        {...(isFile ? { download: m[1].toLowerCase().endsWith(m[2].slice(m[2].lastIndexOf('.')).toLowerCase()) ? m[1] : `${m[1]}${m[2].slice(m[2].lastIndexOf('.'))}` } : { target: '_blank', rel: 'noopener noreferrer' })}
+        className="font-bold text-purple-primary hover:opacity-80"
       >
         {m[1]}
       </a>

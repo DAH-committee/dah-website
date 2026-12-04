@@ -86,9 +86,13 @@ function ImageUpload({
         </a>
       )}
       <div className="flex flex-wrap items-center gap-8">
-        <GhostButton onClick={() => inputRef.current && inputRef.current.click()} disabled={busy || uploadDisabled}>
+        <GhostButton
+          onClick={() => inputRef.current && inputRef.current.click()}
+          disabled={busy || uploadDisabled}
+          className={driveEnabled ? '!h-9 !px-16 !text-small-m !font-medium' : ''}
+        >
           {driveEnabled ? <GoogleDriveIcon /> : <Upload size={16} aria-hidden="true" />}
-          {busy ? '업로드 중' : driveEnabled ? 'Google Drive로 업로드' : buttonLabel}
+          {busy ? '업로드 중' : buttonLabel}
         </GhostButton>
         {value && (
           <GhostButton onClick={() => onChange('')} aria-label="파일 제거">

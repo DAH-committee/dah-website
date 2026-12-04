@@ -333,8 +333,11 @@ function FormField({
               ? 'image/*,.pdf,.hwp,.hwpx,.docx,.xlsx,.pptx,.zip'
               : 'image/*'
       const maxMb = storage.max_bytes ? Math.round(storage.max_bytes / (1024 * 1024)) : null
+      // 저장 위치와 용량 같은 안내는 응답자에게 보이지 않는다. 과목을 고르는 폼만 한 줄 남긴다
       const note = isDrive
-        ? `${requiresCourse ? '선택한 과목 폴더에 ' : ''}원본 그대로 Google Drive에 저장됩니다.${maxMb ? ` 최대 ${maxMb}MB.` : ''}${requiresCourse ? ' 파일을 올린 뒤에는 과목을 바꿀 수 없습니다.' : ''}`
+        ? requiresCourse
+          ? '파일을 올린 뒤에는 과목을 바꿀 수 없습니다.'
+          : ''
         : `사이트 표시용으로 최적화해 저장됩니다.${maxMb ? ` 최대 ${maxMb}MB.` : ''}`
       return (
         <QuestionCard {...common}>
