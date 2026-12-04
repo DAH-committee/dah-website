@@ -1795,7 +1795,7 @@ export const pages = [
     alt: '행사 사진',
     render: () => (
       <>
-        <Head title="행사 사진" sub="개강 총회와 시상식\n종강 총회" />
+        <Head title="행사 사진" sub="개강 총회와 시상식과 종강 총회" />
         <Grid cols={2}>
           <Cell s="gaechong/2.webp" ratio="16 / 9" />
           <Cell s="gaechong/3.webp" ratio="16 / 9" />
