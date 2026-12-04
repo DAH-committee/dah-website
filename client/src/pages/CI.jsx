@@ -95,10 +95,10 @@ function CI() {
               <EditPencil type="ci" to="/admin/ci" />
             </div>
           </Reveal>
-          <div className="mt-32 grid grid-cols-1 items-center gap-32 md:mt-40 md:grid-cols-[minmax(0,280px)_1fr] md:gap-64">
+          <div className="mt-32 grid grid-cols-1 items-center gap-32 md:mt-40 md:grid-cols-[minmax(0,200px)_1fr] md:gap-64">
             <Reveal>
               {symbol ? (
-                <img src={symbol} alt="디지털인문예술전공 워드마크" className="h-auto w-full max-w-[220px] md:max-w-[280px]" />
+                <img src={symbol} alt="디지털인문예술전공 워드마크" className="h-auto w-full max-w-[160px] md:max-w-[200px]" />
               ) : null}
             </Reveal>
             <Reveal delay={motion.stagger}>
