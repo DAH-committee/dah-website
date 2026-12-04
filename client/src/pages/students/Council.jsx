@@ -263,7 +263,7 @@ function Council() {
         nebulaX="24%"
         nebulaY="40%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <div className="flex flex-wrap items-center justify-between gap-16">
           {/* 기수 탭 — 최신 기수 기본 활성 */}
           <div

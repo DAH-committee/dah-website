@@ -86,7 +86,7 @@ function Resources() {
         nebulaX="28%"
         nebulaY="22%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         {offline && (
           <p className="mb-16 font-mono text-caption-m text-text-meta">
             {t('common.offline')}

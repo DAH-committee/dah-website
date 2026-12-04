@@ -54,7 +54,7 @@ function Nanodegree() {
 
       <div className="pb-section-m md:pb-section-d">
         {/* 01 개요 — 원문 intro */}
-        <Container as="section" className="pt-section-m md:pt-section-d">
+        <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
             <div className="flex flex-wrap items-center gap-12">
               <SectionLabel index="01" text="OVERVIEW" />

@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
-import SectionLabel from '../components/common/SectionLabel'
 import Reveal from '../components/common/Reveal'
 import GlassCard from '../components/common/GlassCard'
 import ImageFrame from '../components/common/ImageFrame'
@@ -86,26 +85,21 @@ function CI() {
 
       <div className="pb-section-m md:pb-section-d">
         {/* 01 CI의 의미 — 대표 심벌 + 설명 + 다운로드 3버튼 */}
-        <Container as="section" className="pt-section-m md:pt-section-d">
+        <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
             <div className="flex flex-wrap items-center gap-12">
-              <SectionLabel index="01" text="IDENTITY" />
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
+                {t('ci.title')}
+              </h2>
               {/* CI 단일 문서 편집(admin+, 13_CMS_SPEC 1절). 비로그인 미렌더 */}
               <EditPencil type="ci" to="/admin/ci" />
             </div>
-            <h2 className="mt-24 text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:mt-32 md:text-h1-d">
-              {t('ci.title')}
-            </h2>
           </Reveal>
-          <div className="mt-32 grid grid-cols-1 items-start gap-24 md:mt-48 md:grid-cols-[minmax(0,320px)_1fr] md:gap-48">
+          <div className="mt-32 grid grid-cols-1 items-center gap-32 md:mt-40 md:grid-cols-[minmax(0,280px)_1fr] md:gap-64">
             <Reveal>
-              <ImageFrame
-                src={symbol || undefined}
-                alt={t('ci.title')}
-                ratio="1/1"
-                bg
-                placeholder={t('ci.imagePending')}
-              />
+              {symbol ? (
+                <img src={symbol} alt="디지털인문예술전공 워드마크" className="h-auto w-full max-w-[220px] md:max-w-[280px]" />
+              ) : null}
             </Reveal>
             <Reveal delay={motion.stagger}>
               <div className="flex flex-col gap-24">
@@ -115,7 +109,7 @@ function CI() {
                   </p>
                 )}
                 {downloads.length > 0 && (
-                  <div className="flex flex-wrap gap-12">
+                  <div className="flex flex-wrap gap-8">
                     {downloads.map((d, i) => {
                       const ready = Boolean(d.url) && available[d.url] === true
                       return ready ? (
@@ -123,16 +117,16 @@ function CI() {
                           key={d.label || i}
                           href={d.url}
                           download
-                          className="inline-flex h-11 cursor-pointer items-center gap-8 rounded-sm border border-glass-line bg-glass-bg px-24 text-body-m font-semibold text-text-pri backdrop-blur-glass-mobile transition-colors duration-fast ease-out hover:bg-glass-strong md:h-48 md:backdrop-blur-glass md:text-body-d"
+                          className="inline-flex h-10 cursor-pointer items-center gap-8 rounded-sm bg-glass-strong px-16 text-small-m font-semibold text-text-pri shadow-glass transition-colors duration-fast ease-out hover:bg-purple-primary hover:text-text-invert md:text-small-d"
                         >
-                          <Download size={16} aria-hidden="true" />
+                          <Download size={14} aria-hidden="true" />
                           {d.label}
                         </a>
                       ) : (
                         <span
                           key={d.label || i}
                           aria-disabled="true"
-                          className="inline-flex h-11 cursor-not-allowed items-center gap-8 rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-meta md:h-48 md:text-body-d"
+                          className="inline-flex h-10 cursor-not-allowed items-center gap-8 rounded-sm bg-glass-bg px-16 text-small-m font-semibold text-text-meta md:text-small-d"
                         >
                           <Download size={16} aria-hidden="true" />
                           {d.label}
@@ -151,8 +145,7 @@ function CI() {
         {elements.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="02" text="ELEMENTS" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('ci.elements')}
               </h2>
             </Reveal>
@@ -190,8 +183,7 @@ function CI() {
         {logoGuide.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="03" text="LOGO GUIDE" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('ci.logoGuide')}
               </h2>
               {logoGuideNote && (
@@ -207,7 +199,7 @@ function CI() {
                     {/* 단색 로고는 지정 배경 위에서만 명도 대비가 성립 — 미리보기 배경(logo.bg)은
                         CI.md 색상값(콘텐츠)이라 인라인 스타일 불가피. 파일은 W1이 생성해 항상 존재 */}
                     <div
-                      className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-md border border-border-subtle"
+                      className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-md"
                       style={logo.bg ? { backgroundColor: logo.bg } : undefined}
                     >
                       {logo.image ? (
@@ -215,7 +207,7 @@ function CI() {
                           src={logo.image}
                           alt={logo.title || ''}
                           loading="lazy"
-                          className="max-h-[52%] w-auto object-contain"
+                          className="max-h-[40%] w-auto object-contain"
                         />
                       ) : (
                         <span className="px-12 text-center font-mono text-caption-m text-text-meta">
@@ -235,8 +227,7 @@ function CI() {
         {signatures.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="04" text="SIGNATURE" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('ci.signatures')}
               </h2>
             </Reveal>
@@ -244,13 +235,14 @@ function CI() {
               {signatures.map((sig, i) => (
                 <Reveal key={sig.title || i} delay={staggerDelay(i)}>
                   <div className="flex flex-col gap-12">
-                    <ImageFrame
-                      src={sig.image || undefined}
-                      alt={sig.title || ''}
-                      ratio="16/9"
-                      bg
-                      placeholder={t('ci.imagePending')}
-                    />
+                    <div
+                      className="flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-md"
+                      style={{ backgroundColor: sig.bg || '#FFFFFF' }}
+                    >
+                      {sig.image ? (
+                        <img src={sig.image} alt={sig.title || ''} loading="lazy" className="max-h-[56%] max-w-[72%] object-contain" />
+                      ) : null}
+                    </div>
                     <p className="text-small-m text-text-sec md:text-small-d">{sig.title}</p>
                   </div>
                 </Reveal>
@@ -263,8 +255,7 @@ function CI() {
         {colors.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="05" text="COLORS" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('ci.colors')}
               </h2>
               {colorsNote && (
@@ -273,15 +264,19 @@ function CI() {
                 </p>
               )}
             </Reveal>
-            <div className="mt-32 grid grid-cols-2 gap-16 md:mt-48 md:grid-cols-4 md:gap-24">
-              {colors.map((c, i) => {
+            <div className="mt-32 flex flex-col gap-32 md:mt-40">
+              {[...new Set(colors.map((c) => c.group || ''))].map((group) => ({ group, items: colors.filter((c) => (c.group || '') === group) })).map((g) => (
+              <div key={g.group || 'all'} className="flex flex-col gap-16">
+                {g.group && <p className="text-small-m font-semibold text-text-sec md:text-small-d">{g.group}</p>}
+                <div className="grid grid-cols-2 gap-16 md:grid-cols-4 md:gap-24">
+              {g.items.map((c, i) => {
                 const valid = isHex(c.hex)
                 return (
                   <Reveal key={c.name || c.hex || i} delay={staggerDelay(i)}>
                     <div className="flex flex-col gap-8">
                       {/* 색상 스와치의 backgroundColor는 콘텐츠(CI 전용색상 hex)라 인라인 스타일 불가피 */}
                       <div
-                        className={`aspect-[3/2] w-full rounded-md border border-border-subtle ${
+                        className={`aspect-[3/2] w-full rounded-md ${
                           valid ? '' : 'bg-bg-elev'
                         }`}
                         style={valid ? { backgroundColor: c.hex } : undefined}
@@ -302,6 +297,9 @@ function CI() {
                 )
               })}
             </div>
+              </div>
+              ))}
+            </div>
           </Container>
         )}
 
@@ -309,8 +307,7 @@ function CI() {
         {motif && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="06" text="GRAPHIC MOTIF" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('ci.motif')}
               </h2>
               {motifNote && (
@@ -337,8 +334,7 @@ function CI() {
         {slogan && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="07" text="TAGLINE" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('ci.slogan')}
               </h2>
             </Reveal>

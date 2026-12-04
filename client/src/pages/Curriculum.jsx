@@ -350,7 +350,7 @@ function Curriculum() {
             공통기초·트랙별 상세 표로 내려가는 흐름이다. */}
         {/* 4년 로드맵 — 학기 반영 SVG (md 미만은 표가 이미 학기별 정보를 제공해 숨김) */}
         {curriculum.length > 0 && (
-          <Container as="section" className="pt-section-m md:pt-section-d">
+          <Container as="section" className="pt-page-start-m md:pt-page-start-d">
             <Reveal>
               <SectionLabel index="05" text="ROADMAP" />
               <div className="mt-24 flex flex-wrap items-center gap-12 md:mt-32">

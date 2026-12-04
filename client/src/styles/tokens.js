@@ -149,7 +149,7 @@ export const spacing = {
   section: { mobile: 80, desktop: 128 },   // 섹션 수직 패딩
   // 페이지 배너 직후 첫 콘텐츠의 시작 여백. 일반 섹션 간격보다 작아야 배너와
   // 첫 콘텐츠가 서로 떨어진 블록처럼 보이지 않는다. 이후 섹션은 section 값을 쓴다.
-  pageStart: { mobile: 40, desktop: 56 },
+  pageStart: { mobile: 40, desktop: 64 },
   container: { desktop: 1280, wide: 1440 }, // 콘텐츠 최대폭
   gutter: { mobile: 16, tablet: 24, desktop: 32 },
 };

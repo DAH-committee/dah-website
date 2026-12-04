@@ -45,7 +45,7 @@ function Portfolios() {
   return (
     <>
       <PageBanner titleKo="재학생 포트폴리오" titleEn="PORTFOLIO" breadcrumb={[{ label: t('nav.home'), to: '/' }, { label: t('nav.activities') }, { label: t('sections.portfolio'), to: '/students/portfolios' }]} nebulaX="50%" nebulaY="24%" />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <Reveal>
           <SectionLabel index="02" text="PORTFOLIO" />
           <div className="mt-24 flex flex-wrap items-center justify-between gap-16">

@@ -86,7 +86,7 @@ function Careers() {
         nebulaY="20%"
       />
       <Container>
-        <section className="py-section-m lg:py-section-d">
+        <section className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
           <Reveal>
             <SectionLabel index="01" text="EMPLOYMENT" />
             <div className="mt-24 flex flex-wrap items-center justify-between gap-16">

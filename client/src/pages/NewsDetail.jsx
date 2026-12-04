@@ -93,7 +93,7 @@ function NewsDetail() {
         nebulaX="72%"
         nebulaY="18%"
       />
-      <Container as="section" className="pb-section-m pt-32 lg:pb-section-d lg:pt-40">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         {loading ? (
           <p className="py-64 font-mono text-caption-m text-text-meta">{t('common.loading')}</p>
         ) : !post ? (

@@ -175,7 +175,7 @@ function People() {
       />
       {/* G6: 전역 단일 Container로 통일 — 헤더·본문 좌측선 픽셀 일치 */}
       <Container>
-        <section className="py-section-m lg:py-section-d">
+        <section className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
           <Reveal>
             <SectionLabel index="01" text="FACULTY" />
             <div className="mt-24 flex flex-wrap items-center gap-12">

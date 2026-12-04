@@ -109,7 +109,7 @@ function News() {
         nebulaX="72%"
         nebulaY="18%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <div className="flex flex-wrap items-center justify-between gap-12">
           <div role="group" aria-label={t('aria.tagFilter')} className="flex flex-wrap gap-8">
             {tagDefs.map((def) => {

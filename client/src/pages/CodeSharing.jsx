@@ -83,7 +83,7 @@ function CodeSharing() {
 
       <div className="pb-section-m md:pb-section-d">
         {/* 01 안내 — 정의·유의 사항 원문 + HWP 다운로드 */}
-        <Container as="section" className="pt-section-m md:pt-section-d">
+        <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
             <div className="flex flex-wrap items-center gap-12">
               <SectionLabel index="01" text="OVERVIEW" />

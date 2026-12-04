@@ -215,7 +215,7 @@ function ShowcaseSubmit() {
         nebulaX="30%"
         nebulaY="48%"
       />
-      <section className="mx-auto max-w-container px-gutter-m py-section-m md:px-gutter-t lg:px-gutter-d lg:py-section-d 3xl:max-w-container-wide">
+      <section className="mx-auto max-w-container px-gutter-m pb-section-m pt-page-start-m md:px-gutter-t lg:px-gutter-d lg:pb-section-d lg:pt-page-start-d 3xl:max-w-container-wide">
         {authLoading && (
           <p className="text-body-m text-text-meta md:text-body-d" aria-live="polite">
             로그인 상태 확인 중

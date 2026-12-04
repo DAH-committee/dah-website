@@ -139,7 +139,7 @@ function Clubs() {
         nebulaX="64%"
         nebulaY="26%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <InlineEditBar
           type="club"
           addTo="/admin/posts/club/new"

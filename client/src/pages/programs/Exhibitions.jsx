@@ -165,7 +165,7 @@ function Exhibitions() {
         nebulaX="64%"
         nebulaY="20%"
       />
-      <Container as="section" className="pb-section-m pt-32 lg:pb-section-d lg:pt-48">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <div className="flex flex-wrap items-center justify-end gap-16">
           <InlineEditBar
             type="exhibitions"

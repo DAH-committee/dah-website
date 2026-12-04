@@ -122,7 +122,7 @@ function Terms() {
         nebulaY="70%"
       />
 
-      <Container className="py-section-m md:py-section-d">
+      <Container className="pb-section-m pt-page-start-m md:pb-section-d md:pt-page-start-d">
         <div className="max-w-reading">
           <div className="mb-16"><KoreanOnlyBadge /></div>
           <p className="text-body-m leading-relaxed text-text-sec md:text-body-d">

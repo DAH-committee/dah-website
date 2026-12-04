@@ -65,7 +65,7 @@ function ShowcaseGrid() {
         nebulaX="70%"
         nebulaY="42%"
       />
-      <Container as="section" className="py-section-m lg:py-section-d">
+      <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <div className="flex flex-wrap items-center justify-end gap-16">
           <InlineEditBar type="showcase" manageTo="/admin/showcase" />
           <Button variant="secondary" href="/showcase/submit">
