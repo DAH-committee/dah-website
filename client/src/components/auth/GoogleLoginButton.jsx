@@ -1,4 +1,3 @@
-import { LogIn } from 'lucide-react'
 import { usePublicAuth } from '../../hooks/usePublicAuth'
 
 // GoogleLoginButton — 공개 제출자 구글 로그인 진입 (41_GOOGLE_AUTH_PUBLIC)
@@ -24,7 +23,7 @@ const variants = {
  * @param {string} [next]      로그인 후 돌아올 경로. 생략 시 현재 URL
  * @param {string} [label]     버튼 문구
  */
-function GoogleLoginButton({ variant = 'primary', next, label = 'Google로 로그인' }) {
+function GoogleLoginButton({ variant = 'primary', next, label = '로그인' }) {
   const { login } = usePublicAuth()
 
   return (
@@ -33,7 +32,6 @@ function GoogleLoginButton({ variant = 'primary', next, label = 'Google로 로�
       onClick={() => login(next)}
       className={`${base} ${variants[variant] || variants.primary}`}
     >
-      <LogIn size={16} />
       {label}
     </button>
   )

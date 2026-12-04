@@ -278,8 +278,6 @@ function ExhibitSubmit() {
       {step === 'form' && !authLoading && !user && (
         <div key="guest" className="page-fade min-w-0">
           <LoginCard
-            title="구글 로그인 후 접수"
-            description={'접수는 구글 계정으로 로그인한 뒤 시작합니다.\n로그인한 계정의 이메일이 접수 이메일로 기록되고,\n수정과 작품 제출도 같은 계정으로 합니다.'}
             next="/submit/new"
           />
         </div>

@@ -387,8 +387,6 @@ function FormPage() {
         ) : (
           <div key="guest" className="page-fade min-w-0">
             <LoginCard
-              title="구글 로그인 후 확인"
-              description="제출에 사용한 구글 계정으로 로그인하면 제출 내역을 불러와 수정 마감 전까지 고칠 수 있습니다."
             >
               <Button variant="ghost" href={`/forms/${slug}`}>
                 폼으로 돌아가기
@@ -427,7 +425,7 @@ function FormPage() {
                 제출 내역 확인과 수정
               </Button>
             ) : (
-              <GoogleLoginButton variant="secondary" next={`/forms/${slug}?mode=edit`} label="구글 로그인 후 제출 내역 확인" />
+              <GoogleLoginButton variant="secondary" next={`/forms/${slug}?mode=edit`} label="로그인" />
             ))
           }
         >
@@ -465,8 +463,6 @@ function FormPage() {
       ) : (
         <div key="guest" className="page-fade min-w-0">
           <LoginCard
-            title="구글 로그인 후 제출"
-            description="제출은 구글 계정으로 로그인한 뒤 진행합니다. 로그인한 계정이 제출자 신원으로 기록되고, 제출 후 수정도 같은 계정으로 합니다."
           />
         </div>
       )}

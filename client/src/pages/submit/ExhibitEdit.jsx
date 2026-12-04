@@ -332,8 +332,6 @@ function ExhibitEdit() {
       {!settingsLoading && !authLoading && !user && (
         <div key="guest" className="page-fade min-w-0">
           <LoginCard
-            title="구글 로그인"
-            description={'접수와 수정, 작품 제출은 같은 구글 계정으로 합니다.\n로그인하면 접수한 작품을 골라 고치거나 파일을 제출할 수 있고,\n접수한 작품이 없으면 바로 새 접수를 시작합니다.'}
             next="/submit"
           />
         </div>

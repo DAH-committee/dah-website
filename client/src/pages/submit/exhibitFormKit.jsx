@@ -87,20 +87,13 @@ export function LockedField({ label, value }) {
  * @param {string} [next]      로그인 후 복귀 경로. 생략 시 현재 URL
  * @param {React.ReactNode} [children] 로그인 버튼 옆 보조 동선(막다른 화면 방지)
  */
-export function LoginGate({ title, description, next, children }) {
+// 로그인 전에는 설명 카드 없이 로그인 버튼만 둔다
+export function LoginGate({ next, children }) {
   return (
-    <GlassCard className="flex flex-col items-start gap-24 p-24 md:p-40">
-      <h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">
-        {title}
-      </h2>
-      <p className="text-body-l-m leading-relaxed text-text-sec md:text-body-l-d">
-        {description}
-      </p>
-      <div className="flex flex-wrap items-center gap-16">
-        <GoogleLoginButton next={next} />
-        {children}
-      </div>
-    </GlassCard>
+    <div className="flex flex-wrap items-center gap-16">
+      <GoogleLoginButton next={next} />
+      {children}
+    </div>
   )
 }
 

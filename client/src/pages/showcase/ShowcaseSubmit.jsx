@@ -227,8 +227,6 @@ function ShowcaseSubmit() {
         {!authLoading && !user && (
           <div key="guest" className="page-fade min-w-0">
             <LoginGate
-              title="구글 로그인 후 제출"
-              description="쇼케이스 제출은 구글 계정으로 로그인한 뒤 진행합니다. 로그인한 계정이 제출자로 기록되어 이후 수정 권한의 기준이 됩니다."
             >
               <Button variant="ghost" href="/showcase">
                 쇼케이스 둘러보기

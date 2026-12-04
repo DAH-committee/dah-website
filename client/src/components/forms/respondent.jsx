@@ -274,16 +274,13 @@ export function NoticeCard({ title, children, actions }) {
 }
 
 /** 구글 로그인 카드 */
-export function LoginCard({ title, description, next, children }) {
+// 로그인 전에는 설명 카드 없이 로그인 버튼만 둔다
+export function LoginCard({ next, children }) {
   return (
-    <Card className="flex flex-col gap-16">
-      <h2 className="text-body-l-m font-bold text-text-pri md:text-body-l-d">{title}</h2>
-      {description && <p className="whitespace-pre-line break-keep text-body-m leading-relaxed text-text-sec [text-wrap:balance]">{description}</p>}
-      <div className="flex flex-wrap items-center gap-16">
-        <GoogleLoginButton next={next} />
-        {children}
-      </div>
-    </Card>
+    <div className="flex flex-wrap items-center gap-16">
+      <GoogleLoginButton next={next} />
+      {children}
+    </div>
   )
 }
 
