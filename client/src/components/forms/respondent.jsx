@@ -91,24 +91,28 @@ export function AccountText({ text, className = '' }) {
 }
 
 export function HintText({ hint }) {
-  if (typeof hint !== 'string') return <span className="whitespace-pre-line text-small-m text-text-meta">{hint}</span>
-  return <AccountText text={hint} className="whitespace-pre-line break-keep text-small-m text-text-meta" />
+  if (typeof hint !== 'string') return <span className="whitespace-pre-line text-small-m text-text-sec">{hint}</span>
+  return <AccountText text={hint} className="whitespace-pre-line break-keep text-small-m text-text-sec" />
 }
 
 export function QuestionCard({ label, required = false, hint, error, children, as: Tag = 'div', ...rest }) {
   return (
     <Tag className={`${CARD} flex min-w-0 flex-col gap-12 p-20 md:p-24 ${error ? '!border-state-error' : ''}`} {...rest}>
-      {label && (
-        <span className="text-body-m font-medium text-text-pri md:text-body-l-d">
-          {label}
-          {required && (
-            <span className="ml-4 text-state-error" aria-label="필수">
-              *
+      {(label || hint) && (
+        <div className="flex min-w-0 flex-col gap-4">
+          {label && (
+            <span className="text-body-m font-medium text-text-pri md:text-body-l-d">
+              {label}
+              {required && (
+                <span className="ml-4 text-state-error" aria-label="필수">
+                  *
+                </span>
+              )}
             </span>
           )}
-        </span>
+          {hint && <HintText hint={hint} />}
+        </div>
       )}
-      {hint && <HintText hint={hint} />}
       {children}
       {error && (
         <span role="alert" className="flex items-start gap-8 text-small-m text-state-error">
@@ -135,14 +139,21 @@ export function MiniField({ label, required = false, children }) {
 
 // 밑줄 입력. 눌렀을 때 밑줄이 굵어지고 보라색이 된다.
 export const underlineCls =
-  'w-full min-w-0 rounded-none border-0 border-b border-border-strong bg-transparent px-0 py-8 text-body-m text-text-pri outline-none transition-colors duration-fast ease-out placeholder:text-text-meta focus:border-b-2 focus:border-purple-primary disabled:cursor-not-allowed disabled:text-text-meta aria-[invalid=true]:border-state-error'
+  'w-full min-w-0 rounded-none border-0 border-b border-border-strong bg-transparent px-0 py-8 text-body-m text-text-pri outline-none transition-colors duration-fast ease-out placeholder:text-text-meta/60 focus:border-b-2 focus:border-purple-primary disabled:cursor-not-allowed disabled:text-text-meta aria-[invalid=true]:border-state-error'
 
 export function ShortInput(props) {
   return <input type="text" {...props} className={`${underlineCls} ${props.className || ''}`.trim()} />
 }
 
-export function LongInput({ rows = 3, ...props }) {
-  return <textarea rows={rows} {...props} className={`${underlineCls} resize-y ${props.className || ''}`.trim()} />
+// 긴 답: 한 줄에서 시작해 글이 늘면 칸도 따라 늘어난다. 모서리 크기 조절 손잡이는 두지 않는다
+export function LongInput({ rows = 1, onInput, ...props }) {
+  const grow = (e) => {
+    const el = e.currentTarget
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight}px`
+    onInput?.(e)
+  }
+  return <textarea rows={rows} {...props} onInput={grow} className={`${underlineCls} resize-none overflow-hidden [field-sizing:content] ${props.className || ''}`.trim()} />
 }
 
 /** 라디오: 동그라미 + 글자 한 줄. 카드나 상자 없이 목록으로 둔다 */

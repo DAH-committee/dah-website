@@ -237,7 +237,7 @@ function EntryForm({ entry, canEdit, canSubmitFiles, exhibition, email, copy, sh
           {copy.workTitleHint && <span className="text-caption-m text-text-meta">{copy.workTitleHint}</span>}
         </MiniField>
         <MiniField label={`작품 설명 (최대 ${DESC_MAX}자)`} required>
-          <LongInput required maxLength={DESC_MAX} value={form.workDesc} onChange={set('workDesc')} />
+          <LongInput rows={3} required maxLength={DESC_MAX} value={form.workDesc} onChange={set('workDesc')} />
           <span aria-live="polite" className="text-right text-caption-m text-text-meta">
             {form.workDesc.length}/{DESC_MAX}
           </span>
