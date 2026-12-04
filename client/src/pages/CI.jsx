@@ -39,6 +39,7 @@ function CI() {
   const colors = Array.isArray(source.colors) ? source.colors : []
   const colorsNote = source.colorsNote || ''
   const motif = source.motif || null
+  const motifs = Array.isArray(source.motifs) && source.motifs.length > 0 ? source.motifs : motif ? [{ title: '', image: motif }] : []
   const motifNote = source.motifNote || ''
   const slogan = source.slogan || ''
   const sloganNote = source.sloganNote || ''
@@ -316,16 +317,15 @@ function CI() {
                 </p>
               )}
             </Reveal>
-            <div className="mt-32 max-w-prose md:mt-48">
-              <Reveal>
-                <ImageFrame
-                  src={motif || undefined}
-                  alt={t('ci.motif')}
-                  ratio="16/9"
-                  bg
-                  placeholder={t('ci.imagePending')}
-                />
-              </Reveal>
+            <div className="mt-32 grid grid-cols-1 gap-16 md:mt-40 md:grid-cols-2 md:gap-24">
+              {motifs.map((m, i) => (
+                <Reveal key={m.image || i} delay={staggerDelay(i)}>
+                  <div className="flex flex-col gap-12">
+                    <img src={m.image} alt={m.title || t('ci.motif')} loading="lazy" className="h-auto w-full rounded-md" />
+                    {m.title && <p className="text-small-m text-text-sec md:text-small-d">{m.title}</p>}
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </Container>
         )}

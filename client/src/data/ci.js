@@ -53,7 +53,11 @@ export const ci = {
     { group: 'Secondary Color', name: 'Purple Black 2', hex: '#171321', use: 'R23 G19 B33' },
   ],
   colorsNote: '',
-  motif: '/ci/motif.svg',
+  motif: '/ci/motif-a.webp',
+  motifs: [
+    { title: '그래픽 모티브 A', image: '/ci/motif-a.webp' },
+    { title: '그래픽 모티브 B', image: '/ci/motif-b.webp' },
+  ],
   motifNote: '워드마크를 응용한 보조 요소입니다. 사인물과 서식과 홍보물에 쓰며 색상과 형태를 늘 같게 유지합니다.',
   slogan: '',
   sloganNote: '',
