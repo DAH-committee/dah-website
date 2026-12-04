@@ -75,9 +75,34 @@ function CopyNumber({ value }) {
 }
 
 /** 글 안에 계좌번호가 있으면 그 부분만 강조하고 숫자 복사 아이콘을 붙인다. 폼 안내문과 문항 설명이 함께 쓴다 */
+// [보이는 글](주소) 모양을 누를 수 있는 링크로 바꾼다. 한글이나 PDF 양식은 바로 내려받게 한다
+const LINK = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g
+function withLinks(text) {
+  if (typeof text !== 'string' || !text.includes('](')) return text
+  const out = []
+  let last = 0
+  for (const m of text.matchAll(LINK)) {
+    if (m.index > last) out.push(text.slice(last, m.index))
+    const isFile = /\.(hwp|hwpx|pdf|docx|zip)$/i.test(m[2])
+    out.push(
+      <a
+        key={m.index}
+        href={m[2]}
+        {...(isFile ? { download: `${m[1]}${m[2].slice(m[2].lastIndexOf('.'))}` } : { target: '_blank', rel: 'noopener noreferrer' })}
+        className="font-semibold text-purple-primary hover:opacity-80"
+      >
+        {m[1]}
+      </a>
+    )
+    last = m.index + m[0].length
+  }
+  if (last < text.length) out.push(text.slice(last))
+  return out
+}
+
 export function AccountText({ text, className = '' }) {
   const m = typeof text === 'string' ? text.match(ACCOUNT) : null
-  if (!m) return <span className={className}>{text}</span>
+  if (!m) return <span className={className}>{withLinks(text)}</span>
   const before = text.slice(0, m.index)
   const after = text.slice(m.index + m[0].length)
   return (
