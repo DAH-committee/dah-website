@@ -59,7 +59,7 @@ function ShowcaseQueue() {
 
   return (
     <section className="flex flex-col gap-24">
-      <PageHead title="웹&앱 쇼케이스" desc="학생이 낸 쇼케이스를 승인하면 공개 페이지에 올라가고 반려하면 공개되지 않습니다." offline={offline} />
+      <PageHead title="웹&앱 쇼케이스" desc="쇼케이스 제출 심사" offline={offline} />
 
       <div role="tablist" aria-label="쇼케이스 상태" className="flex items-center gap-8">
         {TABS.map((t) => (

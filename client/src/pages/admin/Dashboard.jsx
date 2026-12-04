@@ -176,7 +176,7 @@ function Dashboard() {
 
   return (
     <section className="flex flex-col gap-32">
-      <PageHead title="대시보드" desc="게시판마다 쌓인 글 수를 보고 비어 있는 곳부터 채울 수 있습니다." actions={<ExportButton />} />
+      <PageHead title="대시보드" desc="콘텐츠 현황 요약" actions={<ExportButton />} />
 
       {/* 운영위원회 인수인계 문서 */}
       <div>

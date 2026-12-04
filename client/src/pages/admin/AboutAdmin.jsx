@@ -84,7 +84,7 @@ function AboutAdmin() {
   }
   return (
     <section className="flex flex-col gap-32">
-      <PageHead title="전공 소개와 연혁" desc="여기서 고친 소개 글과 연혁이 전공 소개 페이지에 그대로 실립니다." />
+      <PageHead title="전공 소개와 연혁" desc="전공 소개 수정" />
       {result.error && <ErrorText>{result.error.message}</ErrorText>}
       {!ready ? <p className="font-mono text-caption-m text-text-meta">불러오는 중</p> : <form onSubmit={save} className="flex flex-col gap-24">
         {['ko', 'en'].map((lang) => <div key={lang} className={PANEL}>

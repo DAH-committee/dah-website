@@ -279,7 +279,7 @@ function FormResponsesSheet() {
       a.remove()
       URL.revokeObjectURL(url)
     } catch {
-      showToast('CSV 내려받기에 실패했습니다')
+      showToast('CSV 다운로드 실패')
     }
   }
 

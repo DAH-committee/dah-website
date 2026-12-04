@@ -57,7 +57,7 @@ function ProfessorsAdmin() {
     <EntityCrud
       type="professors"
       title="교수진"
-      desc="여기서 정한 순서대로 교수진 페이지에 보입니다. 사진을 올리지 않으면 이름 첫 글자가 대신 들어갑니다."
+      desc="교수진 페이지 수정"
       fields={FIELDS}
       fromItem={fromItem}
       display={(item) => ({

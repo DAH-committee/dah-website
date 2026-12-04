@@ -128,7 +128,7 @@ function UsersAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="사용자"
-        desc="이메일을 등록해 두면 그 사람이 처음 로그인할 때 정한 비밀번호(8자 이상)가 계정 비밀번호가 됩니다. 구글 로그인 없이 쓸 수 있고 첫 비밀번호를 여기서 미리 정해 줄 수도 있습니다."
+        desc="관리자 계정 등록"
       />
 
       {/* 등록 폼 */}

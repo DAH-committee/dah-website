@@ -151,7 +151,7 @@ function CodeSharingAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="코드쉐어링"
-        desc="코드쉐어링 안내는 한 문서로 운영합니다. 본문과 인정 학과를 고치거나 신청서 파일을 바꾸면 학생 화면에 바로 반영됩니다."
+        desc="코드쉐어링 페이지 수정"
         offline={offline}
       />
 
@@ -186,7 +186,7 @@ function CodeSharingAdmin() {
           <TextArea rows={3} value={form.note} onChange={(e) => set('note')(e.target.value)} />
         </Field>
 
-        <Field label="승인 절차" hint="적은 순서대로 보입니다">
+        <Field label="승인 절차" hint="입력 순서대로 표시">
           <StringListField label="승인 절차" value={form.steps} onChange={set('steps')} addLabel="단계 추가" />
         </Field>
 
@@ -276,7 +276,7 @@ function CodeSharingAdmin() {
           <StringListField label="인정 학과" value={form.depts} onChange={set('depts')} addLabel="학과 추가" />
         </Field>
 
-        <Field label="졸업인증 기준" hint="적은 순서대로 보입니다">
+        <Field label="졸업인증 기준" hint="입력 순서대로 표시">
           <StringListField label="졸업인증 기준" value={form.graduation} onChange={set('graduation')} addLabel="기준 추가" />
         </Field>
 
