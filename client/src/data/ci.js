@@ -24,25 +24,11 @@ export const ci = {
     'Three Forms, One Response (세 개의 형식, 하나의 응답)\n\n' +
     '로고는 D·A·H 세 개의 도형이 각기 다른 학문과 관점을 나타내면서, 하나의 응답으로 모이는 구조를 표현한다. 세 도형은 일정한 간격을 유지하면서 하나의 리듬을 형성한다. 각 조각은 독립적으로도 사용할 수 있지만, 공식 커뮤니케이션에서는 세 조각이 함께 등장하는 것을 기본으로 한다.',
   symbol: '/ci/logo-light.svg',
+  // 강원디자인진흥원 CI 페이지처럼 매뉴얼과 PNG, AI 세 가지만 둔다
   downloads: [
-    { label: 'CI 매뉴얼 내려받기', url: '/ci/downloads/dah-ci-manual.pdf' },
-  ],
-  // 로고 파일 내려받기: 항목마다 AI, SVG, PNG(투명 배경, 가로 2000px). 글자는 윤곽선으로 바꾼 배포본
-  downloadSet: [
-    { group: '워드마크', items: [
-      { name: 'Purple Logo', file: 'dah-wordmark-purple' },
-      { name: 'Deep Dark Logo', file: 'dah-wordmark-deepdark' },
-      { name: 'Dark Logo', file: 'dah-wordmark-dark' },
-      { name: 'Light Logo', file: 'dah-wordmark-light' },
-    ] },
-    { group: '시그니처', items: [
-      { name: '국문 상하조합', file: 'dah-signature-ko-vertical' },
-      { name: '국문 좌우조합', file: 'dah-signature-ko-horizontal' },
-      { name: '국영문 상하조합', file: 'dah-signature-koen-vertical' },
-      { name: '국영문 좌우조합', file: 'dah-signature-koen-horizontal' },
-      { name: '영문 상하조합', file: 'dah-signature-en-vertical' },
-      { name: '영문 좌우조합', file: 'dah-signature-en-horizontal' },
-    ] },
+    { label: '매뉴얼 다운로드', url: '/ci/downloads/dah-ci-manual.pdf' },
+    { label: 'PNG 다운로드', url: '/ci/downloads/dah-ci-png.zip' },
+    { label: 'AI 다운로드', url: '/ci/downloads/dah-ci.ai' },
   ],
   elements: [
     { title: 'D — 열린 곡선', text: '디지털·디자인. 먼저 듣고 열어 두고 안으로 초대하는 구조.', image: null },
