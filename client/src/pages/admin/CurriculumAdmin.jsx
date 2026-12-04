@@ -352,7 +352,7 @@ function CurriculumAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="교과목"
-        desc="왼쪽은 전체 과목(수준과 트랙, 학점), 우측은 학기별 개설 목록입니다. 과목을 학기 박스로 끌어 놓거나 + 버튼을 누르면 그 학기에 개설됩니다. 원본 과목은 그대로 남습니다."
+        desc="왼쪽 전체 과목을 오른쪽 학기 칸으로 끌어 놓거나 + 버튼을 누르면 그 학기 개설 과목이 됩니다. 원래 과목은 왼쪽에 그대로 남아서 다른 학기에도 다시 쓸 수 있습니다."
         offline={offline}
         actions={
           <GhostButton onClick={openNew}>

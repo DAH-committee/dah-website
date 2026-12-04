@@ -48,7 +48,7 @@ function CouncilAdmin() {
     <EntityCrud
       type="council"
       title="운영위원회"
-      desc="기수를 추가하면 과거 기수는 동일 템플릿으로 자동 보존됩니다."
+      desc="새 기수를 추가해도 지난 기수 기록이 같은 모양으로 남아서 역대 운영위원회를 한눈에 볼 수 있습니다."
       fields={FIELDS}
       toPayload={toPayload}
       sortFn={sortFn}

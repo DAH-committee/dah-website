@@ -306,7 +306,7 @@ function ExhibitionAdmin() {
     <section className="flex flex-col gap-32">
       <PageHead
         title="전시회 설정"
-        desc="회차마다 접수 일정과 접수 현황을 관리합니다."
+        desc="회차마다 접수 기간을 정하고 들어온 접수를 확인합니다. 기간이 끝나면 새 접수는 자동으로 막힙니다."
       />
 
       {/* 회차: 구글 폼처럼 학기마다 새 회차를 열고 지난 회차는 보관 */}

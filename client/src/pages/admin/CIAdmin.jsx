@@ -120,7 +120,7 @@ function CIAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="CI"
-        desc="CI 페이지의 로고와 색상, 내려받기 파일을 고칩니다."
+        desc="여기서 로고와 색상을 바꾸면 CI 페이지와 내려받기 파일에 바로 반영됩니다."
         offline={offline}
       />
 

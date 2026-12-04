@@ -670,7 +670,7 @@ function PostForm() {
               <Field label={template === 'achievement' ? '수상명' : '제목 (국문)'}>
                 <Input value={form.title_ko} onChange={setInput('title_ko')} required />
               </Field>
-              <Field label="제목 (영문)" hint="비우면 영문 페이지에 Korean only 뱃지">
+              <Field label="제목 (영문)" hint="비워 두면 영문 페이지에 한국어 전용 표시가 붙습니다">
                 <Input value={form.title_en} onChange={setInput('title_en')} />
               </Field>
             </>
@@ -778,7 +778,7 @@ function PostForm() {
                 </Field>
               </div>
               <div className="md:col-span-2">
-                <Field label="영문 본문" hint="비우면 영문 페이지에 국문 본문 렌더">
+                <Field label="영문 본문" hint="비워 두면 영문 페이지에도 국문 본문이 보입니다">
                   <TextArea rows={5} value={form.descEn} onChange={setInput('descEn')} />
                 </Field>
               </div>
@@ -806,7 +806,7 @@ function PostForm() {
               <Field label="전시명">
                 <Input value={form.title} onChange={setInput('title')} required />
               </Field>
-              <Field label="전시명 (영문)" hint="비우면 영문 페이지에 Korean only 뱃지">
+              <Field label="전시명 (영문)" hint="비워 두면 영문 페이지에 한국어 전용 표시가 붙습니다">
                 <Input value={form.title_en} onChange={setInput('title_en')} />
               </Field>
               {/* N1-2: 회차(정수). 전체 전시명은 exhibitionFullTitle로 자동 파생(DB 미저장) */}
@@ -963,7 +963,7 @@ function PostForm() {
 
         {/* R1: EN 본문 — 국문과 분리. 비우면 영문 페이지에서 국문 폴백 */}
         {(template === 't1' || (template === 't2' && type !== 'contest')) && (
-          <Field label="본문 (영문)" hint="비우면 영문 페이지에 국문 본문 렌더">
+          <Field label="본문 (영문)" hint="비워 두면 영문 페이지에도 국문 본문이 보입니다">
             <RichEditor value={form.body_en} onChange={set('body_en')} />
           </Field>
         )}

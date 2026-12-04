@@ -40,7 +40,7 @@ function ConsultationsAdmin() {
     <section className="flex flex-col gap-24">
       <PageHead
         title="상담 신청"
-        desc="접수된 상담 신청 목록입니다. 미읽음 항목이 강조됩니다."
+        desc="학생이 보낸 상담 신청이 들어온 순서대로 쌓입니다. 아직 읽지 않은 신청은 진하게 보여서 놓치지 않습니다."
         offline={offline}
       />
 

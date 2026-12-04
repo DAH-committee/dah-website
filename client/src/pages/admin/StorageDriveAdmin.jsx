@@ -706,7 +706,7 @@ function StorageDriveAdmin() {
     <section className="flex min-w-0 flex-col gap-24">
       <PageHead
         title="파일 보관함 (구글 드라이브)"
-        desc="참가자 업로드 작품 파일의 저장 위치 확인과 변경"
+        desc="학생이 올린 작품 원본이 어느 드라이브 폴더에 쌓이는지 확인하고 필요하면 저장 위치를 옮깁니다."
         actions={
           isOwner && oauthReady ? (
             <div className="flex flex-wrap items-center gap-8">

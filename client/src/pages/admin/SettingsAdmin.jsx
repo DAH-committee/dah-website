@@ -67,7 +67,7 @@ function SettingsAdmin() {
 
   return (
     <section className="flex flex-col gap-32">
-      <PageHead title="사이트 설정" desc="홈 화면의 히어로 버튼을 관리합니다." />
+      <PageHead title="사이트 설정" desc="홈 첫 화면 버튼의 문구와 연결 주소를 정합니다. 학생이 가장 먼저 누르는 곳이라 지금 필요한 안내로 바꿔 둡니다." />
 
       {error && <ErrorText>{error.message}</ErrorText>}
       {loading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
