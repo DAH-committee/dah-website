@@ -6,7 +6,7 @@ import snap from './siteSnapshot.json'
 import { tocMetrics } from './annualToc'
 import { history as siteHistory } from '../../data/history'
 import { tracks, codeSharing as csData } from '../../data/tracks'
-import { exAwards } from '../../data/annualAwards'
+import { exAwards, exAwards262 } from '../../data/annualAwards'
 import {
   IMG,
   SITE_URL,
@@ -226,6 +226,18 @@ const Award = ({ img, grade, line, title, who, major, desc }) => (
   </article>
 )
 const AwardPair = ({ children }) => <div className="ap-awpair">{children}</div>
+
+const exAward262 = (a) => (
+  <Award
+    key={a.id}
+    img={`ex-awards-262/${a.id}.webp`}
+    grade={a.grade}
+    line={`${a.course} / ${a.team}`}
+    title={a.title}
+    who={a.members}
+    desc={a.desc}
+  />
+)
 
 const exAward = (a) => (
   <Award
@@ -1026,6 +1038,7 @@ export const pages = [
           items={[
             '접수 기간 작품 정보 수집과 작품 제출 기간 파일 수집',
             '작품이 여러 개이면 작품별 개별 접수',
+            '전시 사이트 수상작 화면에서 시상 결과를 바로 편집하고 시상식 발표에 사용',
           ]}
         />
         <Photo s="site/exhibition-settings.webp" h={144} shot contain />
@@ -1236,6 +1249,49 @@ export const pages = [
             <span>팀 참가</span>
           </div>
         </div>
+      </>
+    ),
+  },
+  ...Array.from({ length: 7 }, (_, i) => ({
+    id: `ex-262-award-${i + 1}`,
+    ch: 'exhibition',
+    alt: `2026 2학기 프로젝트 전시회 수상작 ${exAwards262[i * 2].title}${exAwards262[i * 2 + 1] ? ', ' + exAwards262[i * 2 + 1].title : ''}`,
+    render: () => (
+      <>
+        <Head title="2학기 수상작" sub={`2026 2학기 최우수상 1점과 우수상 12점 (${exAwards262[i * 2 + 1] ? `${i * 2 + 1}~${i * 2 + 2}` : i * 2 + 1} / 13)`} />
+        <AwardPair>{exAwards262.slice(i * 2, i * 2 + 2).map(exAward262)}</AwardPair>
+      </>
+    ),
+  })),
+  {
+    id: 'ex-262-site-1',
+    ch: 'exhibition',
+    alt: '2026 2학기 전시 현장',
+    render: () => (
+      <>
+        <Head title="2학기 전시 현장" sub="2026.12.01 ~ 12.03 일송기념도서관 C.Square" />
+        <Grid cols={2}>
+          <Cell s="exhibit-262/02.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/03.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/04.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/05.webp" ratio="4 / 3" />
+        </Grid>
+      </>
+    ),
+  },
+  {
+    id: 'ex-262-site-2',
+    ch: 'exhibition',
+    alt: '2026 2학기 전시 현장 이어서',
+    render: () => (
+      <>
+        <Head title="2학기 전시 현장" sub="배너와 작품 배치 전경" />
+        <Grid cols={2}>
+          <Cell s="exhibit-262/06.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/07.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/08.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/10.webp" ratio="4 / 3" />
+        </Grid>
       </>
     ),
   },
@@ -1678,16 +1734,16 @@ export const pages = [
     alt: '전공 행사와 일정',
     render: () => (
       <>
-        <Head title="전공 행사와 일정" sub="2026년 진행 행사와 남은 일정" />
+        <Head title="전공 행사와 일정" sub="2026년 진행 행사" />
         <Numbered
           items={[
             ['개강 총회와 비전 설명회', '2026.03.11 C.square Blue\n운영위원회와 동아리 소개\n전공 비전 설명'],
             ['전공 박람회', '1학기 2026.05.20 레크리에이션센터 3층\n2학기 2026.11.18\n전공 소개와 상담'],
             ['미래융합스쿨 교류와 연합 엠티', '미래융합스쿨 학생회와 교류\n연합 엠티에서 전공 동아리 4곳 소개'],
             ['시상식과 1학기 종강 총회', '2026.06.04 C.square Blue\n프로젝트 전시회 시상식과 학기 마무리'],
-            ['제2대 위원장과 부위원장 모집', '2026.11.13 ~ 11.20\n전공 웹사이트 신청 폼으로 접수'],
-            ['2학기 프로젝트 전시회', '2026.12.01 ~ 12.03'],
-            ['2학기 종강 총회', '전시 마지막 날'],
+            ['2학기 프로젝트 전시회', '2026.12.01 ~ 12.03 일송기념도서관 C.Square'],
+            ['시상식과 2학기 종강 총회', '2026.12.03 18:00 C.square Blue\n전공 웹사이트 폼으로 참석 신청'],
+            ['2027 운영위원회 위원장단 선거', '후보 등록 2026.12.04 ~ 12.06\n투표 2026.12.07 ~ 12.08'],
           ]}
         />
       </>
