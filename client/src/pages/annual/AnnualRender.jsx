@@ -53,6 +53,7 @@ export default function AnnualRender() {
         if (pid === 'toc') sh.querySelectorAll('.ap-toc li[data-goto]').forEach((el) => add(el, { goto: Number(el.dataset.goto) }, el.innerText))
         if (pid === 'ex-archive') sh.querySelectorAll('.ap-cell').forEach((el) => { const k = el.querySelector('figcaption')?.innerText.trim(); if (exId[k]) add(el, { href: `/programs/exhibitions/${exId[k]}` }, `전시회 ${k}`) })
         if (/^fac-/.test(pid)) sh.querySelectorAll('.ap-roster article, .ap-prof').forEach((el) => add(el, { href: '/about/people' }, el.innerText))
+        if (/^ex-262-award/.test(pid)) sh.querySelectorAll('.ap-aw, .ap-awone').forEach((el) => add(el, { href: 'https://26-2-dah-exhibition.vercel.app/' }, el.querySelector('h3')?.innerText))
         if (/^ex-award/.test(pid)) sh.querySelectorAll('.ap-aw, .ap-awone').forEach((el) => add(el, { href: 'https://26-1-dah-exhibition.vercel.app/' }, el.querySelector('h3')?.innerText))
         if (/^ct-/.test(pid) && pageUrl) sh.querySelectorAll('.ap-aw, .ap-awone').forEach((el) => add(el, { href: pageUrl }, el.querySelector('h3')?.innerText))
         if (pid === 'clubs') sh.querySelectorAll('.ap-clubs > *').forEach((el, k) => add(el, { href: `/students/clubs/${25 + k}` }, el.innerText))

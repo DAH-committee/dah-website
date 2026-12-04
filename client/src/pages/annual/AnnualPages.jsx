@@ -1039,9 +1039,12 @@ export const pages = [
             '접수 기간 작품 정보 수집과 작품 제출 기간 파일 수집',
             '작품이 여러 개이면 작품별 개별 접수',
             '전시 사이트 수상작 화면에서 시상 결과를 바로 편집하고 시상식 발표에 사용',
+            '종강 총회 발표 화면 전공 웹사이트 /closing-2026-2',
+            '26-2 전시 사이트 구글 애널리틱스와 서치콘솔 등록과 사이트맵 주소 76개 제출',
+            'CI 페이지에서 CI 매뉴얼과 로고 PNG와 AI 파일 다운로드',
           ]}
         />
-        <Photo s="site/exhibition-settings.webp" h={144} shot contain />
+        <Photo s="site/exhibition-settings.webp" h={112} shot contain />
         <p className="ap-note">관리 화면 전시회 설정의 접수 일정</p>
       </>
     ),
@@ -1088,10 +1091,10 @@ export const pages = [
   {
     id: 'ex-archive',
     ch: 'exhibition',
-    alt: '전시회 18회 기록',
+    alt: '전시회 19회 기록',
     render: () => (
       <>
-        <Head title="전시회 18회 기록" sub="2017년 2학기 제1회부터 2026년 1학기 제18회까지 전공 최대 행사" />
+        <Head title="전시회 19회 기록" sub="2017년 2학기 제1회부터 2026년 2학기 제19회까지 전공 최대 행사" />
         <Grid cols={6}>
           {exhibitionArchive.map((k) => (
             <Cell key={k} s={`/images/exhibitions/${k}.webp`} cap={k} ratio="3 / 4" />
@@ -1291,6 +1294,26 @@ export const pages = [
           <Cell s="exhibit-262/07.webp" ratio="4 / 3" />
           <Cell s="exhibit-262/08.webp" ratio="4 / 3" />
           <Cell s="exhibit-262/10.webp" ratio="4 / 3" />
+        </Grid>
+      </>
+    ),
+  },
+  {
+    id: 'ex-262-site-3',
+    ch: 'exhibition',
+    alt: '2026 2학기 전시 현장 배너와 작품',
+    render: () => (
+      <>
+        <Head title="2학기 전시 현장" sub="전시 배너와 작품 가까이" />
+        <Grid cols={2}>
+          <Cell s="exhibit-262/11.webp" ratio="4 / 3" />
+          <Cell s="exhibit-262/13.webp" ratio="4 / 3" />
+        </Grid>
+        <Grid cols={4} style={{ marginTop: 16 }}>
+          <Cell s="exhibit-262/01.webp" ratio="3 / 4" />
+          <Cell s="exhibit-262/09.webp" ratio="3 / 4" />
+          <Cell s="exhibit-262/12.webp" ratio="3 / 4" />
+          <Cell s="exhibit-262/14.webp" ratio="3 / 4" />
         </Grid>
       </>
     ),
@@ -1742,7 +1765,7 @@ export const pages = [
             ['미래융합스쿨 교류와 연합 엠티', '미래융합스쿨 학생회와 교류\n연합 엠티에서 전공 동아리 4곳 소개'],
             ['시상식과 1학기 종강 총회', '2026.06.04 C.square Blue\n프로젝트 전시회 시상식과 학기 마무리'],
             ['2학기 프로젝트 전시회', '2026.12.01 ~ 12.03 일송기념도서관 C.Square'],
-            ['시상식과 2학기 종강 총회', '2026.12.03 18:00 C.square Blue\n전공 웹사이트 폼으로 참석 신청'],
+            ['시상식과 2학기 종강 총회', '2026.12.03 18:00 C.square Blue\n참석 신청 28건(11.30 기준) 총회 참석 25명 뒷풀이 참석 20명'],
             ['2027 운영위원회 위원장단 선거', '후보 등록 2026.12.04 ~ 12.06\n투표 2026.12.07 ~ 12.08'],
           ]}
         />
@@ -1795,7 +1818,7 @@ export const pages = [
     alt: '대표 성과',
     render: () => (
       <>
-        <Head title="대표 성과" sub="전공 웹사이트에 2026년으로 올라 있는 학생 성과 26건" />
+        <Head title="대표 성과" sub="전공 웹사이트에 2026년으로 올라 있는 학생 성과 29건" />
         <div className="ap-feats">
           <section>
             <b>4년 연속</b>
@@ -1817,12 +1840,14 @@ export const pages = [
     ),
   },
   ...[
-    [0, 5],
-    [5, 10],
-    [10, 14],
-    [14, 18],
-    [18, 22],
-    [22, 26],
+    [0, 4],
+    [4, 8],
+    [8, 12],
+    [12, 16],
+    [16, 20],
+    [20, 23],
+    [23, 26],
+    [26, 29],
   ].map(([a, b], i) => ({
     id: `ach-${i + 1}`,
     ch: 'achievements',
