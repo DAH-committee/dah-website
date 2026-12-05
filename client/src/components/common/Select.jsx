@@ -167,7 +167,7 @@ function Select({
         onClick={() => (open ? close() : openList())}
         onKeyDown={onKeyDown}
         className={`${light
-          ? 'flex w-full cursor-pointer items-center justify-between gap-8 rounded-md border border-reading-hairline bg-white px-16 py-12 text-left text-body-m text-reading-text-strong outline-none transition duration-fast ease-out hover:border-[#8a72db] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7157d9] disabled:cursor-not-allowed disabled:bg-[#f5f2ff] disabled:text-[#8a8298]'
+          ? 'flex w-full cursor-pointer items-center justify-between gap-8 rounded-md border border-reading-hairline bg-white px-16 py-12 text-left text-body-m text-reading-text-strong outline-none transition duration-fast ease-out hover:border-reading-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-reading-accent disabled:cursor-not-allowed disabled:bg-reading-subtle disabled:text-reading-text-meta'
           : FIELD} ${className}`.trim()}
       >
         <span className={`min-w-0 truncate ${selected ? '' : 'text-text-meta'}`}>

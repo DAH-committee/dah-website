@@ -16,19 +16,19 @@ const PAGE_SIZE = 10
 
 const MAJOR_COMPASS = {
   ...majorCompassResource,
-  no: '—',
+  no: '고정',
   to: '/resources/major-compass',
 }
 
 const CLOSING_DECK = {
   ...closingDeckResource,
-  no: '—',
+  no: '고정',
   to: '/resources/closing-2026-2',
 }
 
 const ANNUAL_REPORT = {
   ...annualReportResource,
-  no: '—',
+  no: '고정',
   to: '/resources/annual-report-2026',
 }
 
