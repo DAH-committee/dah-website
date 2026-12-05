@@ -577,7 +577,9 @@ function PostForm() {
       end_date: start && (!prev.end_date || prev.end_date < start) ? start : prev.end_date,
     }))
   }
-  const backTo = `/admin/posts/${type}`
+  // 목록에서 넘어올 때 붙은 ?page=N을 유지해 보던 페이지로 돌아간다
+  const fromPage = parseInt(new URLSearchParams(window.location.search).get('page'), 10) || 1
+  const backTo = `/admin/posts/${type}${fromPage > 1 ? `?page=${fromPage}` : ''}`
 
   // R1/U2-2: 발행 게이트 — enRequired 유형은 영문 제목 필수. achievement는 발행 시
   // 국·영문 본문과 수상자(국·영)까지 모두 필수(게시 끄면 임시저장 허용). 누락 필드는 안내에 나열.

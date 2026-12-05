@@ -177,7 +177,7 @@ function PostList() {
               </span>
               <span className="min-w-0 flex-1">
                 <Link
-                  to={`/admin/posts/${type}/${item.id}/edit`}
+                  to={`/admin/posts/${type}/${item.id}/edit${page > 1 ? `?page=${page}` : ''}`}
                   className="block truncate text-body-m text-text-pri underline-offset-4 hover:underline md:text-body-d"
                 >
                   {titleOf(item)}
@@ -194,7 +194,7 @@ function PostList() {
                 />
               )}
               <Link
-                to={`/admin/posts/${type}/${item.id}/edit`}
+                to={`/admin/posts/${type}/${item.id}/edit${page > 1 ? `?page=${page}` : ''}`}
                 aria-label="수정"
                 className={ICON_LINK}
               >
