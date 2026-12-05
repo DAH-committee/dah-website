@@ -8,7 +8,7 @@
   .ws-sheet-page .ed-status { min-width: 0; min-height: 44px; }
   .ws-sheet-page .ed-row > .ml-auto { flex: 1 1 100%; justify-content: flex-end; gap: 8px; min-width: 0; }
   .ws-sheet-page .ed-row > .ml-auto > div:first-child { margin-right: auto; min-width: 0; align-items: flex-start; }
-  .ws-sheet-page .ed-share, .ws-sheet-page .sh-ai-btn, .ws-sheet-page .acct-btn, .ws-sheet-page .acct-login { min-width: 44px; min-height: 44px; }
+  .ws-sheet-page .ed-share, .ws-sheet-page .acct-btn, .ws-sheet-page .acct-login { min-width: 44px; min-height: 44px; }
   .ws-sheet-page .ed-menurow { height: auto; min-height: 44px; padding: 0 16px; }
   .ws-sheet-page [role='menubar'] { width: 100%; }
   .ws-sheet-page [role='menubar'] > div > button { min-width: 44px; min-height: 44px; padding-left: 8px; padding-right: 8px; }

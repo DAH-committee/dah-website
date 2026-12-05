@@ -711,7 +711,7 @@ function pct(n, total) {
 }
 
 /**
- * 집계만 만든다(개인 식별 값은 만들지 않는다). 화면 요약과 AI 도구가 같이 쓴다.
+ * 집계만 만든다(개인 식별 값은 만들지 않는다). 화면 요약이 쓴다.
  * 문자 응답(text, textarea 등)과 식별 정보(연락처, 이메일, 학번, 파일)는 응답 수만 돌려준다.
  * @param {Array} fields
  * @param {Array<{data:object}>} items

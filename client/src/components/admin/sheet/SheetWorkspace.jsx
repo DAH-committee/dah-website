@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlignCenter, AlignLeft, AlignRight, Baseline, Bold, Filter, Maximize, MoveHorizontal, PaintBucket, Plus, Printer,
-  Cloud, Lock, MoreVertical, Redo2, RefreshCw, Search, Sheet as SheetIcon, Sparkles, Trash2, Undo2, WrapText, X,
+  Cloud, Lock, MoreVertical, Redo2, RefreshCw, Search, Sheet as SheetIcon, Trash2, Undo2, WrapText, X,
 } from 'lucide-react'
 import './sheetAi.css'
 import './sheetResize.css'
@@ -135,12 +135,6 @@ export default function SheetWorkspace({
   readOnly = false,
   lastEdit = null,
   onCellEdited,
-  apiRef,
-  aiOpen = false,
-  onToggleAi,
-  topExtra = null,
-  aiSlot = null,
-  aiShortcut = '⌘J',
 }) {
   const showToast = useToast()
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false)
@@ -165,7 +159,7 @@ export default function SheetWorkspace({
   const [flashCell, setFlashCell] = useState(null)
   const [allUi, setAllUiState] = useState({})
   const allUiRef = useRef({})
-  // 화면 상태 바꾸기. ref 에도 바로 반영해 AI 도구가 방금 바뀐 값을 읽을 수 있게 한다
+  // 화면 상태 바꾸기. ref 에도 바로 반영한다
   const setAllUi = useCallback((v) => {
     const next = typeof v === 'function' ? v(allUiRef.current) : v
     allUiRef.current = next
@@ -896,57 +890,6 @@ export default function SheetWorkspace({
     hist.current = { undo: hist.current.undo.filter((e) => e.global), redo: hist.current.redo.filter((e) => e.global) }
   }
 
-  // ── AI 창과 주고받는 창구(SheetEditor 가 apiRef 로 쓴다) ──
-  if (apiRef) {
-    apiRef.current = {
-      getAllUi: () => allUiRef.current,
-      applyAllUi: (next) => {
-        setAllUi(next)
-        dirtyRef.current = true
-        setSaveState('dirty')
-      },
-      pushHistory,
-      undo,
-      redo,
-      topEntry: () => hist.current.undo[hist.current.undo.length - 1],
-      inUndo: (e) => hist.current.undo.includes(e),
-      dropEntry: (e) => {
-        hist.current.undo = hist.current.undo.filter((x) => x !== e)
-        hist.current.redo = hist.current.redo.filter((x) => x !== e)
-        bump((n) => n + 1)
-      },
-      getActiveSheetId: () => sheet.id,
-      setActiveSheet: (sid) => changeSheet(sid),
-      toast: showToast,
-      // 선택 범위를 시트 주소(A1, 행은 머리글이 1)로 바꿔 돌려준다. 정렬·필터·숨긴 열이 있으면 filtered 로 알린다
-      getSelection: () => {
-        const filtered = visibleRows.length !== sheet.rows.length || visibleRows.some((r, i) => r !== sheet.rows[i]) || columns.length !== allCols.length
-        if (!bounds) return { sheetId: sheet.id, range: null, active: null, filtered }
-        const idx = new Map(sheet.rows.map((r, i) => [r, i]))
-        const colIdx = (c) => allCols.findIndex((x) => x.key === columns[c]?.key)
-        const rs = []
-        for (let r = bounds.r0; r <= bounds.r1; r += 1) if (visibleRows[r] && idx.has(visibleRows[r])) rs.push(idx.get(visibleRows[r]) + 2)
-        const cs = []
-        for (let c = bounds.c0; c <= bounds.c1; c += 1) if (colIdx(c) >= 0) cs.push(colIdx(c))
-        if (!rs.length || !cs.length) return { sheetId: sheet.id, range: null, active: null, filtered }
-        const a0 = active && visibleRows[active.r] && idx.has(visibleRows[active.r]) ? { c: colIdx(active.c), r: idx.get(visibleRows[active.r]) + 2 } : null
-        return { sheetId: sheet.id, range: { c0: Math.min(...cs), c1: Math.max(...cs), r0: Math.min(...rs), r1: Math.max(...rs) }, active: a0, filtered }
-      },
-      select: (sid, g) => {
-        if (sid && sid !== sheet.id) return
-        if (!g) return
-        const rowOf = (n) => visibleRows.findIndex((row) => row === sheet.rows[n - 2])
-        const colOf = (c) => columns.findIndex((x) => x.key === allCols[c]?.key)
-        const r0 = Math.max(g.r0, 2)
-        const a = rowOf(r0)
-        const b = rowOf(Math.min(g.r1, sheet.rows.length + 1))
-        const c0 = colOf(g.c0)
-        const c1 = colOf(Math.min(g.c1, allCols.length - 1))
-        if (a < 0 || b < 0 || c0 < 0 || c1 < 0) return
-        setSel({ anchor: { r: a, c: c0 }, focus: { r: b, c: c1 } })
-      },
-    }
-  }
 
   // 정렬과 필터를 메뉴에서도 쓸 수 있게 선택 열 기준으로 연결
   const sortActiveColumn = (dir) => {
@@ -1110,7 +1053,6 @@ export default function SheetWorkspace({
           <Cloud size={16} aria-hidden="true" />
           {readOnly ? '보기 전용' : saveLabel}
         </span>
-        {topExtra}
         <div className="ml-auto flex items-center gap-12 print:hidden">
           <div className="flex flex-col items-end gap-4">
             <p className="text-small-m text-reading-text">
@@ -1126,11 +1068,6 @@ export default function SheetWorkspace({
               updatedAt && <p className="text-caption-m text-reading-textMeta">마지막 갱신 {updatedAt}</p>
             )}
           </div>
-          {onToggleAi && (
-            <button type="button" className={`sh-ai-btn ${aiOpen ? 'is-on' : ''}`} aria-pressed={aiOpen} onClick={() => onToggleAi()} title={`AI 창 (${aiShortcut})`}>
-              <Sparkles size={16} aria-hidden="true" /> AI
-            </button>
-          )}
           {fileId && (
             <button type="button" className="ed-share" onClick={() => setShareOpen(true)}>
               <ShareIcon size={16} aria-hidden="true" /> 공유
@@ -1536,7 +1473,6 @@ export default function SheetWorkspace({
       </div>
 
       </div>
-      {aiOpen && aiSlot ? <aside className="sh-ai print:hidden" aria-label="시트 AI">{aiSlot}</aside> : null}
       </div>
 
       {shareOpen && fileId && <ShareDialog fileId={fileId} title={title} linkPath={window.location.pathname} onClose={() => { setShareOpen(false); setShareTick((t) => t + 1) }} />}

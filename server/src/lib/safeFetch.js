@@ -1,12 +1,10 @@
 // src/lib/safeFetch.js: 사용자가 준 주소를 서버가 가져올 때 쓰는 SSRF 방어 도구 (routes/integrations.js 에서 옮김)
 // http(s) 기본 포트만, DNS로 풀린 모든 IP가 공인 주소일 때만, 연결 시점에 같은 검사를 다시 하며, 리디렉션은 3번까지 매번 재검사한다.
-// AI 연결(lib/ai)의 "custom" 주소도 같은 검사를 쓴다(safeRequest).
 import dns from 'node:dns'
 import http from 'node:http'
 import https from 'node:https'
 import net from 'node:net'
 import zlib from 'node:zlib'
-import { Readable } from 'node:stream'
 
 // ── SSRF 방어 ───────────────────────────────────────────────
 const BLOCKED = new net.BlockList()
@@ -146,49 +144,4 @@ export async function safeFetch(rawUrl, { accept } = {}) {
     return { ...r, url: u }
   }
   throw new Error('too many redirects')
-}
-
-/**
- * 스트리밍 가능한 POST/GET 요청 (AI 제공업체 호출용). 표준 Response 로 돌려준다.
- * https 만, 기본 포트만, 연결 시점 DNS 검사, 리디렉션은 따라가지 않는다(3xx 는 그대로 돌려주므로 호출부가 오류로 처리).
- */
-export function safeRequest(rawUrl, { method = 'GET', headers = {}, body, signal } = {}) {
-  return new Promise((resolve, reject) => {
-    let u
-    try {
-      u = assertPublicUrl(rawUrl)
-      if (u.protocol !== 'https:') throw new UnsafeUrlError('https 주소만 사용할 수 있습니다')
-    } catch (e) {
-      return reject(e)
-    }
-    if (signal?.aborted) return reject(Object.assign(new Error('aborted'), { name: 'AbortError' }))
-    const payload = body === undefined ? null : Buffer.from(body)
-    const req = https.request(
-      {
-        protocol: u.protocol,
-        hostname: u.hostname.replace(/^\[|\]$/g, ''),
-        port: u.port || undefined,
-        path: `${u.pathname}${u.search}`,
-        method,
-        agent: false,
-        lookup: safeLookup,
-        headers: { ...headers, 'Accept-Encoding': 'identity', ...(payload ? { 'Content-Length': payload.length } : {}) },
-      },
-      (res) => {
-        const nobody = [204, 205, 304].includes(res.statusCode) || (res.statusCode >= 100 && res.statusCode < 200)
-        const h = new Headers()
-        for (const [k, v] of Object.entries(res.headers)) if (v !== undefined) h.set(k, Array.isArray(v) ? v.join(', ') : String(v))
-        resolve(new Response(nobody ? null : Readable.toWeb(res), { status: res.statusCode || 502, headers: h }))
-      }
-    )
-    const onAbort = () => req.destroy(Object.assign(new Error('aborted'), { name: 'AbortError' }))
-    signal?.addEventListener('abort', onAbort, { once: true })
-    const connectTimer = setTimeout(() => req.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })), 15000)
-    req.on('response', () => clearTimeout(connectTimer))
-    req.on('error', (e) => {
-      clearTimeout(connectTimer)
-      reject(e)
-    })
-    req.end(payload || undefined)
-  })
 }

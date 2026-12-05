@@ -324,16 +324,9 @@
 .bd-stage.is-far .bd-item, .bd-stage.is-far .bd-frame__area, .bd-stage.is-far .bd-shape__svg { box-shadow: none; filter: none; }
 .bd-stage.is-far .bd-sticky__text, .bd-stage.is-far .bd-shape__text, .bd-stage.is-far .bd-memo__body, .bd-stage.is-far .bd-handle, .bd-stage.is-far .bd-link__body, .bd-stage.is-far .bd-file__preview { visibility: hidden; }
 
-/* AI 창: 캔버스 오른쪽에 붙는다(캔버스 크기는 줄어들고 맞춤·확대 기능은 그대로 동작한다) */
+/* 캔버스 영역 */
 .bd-main { display: flex; flex: 1; min-height: 0; }
 .bd-main > .bd-stage { flex: 1; min-width: 0; }
-.bd-ai-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #7A3CFF; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 120ms ease; }
-.bd-ai-btn:hover { background: #6200ea; }
-.bd-ai-btn.is-on { background: #e2e2e2; color: #1f1f1f; }
-.bd-ai-btn.is-on:hover { background: #d4d4d4; }
-.bd-ai-btn.is-on svg { color: #7A3CFF; }
-.bd-ai { width: 384px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; padding: 8px 12px 12px 12px; background: #fff; } /* 공용 패널 폭 360px + 좌우 여백 */
-.bd-ai__loading { padding: 16px; font-size: 13px; color: #5f6368; }
 
 /* 모바일에서도 제목과 작업 버튼을 잘리지 않게 배치한다. */
 @media (max-width: 640px) {
@@ -342,5 +335,4 @@
   .bd-row-right { width: 100%; margin-left: 0; flex-wrap: wrap; }
   .bd-toolbar .bd-popover { position: fixed; top: 25%; left: 12px; right: 12px; width: auto; max-height: 70dvh; overflow: auto; flex-wrap: wrap; }
   .bd-main { position: relative; }
-  .bd-ai { position: absolute; inset: 0 0 0 auto; width: min(384px, 100%); z-index: 30; }
 }

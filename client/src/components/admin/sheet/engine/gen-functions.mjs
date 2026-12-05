@@ -33,7 +33,7 @@ const NOT_SUPPORTED = {
 }
 const byCat = new Map()
 for (const f of fns) { if (!byCat.has(f.category)) byCat.set(f.category, []); byCat.get(f.category).push(f) }
-let md = `# 지원 함수 목록 (자동 생성)\n\n생성: \`node engine/gen-functions.mjs\` · 지원 함수 ${fns.length}개 (별칭 포함). AI 프롬프트에는 이 표의 이름과 인수 순서를 그대로 쓴다.\n\n`
+let md = `# 지원 함수 목록 (자동 생성)\n\n생성: \`node engine/gen-functions.mjs\` · 지원 함수 ${fns.length}개 (별칭 포함).\n\n`
 md += `인수 표기: \`[ ]\`는 생략 가능, \`...\`는 반복 가능. 휘발성(매번 다시 계산) 함수는 이름 뒤에 \`*\`.\n\n`
 for (const [cat, list] of byCat) {
   const [ko, src] = SRC[cat] || [cat, '']

@@ -8,13 +8,13 @@
 // 공개 토글은 화면 상태만 바꾼다. 저장 버튼을 눌러야 반영된다(P1-3). 저장하지 않은 변경이 있으면 위쪽에 알린다.
 // 네이티브 select, date, radio, checkbox 금지. 전부 공용 커스텀 컴포넌트로 그린다.
 
-import { Component, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   AlignLeft, ArrowDown, ArrowLeft, ArrowUp, Calendar, Check, ChevronDown, ChevronDownCircle, ChevronUp,
   CircleDot, Clock, Copy, Download, EllipsisVertical, Eye, FileText, GraduationCap, Link as LinkIcon, Mail,
   Phone, Plus, PlusCircle, Rows3, Save, SlidersHorizontal, SquareCheck, Table2, Text, TextCursorInput,
-  Trash2, Upload, UploadCloud, X, Cloud, Lock, Grid3x3, Star, ListChecks, Sparkles,
+  Trash2, Upload, UploadCloud, X, Cloud, Lock, Grid3x3, Star, ListChecks,
 } from 'lucide-react'
 import { API_BASE, useApi, api } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
@@ -29,9 +29,6 @@ import {
 } from './FormEditorParts'
 import { FIELD_TYPES as LOGIC_TYPES, GRID_TYPES, buildPages, validateDefinition, cleanSettingsQuiz } from '../../components/forms/formLogic'
 import { confirmDialog } from '../../components/common/AppDialog'
-import { useToast } from '../../components/common/Toast'
-import { buildFormContext, createFormTools, toolsFor } from './aiFormTools'
-import { FORM_QUICK_ACTIONS, buildFormSystemPrompt } from './aiFormPrompts'
 import './formAi.css'
 import AccountMenu from '../../components/common/AccountMenu'
 import ShareDialog, { useShareIcon } from '../../components/common/ShareDialog'
@@ -47,31 +44,6 @@ import {
   Select,
   Toggle,
 } from '../../components/admin/FormControls'
-
-// AI 창(공용 패널)은 다른 담당이 만든다. 파일이 없어도 이 화면이 빌드되도록 glob 으로 느슨하게 불러온다.
-import { useMcpRelay } from '../../components/ai/mcpRelay'
-const AI_PANEL_LOADERS = import.meta.glob('../../components/ai/AiPanel.jsx')
-const AI_LOADER = AI_PANEL_LOADERS['../../components/ai/AiPanel.jsx']
-const AiPanelLazy = AI_LOADER ? lazy(() => AI_LOADER().then((m) => ({ default: m.default || m.AiPanel }))) : null
-const AI_OPEN_KEY = 'dah-ai-open:form'
-const AI_TEXT_ACK_KEY = 'dah-ai-text-ack:form'
-const MOD_KEY = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘' : 'Ctrl+'
-
-// AI 창이 오류를 내도 편집기 전체가 멈추지 않게 한다
-class AiBoundary extends Component {
-  constructor(props) {
-    super(props)
-    this.state = { failed: false }
-  }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  render() {
-    return this.state.failed ? <div className="fm-ai__note">AI 창을 열지 못했습니다. 화면을 새로 고쳐 주세요</div> : this.props.children
-  }
-}
 
 export const CATEGORY_LABEL = { event: '행사', recruit: '모집', other: '기타' }
 const CATEGORY_OPTIONS = Object.entries(CATEGORY_LABEL).map(([value, label]) => ({ value, label }))
@@ -1149,10 +1121,10 @@ function SectionCard({ field, index, pageNo, targets = [], active, onActivate, o
 }
 
 /** 오른쪽(좁은 화면에서는 카드 아래) 추가 도구. 글자가 붙어 있어서 아이콘 뜻을 몰라도 된다 */
-function AddToolbar({ onAdd, inline = false }) {
+function AddToolbar({ onAdd }) {
   const btn = `flex h-48 w-full cursor-pointer items-center gap-12 rounded-sm px-16 text-left text-small-m font-semibold ${INK} transition hover:bg-glass-strong hover:text-purple-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-border-focus`
   return (
-    <div role="toolbar" aria-label="질문 추가 도구" className={`mt-12 flex flex-col rounded-md bg-bg-panel p-4 shadow-[0_1px_2px_rgb(0_0_0/0.18)] sm:flex-row ${inline ? '' : 'lg:absolute lg:left-full lg:top-0 lg:ml-16 lg:mt-0 lg:w-160 lg:flex-col'}`}>
+    <div role="toolbar" aria-label="질문 추가 도구" className={`mt-12 flex flex-col rounded-md bg-bg-panel p-4 shadow-[0_1px_2px_rgb(0_0_0/0.18)] sm:flex-row lg:absolute lg:left-full lg:top-0 lg:ml-16 lg:mt-0 lg:w-160 lg:flex-col`}>
       <button type="button" onClick={() => onAdd('radio')} className={btn}>
         <PlusCircle size={20} className="shrink-0 text-purple-light" aria-hidden="true" /> 질문 추가
       </button>
@@ -1430,87 +1402,6 @@ function FormEditor() {
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty])
 
-  // ── AI 창 ──
-  const showToast = useToast()
-  const formRef = useRef(form)
-  formRef.current = form
-  const [aiOpen, setAiOpenState] = useState(() => {
-    try {
-      return localStorage.getItem(AI_OPEN_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
-  const setAiOpen = useCallback((v) => {
-    setAiOpenState((prev) => {
-      const next = typeof v === 'function' ? v(prev) : v
-      try {
-        localStorage.setItem(AI_OPEN_KEY, next ? '1' : '0')
-      } catch { /* 저장소를 못 쓰는 환경 */ }
-      return next
-    })
-  }, [])
-  const textKey = `dah-ai-text:form:${id || 'new'}`
-  const [aiText, setAiTextState] = useState(() => {
-    try {
-      return localStorage.getItem(textKey) === '1'
-    } catch {
-      return false
-    }
-  })
-  const aiTextRef = useRef(aiText)
-  aiTextRef.current = aiText
-  const toggleAiText = async () => {
-    if (!aiText) {
-      let acked = false
-      try { acked = localStorage.getItem(AI_TEXT_ACK_KEY) === '1' } catch { /* 저장소를 못 쓰는 환경 */ }
-      if (!acked) {
-        const ok = await confirmDialog({
-          title: '응답 글을 AI에게 보여 주기',
-          message: '단답형과 서술형 응답 글(최대 30개씩, 이메일과 전화번호는 가림)이 내가 연결한 AI 제공업체로 전송됩니다. 이름, 연락처, 학번, 파일은 어떤 경우에도 보내지 않습니다. 켤까요?',
-          confirmLabel: '켜기',
-        })
-        if (!ok) return
-        try { localStorage.setItem(AI_TEXT_ACK_KEY, '1') } catch { /* 저장소를 못 쓰는 환경 */ }
-      }
-    }
-    const next = !aiText
-    setAiTextState(next)
-    try { localStorage.setItem(textKey, next ? '1' : '0') } catch { /* 저장소를 못 쓰는 환경 */ }
-  }
-  const aiLive = useRef({})
-  const aiTools = useMemo(
-    () =>
-      createFormTools({
-        getForm: () => formRef.current,
-        canEdit: () => aiLive.current.canEdit !== false,
-        getActiveId: () => aiLive.current.activeId,
-        // 응답에서는 질문 답(data)과 날짜만 도구에 넘긴다. 제출 계정, 시각은 여기서 떨군다.
-        getItems: () => (aiLive.current.items || []).map((r) => ({ data: r.data, day: r.submitted_at ? new Date(r.submitted_at).toLocaleDateString('sv-SE') : null })),
-        textAccess: () => aiTextRef.current,
-        apply: (next, { focus } = {}) => {
-          const before = formRef.current
-          const normalized = { ...next, fields: next.fields.map((f, i) => ({ ...f, order: i + 1 })) }
-          if (JSON.stringify(normalized) === JSON.stringify(before)) return null
-          formRef.current = normalized
-          setForm(normalized)
-          if (focus) aiLive.current.setActiveId?.(focus)
-          return { before, after: normalized }
-        },
-        revert: ({ before, after }) => {
-          if (JSON.stringify(formRef.current) === JSON.stringify(after)) {
-            formRef.current = before
-            setForm(before)
-          } else aiLive.current.toast?.('그 뒤에 고친 내용이 있어 되돌릴 수 없습니다. 직접 고쳐 주세요')
-        },
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
-  )
-  // 응답 글 도구는 스위치가 켜졌을 때만 목록에 둔다
-  const aiToolList = useMemo(() => toolsFor(aiTools, { text: aiText }), [aiText, aiTools])
-  const mcpRelay = useMcpRelay({ fileId: wsId, kind: 'form', tools: aiToolList, canEdit: canEditForm })
-  const aiSystem = useMemo(() => buildFormSystemPrompt(), [])
 
   const set = (key) => (v) => setForm((prev) => ({ ...prev, [key]: v }))
   const setInput = (key) => (e) => set(key)(e.target.value)
@@ -1687,10 +1578,6 @@ function FormEditor() {
         event.preventDefault()
         document.getElementById('form-editor')?.requestSubmit()
       }
-      if (!event.altKey && !event.shiftKey && event.key.toLowerCase() === 'j' && AiPanelLazy) {
-        event.preventDefault()
-        setAiOpen((v) => !v)
-      }
       if (event.shiftKey && event.key.toLowerCase() === 'p') {
         event.preventDefault()
         setPreview(true)
@@ -1698,7 +1585,7 @@ function FormEditor() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [setAiOpen])
+  }, [])
 
   const status = formStatus(form.published, {
     accept_start: fromLocalInput(form.settings.accept_start),
@@ -1724,11 +1611,6 @@ function FormEditor() {
     preparing,
   }
 
-  aiLive.current = { canEdit: canEditForm, activeId, items: resp.data?.items || [], setActiveId, toast: showToast, dirty, responseCount: responseCount ?? 0 }
-  const aiGetContext = useCallback(
-    () => buildFormContext({ form: formRef.current, activeId: aiLive.current.activeId, responseCount: aiLive.current.responseCount, dirty: aiLive.current.dirty, canEdit: aiLive.current.canEdit }),
-    []
-  )
   if (!isNew && (error?.status === 401 || error?.status === 403)) return <NoAccess kind="form" />
   if (!isNew && !loading && !data && error?.status === 404) return <NoAccess kind="form" notFound />
   return (
@@ -1749,7 +1631,6 @@ function FormEditor() {
             <Cloud size={16} aria-hidden="true" />
             {!canEditForm ? '보기 전용' : busy ? '저장 중' : dirty ? '저장 전' : savedAt ? '저장됨' : ''}
           </span>
-          {mcpRelay.badge}
           <div className="fm-head-actions ml-auto flex shrink-0 items-center gap-8">
             {lastEdit && (
               <button type="button" className="ed-lastedit" onClick={jumpLast} title="수정한 위치로 이동">
@@ -1759,11 +1640,6 @@ function FormEditor() {
             <button type="button" onClick={() => setTab('settings')} className={`h-32 cursor-pointer rounded-sm bg-bg-elev px-12 text-small-m font-semibold ${STATUS_TONE[status.tone]}`} title="공개 설정으로 이동">
               {status.label}
             </button>
-            {AiPanelLazy && (
-              <button type="button" className={`fm-ai-btn ${aiOpen ? 'is-on' : ''}`} aria-pressed={aiOpen} onClick={() => setAiOpen((v) => !v)} title={`AI 창 (${MOD_KEY}J)`}>
-                <Sparkles size={16} aria-hidden="true" /> AI
-              </button>
-            )}
             <button type="button" onClick={() => setPreview(true)} aria-label="미리보기" title="미리보기" className="flex h-40 w-40 cursor-pointer items-center justify-center rounded-sm text-text-sec transition hover:bg-bg-elev">
               <Eye size={20} aria-hidden="true" />
             </button>
@@ -1836,7 +1712,7 @@ function FormEditor() {
                     className={`w-full !rounded-none !border-0 !border-b !border-border-subtle !bg-transparent px-0 pb-8 text-body-m ${INK} outline-none transition focus:!border-b-2 focus:!border-purple-primary focus:ring-0`}
                   />
                 </div>
-                {activeId === 'header' && <AddToolbar onAdd={addField} inline={aiOpen} />}
+                {activeId === 'header' && <AddToolbar onAdd={addField} />}
               </div>
 
               {form.fields.length === 0 && (
@@ -1874,7 +1750,7 @@ function FormEditor() {
                     armed: armed === i,
                     onArm: (on) => setArmed(on ? i : null),
                   }
-                  const toolbar = activeId === field.id ? <AddToolbar onAdd={addField} inline={aiOpen} /> : null
+                  const toolbar = activeId === field.id ? <AddToolbar onAdd={addField} /> : null
                   if (field.type === 'section') {
                     const pageNo = flowPages.findIndex((p) => p.section?.id === field.id) + 1
                     return (
@@ -1932,37 +1808,6 @@ function FormEditor() {
       )}
 
       </div>
-      {aiOpen && AiPanelLazy && (
-        <aside className="fm-ai" aria-label="설문 AI">
-          {aiLive.current.canEdit !== false && (
-            <div className="fm-ai__privacy">
-              <div>
-                <strong>응답 글을 AI에게 보여 주기</strong>
-                <span>{aiText ? '단답, 서술형 응답 글(최대 30개)이 AI 제공업체로 전송됩니다' : '꺼짐: AI는 개수와 비율 같은 집계만 봅니다'}</span>
-              </div>
-              <Toggle checked={aiText} onChange={toggleAiText} label="응답 글을 AI에게 보여 주기" />
-            </div>
-          )}
-          <div className="fm-ai__panel">
-            <AiBoundary>
-              <Suspense fallback={<div className="fm-ai__note">AI 창을 불러오는 중</div>}>
-                <AiPanelLazy
-                  open
-                  onClose={() => setAiOpen(false)}
-                  scope={`form:${id || 'new'}`}
-                  title="설문 AI"
-                  systemPrompt={aiSystem}
-                  tools={aiToolList}
-                  getContext={aiGetContext}
-                  quickActions={FORM_QUICK_ACTIONS}
-                  placeholder="설문을 어떻게 만들고 고칠까요?"
-                  canEdit={canEditForm}
-                />
-              </Suspense>
-            </AiBoundary>
-          </div>
-        </aside>
-      )}
       </div>
       {shareOpen && wsId && <ShareDialog fileId={wsId} title={form.title_ko || '제목 없는 설문지'} linkPath={`/form/${id}/edit`} onClose={() => { setShareOpen(false); setShareTick((t) => t + 1) }} />}
       {preview && (

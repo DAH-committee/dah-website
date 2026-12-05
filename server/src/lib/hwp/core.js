@@ -1,4 +1,4 @@
-// 핵심 동작(HTTP 와 MCP 도구가 함께 쓴다). 권한 확인은 부르는 쪽이 이미 했다고 본다.
+// 핵심 동작(HTTP 라우트가 쓴다). 권한 확인은 부르는 쪽이 이미 했다고 본다.
 import { loadKordoc, HwpError } from './kordoc.js'
 import { readDoc, presentBlock, unesc, gridOf } from './model.js'
 import { alignIds, fingerprint } from './ids.js'

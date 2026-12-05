@@ -176,6 +176,8 @@ function setMeta(html, selectorRe, tag) {
   return selectorRe.test(html) ? html.replace(selectorRe, tag) : html.replace('</head>', `  ${tag}\n</head>`)
 }
 
+const WIDE_IMAGE_PATH = '/videos/hero-poster.jpg' // 홈과 소개 같은 공개 페이지의 큰 사진 카드
+
 export function applyMeta(shell, { title, description, canonical, image, type = 'website', jsonLd, bodyInner, noindex = false }) {
   let h = shell
   const t = esc(title)
@@ -189,12 +191,23 @@ export function applyMeta(shell, { title, description, canonical, image, type = 
   h = setMeta(h, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}" />`)
   h = setMeta(h, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`)
   h = setMeta(h, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${d}" />`)
+  // 이 함수가 만드는 것은 모두 공개 페이지라서 큰 사진 카드로 보낸다(index.html 의 기본값은 비공개 화면용 사진 없는 글자 카드)
+  h = setMeta(h, /<meta name="twitter:card"[^>]*>/, '<meta name="twitter:card" content="summary_large_image" />')
   if (image) {
     h = setMeta(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(image)}" />`)
     h = setMeta(h, /<meta property="og:image:secure_url"[^>]*>/, `<meta property="og:image:secure_url" content="${esc(image)}" />`)
     h = setMeta(h, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${esc(image)}" />`)
     // 기본 이미지의 크기·형식 정보는 다른 이미지에 맞지 않으므로 뺀다
     h = h.replace(/\s*<meta property="og:image:(type|width|height|alt)"[^>]*>/g, '')
+  } else {
+    const hero = `${SITE_URL}${WIDE_IMAGE_PATH}`
+    h = setMeta(h, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${hero}" />`)
+    h = setMeta(h, /<meta property="og:image:secure_url"[^>]*>/, `<meta property="og:image:secure_url" content="${hero}" />`)
+    h = setMeta(h, /<meta property="og:image:type"[^>]*>/, '<meta property="og:image:type" content="image/jpeg" />')
+    h = setMeta(h, /<meta property="og:image:width"[^>]*>/, '<meta property="og:image:width" content="1920" />')
+    h = setMeta(h, /<meta property="og:image:height"[^>]*>/, '<meta property="og:image:height" content="1080" />')
+    h = setMeta(h, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc(SITE_NAME)}" />`)
+    h = setMeta(h, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${hero}" />`)
   }
   if (noindex) h = setMeta(h, /<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />')
   const ld = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''

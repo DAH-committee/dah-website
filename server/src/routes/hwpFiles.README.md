@@ -1,7 +1,7 @@
 # 한글 파일(hwp) API 계약
 
 파일 종류 `hwp` (ws_files.kind = 'hwp'). 원본 .hwp / .hwpx 의 서식을 그대로 두고 읽고, 그리고, 고치고, 버전으로 남기고, 내려받는다.
-엔진은 kordoc(MIT) 위에 얹은 서버 코드(`server/src/lib/hwp/**`)이고, 이 문서가 클라이언트와 MCP 가 맞춰 쓰는 계약이다. 코드가 바뀌면 이 문서를 같이 고친다.
+엔진은 kordoc(MIT) 위에 얹은 서버 코드(`server/src/lib/hwp/**`)이고, 이 문서가 클라이언트가 맞춰 쓰는 계약이다. 코드가 바뀌면 이 문서를 같이 고친다.
 
 - 브라우저 주소는 `/api/hwp/...` (Vercel 이 `/api` 를 떼고 서버에 넘긴다). 아래 경로는 서버 기준(`/hwp/...`).
 - 로그인 필요(401 `LOGIN`). 파일 권한은 다른 파일과 같다(`levelFor`: viewer / editor, 휴지통·나만 보기·팀·링크 공유 동일). 읽기는 viewer, 쓰기(edit, restore, star)는 editor.
@@ -34,7 +34,7 @@
 - `GET /hwp/templates` → `{ items:[{ id, name, fields?:[{name,hint}], presets? }] }`
 → 201 `{ item, warnings }`.
 
-## 1. 읽기 모델 (AI 와 화면이 함께 쓴다)
+## 1. 읽기 모델
 
 모든 읽기에 `?version=<n>` (기본 현재). 응답에는 항상 `version`.
 
@@ -166,9 +166,5 @@ HWP 에서 안 되는 연산은 `skipped[].reason='HWP_UNSUPPORTED'`. 빈 글로
 
 - 모든 바이트는 AES-256-GCM 암호문으로만 저장한다. 파일마다 무작위 32바이트 키, 그 키는 `secretBox`(`DRIVE_TOKEN_ENC_KEY`)로 봉인해 `hwp_keys` 에 둔다.
 - 암호문이 8MB 이하면 Postgres `hwp_blobs.data`(bytea), 넘으면 Vercel Blob(공개 저장소지만 암호문)에 두고 URL 만 DB 에. 같은 내용은 sha256 으로 하나만 저장.
-- 서버는 AI 를 부르지 않는다. 버전마다 `created_by`(이름)·`source`·`note` 가 남는다(AI 도구는 `AI(이름)`).
+- 서버는 AI 를 부르지 않는다. 버전마다 `created_by`(이름)·`source`·`note` 가 남는다.
 - 테이블: `hwp_keys`, `hwp_blobs`, `hwp_versions` (모두 `ws_files(id) ON DELETE CASCADE`). 스키마는 `lib/hwpSchema.js` 가 멱등으로 만든다.
-
-## 8. MCP
-
-`lib/hwp/tools.js` 의 `hwpServerTools()` / `registerHwpTools()` 가 `registerServerTools('hwp', ...)` 로 등록한다(도구 이름 `hwp_read_outline`, `hwp_read_blocks`, `hwp_read_fields`, `hwp_edit`, `hwp_lint`, `hwp_compare`, `hwp_list_versions`, `hwp_restore_version`, `hwp_redaction_suggest`). 라우트 모듈을 불러올 때 자동 등록된다.

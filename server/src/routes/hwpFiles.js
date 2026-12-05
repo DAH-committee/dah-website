@@ -10,12 +10,10 @@ import * as core from '../lib/hwp/core.js'
 import * as store from '../lib/hwp/store.js'
 import { inspectUpload, buildFromTemplate, templateInfo, LIMITS } from '../lib/hwp/service.js'
 import { MAX_OPS } from '../lib/hwp/edit.js'
-import { registerHwpTools } from '../lib/hwp/tools.js'
 import { blobAuth, blobEnabled } from './upload.js'
 
 const router = Router()
 registerPurgeHook('hwp', store.purgeHwpFile)
-registerHwpTools() // MCP: hwp_read_outline, hwp_edit ... (mcpTools 가 있을 때)
 
 const MAX_SIMPLE_UPLOAD = 4 * 1024 * 1024
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_SIMPLE_UPLOAD, files: 1 } })

@@ -1,5 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { seoPlugin } from './scripts/vite-seo-plugin.mjs'
 
 // 37_OG: index.html의 %SITE_URL% 치환.
@@ -12,6 +14,7 @@ import { seoPlugin } from './scripts/vite-seo-plugin.mjs'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const siteUrl = (env.VITE_SITE_URL || '').trim().replace(/\/+$/, '')
+  let wideOutFile = ''
 
   if (!siteUrl) {
     console.warn(
@@ -27,6 +30,33 @@ export default defineConfig(({ mode }) => {
       {
         name: 'dah-html-site-url',
         transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl),
+      },
+      {
+        // 공개 페이지(영문 홈과 소개 등)용 큰 사진 카드 판. index.html 은 사진 없는 글자 카드가 기본이다.
+        // 빌드가 끝난 뒤 완성된 index.html 을 읽어 사진 관련 태그만 바꿔 index-wide.html 로 둔다.
+        name: 'dah-wide-og-index',
+        apply: 'build',
+        configResolved(config) {
+          wideOutFile = resolve(config.root, config.build.outDir, 'index.html')
+        },
+        closeBundle: {
+          order: 'post',
+          handler() {
+            if (!wideOutFile || !existsSync(wideOutFile)) return
+            const hero = `${siteUrl}/videos/hero-poster.jpg`
+            const photo = [
+              `<meta property="og:image" content="${hero}" />`,
+              `<meta property="og:image:secure_url" content="${hero}" />`,
+              '<meta property="og:image:type" content="image/jpeg" />',
+              '<meta property="og:image:width" content="1920" />',
+              '<meta property="og:image:height" content="1080" />',
+              `<meta name="twitter:image" content="${hero}" />`,
+            ].join('\n  ')
+            const source = readFileSync(wideOutFile, 'utf8')
+              .replace(/<meta name="twitter:card" content="[^"]*" \/>/, `<meta name="twitter:card" content="summary_large_image" />\n  ${photo}`)
+            writeFileSync(resolve(dirname(wideOutFile), 'index-wide.html'), source)
+          },
+        },
       },
     ],
   }

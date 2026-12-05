@@ -31,7 +31,7 @@ function lev(a, b) {
   }
   return dp[a.length][b.length]
 }
-/** 모르는 함수 이름에 가장 가까운 지원 함수 이름(AI 오류 복구용). 없으면 null. */
+/** 모르는 함수 이름에 가장 가까운 지원 함수 이름. 없으면 null. */
 export function suggestFunction(name) {
   const u = String(name).toUpperCase()
   if (FUNCS.has(u)) return u

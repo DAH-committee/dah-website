@@ -5,7 +5,6 @@ import express from 'express'
 import { createApp } from './src/app.js'
 import { ensureHwpSchema } from './src/lib/hwpSchema.js'
 import { isConfigured, ensurePublicAuthSchema, ensureDriveSchema, ensureSheetStateSchema, ensureHandoverSchema } from './src/db.js'
-import { ensureMcpSchema } from './src/lib/mcpSchema.js'
 
 // 같은 주소의 /api 아래로 들어오므로 앞의 /api를 떼고 기존 경로(/auth, /workspace ...)로 넘긴다
 const inner = createApp()
@@ -21,7 +20,6 @@ if (isConfigured()) {
     .then(ensureSheetStateSchema)
     .then(ensureHandoverSchema)
     .then(ensureHwpSchema)
-    .then(ensureMcpSchema)
     .catch((err) => console.error('[schema] 확인 실패(계속 진행):', err.message))
 }
 

@@ -12,6 +12,8 @@
 
   <!-- 37_OG: 공유 미리보기(카카오톡·트위터·슬랙). 크롤러는 JS를 실행하지 않으므로
          이 정적 태그가 전 라우트의 미리보기를 담당한다(vercel.json이 모든 경로를 index.html로 리라이트).
+         기본값은 사진 없는 글자 카드다(문서, 시트, 워크스페이스, 접수 같은 화면을 공유할 때 큰 사진이 뜨지 않게 한다).
+         홈과 전공소개 같은 공개 페이지의 큰 사진 카드는 서버(seoRender)와 빌드가 만드는 index-wide.html(영문 주소)이 맡는다.
          %SITE_URL%은 vite.config.js가 VITE_SITE_URL 환경변수로 치환한다 — 도메인 하드코딩 금지.
          og:image는 반드시 https 절대 URL이어야 카카오가 읽는다(상대경로는 무시됨). -->
   <link rel="canonical" href="%SITE_URL%/" />
@@ -21,17 +23,9 @@
   <meta property="og:url" content="%SITE_URL%/" />
   <meta property="og:title" content="한림대학교 디지털인문예술전공" />
   <meta property="og:description" content="한림대학교 디지털인문예술전공은 AI, 디자인, 인문사회학을 융합해 디지털 시대의 새로운 가치를 만드는 교육과정입니다." />
-  <meta property="og:image" content="%SITE_URL%/videos/hero-poster.jpg" />
-  <meta property="og:image:secure_url" content="%SITE_URL%/videos/hero-poster.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1920" />
-  <meta property="og:image:height" content="1080" />
-  <meta property="og:image:alt" content="한림대학교 디지털인문예술전공" />
-
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="한림대학교 디지털인문예술전공" />
   <meta name="twitter:description" content="한림대학교 디지털인문예술전공은 AI, 디자인, 인문사회학을 융합해 디지털 시대의 새로운 가치를 만드는 교육과정입니다." />
-  <meta name="twitter:image" content="%SITE_URL%/videos/hero-poster.jpg" />
 
   <!-- 검색 크롤러가 JavaScript 실행 전에도 공식 학교·전공 명칭을 바로 판독하도록 한다.
        화면 브랜드는 "디지털인문예술전공"으로 유지하되, 한림대학교/한림대 검색어와의

@@ -24,16 +24,6 @@
 
 문서에는 댓글과 버전 기록, 한글 모드, 쪽 설정이 있고 Word와 한글, PDF 파일을 가져올 수 있습니다. 내려받기는 HWPX와 DOCX, PDF, 마크다운, 일반 텍스트, 웹페이지를 지원합니다. 공식 계정 비밀번호 같은 비밀값은 문서 본문에 넣지 않고 별도 테이블에 보관하며, 화면에서는 기본으로 가려지고 내보낸 파일에는 값이 들어가지 않습니다.
 
-## AI 창과 AI 앱 연결
-
-문서와 시트, 슬라이드, 보드 옆에는 AI 창이 있습니다. 사이트가 AI 비용을 내지 않고 사용자가 자기 제공업체의 키를 연결하는 방식이라서, Claude와 OpenAI, Gemini, DeepSeek, Kimi, Qwen, GLM, 그리고 OpenAI 호환 주소를 직접 적는 연결을 지원합니다. 키는 서버가 시험 호출로 확인한 뒤 봉인해서 저장하고 화면에는 끝 네 자리 힌트만 돌려줍니다.
-
-설치 없이 새 창 로그인만으로 쓰는 연결은 OpenRouter입니다. AI 설정에서 "OpenRouter로 로그인"을 누르면 새 창에서 OpenRouter에 로그인하고 허용하면 끝나며, 키를 복사할 필요가 없습니다. 무료 모델은 요금이 없고 Claude, GPT, Gemini 같은 유료 모델은 내 OpenRouter 크레딧으로 계산됩니다. 이 방식은 구독 요금제가 아니라 크레딧 결제입니다.
-
-요금제로 쓰는 연결도 있습니다. 내 컴퓨터에 작은 연결 프로그램(DAH Connect, 오픈소스)을 켜 두면 AI 창에서 내 ChatGPT, Claude, Google AI 요금제를 고를 수 있습니다. ChatGPT는 OpenAI가 오픈소스와 로컬 앱에 허용한 요금제 로그인을 쓰고, Claude와 Google은 각 회사 약관이 웹 사이트의 로그인 제공을 막고 있어서 내 컴퓨터의 공식 프로그램(Claude Code, Antigravity)을 수정 없이 실행하는 방식으로만 씁니다. 이 사이트는 로그인이나 토큰을 받지 않고, 프롬프트도 서버에 저장하지 않습니다. 설치와 설정은 연결 프로그램 README에 있습니다.
-
-반대 방향의 연결도 있습니다. Claude나 ChatGPT, Codex, Gemini CLI 같은 AI 앱이 MCP 커넥터로 이 서비스에 접속해 문서와 시트, 한글 파일을 읽고 고치는 도구를 부를 수 있습니다. 로그인과 동의는 OAuth로 처리하고, 이 서비스는 사용자의 AI 구독 자격 증명을 보지 않습니다. 연결 상태는 `/workspace/integrations`에서 확인하고 해제합니다.
-
 ## 전시회 접수와 학기별 전시 사이트
 
 학생은 `/submit`에서 구글 로그인으로 전시회 작품을 접수하고, 마감일까지 같은 계정으로 수정합니다. 이메일은 입력하지 않고 로그인 계정에서 서버가 채웁니다. 원본 파일은 사이트 서버를 거쳐 담당자의 Google Drive에 변환 없이 저장되고, 웹 전시용 이미지는 Vercel Blob에서 WebP로 줄여 보여 줍니다. 관리자는 전시회 설정에서 접수 기간과 과목을 관리하고, 접수 현황 시트에서 건수와 내용을 확인합니다. 학기가 끝나면 지난 회차로 보관하고 새 회차를 설정까지 복사해 시작하며, 학기별 전시 사이트는 별도 도메인에서 이 서버의 API로 작품과 시상 내용을 불러옵니다. Drive 저장 설정은 아래 배포 절에 자세히 있습니다.
@@ -59,7 +49,6 @@
 | 데이터베이스 | Neon PostgreSQL | 사용자, 콘텐츠, 접수, 공개 상태 저장 |
 | 이미지와 첨부파일 | Vercel Blob / Google Drive | 일반 콘텐츠는 Blob, 행사 폼의 지정 파일은 폼별 Drive 폴더 |
 | 프론트엔드 배포 | Vercel | 공개 웹사이트 배포. 검색 봇 요청은 서버가 만든 완성 HTML로 넘김 |
-| AI 창과 AI 앱 연결 | 사용자가 연결한 AI 제공업체, MCP | 키는 서버에 봉인해 저장하고 화면으로 돌려주지 않음 |
 | 검색과 방문 분석 | Google Search Console, Google Analytics | 색인 현황과 방문 흐름 확인 |
 
 ## 저장소 구조
@@ -67,13 +56,13 @@
 ```text
 client/                 공개 웹사이트, 관리자 대시보드, 워크스페이스
   src/pages/            공개 페이지와 admin, workspace, handover, slides, board, forms, hwpfile, annual 화면
-  src/components/       공통 UI, 레이아웃, 편집 도구, AI 창
+  src/components/       공통 UI, 레이아웃, 편집 도구
   src/data/             기본 안내 문구와 정적 데이터, 서버가 느릴 때 쓰는 스냅샷
   scripts/              디자인 규칙 검사, 모바일 넘침 검사, 사이트맵, PDF 생성
   public/               파비콘, 로고, robots.txt, sitemap.xml 등 공개 파일
 
 server/                 API 서버
-  src/routes/           콘텐츠, 접수, 워크스페이스, AI, MCP, 한글 파일, Drive 연결 API
+  src/routes/           콘텐츠, 접수, 워크스페이스, 한글 파일, Drive 연결 API
   src/lib/              권한 계산, Drive 연동, 문서 변환, 봉인 저장 등 공통 코드
   scripts/              데이터 마이그레이션, 초기 데이터, Apps Script 릴레이
   test/                 서버 기본 동작 확인

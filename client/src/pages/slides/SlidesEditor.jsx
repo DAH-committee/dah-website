@@ -36,14 +36,14 @@
 //
 // 저장: 바뀌면 0.8초 모아서 PUT /workspace/slides/:id. 보기 권한이면 읽기·발표·내보내기만 한다.
 // 실행취소: 바꾸기 직전의 발표 전체를 기록한다(100단계). 끌기·크기 조절·회전은 시작할 때 한 번만 기록한다.
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowRight, Bold, Circle, Cloud, Download, Image as ImageIcon, Italic,
   Link2, List, ListOrdered, Maximize, Minus, MonitorPlay, Play, Plus, Redo2, RectangleHorizontal, Shapes, Smile, Square, StickyNote,
   Table2, Triangle, Type, Underline, Undo2, WandSparkles, LetterText, Baseline, PanelBottomClose, PanelBottomOpen, Rows3, Columns3,
   AlignVerticalJustifyCenter, MoveVertical, Lock, Copy, ImageDown, Upload, ExternalLink, Pencil, Unlink, Scissors, Group, Ungroup, Trash2,
-  EyeOff, ArrowUpToLine, ArrowDownToLine, Sparkles,
+  EyeOff, ArrowUpToLine, ArrowDownToLine,
 } from 'lucide-react'
 import AccountMenu from '../../components/common/AccountMenu'
 import ShareDialog, { useShareIcon } from '../../components/common/ShareDialog'
@@ -69,9 +69,6 @@ import { copySelectionAsImage, readExternalClipboard, writeExternalClipboard } f
 import { hostnameOf, normalizeDeck, sanitizeEmbedUrl, sanitizeImageSrc, sanitizeRich, sanitizeUrl } from './sanitize'
 import { download, exportHwpx, exportPdf, exportPng, rasterizeNode, safeName } from './exporters'
 import { SlidesIcon } from '../workspace/icons'
-import { createSlideTools } from './aiSlideTools'
-import { SLIDE_QUICK_ACTIONS, buildSlideContext, buildSlideSystemPrompt } from './aiSlidePrompts'
-import { getKnowledge } from '../../components/ai/knowledge'
 import './slides.css'
 
 const SAVE_DELAY = 800
@@ -80,12 +77,6 @@ const CLIP = 'dah-slides-clip:' // 예전 복사 형식(읽기만)
 const CLIP_MIME = 'application/x-dah-slides+json'
 // PPTX 가져오기 모듈(없으면 빈 객체라 빌드가 깨지지 않는다)
 const PPTX_IMPORT = import.meta.glob('./pptxImport.js')
-import { useMcpRelay } from '../../components/ai/mcpRelay'
-// AI 창(공용 AiPanel). 파일이 없으면 빈 객체라 빌드가 깨지지 않고 AI 단추도 숨긴다.
-const AI_PANEL = import.meta.glob('../../components/ai/AiPanel.jsx')
-const AI_LOADER = Object.values(AI_PANEL)[0]
-const AiPanel = AI_LOADER ? lazy(() => AI_LOADER().then((m) => ({ default: m.default || m.AiPanel }))) : null
-const AI_OPEN_KEY = 'dah-ai-open:slides'
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 const MOD = isMac ? '⌘' : 'Ctrl+'
 const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 1, 1.25, 1.5, 2]
@@ -173,13 +164,6 @@ export default function SlidesEditor() {
   const [shareTick, setShareTick] = useState(0)
   const [job, setJob] = useState(null) // { kind, slides: [index], label, done, total }
   const [notesOpen, setNotesOpen] = useState(true)
-  const [aiOpen, setAiOpenState] = useState(() => {
-    try {
-      return localStorage.getItem(AI_OPEN_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
   const [iconQuery, setIconQuery] = useState('')
   const ShareIcon = useShareIcon(Number(id), shareTick)
   const stage = useRef(null)
@@ -395,70 +379,6 @@ export default function SlidesEditor() {
     setHistTick((t) => t + 1)
   }, [finishEdit, setDeck, setCur, scheduleSave])
 
-  // ── AI 창 ────────────────────────────────────────────
-  // 도구는 한 번 만들고, 최신 함수는 aiLatest 로 부른다. 바꾸기는 commit 한 번(실행취소 한 단계)이다.
-  const aiLatest = useRef({})
-  aiLatest.current = { finishEdit, commit, undo, redo, toast, setCur, setSel }
-  const setAiOpen = useCallback((v) => {
-    setAiOpenState((prev) => {
-      const next = typeof v === 'function' ? v(prev) : v
-      try {
-        localStorage.setItem(AI_OPEN_KEY, next ? '1' : '0')
-      } catch {
-        /* 저장소를 못 쓰는 환경 */
-      }
-      return next
-    })
-  }, [])
-  const aiTools = useMemo(
-    () =>
-      createSlideTools({
-        getDeck: () => deckRef.current,
-        getCur: () => curRef.current,
-        getSel: () => selRef.current,
-        canEdit: () => canEditRef.current,
-        apply: (next, { cur: at } = {}) => {
-          const L = aiLatest.current
-          L.finishEdit()
-          const before = deckRef.current
-          L.commit(next)
-          const after = deckRef.current
-          if (after === before) return null
-          if (at !== undefined) {
-            L.setCur(Math.max(0, Math.min(after.slides.length - 1, at)))
-            L.setSel([])
-          }
-          return { before, after }
-        },
-        revert: ({ after }) => {
-          const L = aiLatest.current
-          if (deckRef.current === after && hist.current.undo.length) L.undo()
-          else L.toast(`그 뒤에 고친 내용이 있어 ${MOD}Z 로 한 단계씩 되돌려 주세요`)
-        },
-      }),
-    []
-  )
-  const aiContext = useCallback(() => buildSlideContext({ deck: deckRef.current, cur: curRef.current, sel: selRef.current, canEdit: canEditRef.current }), [])
-  const mcpRelay = useMcpRelay({ fileId: file?.id, kind: 'slide', tools: aiTools, canEdit })
-  useEffect(() => {
-    if (!AiPanel) return undefined
-    const onKey = (e) => {
-      const mod = e.metaKey || e.ctrlKey
-      if (mod && !e.altKey && !e.shiftKey && (e.key === 'j' || e.key === 'J')) {
-        e.preventDefault()
-        setAiOpen((v) => !v)
-        return
-      }
-      // 보내기 뒤에는 초점이 AI 입력칸에 있다. 입력칸이 비어 있으면 실행취소·다시 실행은 발표에 적용한다
-      if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z') && e.target?.closest?.('.sl-ai') && (!('value' in e.target) || e.target.value === '')) {
-        e.preventDefault()
-        if (e.shiftKey) aiLatest.current.redo()
-        else aiLatest.current.undo()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [setAiOpen])
 
   // ── 슬라이드 다루기 ───────────────────────────────────
   const addSlide = useCallback(
@@ -1462,7 +1382,6 @@ export default function SlidesEditor() {
     const onKey = (e) => {
       if (!deckRef.current || present || outline || shareOpen) return
       if (document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')) return
-      if (document.activeElement?.closest?.('.sl-ai')) return // AI 창 안에서 누른 키는 편집기가 가로채지 않는다
       const mod = e.metaKey || e.ctrlKey
       const k = e.key
       if (k === 'F5' || (mod && k === 'Enter')) {
@@ -2093,7 +2012,6 @@ export default function SlidesEditor() {
           <Cloud size={16} aria-hidden="true" />
           {canEdit ? saveLabel : '보기 전용'}
         </span>
-        {mcpRelay.badge}
         <div className="sl-row-right">
           {canEdit && (
             <Pop label="가져오기" align="right" icon={<Upload size={18} />} text="가져오기" className="sl-pop--row">
@@ -2130,11 +2048,6 @@ export default function SlidesEditor() {
               )}
             </Pop>
           </div>
-          {AiPanel && (
-            <button type="button" className={`sl-ai-btn ${aiOpen ? 'is-on' : ''}`} aria-pressed={aiOpen} onClick={() => setAiOpen((v) => !v)} title={`AI 창 (${MOD}J)`}>
-              <Sparkles size={16} aria-hidden="true" /> AI
-            </button>
-          )}
           <button type="button" className="ed-share" onClick={() => setShareOpen(true)}>
             <ShareIcon size={16} aria-hidden="true" /> 공유
           </button>
@@ -2441,26 +2354,7 @@ export default function SlidesEditor() {
             </div>
           )}
         </div>
-        {aiOpen && AiPanel ? (
-          <aside className="sl-ai" aria-label="AI 창">
-            <Suspense fallback={<div className="sl-ai__loading">불러오는 중</div>}>
-              <AiPanel
-                open
-                onClose={() => setAiOpen(false)}
-                scope={`slides:${id}`}
-                title="발표 AI"
-                systemPrompt={buildSlideSystemPrompt(getKnowledge('slides'))}
-                tools={aiTools}
-                getContext={aiContext}
-                quickActions={SLIDE_QUICK_ACTIONS}
-                placeholder="발표를 어떻게 고칠까요?"
-                canEdit={canEdit}
-              />
-            </Suspense>
-          </aside>
-        ) : (
-          <SidePanel tab={tab} setTab={setTab} deck={deck} slide={slide} selEls={selEls} sel={sel} canEdit={canEdit} act={act} stackOf={stackOf} />
-        )}
+        <SidePanel tab={tab} setTab={setTab} deck={deck} slide={slide} selEls={selEls} sel={sel} canEdit={canEdit} act={act} stackOf={stackOf} />
       </div>
 
       <input

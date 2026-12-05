@@ -81,3 +81,29 @@ test('(S6) 메인: 히어로와 트랙이 들어간다', () => {
   const h = homeHtml(FB)
   assert.ok(h.includes('<h1>DIGITAL ARTS &amp; HUMANITIES</h1>') && h.includes('TRACK 01 디자인 트랙') && h.includes('경험, AI'))
 })
+
+// 공유 미리보기 카드: index.html 기본값은 사진 없는 글자 카드이고, 서버가 만드는 공개 페이지만 큰 사진 카드
+const PLAIN_SHELL = `<!doctype html><html lang="ko"><head><title>메인</title>
+<meta name="description" content="메인 설명" />
+<link rel="canonical" href="https://x.test/" />
+<meta property="og:title" content="메인" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="메인" />
+<script type="application/ld+json">{"a":1}</script></head><body><div id="root"></div></body></html>`
+
+test('(S-card1) 사진 없는 기본 껍데기에 공개 페이지를 입히면 큰 사진 카드가 된다', () => {
+  const h = applyMeta(PLAIN_SHELL, { title: '전공소개', description: '설명', canonical: 'https://x.test/about', bodyInner: '' })
+  assert.match(h, /twitter:card" content="summary_large_image"/)
+  assert.match(h, /og:image" content="https:\/\/[^"]+\/videos\/hero-poster\.jpg"/)
+  assert.match(h, /og:image:width" content="1920"/)
+  assert.match(h, /og:image:height" content="1080"/)
+  assert.match(h, /twitter:image" content="https:\/\/[^"]+\/videos\/hero-poster\.jpg"/)
+})
+
+test('(S-card2) 게시물 자기 사진이 있으면 그 사진을 쓰고 큰 카드이며 기본 사진의 크기 정보는 없다', () => {
+  const h = applyMeta(PLAIN_SHELL, { title: '공모전', description: '설명', canonical: 'https://x.test/programs/contests/1', image: 'https://x.test/p.webp', bodyInner: '' })
+  assert.match(h, /twitter:card" content="summary_large_image"/)
+  assert.match(h, /og:image" content="https:\/\/x\.test\/p\.webp"/)
+  assert.ok(!h.includes('hero-poster'))
+  assert.ok(!h.includes('og:image:width'))
+})

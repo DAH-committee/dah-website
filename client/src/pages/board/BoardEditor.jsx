@@ -27,7 +27,7 @@
 // 저장: 바뀌면 0.8초 모아서 PUT /workspace/boards/:id. 보기 권한이면 읽기만 한다.
 // 실행취소: 바꾸기 직전의 보드 전체(캔버스 목록)를 기록한다(history.js, 100단계). 바뀌지 않은 캔버스·항목은 참조를 공유해 가볍다.
 // 화면 밖 항목은 그리지 않는다(컬링). 항목 1000개 이상에서도 이동·확대가 부드럽게.
-import { Suspense, lazy, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter, AlignStartHorizontal,
@@ -35,7 +35,7 @@ import {
   ChevronUp, Cloud, Copy, Eraser, FileDown, FileText, Frame, Group, Hand, Heading, Highlighter, Image as ImageIcon, Italic, Keyboard,
   LayoutTemplate, Link2, List, ListOrdered, Lock, LockOpen, Map as MapIcon, Magnet, Maximize, MessageSquare, MessageSquarePlus, Minus,
   MousePointer2, MoveRight, Palette, Pen, Play, Plus, Presentation, Redo2, Search, SendToBack, Shapes, Spline, StickyNote, Tag, Trash2,
-  Type, Underline, Undo2, Ungroup, Video, X, Slash, CornerDownRight, ArrowUp, ArrowDown, Sparkles,
+  Type, Underline, Undo2, Ungroup, Video, X, Slash, CornerDownRight, ArrowUp, ArrowDown,
 } from 'lucide-react'
 import AccountMenu from '../../components/common/AccountMenu'
 import ShareDialog, { useShareIcon } from '../../components/common/ShareDialog'
@@ -57,17 +57,8 @@ import { buildTemplate } from './templates'
 import { guessKind, unfurl } from './connect'
 import { ExportError, boardToSlides, download, exportHwpx, exportPdf, exportPng, framesOf, regionsOf, safeName } from './exporters'
 import { CanvasTabs, CommentsPanel, MenuItem, MenuSep, ShortcutHelp, TemplatePicker, useDismiss } from './panels'
-import { createBoardTools } from './aiBoardTools'
-import { BOARD_QUICK_ACTIONS, buildBoardContext, buildBoardSystemPrompt } from './aiBoardPrompts'
-import { getKnowledge } from '../../components/ai/knowledge'
 import './board.css'
 
-import { useMcpRelay } from '../../components/ai/mcpRelay'
-// AI 창(공용 AiPanel). 파일이 없으면 빈 객체라 빌드가 깨지지 않고 AI 단추도 숨긴다.
-const AI_PANEL = import.meta.glob('../../components/ai/AiPanel.jsx')
-const AI_LOADER = Object.values(AI_PANEL)[0]
-const AiPanel = AI_LOADER ? lazy(() => AI_LOADER().then((m) => ({ default: m.default || m.AiPanel }))) : null
-const AI_OPEN_KEY = 'dah-ai-open:board'
 const SAVE_DELAY = 800
 const MAX_BYTES = 4 * 1024 * 1024
 const GRID = 24
@@ -286,13 +277,6 @@ export default function BoardEditor() {
   const [popover, setPopover] = useState(null)
   const [picker, setPicker] = useState(false)
   const [shareOpen, setShareOpen] = useState(false)
-  const [aiOpen, setAiOpenState] = useState(() => {
-    try {
-      return localStorage.getItem(AI_OPEN_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
   const [shareTick, setShareTick] = useState(0)
   const [space, setSpace] = useState(false)
   const spaceRef = useRef(false)
@@ -537,95 +521,6 @@ export default function BoardEditor() {
     if (s) restore(s)
   }, [restore])
 
-  // ── AI 창 ────────────────────────────────────────────
-  // 도구는 한 번 만들고, 최신 함수는 aiLatest 로 부른다. 바꾸기는 commit 한 번(실행취소 한 단계)이다.
-  const aiLatest = useRef({})
-  aiLatest.current = { commit, undo, redo, toast, setSel, setSelConn, setEditing, setVp }
-  const setAiOpen = useCallback((v) => {
-    setAiOpenState((prev) => {
-      const next = typeof v === 'function' ? v(prev) : v
-      try {
-        localStorage.setItem(AI_OPEN_KEY, next ? '1' : '0')
-      } catch {
-        /* 저장소를 못 쓰는 환경 */
-      }
-      return next
-    })
-  }, [])
-  const aiTools = useMemo(
-    () =>
-      createBoardTools({
-        getCanvas: () => boardRef.current,
-        getView: () => {
-          const v = vpRef.current
-          const r = stage.current ? stage.current.getBoundingClientRect() : { width: 1000, height: 700 }
-          return { x: -v.x / v.zoom, y: -v.y / v.zoom, w: r.width / v.zoom, h: r.height / v.zoom }
-        },
-        getSel: () => [...selRef.current],
-        canEdit: () => canEditRef.current,
-        totalItems: () => docRef.current.canvases.reduce((n, c) => n + c.items.length, 0),
-        apply: ({ items, connections, comments, focus = [], fit = false }) => {
-          const L = aiLatest.current
-          L.setEditing(null)
-          const before = docRef.current
-          L.commit({ ...(items && { items }), ...(connections && { connections }), ...(comments && { comments }) })
-          const after = docRef.current
-          if (after === before) return null
-          L.setSel(new Set(focus.filter((x) => boardRef.current.items.some((i) => i.id === x))))
-          L.setSelConn(null)
-          const made = boardRef.current.items.filter((i) => focus.includes(i.id))
-          if (made.length && stage.current) {
-            const r = stage.current.getBoundingClientRect()
-            const v = vpRef.current
-            const b = boundsOf(made)
-            const inside = b.x * v.zoom + v.x >= 0 && b.y * v.zoom + v.y >= 0 && (b.x + b.w) * v.zoom + v.x <= r.width && (b.y + b.h) * v.zoom + v.y <= r.height
-            if (fit || !inside) {
-              const nv = fitViewport(made, r.width, r.height)
-              if (nv.zoom > 1) L.setVp({ x: r.width / 2 - (b.x + b.w / 2), y: r.height / 2 - (b.y + b.h / 2), zoom: 1 })
-              else L.setVp(nv)
-            }
-          }
-          return { before, after }
-        },
-        revert: ({ after }) => {
-          const L = aiLatest.current
-          if (docRef.current === after && hist.current.undo.length) L.undo()
-          else L.toast(`그 뒤에 고친 내용이 있어 ${MOD}Z 로 한 단계씩 되돌려 주세요`)
-        },
-      }),
-    []
-  )
-  const mcpRelay = useMcpRelay({ fileId: file?.id, kind: 'board', tools: aiTools, canEdit })
-  const aiContext = useCallback(() => {
-    const v = vpRef.current
-    const r = stage.current ? stage.current.getBoundingClientRect() : { width: 1000, height: 700 }
-    return buildBoardContext({
-      canvas: boardRef.current,
-      canvasCount: docRef.current?.canvases.length || 1,
-      sel: [...selRef.current],
-      view: { x: -v.x / v.zoom, y: -v.y / v.zoom, w: r.width / v.zoom, h: r.height / v.zoom },
-      canEdit: canEditRef.current,
-    })
-  }, [])
-  useEffect(() => {
-    if (!AiPanel) return undefined
-    const onKey = (e) => {
-      const mod = e.metaKey || e.ctrlKey
-      if (mod && !e.altKey && !e.shiftKey && (e.key === 'j' || e.key === 'J')) {
-        e.preventDefault()
-        setAiOpen((v) => !v)
-        return
-      }
-      // 보내기 뒤에는 초점이 AI 입력칸에 있다. 입력칸이 비어 있으면 실행취소·다시 실행은 보드에 적용한다
-      if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z') && e.target?.closest?.('.bd-ai') && (!('value' in e.target) || e.target.value === '')) {
-        e.preventDefault()
-        if (e.shiftKey) aiLatest.current.redo()
-        else aiLatest.current.undo()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [setAiOpen])
 
   const totalItems = () => docRef.current.canvases.reduce((n, c) => n + c.items.length, 0)
   const tooMany = (add) => {
@@ -1763,7 +1658,6 @@ export default function BoardEditor() {
       }
       if (modalOpen || document.querySelector('[aria-modal="true"]')) return
       const mod = e.metaKey || e.ctrlKey
-      if (e.target?.closest?.('.bd-ai')) return // AI 창 안에서 누른 키는 편집기가 가로채지 않는다
       const k = e.key.toLowerCase()
       if (mod && k === 'f') {
         e.preventDefault()
@@ -2125,13 +2019,7 @@ export default function BoardEditor() {
               <Cloud size={16} aria-hidden="true" />
               {canEdit ? saveLabel : '보기 전용'}
             </span>
-            {mcpRelay.badge}
             <div className="bd-row-right">
-              {AiPanel && (
-                <button type="button" className={`bd-ai-btn ${aiOpen ? 'is-on' : ''}`} aria-pressed={aiOpen} onClick={() => setAiOpen((v) => !v)} title={`AI 창 (${MOD}J)`}>
-                  <Sparkles size={16} aria-hidden="true" /> AI
-                </button>
-              )}
               <button type="button" className="ed-share" onClick={() => setShareOpen(true)}>
                 <ShareIcon size={16} aria-hidden="true" /> 공유
               </button>
@@ -2663,24 +2551,6 @@ export default function BoardEditor() {
           </div>
         )}
       </div>
-      {aiOpen && AiPanel && !presenting && (
-        <aside className="bd-ai" aria-label="AI 창">
-          <Suspense fallback={<div className="bd-ai__loading">불러오는 중</div>}>
-            <AiPanel
-              open
-              onClose={() => setAiOpen(false)}
-              scope={`board:${id}`}
-              title="보드 AI"
-              systemPrompt={buildBoardSystemPrompt(getKnowledge('board'))}
-              tools={aiTools}
-              getContext={aiContext}
-              quickActions={BOARD_QUICK_ACTIONS}
-              placeholder="보드를 어떻게 정리할까요?"
-              canEdit={canEdit}
-            />
-          </Suspense>
-        </aside>
-      )}
       </div>
 
       {!presenting && (

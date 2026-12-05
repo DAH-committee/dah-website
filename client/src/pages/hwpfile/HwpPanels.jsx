@@ -1,7 +1,7 @@
 // 오른쪽 패널 다섯 개: 양식 필드, 공문 검사, 버전(신구대조), 개인정보, 내보내기(도장 포함).
 // 모두 편집기가 넘긴 ctx 로만 서버와 편집기 상태를 건드린다.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ChevronRight, Download, Eye, History, LoaderCircle, RotateCcw, ScanSearch, ShieldCheck, Sparkles, Star, Stamp, Wand2 } from 'lucide-react'
+import { Check, ChevronRight, Download, Eye, History, LoaderCircle, RotateCcw, ScanSearch, ShieldCheck, Star, Stamp, Wand2 } from 'lucide-react'
 import { confirmDialog } from '../../components/common/AppDialog'
 import { REDACT_RULES, SEVERITY_KO, errorText, lintFixFor, lintFixOps, pairDiffs, pickFilled, sortFindings, summarizeEdit } from './hwpCore'
 
@@ -130,7 +130,7 @@ export function FieldsPanel({ ctx }) {
 
 // ───────────────────────── 공문 검사 ─────────────────────────
 export function LintPanel({ ctx }) {
-  const { api, canEdit, jumpTo, openAiWith } = ctx
+  const { api, canEdit, jumpTo } = ctx
   const [res, setRes] = useState(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -222,9 +222,6 @@ export function LintPanel({ ctx }) {
                       고치기
                     </button>
                   )}
-                  <button type="button" className="hf-btn hf-btn--sm" onClick={() => openAiWith(`공문 검사 지적을 고쳐 줘. 블록 ${f.cell || f.block}: ${f.rule} - ${f.message}${f.match ? ` (지금 글: ${String(f.match).slice(0, 60)})` : ''}`)}>
-                    <Sparkles size={12} /> AI에게
-                  </button>
                 </div>
               </li>
             ))}

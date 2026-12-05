@@ -5,12 +5,6 @@
 .hf-row-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .hf-status-error { color: #FF1744 !important; }
 
-.hf-ai-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #7A3CFF; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 120ms ease; }
-.hf-ai-btn:hover { background: #6200ea; }
-.hf-ai-btn.is-on { background: #e2e2e2; color: #1f1f1f; }
-.hf-ai-btn.is-on:hover { background: #d4d4d4; }
-.hf-ai-btn.is-on svg { color: #7A3CFF; }
-
 /* 도구 모음 */
 .hf-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 0 16px 8px; padding: 4px 8px; min-height: 40px; border-radius: 8px; background: #f1f1f1; flex-shrink: 0; }
 .hf-tb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: #444; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 120ms ease; }
@@ -26,7 +20,7 @@
 .hf-banner { display: flex; align-items: center; gap: 10px; margin: 0 16px 8px; padding: 6px 12px; border-radius: 8px; background: #FFEA00; color: #1f1f1f; font-size: 13px; font-weight: 500; flex-shrink: 0; }
 .hf-banner span { flex: 1; }
 
-/* 본문: 왼쪽 레일 / 쪽 보기 / 오른쪽 패널(또는 AI 창) */
+/* 본문: 왼쪽 레일 / 쪽 보기 / 오른쪽 패널 */
 .hf-body { display: flex; flex: 1; min-height: 0; gap: 0; }
 .hf-rail { width: 184px; flex: none; display: flex; flex-direction: column; min-height: 0; margin: 0 0 12px 16px; border-radius: 8px; background: #f1f1f1; }
 .hf-tabs { display: flex; gap: 2px; padding: 6px; flex: none; }
@@ -66,8 +60,6 @@
 .hf-tabs--side { flex-wrap: wrap; }
 .hf-tabs--side button { flex: 1 1 30%; font-size: 12px; }
 .hf-side__body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 14px; }
-.hf-ai { width: 372px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; padding: 0 12px 12px 0; }
-.hf-ai__loading { padding: 16px; font-size: 13px; color: #5f6368; }
 
 .hf-pane { display: flex; flex-direction: column; gap: 10px; }
 .hf-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: #5f6368; word-break: keep-all; }
@@ -139,10 +131,6 @@
 .hf-seal__row { display: flex; gap: 10px; }
 .hf-seal__row label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #5f6368; }
 
-.hf-newfile { position: fixed; left: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #1f1f1f; color: #fff; font-size: 13px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
-.hf-newfile svg { color: #FFEA00; }
-.hf-newfile .hf-iconbtn { color: #fff; }
-
 @media (max-width: 900px) {
   .hf-root .ed-row { height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
   .hf-root .ed-status { min-width: 0; }
@@ -153,8 +141,7 @@
   .hf-thumb { width: 80px; flex: none; }
   .hf-outline { width: 180px; flex: none; }
   .hf-stage { height: 400px; flex: none; margin: 0 8px 8px; }
-  .hf-side, .hf-ai { width: auto; height: 400px; flex: none; margin: 0 8px 8px; }
-  .hf-ai { padding: 0; }
+  .hf-side { width: auto; height: 400px; flex: none; margin: 0 8px 8px; }
 }
 @media (max-width: 640px) { .hf-toolbar { margin: 0 8px 8px; } }
 

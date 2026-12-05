@@ -490,21 +490,6 @@ describe('API (가짜 DB)', { skip }, () => {
     assert.equal(list.status, 200)
     assert.equal(list.body.items.length, 3)
   })
-
-  test('MCP 도구 묶음', async () => {
-    const { hwpServerTools } = await import('../src/lib/hwp/tools.js')
-    const tools = hwpServerTools()
-    const names = tools.map((t) => t.name)
-    for (const n of ['read_outline', 'read_blocks', 'edit', 'lint', 'compare', 'restore_version']) assert.ok(names.includes(n), n)
-    for (const t of tools) { assert.equal(typeof t.run, 'function'); assert.ok(t.description.length > 20) }
-    assert.equal(tools.find((t) => t.name === 'edit').readOnly, undefined)
-    const { registerHwpTools } = await import('../src/lib/hwp/tools.js')
-    const m = await import('../src/lib/mcpTools.js')
-    assert.equal(await registerHwpTools(), true)
-    assert.ok(m.registeredFileKinds().includes('hwp'))
-    assert.deepEqual(m.toolDef('hwp_edit').inputSchema.required, ['file_id', 'ops'])
-    assert.equal(m.toolDef('hwp_read_outline').readOnly, true)
-  })
 })
 
 // ── 개인 파일(선택): 서식 보존 수치 ──

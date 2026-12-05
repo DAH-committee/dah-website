@@ -1,33 +1,24 @@
-// DAH 한글 편집기 (/hwp/:id): 올린 .hwp/.hwpx 를 원본 서식 그대로 보고, 그 자리에서 글을 고치고, AI 와 함께 다룬다.
+// DAH 한글 편집기 (/hwp/:id): 올린 .hwp/.hwpx 를 원본 서식 그대로 보고, 그 자리에서 글을 고친다.
 // 서버 계약: server/src/routes/hwpFiles.README.md
 //   쪽 그림(svg)과 영역(regions) -> 눌림 층 -> 블록/표 칸 선택 -> POST /hwp/files/:id/edit (replace_block, replace_cell …)
 //   고칠 때마다 서버에 새 버전이 생긴다. 실행취소는 지난 버전을 새 버전으로 복원하는 것이고, 화면은 곧바로 지난 버전을 보여 준다.
-import { lazy, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Cloud, FileDown, FileText, Maximize2, MoveHorizontal, Pencil, Redo2, Rows3, ShieldCheck, Sparkles, Undo2, ZoomIn, ZoomOut, History, ScanSearch, ClipboardList, X } from 'lucide-react'
+import { Cloud, FileDown, Maximize2, MoveHorizontal, Pencil, Redo2, Rows3, ShieldCheck, Undo2, ZoomIn, ZoomOut, History, ScanSearch, ClipboardList } from 'lucide-react'
 import AccountMenu from '../../components/common/AccountMenu'
 import ShareDialog, { useShareIcon } from '../../components/common/ShareDialog'
 import NoAccess from '../../components/common/NoAccess'
-import { confirmDialog } from '../../components/common/AppDialog'
 import { useToast } from '../../components/common/Toast'
 import { api } from '../../hooks/useApi'
 import { HwpIcon } from '../workspace/icons'
-import { getKnowledge } from '../../components/ai/knowledge'
 import HwpPageView, { InPlaceEditor } from './HwpPageView'
 import { ExportPanel, FieldsPanel, LintPanel, RedactPanel, VersionsPanel } from './HwpPanels'
-import { HwpError, hwpApi, hwpCreate } from './hwpApi'
-import { createHwpTools } from './aiHwpTools'
-import { HWP_QUICK_ACTIONS, buildHwpContext, buildHwpSystemPrompt } from './aiHwpPrompts'
+import { HwpError, hwpApi } from './hwpApi'
 import {
   ERROR_KO, applyLocalEdit, createHistory, editability, errorText, fitScale, indexBlocks, makeEditOp, nearPages, parseCellId, regionsOf, summarizeEdit, textOfSel,
 } from './hwpCore'
 import './hwpfile.css'
 
-// AI 창(공용 AiPanel). 파일이 없으면 빈 객체라 빌드가 깨지지 않고 AI 단추도 숨긴다.
-const AI_PANEL = import.meta.glob('../../components/ai/AiPanel.jsx')
-const AI_LOADER = Object.values(AI_PANEL)[0]
-const AiPanel = AI_LOADER ? lazy(() => AI_LOADER().then((m) => ({ default: m.default || m.AiPanel }))) : null
-const AI_OPEN_KEY = 'dah-ai-open:hwp'
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 const MOD = isMac ? '⌘' : 'Ctrl+'
 const PX = 96 / 72 // pt 하나가 화면 px 로 얼마인가(배율 1.0 = 100%)
@@ -98,15 +89,7 @@ export default function HwpFileEditor() {
   const [changed, setChanged] = useState(() => new Map())
   const [flagged, setFlagged] = useState(null)
   const [seal, setSeal] = useState(null)
-  const [newFile, setNewFile] = useState(null)
   const [, bump] = useReducer((x) => x + 1, 0)
-  const [aiOpen, setAiOpenState] = useState(() => {
-    try {
-      return localStorage.getItem(AI_OPEN_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
   const ShareIcon = useShareIcon(Number(id), shareTick)
   const scroller = useRef(null)
   const pagesRef = useRef(new Map()) // `${version}:${n}` -> { n, w, h, regions, url }
@@ -320,7 +303,7 @@ export default function HwpFileEditor() {
   const adoptRef = useRef(adopt)
   adoptRef.current = adopt
 
-  /** 패널, 그 자리 편집, AI 가 함께 쓰는 편집 요청(순서대로 하나씩) */
+  /** 패널과 그 자리 편집이 함께 쓰는 편집 요청(순서대로 하나씩) */
   const runEdit = useCallback(
     (ops, { note, dry_run = false } = {}) =>
       enqueue(async () => {
@@ -589,7 +572,7 @@ export default function HwpFileEditor() {
     }
   }, [runEdit, selTable, toast])
 
-  // ───────────── 내려받기, 이름, AI ─────────────
+  // ───────────── 내려받기, 이름 ─────────────
   const download = useCallback(
     async (format, version = viewRef.current) => {
       const blob = await A.exportBlob(format, version)
@@ -616,140 +599,12 @@ export default function HwpFileEditor() {
     }
   }
 
-  const setAiOpen = useCallback((v) => {
-    setAiOpenState((prev) => {
-      const next = typeof v === 'function' ? v(prev) : v
-      try {
-        localStorage.setItem(AI_OPEN_KEY, next ? '1' : '0')
-      } catch {
-        /* 저장소를 못 쓰는 환경 */
-      }
-      return next
-    })
-  }, [])
-  const openAiWith = useCallback(
-    (prompt) => {
-      setAiOpen(true)
-      setTimeout(() => {
-        const ta = document.querySelector('.hf-ai textarea')
-        if (!ta) return
-        const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set
-        set.call(ta, prompt)
-        ta.dispatchEvent(new Event('input', { bubbles: true }))
-        ta.focus()
-      }, 350)
-    },
-    [setAiOpen]
-  )
-  const aiLatest = useRef({})
-  aiLatest.current = { undoTo: goToVersion, toast, reloadAll, history, download, restoreVersion }
-  const aiTools = useMemo(
-    () =>
-      createHwpTools({
-        api: A,
-        getVersion: () => currentRef.current,
-        getInfo: () => aiLatest.current.info,
-        canEdit: () => canEditRef.current,
-        getSelection: () => selRef.current,
-        afterEdit: async (res, { prev }) => {
-          adoptRef.current(res, prev)
-        },
-        undoTo: async (prev, expected) => {
-          const L = aiLatest.current
-          if (currentRef.current !== expected) {
-            L.toast(`그 뒤에 고친 내용이 있어 버전 탭에서 되돌려 주세요`)
-            return
-          }
-          const top = L.history.snapshot().undo.slice(-1)[0]
-          if (top === prev) L.history.undo(expected)
-          await L.undoTo(prev, {})
-        },
-        refresh: () => aiLatest.current.reloadAll(),
-        restoreVersion: (v) => aiLatest.current.restoreVersion(v),
-        confirm: (o) => confirmDialog(o),
-        getSealImage: () => sealRef.current,
-        download: (f, v) => aiLatest.current.download(f, v),
-        createFile: hwpCreate,
-        announceNewFile: (f) => setNewFile(f),
-        rasterizeSvg: async (svg, w, h) => {
-          const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
-          try {
-            const img = new Image()
-            await new Promise((ok, no) => {
-              img.onload = ok
-              img.onerror = no
-              img.src = url
-            })
-            const k = Math.min(2, 1100 / Math.max(w || img.width, h || img.height))
-            const c = document.createElement('canvas')
-            c.width = Math.round((w || img.width) * k)
-            c.height = Math.round((h || img.height) * k)
-            const g = c.getContext('2d')
-            g.fillStyle = '#fff'
-            g.fillRect(0, 0, c.width, c.height)
-            g.drawImage(img, 0, 0, c.width, c.height)
-            return c.toDataURL('image/jpeg', 0.85)
-          } finally {
-            URL.revokeObjectURL(url)
-          }
-        },
-        shrinkImage: async (dataUrl) => {
-          try {
-            const img = new Image()
-            await new Promise((ok, no) => {
-              img.onload = ok
-              img.onerror = no
-              img.src = dataUrl
-            })
-            const k = Math.min(1, 1100 / Math.max(img.width, img.height))
-            const c = document.createElement('canvas')
-            c.width = Math.round(img.width * k)
-            c.height = Math.round(img.height * k)
-            const g = c.getContext('2d')
-            g.fillStyle = '#fff'
-            g.fillRect(0, 0, c.width, c.height)
-            g.drawImage(img, 0, 0, c.width, c.height)
-            return c.toDataURL('image/jpeg', 0.82)
-          } catch {
-            return dataUrl
-          }
-        },
-      }),
-    [A]
-  )
-  aiLatest.current.info = info
-  const aiContext = useCallback(() => {
-    const s = selRef.current
-    return buildHwpContext({
-      info: aiLatest.current.info,
-      version: currentRef.current,
-      selection: s,
-      selText: s ? textOfSel(blocksRef.current, s) : null,
-      page: curPageRef.current,
-      pageCount: pageCountRef.current,
-      canEdit: canEditServerRef.current,
-      viewingOld: viewRef.current !== currentRef.current,
-    })
-  }, [])
-  const curPageRef = useRef(1)
-  curPageRef.current = curPage
-  const pageCountRef = useRef(1)
-  pageCountRef.current = pageCount
-  const canEditServerRef = useRef(false)
-  canEditServerRef.current = canEditServer
-
-  // 키보드: ⌘Z 실행취소, ⇧⌘Z 다시, ⌘J AI, Enter 고치기, Esc 선택 해제
+  // 키보드: ⌘Z 실행취소, ⇧⌘Z 다시, Enter 고치기, Esc 선택 해제
   useEffect(() => {
     const onKey = (e) => {
       const mod = e.metaKey || e.ctrlKey
-      if (mod && !e.altKey && !e.shiftKey && (e.key === 'j' || e.key === 'J') && AiPanel) {
-        e.preventDefault()
-        setAiOpen((v) => !v)
-        return
-      }
       const t = e.target
-      const inAi = t?.closest?.('.hf-ai') && (!('value' in t) || t.value === '')
-      if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z') && (!isTyping(t) || inAi) && !editingRef.current) {
+      if (mod && !e.altKey && (e.key === 'z' || e.key === 'Z') && !isTyping(t) && !editingRef.current) {
         e.preventDefault()
         if (e.shiftKey) redo()
         else undo()
@@ -765,7 +620,7 @@ export default function HwpFileEditor() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [beginEdit, redo, setAiOpen, setSel, undo])
+  }, [beginEdit, redo, setSel, undo])
 
   // 이 줄이 바뀌면 보던 버전이 현재가 아닐 때 선택과 편집을 닫는다
   useEffect(() => {
@@ -773,7 +628,7 @@ export default function HwpFileEditor() {
   }, [viewingOld, cancelEdit])
 
   const sideCtx = {
-    api: A, info, blocks, current, viewVersion, canEdit, jumpTo, runEdit, toast, openAiWith, previewVersion, restoreVersion, setChanged, setFlagged, seal, setSeal, download,
+    api: A, info, blocks, current, viewVersion, canEdit, jumpTo, runEdit, toast, previewVersion, restoreVersion, setChanged, setFlagged, seal, setSeal, download,
   }
 
   if (denied) return <NoAccess kind="doc" notFound={denied === 'missing'} />
@@ -852,11 +707,6 @@ export default function HwpFileEditor() {
           {canEditServer ? saveLabel : '보기 전용'}
         </span>
         <div className="hf-row-right">
-          {AiPanel && (
-            <button type="button" className={`hf-ai-btn ${aiOpen ? 'is-on' : ''}`} aria-pressed={aiOpen} onClick={() => setAiOpen((v) => !v)} title={`AI 창 (${MOD}J)`}>
-              <Sparkles size={16} aria-hidden="true" /> AI
-            </button>
-          )}
           <button type="button" className="ed-share" onClick={() => setShareOpen(true)}>
             <ShareIcon size={16} aria-hidden="true" /> 공유
           </button>
@@ -969,56 +819,25 @@ export default function HwpFileEditor() {
           {!canEditServer && <div className="hf-float">보기 전용입니다</div>}
         </main>
 
-        {aiOpen && AiPanel ? (
-          <div className="hf-ai">
-            <Suspense fallback={<div className="hf-ai__loading">불러오는 중</div>}>
-              <AiPanel
-                open
-                onClose={() => setAiOpen(false)}
-                scope={`hwp:${id}`}
-                title="한글 AI"
-                systemPrompt={buildHwpSystemPrompt(getKnowledge('hwp'))}
-                tools={aiTools}
-                getContext={aiContext}
-                quickActions={HWP_QUICK_ACTIONS}
-                placeholder="문서를 어떻게 고칠까요?"
-                canEdit={canEditServer}
-              />
-            </Suspense>
+        <aside className="hf-side" aria-label="도구 패널">
+          <div className="hf-tabs hf-tabs--side" role="tablist">
+            {SIDE_TABS.map(([k, label, Ico]) => (
+              <button key={k} type="button" role="tab" aria-selected={sideTab === k} className={sideTab === k ? 'is-on' : ''} onClick={() => setSideTab(k)} title={label}>
+                <Ico size={16} />
+                <span>{label}</span>
+              </button>
+            ))}
           </div>
-        ) : (
-          <aside className="hf-side" aria-label="도구 패널">
-            <div className="hf-tabs hf-tabs--side" role="tablist">
-              {SIDE_TABS.map(([k, label, Ico]) => (
-                <button key={k} type="button" role="tab" aria-selected={sideTab === k} className={sideTab === k ? 'is-on' : ''} onClick={() => setSideTab(k)} title={label}>
-                  <Ico size={16} />
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-            <div className="hf-side__body">
-              {sideTab === 'fields' && <FieldsPanel ctx={sideCtx} />}
-              {sideTab === 'lint' && <LintPanel ctx={sideCtx} />}
-              {sideTab === 'versions' && <VersionsPanel ctx={sideCtx} />}
-              {sideTab === 'redact' && <RedactPanel ctx={sideCtx} />}
-              {sideTab === 'export' && <ExportPanel ctx={sideCtx} />}
-            </div>
-          </aside>
-        )}
+          <div className="hf-side__body">
+            {sideTab === 'fields' && <FieldsPanel ctx={sideCtx} />}
+            {sideTab === 'lint' && <LintPanel ctx={sideCtx} />}
+            {sideTab === 'versions' && <VersionsPanel ctx={sideCtx} />}
+            {sideTab === 'redact' && <RedactPanel ctx={sideCtx} />}
+            {sideTab === 'export' && <ExportPanel ctx={sideCtx} />}
+          </div>
+        </aside>
       </div>
 
-      {newFile && (
-        <div className="hf-newfile" role="status">
-          <FileText size={18} />
-          <span>새 문서 "{newFile.title}" 를 만들었습니다</span>
-          <a href={`/hwp/${newFile.id}`} target="_blank" rel="noreferrer" className="hf-btn hf-btn--sm hf-btn--primary">
-            열기
-          </a>
-          <button type="button" className="hf-iconbtn" aria-label="닫기" onClick={() => setNewFile(null)}>
-            <X size={14} />
-          </button>
-        </div>
-      )}
       {shareOpen && <ShareDialog fileId={Number(id)} title={info.title} linkPath={window.location.pathname} onClose={() => { setShareOpen(false); setShareTick((t) => t + 1) }} />}
     </div>
   )

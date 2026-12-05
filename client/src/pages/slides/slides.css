@@ -348,15 +348,6 @@
 .sl-linkpop button:hover { background: #e2e2e2; color: #7A3CFF; }
 .sl-tabs button { font-size: 13px; }
 
-/* AI 창: 열려 있는 동안 오른쪽 패널 자리를 쓴다(닫으면 디자인·레이아웃·서식·레이어 패널이 돌아온다) */
-.sl-ai-btn { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #7A3CFF; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 120ms ease; }
-.sl-ai-btn:hover { background: #6200ea; }
-.sl-ai-btn.is-on { background: #e2e2e2; color: #1f1f1f; }
-.sl-ai-btn.is-on:hover { background: #d4d4d4; }
-.sl-ai-btn.is-on svg { color: #7A3CFF; }
-.sl-ai { width: 372px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; padding: 0 12px 12px 0; } /* 공용 패널 폭 360px + 오른쪽 여백 */
-.sl-ai__loading { padding: 16px; font-size: 13px; color: #5f6368; }
-
 /* 좁은 화면에서는 목록과 작업면, 속성을 세로로 이어서 모두 접근한다. */
 @media (max-width: 640px) {
   .sl-root .ed-row { height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
@@ -370,7 +361,7 @@
   .sl-rail__list { display: flex; flex-direction: row; gap: 8px; }
   .sl-thumb { flex: none; }
   .sl-main { flex: none; height: 360px; min-height: 0; }
-  .sl-panel, .sl-ai { width: 100%; flex: none; min-height: 320px; }
+  .sl-panel { width: 100%; flex: none; min-height: 320px; }
   .sl-panel { overflow: visible; }
   .sl-panel__body { overflow: visible; }
   .sl-layout-gallery { width: 100%; }

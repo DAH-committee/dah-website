@@ -27,32 +27,12 @@
       "destination": "https://dah-website-72a4.onrender.com/:path*"
     },
     {
-      "source": "/mcp/:path*",
-      "destination": "https://dah-website-72a4.onrender.com/mcp/:path*"
+      "source": "/en",
+      "destination": "/index-wide.html"
     },
     {
-      "source": "/mcp",
-      "destination": "https://dah-website-72a4.onrender.com/mcp"
-    },
-    {
-      "source": "/.well-known/oauth-protected-resource/:path*",
-      "destination": "https://dah-website-72a4.onrender.com/.well-known/oauth-protected-resource/:path*"
-    },
-    {
-      "source": "/.well-known/oauth-protected-resource",
-      "destination": "https://dah-website-72a4.onrender.com/.well-known/oauth-protected-resource"
-    },
-    {
-      "source": "/.well-known/oauth-authorization-server/:path*",
-      "destination": "https://dah-website-72a4.onrender.com/.well-known/oauth-authorization-server/:path*"
-    },
-    {
-      "source": "/.well-known/oauth-authorization-server",
-      "destination": "https://dah-website-72a4.onrender.com/.well-known/oauth-authorization-server"
-    },
-    {
-      "source": "/.well-known/openid-configuration/:path*",
-      "destination": "https://dah-website-72a4.onrender.com/.well-known/openid-configuration/:path*"
+      "source": "/en/:path*",
+      "destination": "/index-wide.html"
     },
     {
       "source": "/((?!assets/).*)",

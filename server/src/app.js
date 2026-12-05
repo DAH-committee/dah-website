@@ -14,7 +14,6 @@ import handoverRoutes from './routes/handover.js'
 import workspaceRoutes from './routes/workspace.js'
 import boardsRoutes from './routes/boards.js'
 import integrationsRoutes from './routes/integrations.js'
-import aiRoutes from './routes/ai.js'
 import slidesRoutes from './routes/slides.js'
 import adminRoutes from './routes/admin.js'
 import uploadRoutes, { UPLOADS_DIR, MAX_UPLOAD_BYTES } from './routes/upload.js'
@@ -33,7 +32,6 @@ import driveAdminRoutes from './routes/driveAdmin.js'
 import easterEggRoutes from './routes/easterEgg.js'
 import hwpxRoutes from './routes/hwpx.js'
 import hwpFilesRoutes from './routes/hwpFiles.js'
-import mcpRoutes from './routes/mcp.js'
 import seoRoutes from './routes/seo.js'
 
 export function createApp(options = {}) {
@@ -43,8 +41,6 @@ export function createApp(options = {}) {
   // 접속 경로: 브라우저 → Vercel(/api 전달) → Render 입구 → 이 서버. 프록시가 두 겹이라 2로 두어야 rate limit이 실제 접속자 IP를 본다
   // (1이면 모든 접속자가 Vercel의 IP 하나로 보여 접수 한도를 서로 나눠 쓰게 된다).
   app.set('trust proxy', 2)
-  app.use(mcpRoutes) // MCP 커넥터(/mcp, /.well-known/oauth-*): 자체 CORS·본문 해석을 쓰므로 전역 설정보다 앞에 둔다. 다른 경로는 그냥 지나간다
-
   app.use(seoRoutes) // 크롤러용 HTML(/seo/page)
 
   // 학기별 전시회 사이트(다른 도메인)용 API. 전역 CORS 화이트리스트보다 먼저 붙인다(자체 CORS, Bearer 토큰)
@@ -100,7 +96,6 @@ export function createApp(options = {}) {
   app.use(workspaceRoutes) // 작업공간 허브: 문서·시트 파일 목록, 템플릿, 시트 내용
   app.use(boardsRoutes) // DAH Board: /workspace/boards/:id 보드 내용 읽기·저장
   app.use(integrationsRoutes) // 연동: 링크 미리보기(unfurl), 피그마·노션 개인 토큰 연결과 가져오기
-  app.use(aiRoutes) // AI 창: /ai/providers, /ai/connections, /ai/models, /ai/chat(SSE). 사용자 개인 API 키 방식 (계약은 client/src/components/ai/README.md)
   app.use(slidesRoutes) // DAH Slides: /workspace/slides/:id 발표 내용 읽기·저장
   app.use(handoverRoutes) // 운영위원회 인수인계 문서: 열람 비밀번호, 문서, 여백 댓글, 비밀값
   app.use(hwpxRoutes) // 한글(HWPX): /hwpx/generate, /hwpx/preview, /hwpx/parse, /hwpx/lint (계약은 routes/hwpx.js 머리말)

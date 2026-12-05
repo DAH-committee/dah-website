@@ -1,7 +1,7 @@
 // /handover/:id: 운영위원회 인수인계 문서 편집기 (id = 탭 id).
 // 화면 구조: 제목 줄(문서 제목 하나) / 메뉴 / 알약형 툴바 / 눈금자 / 왼쪽 문서 탭·개요 / 종이 / 오른쪽 여백 댓글.
 // 열람: 관리자 로그인(manager 이상) 또는 열람 비밀번호. 편집·댓글·탭 관리: 관리자 로그인.
-import { Component, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { alertDialog, confirmDialog, promptDialog } from '../../components/common/AppDialog'
 import AccountMenu, { AVATAR_PURPLE, useMe } from '../../components/common/AccountMenu'
@@ -26,7 +26,7 @@ import {
   IndentDecrease, IndentIncrease, RemoveFormatting, Search, Star, Cloud, MessageSquareText, Lock,
   ChevronDown, ChevronRight, MoreVertical, Check, X, Pencil, Eye, ArrowLeft, FileText, Plus, ExternalLink, Unlink,
   KeyRound, Minus, Table as TableIcon, PanelLeft, Baseline, Copy, Trash2, Download, History,
-  Variable, Upload, FileSearch, SpellCheck, PanelRight, SquareCheck, FileDown, Sparkles,
+  Variable, Upload, FileSearch, SpellCheck, PanelRight, SquareCheck, FileDown,
 } from 'lucide-react'
 import { api } from '../../hooks/useApi'
 import { useAuth } from '../../context/AuthContext'
@@ -44,7 +44,7 @@ import DocContextMenu from './DocContextMenu'
 import { FORMATS, exportDocument, getDefaultFormat, importDocument, previewDocument, setDefaultFormat, summarizeIssues } from './docExport'
 import { normPage } from '../../lib/docIR/tiptapToIR'
 import { HwpVar, HwpMarks, HwpTextStyle, LineHeight, repaintVars, setHwpView } from '../hwp/hwpExtensions'
-import { HWP_FONTS, fontCss, hwpCss, hwpFontOf, metricsOf, normHwp, pageOf, walkMarks } from '../hwp/hwpDoc'
+import { HWP_FONTS, fontCss, hwpCss, hwpFontOf, metricsOf, normHwp, pageOf } from '../hwp/hwpDoc'
 import { fillTokens, resolveVars } from '../hwp/hwpVars'
 import { buildRequest, generateHwpx, lintHwp, parseHwpFile, previewHwpx, toHwpxPayload } from '../hwp/hwpExport'
 import { guessPreset, markdownToHtml } from '../hwp/hwpImport'
@@ -52,33 +52,7 @@ import HwpPane from '../hwp/HwpPane'
 import HwpPreview from '../hwp/HwpPreview'
 import '../hwp/hwp.css'
 import './mobile.css'
-import { createDocTools } from './aiDocTools'
-import { buildQuickActions, buildSystemPrompt } from './aiDocPrompts'
-import { getKnowledge } from '../../components/ai/knowledge'
-
-// AI 창(공용 패널)은 다른 담당이 만든다. 파일이 아직 없어도 이 화면이 빌드되도록 glob 으로 느슨하게 불러온다.
-import { useMcpRelay } from '../../components/ai/mcpRelay'
 import { formatDateTime24, formatTime24 } from '../../utils/format'
-const AI_PANEL_LOADERS = import.meta.glob('../../components/ai/AiPanel.jsx')
-const AiPanelLazy = AI_PANEL_LOADERS['../../components/ai/AiPanel.jsx']
-  ? lazy(() => AI_PANEL_LOADERS['../../components/ai/AiPanel.jsx']().then((m) => ({ default: m.default || m.AiPanel })))
-  : null
-
-// AI 창이 오류를 내도 문서 화면 전체가 멈추지 않게 한다
-class AiBoundary extends Component {
-  constructor(props) {
-    super(props)
-    this.state = { failed: false }
-  }
-
-  static getDerivedStateFromError() {
-    return { failed: true }
-  }
-
-  render() {
-    return this.state.failed ? <div className="gd-ai__note">AI 창을 열지 못했습니다. 화면을 새로 고쳐 주세요</div> : this.props.children
-  }
-}
 
 const GOOGLE_FONTS_HREF =
   'https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&display=swap'
@@ -648,8 +622,6 @@ export default function HandoverDoc() {
   const { pathname } = loc
   const base = pathname.startsWith('/docs') ? '/docs' : '/handover'
   const { user: staffUser } = useAuth()
-  const { me } = useMe()
-  const user = staffUser || me?.user || null
   const [shareOpen, setShareOpen] = useState(false)
   const [shareTick, setShareTick] = useState(0)
   const nav = (to) => navigate(`${to}${window.location.search}`)
@@ -920,139 +892,11 @@ export default function HandoverDoc() {
     if (m === hwpRef.current.mode) return
     updateHwp({ mode: m })
     if (m === 'hwp') {
-      if (!aiOpenRef.current) setPaneOpen(true) // AI 창이 열려 있으면 종이가 좁아지지 않게 작업 창은 접어 둔다
+      setPaneOpen(true)
       if (!comments.length) setShowComments(false)
     }
   }
 
-  // ── AI 창: 열림 상태는 사용자별로 기억한다
-  const aiUserKey = `dah.ai.doc.open:${user?.id ?? user?.email ?? user?.name ?? 'guest'}`
-  const [aiOpen, setAiOpen] = useState(false)
-  const aiOpenRef = useRef(false)
-  useEffect(() => {
-    let v = false
-    try { v = localStorage.getItem(aiUserKey) === '1' } catch { /* 저장소 사용 불가 */ }
-    aiOpenRef.current = v
-    setAiOpen(v)
-  }, [aiUserKey])
-  const toggleAi = useCallback((next) => {
-    const v = typeof next === 'boolean' ? next : !aiOpenRef.current
-    aiOpenRef.current = v
-    setAiOpen(v)
-    // 한글 모드에서는 작업 창과 AI 창이 함께 있으면 종이가 너무 좁아지므로 AI 창을 열 때 작업 창을 접는다
-    if (v && hwpRef.current.mode === 'hwp') setPaneOpen(false)
-    try { localStorage.setItem(aiUserKey, v ? '1' : '0') } catch { /* 저장소 사용 불가 */ }
-  }, [aiUserKey])
-  useEffect(() => {
-    const k = (e) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === 'j') {
-        e.preventDefault()
-        toggleAi()
-      }
-    }
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [toggleAi])
-  const aiLive = useRef({})
-  aiLive.current = { editor, canEdit, mode, historyOpen, doc, docTitle, comments, tabTitle: tabs.find((x) => String(x.id) === String(id))?.title, save, updateHwp, pageEff, page }
-  const aiTools = useMemo(
-    () => createDocTools({
-      getEditor: () => aiLive.current.editor,
-      editBlock: () => {
-        const c = aiLive.current
-        if (!c.canEdit) return '이 문서를 고칠 권한이 없습니다(보기 전용)'
-        if (c.historyOpen) return '버전 기록을 보는 중에는 고칠 수 없습니다. 기록 창을 닫아 주세요'
-        if (c.mode !== 'edit') return '지금은 보기 모드입니다. 수정 모드로 바꿔 주세요'
-        return ''
-      },
-      getHwp: () => ({ mode: hwpRef.current.mode, preset: hwpRef.current.preset }),
-      getTabTitle: () => aiLive.current.tabTitle || '',
-      getTitle: () => aiLive.current.docTitle || '',
-      setTitle: async (t) => {
-        await api.put('/handover/meta', { ws: aiLive.current.doc.ws_id, title: t })
-        setDocTitle(t)
-        setTitleDraft(t)
-        document.title = `${t} | 디인예 워크스페이스`
-      },
-      hwpMarks: (d) => {
-        const m = new Map()
-        walkMarks(d, hwpRef.current.preset, (kind, node, pos, info) => { if (info?.mark) m.set(pos, info.mark) })
-        return m
-      },
-      runLint: async () => {
-        const ed2 = aiLive.current.editor
-        const { markdown } = toHwpxPayload(ed2.getJSON(), hwpRef.current)
-        const r = await lintHwp(markdown, hwpRef.current.preset)
-        const items = [...(r.gongmun || []), ...(r.munche || [])]
-        setLint({ items })
-        return items
-      },
-      commentCount: () => aiLive.current.comments.length,
-      notify: (m) => flash(m),
-      getComments: () => aiLive.current.comments,
-      addComment: async ({ from, to, quote, body }) => {
-        const L = aiLive.current
-        try {
-          const anchorId = newAnchorId()
-          const r = await api.post(`/handover/docs/${id}/comments`, { anchor_id: anchorId, side: 'right', quote, body, images: [] })
-          L.editor.chain().setTextSelection({ from, to }).setMark('comment', { id: anchorId }).run()
-          L.save(L.editor)
-          setComments((v) => [...v, r.item])
-          setShowComments(true)
-          return { ok: true, id: r.item.id }
-        } catch (e) {
-          return { ok: false, error: e?.message || '댓글을 저장하지 못했습니다' }
-        }
-      },
-      replyComment: async ({ anchor_id, quote, body }) => {
-        try {
-          const r = await api.post(`/handover/docs/${id}/comments`, { anchor_id, side: 'right', quote, body, images: [] })
-          setComments((v) => [...v, r.item])
-          return { ok: true, id: r.item.id }
-        } catch (e) {
-          return { ok: false, error: e?.message || '답글을 저장하지 못했습니다' }
-        }
-      },
-      updateComment: async (c, patch) => {
-        const r = await api.put(`/handover/comments/${c.id}`, patch)
-        setComments((v) => v.map((x) => (x.id === c.id ? r.item : x)))
-      },
-      deleteComment: async (cid, opts = {}) => {
-        const L = aiLive.current
-        const c = L.comments.find((x) => x.id === cid)
-        await api.del(`/handover/comments/${cid}`)
-        setComments((v) => v.filter((x) => x.id !== cid))
-        if (c && !opts.keepMark && !L.comments.some((x) => x.id !== cid && x.anchor_id === c.anchor_id) && L.editor) {
-          const tr = L.editor.state.tr
-          L.editor.state.doc.descendants((n, pos) => {
-            if (n.marks?.some((m) => m.type.name === 'comment' && m.attrs.id === c.anchor_id)) tr.removeMark(pos, pos + n.nodeSize, L.editor.schema.marks.comment)
-          })
-          if (tr.docChanged) { L.editor.view.dispatch(tr); L.save(L.editor) }
-        }
-      },
-      getPage: () => aiLive.current.pageEff,
-      getRawPage: () => pageSetRef.current,
-      setPage: (p) => {
-        const L = aiLive.current
-        pageSetRef.current = p
-        setPage(p)
-        if (L.canEdit && L.editor) {
-          setSaveState('dirty')
-          clearTimeout(saveTimer.current)
-          saveTimer.current = setTimeout(() => L.save(L.editor), 600)
-        }
-      },
-      updateHwp: (patch) => aiLive.current.updateHwp(patch),
-      getHwpFull: () => hwpRef.current,
-    }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
-  )
-  const aiToolList = useMemo(() => aiTools.tools.filter((x) => x.name !== 'run_gongmun_check' || hwpOn), [aiTools, hwpOn])
-  const aiSystem = useMemo(() => buildSystemPrompt({ hwp: { mode: hwp.mode, preset: hwp.preset }, knowledge: getKnowledge('docs') }), [hwp.mode, hwp.preset])
-  const aiQuick = useMemo(() => buildQuickActions({ hwpOn }), [hwpOn])
-  const aiGetContext = useCallback(() => aiTools.getContext(), [aiTools])
-  const mcpRelay = useMcpRelay({ fileId: doc?.ws_id, kind: 'doc', tools: aiToolList, canEdit })
 
   useEffect(() => {
     if (!editor) return
@@ -1701,7 +1545,6 @@ export default function HandoverDoc() {
     ],
     도구: [
       { label: '글자 수', onClick: () => flash(`글자 수 ${ed.state.doc.textContent.length.toLocaleString()}자 / 댓글 ${comments.length}개`) },
-      { label: 'AI 창 열기', hint: '⌘J', icon: <Sparkles size={16} />, checked: aiOpen && !historyOpen, onClick: () => toggleAi() },
       { label: '공문 검사', icon: <SpellCheck size={16} />, onClick: runLint },
       { label: '한글 미리보기', icon: <FileSearch size={16} />, onClick: openPreview },
     ],
@@ -1754,7 +1597,6 @@ export default function HandoverDoc() {
           <button type="button" onClick={() => { if (historyOpen) closeHistory(); setShowComments(true); setMobileMore(false); requestAnimationFrame(() => document.querySelector('.gd-rail')?.scrollIntoView({ block: 'start' })) }}><MessageSquareText size={18} /> 댓글</button>
           <button type="button" onClick={() => { setShareOpen(true); setMobileMore(false) }}><ShareIcon size={18} /> 공유</button>
           <button type="button" onClick={() => { historyOpen ? closeHistory() : openHistory(); setMobileMore(false) }}><History size={18} /> 버전 기록</button>
-          <button type="button" onClick={() => { toggleAi(); setMobileMore(false) }}><Sparkles size={18} /> AI 창</button>
           {hwpOn && <button type="button" onClick={() => { setPaneOpen((v) => !v); setMobileMore(false) }}><PanelRight size={18} /> 작업 창</button>}
           {hwpOn && <button type="button" onClick={() => { saveHwpx(); setMobileMore(false) }}><Download size={18} /> 한글로 저장</button>}
           {lastEdit || doc.updated_by ? <button type="button" onClick={() => { jumpToLastEdit(); setMobileMore(false) }}>마지막 수정 위치</button> : null}
@@ -1769,7 +1611,7 @@ export default function HandoverDoc() {
               </Dropdown>
             ))}
           </nav>
-          <div className="gd-mobile-meta"><span>{saveState === 'saved' ? '저장됨' : saveState === 'saving' ? '저장 중' : saveState === 'error' ? '저장 실패' : ''}</span>{mcpRelay.badge}<AccountMenu size={40} /></div>
+          <div className="gd-mobile-meta"><span>{saveState === 'saved' ? '저장됨' : saveState === 'saving' ? '저장 중' : saveState === 'error' ? '저장 실패' : ''}</span><AccountMenu size={40} /></div>
         </div>
       )}
       <header className="gd-top ed-row">
@@ -1785,7 +1627,6 @@ export default function HandoverDoc() {
           title={docTitle}
         />
         <span className="ed-status"><Cloud size={16} aria-hidden="true" />{saveState === 'saved' ? '저장됨' : saveState === 'saving' ? '저장 중' : saveState === 'error' ? '저장 실패' : ''}</span>
-        {mcpRelay.badge}
         <div className="hw-seg" role="group" aria-label="편집 모드">
           <button type="button" className={hwpOn ? '' : 'is-on'} aria-pressed={!hwpOn} onClick={() => switchMode('docs')}>Docs</button>
           <button type="button" className={hwpOn ? 'is-on' : ''} aria-pressed={hwpOn} onClick={() => switchMode('hwp')}>한글</button>
@@ -1812,9 +1653,6 @@ export default function HandoverDoc() {
               <Download size={16} /> <span>한글로 저장</span>
             </button>
           )}
-          <button type="button" className={`gd-round${aiOpen && !historyOpen ? ' is-on' : ''}`} aria-label="AI 창" aria-pressed={aiOpen && !historyOpen} title="AI 창 (⌘J)" onClick={() => toggleAi()}>
-            <Sparkles size={20} />
-          </button>
           <button type="button" className="gd-share" onClick={() => setShareOpen(true)}>
             <ShareIcon size={16} /> <span>공유</span>
           </button>
@@ -2048,30 +1886,6 @@ export default function HandoverDoc() {
             onLint={runLint}
             onJump={jumpTo}
           />
-        )}
-        {aiOpen && !historyOpen && (
-          <aside className="gd-ai" aria-label="문서 AI">
-            {AiPanelLazy ? (
-              <AiBoundary>
-                <Suspense fallback={<div className="gd-ai__note">AI 창을 불러오는 중</div>}>
-                  <AiPanelLazy
-                    open
-                    onClose={() => toggleAi(false)}
-                    scope={`doc:${doc.ws_id}`}
-                    title="문서 AI"
-                    systemPrompt={aiSystem}
-                    tools={aiToolList}
-                    getContext={aiGetContext}
-                    quickActions={aiQuick}
-                    placeholder="문서에 대해 말해 보세요. 예: 맞춤법 고쳐 줘"
-                    canEdit={canEdit && mode === 'edit'}
-                  />
-                </Suspense>
-              </AiBoundary>
-            ) : (
-              <div className="gd-ai__note">AI 창을 아직 사용할 수 없습니다</div>
-            )}
-          </aside>
         )}
         {historyOpen && (
           <HistoryPanel
