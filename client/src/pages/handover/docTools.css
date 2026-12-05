@@ -131,3 +131,10 @@
 .gd-menu__item.is-open { background: var(--gd-hover); }
 .gd-pop .gd-menu__hint { margin-left: auto; padding-left: 12px; color: #7A3CFF; font-size: 12px; }
 .gd-page .gd-check { font-family: 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', 'MS Gothic', sans-serif; font-size: 1.05em; }
+
+/* 스크롤 중 오른쪽에 뜨는 쪽 번호(구글 독스처럼 검은 판) */
+.gd-body .gd-pageindicator { position: absolute; top: 0; right: 28px; z-index: 40; padding: 8px 12px; border-radius: 4px; background: #202124; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0; white-space: nowrap; box-shadow: 0 2px 6px 2px rgba(60, 64, 67, 0.15), 0 1px 2px rgba(60, 64, 67, 0.3); opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+.gd-body .gd-pageindicator.is-on { opacity: 1; }
+@media (max-width: 640px) { .gd-body .gd-pageindicator { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gd-body .gd-pageindicator { transition: none; } }
+@media print { .gd-body .gd-pageindicator { display: none; } }

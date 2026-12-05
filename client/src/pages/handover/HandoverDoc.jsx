@@ -536,6 +536,48 @@ function PageDeco({ cfg, pg }) {
 
 // 쪽 경계는 편집기 장식으로만 표시해 저장 문서와 댓글 위치를 그대로 둔다.
 const MM = 96 / 25.4
+// 스크롤할 때 오른쪽에 "55쪽 중 3쪽"이 잠깐 떴다 사라진다(구글 독스와 같은 동작). 쪽이 하나뿐이거나 모바일 폭이면 나타나지 않는다.
+function PageIndicator({ deps }) {
+  const [state, setState] = useState({ on: false, page: 1, total: 1, y: 0 })
+  useEffect(() => {
+    const sc = document.querySelector('.gd-scroll')
+    if (!sc) return undefined
+    let hide = 0
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const gaps = [...sc.querySelectorAll('.gd-page [data-gd-page-gap]')]
+      const total = gaps.length + 1
+      if (total < 2 || window.matchMedia('(max-width: 640px)').matches) return
+      const box = sc.getBoundingClientRect()
+      const mid = box.top + sc.clientHeight / 2
+      let page = 1
+      for (const g of gaps) {
+        const r = g.getBoundingClientRect()
+        const h = Number.parseFloat(getComputedStyle(g).getPropertyValue('--gd-page-gap-height')) || r.height
+        if (r.top + h / 2 < mid) page += 1
+      }
+      const max = Math.max(1, sc.scrollHeight - sc.clientHeight)
+      const y = 12 + (sc.scrollTop / max) * Math.max(0, sc.clientHeight - 24 - 40)
+      setState({ on: true, page, total, y })
+      window.clearTimeout(hide)
+      hide = window.setTimeout(() => setState((v) => ({ ...v, on: false })), 1100)
+    }
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(measure) }
+    sc.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      sc.removeEventListener('scroll', onScroll)
+      window.clearTimeout(hide)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [deps])
+  return (
+    <div className={`gd-pageindicator${state.on ? ' is-on' : ''}`} style={{ transform: `translateY(${state.y}px)` }} aria-hidden="true">
+      {state.total}쪽 중 {state.page}쪽
+    </div>
+  )
+}
+
 function PageGuides({ editor, pageRef, pg, deps }) {
   const [pages, setPages] = useState(1)
   useLayoutEffect(() => {
@@ -1941,6 +1983,7 @@ export default function HandoverDoc() {
         ) : (
           <button type="button" className="gd-outline-open" aria-label="탭 및 개요 표시" title="탭 및 개요 표시" onClick={() => setShowSidebar(true)}><PanelLeft size={20} /></button>
         )}
+        <PageIndicator deps={`${doc?.id}|${showSidebar}`} />
         <div className="gd-scroll">
           <div className={`gd-canvas${showComments && !historyOpen ? '' : ' no-comments'}`} ref={canvasRef} style={{ zoom: zoom / 100, '--pg-w': `${pgBox.width}mm`, '--pg-h': `${pgBox.height}mm`, '--pg-pad': `${pgBox.top}mm ${pgBox.right}mm ${pgBox.bottom}mm ${pgBox.left}mm` }}>
             <div className="gd-page" ref={pageRef}>
