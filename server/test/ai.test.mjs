@@ -109,7 +109,7 @@ test('GET /ai/providers: 제공업체 목록, 키 안내 링크, authType, mock 
   const r = await request(app).get('/ai/providers').set('Cookie', cookieFor(email))
   assert.equal(r.status, 200)
   const ids = r.body.map((p) => p.id)
-  assert.deepEqual(ids, ['anthropic', 'openai', 'gemini', 'deepseek', 'kimi', 'qwen', 'glm', 'custom', 'mock'])
+  assert.deepEqual(ids, ['anthropic', 'openai', 'gemini', 'deepseek', 'kimi', 'qwen', 'glm', 'openrouter', 'custom', 'mock'])
   const by = Object.fromEntries(r.body.map((p) => [p.id, p]))
   assert.equal(by.anthropic.keyUrl, 'https://console.anthropic.com/settings/keys')
   assert.equal(by.openai.keyUrl, 'https://platform.openai.com/api-keys')

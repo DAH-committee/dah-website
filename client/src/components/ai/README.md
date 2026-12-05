@@ -104,3 +104,6 @@ Tool = {
 - 추가 이벤트: `{type:'status', code:'TOOL'|'MCP_NOT_READY', text}` 는 공식 프로그램이 도구를 쓰는 중이거나 문서 도구가 연결되지 않았다는 알림이다. 패널은 응답 중에 한 줄로 보여 준다(`runChat` 의 `onStatus`).
 - 추가 오류 코드: `LOCAL_NOT_INSTALLED`(공식 프로그램 없음). 공식 프로그램의 `NOT_LOGGED_IN` 과 `PLAN_LIMIT` 은 연결 프로그램이 준 문구를 그대로 보여 준다.
 - 계약과 보안 설명: 연결 프로그램 저장소 README (`connector/README.md`).
+
+## OpenRouter 팝업 로그인 (설치 없는 연결)
+서버 제공업체 `openrouter`(OpenAI 호환, `https://openrouter.ai/api/v1`)는 키를 붙여 넣는 대신 "OpenRouter로 로그인" 단추로도 연결한다(`openrouterLogin.js`). 새 창이 OpenRouter 로그인으로 가고 허용하면 `/auth/openrouter`(같은 출처)로 돌아와 `postMessage` 로 코드를 넘긴다. 열어 둔 화면이 PKCE(S256) 검증값과 함께 `POST https://openrouter.ai/api/v1/auth/keys` 로 키를 받아(브라우저에서 바로 부르며 OpenRouter 가 CORS 를 허용한다) 기존 `connectProvider('openrouter', { apiKey })` 로 서버에 봉인해 저장한다. 요금제가 아니라 사용자의 OpenRouter 크레딧(무료 모델은 무료)으로 계산된다.

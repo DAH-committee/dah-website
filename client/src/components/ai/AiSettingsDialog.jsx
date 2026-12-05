@@ -2,10 +2,11 @@
 // 키는 서버로만 보내고(저장은 서버가 암호화) 이 창은 저장된 키의 끝 4자리 힌트만 보여 준다. 크기는 고정이라 내용이 바뀌어도 창이 움직이지 않는다.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ExternalLink, KeyRound, LoaderCircle, Trash2, X } from 'lucide-react'
+import { ExternalLink, KeyRound, LoaderCircle, Trash2, X, LogIn } from 'lucide-react'
 import { confirmDialog } from '../common/AppDialog'
 import { connectProvider, disconnectProvider, errorText, listModels, listProviders, loadLastChoice, saveLastChoice, testConnection } from './aiClient'
 import LocalConnectorSection from './LocalConnectorSection'
+import { loginWithOpenRouter } from './openrouterLogin'
 import { isLocalProvider } from './localConnector'
 import './ai.css'
 
@@ -137,6 +138,28 @@ export default function AiSettingsDialog({ open, onClose, initialProvider, onCha
     }
   }
 
+  // OpenRouter: 새 창에서 로그인하고 허용하면 키가 만들어져 돌아온다. 그 키를 다른 API 키와 같이 서버에 봉인해 저장한다.
+  async function onOpenRouterLogin() {
+    setBusy('login')
+    setNote({ kind: '', text: '' })
+    try {
+      const key = await loginWithOpenRouter()
+      const r = await connectProvider('openrouter', { apiKey: key, model: model.trim() })
+      const list = await reload()
+      if (selRef.current !== 'openrouter') return
+      setApiKey('')
+      setModel(r.model || model)
+      if (r.models?.length) setModels(r.models)
+      setNote({ kind: 'ok', text: '로그인해서 연결했습니다. 모델을 고르고 저장하면 끝입니다.' })
+      saveLastChoice({ provider: 'openrouter', model: r.model || model })
+      onChanged?.(list, 'openrouter')
+    } catch (e) {
+      setNote({ kind: 'err', text: e?.code && /^(POPUP_BLOCKED|NO_CODE|CLOSED|TIMEOUT|NETWORK|EXCHANGE)$/.test(e.code) ? e.message : errorText(e) })
+    } finally {
+      setBusy('')
+    }
+  }
+
   async function onDisconnect() {
     const ok = await confirmDialog({ title: `${provider.name} 연결 끊기`, message: '서버에 저장된 키를 지웁니다. 다시 쓰려면 키를 새로 입력해야 합니다.', confirmLabel: '연결 끊기' })
     if (!ok) return
@@ -204,6 +227,15 @@ export default function AiSettingsDialog({ open, onClose, initialProvider, onCha
                 <span>{provider.needsBaseUrl ? '주소 (https)' : '주소 (선택)'}</span>
                 <input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder={provider.needsBaseUrl ? 'https://서버/v1' : '비워 두면 기본 주소'} autoComplete="off" spellCheck="false" />
               </label>
+            )}
+
+            {sel === 'openrouter' && (
+              <div className="ai-row">
+                <button type="button" className="ai-btn ai-btn--primary" onClick={onOpenRouterLogin} disabled={Boolean(busy)}>
+                  {busy === 'login' ? <LoaderCircle size={16} className="ai-spin" /> : <LogIn size={16} />}OpenRouter로 로그인
+                </button>
+                <span className="ai-help">새 창이 열립니다. OpenRouter에 로그인하고 허용을 누르면 키를 복사하지 않아도 연결됩니다.</span>
+              </div>
             )}
 
             {!noKey ? (
