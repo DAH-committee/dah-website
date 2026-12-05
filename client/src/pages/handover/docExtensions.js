@@ -9,6 +9,7 @@ import TableHeader from '@tiptap/extension-table-header'
 import Image from '@tiptap/extension-image'
 import { Plugin, PluginKey } from '@tiptap/pm/state'
 import { TableMap, columnResizing, tableEditing } from '@tiptap/pm/tables'
+import { PageLayout } from './pageLayout'
 
 const PT_PX = 4 / 3
 
@@ -427,4 +428,4 @@ export const ParaSpacing = Extension.create({
   },
 })
 
-export const DOC_EXTENSIONS = [DocTable, DocTableRow, DocTableHeader, DocTableCell, DocImage, Checkbox, PageBreak, Superscript, Subscript, ParaSpacing]
+export const DOC_EXTENSIONS = [DocTable, DocTableRow, DocTableHeader, DocTableCell, DocImage, Checkbox, PageBreak, PageLayout, Superscript, Subscript, ParaSpacing]

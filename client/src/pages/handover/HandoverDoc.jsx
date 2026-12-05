@@ -35,6 +35,7 @@ import { download, safeName, toDocx, toHtml, toMarkdown, toPdf, toPlainText } fr
 import './handoverDoc.css'
 import './docTools.css'
 import { DOC_EXTENSIONS } from './docExtensions'
+import { PAGE_GUTTER_PX, measurePageLayout, pageLayoutKey } from './pageLayout'
 import { ImageToolbar, TableToolbar } from './DocTools'
 import PageSetupDialog from './PageSetupDialog'
 import { insertTableFixed } from './tableOps'
@@ -560,36 +561,54 @@ function PageDeco({ cfg, pg }) {
   )
 }
 
-// 한글 모드 쪽 경계(근사): 양식의 위아래 여백을 뺀 본문 높이마다 점선을 긋는다. 정확한 쪽은 한글 미리보기에서 본다
+// 쪽 경계는 편집기 장식으로만 표시해 저장 문서와 댓글 위치를 그대로 둔다.
 const MM = 96 / 25.4
-function PageGuides({ pageRef, pg, deps }) {
-  const [n, setN] = useState(1)
+function PageGuides({ editor, pageRef, pg, deps }) {
+  const [pages, setPages] = useState(1)
   useLayoutEffect(() => {
     const el = pageRef.current
-    if (!el) return undefined
-    const usable = (pg.height - pg.top - pg.bottom) * MM
-    const measure = () => {
-      const pm = el.querySelector('.ProseMirror')
-      const frames = [...el.querySelectorAll('.hw-frame')].reduce((a, f) => a + f.offsetHeight, 0)
-      const h = (pm?.offsetHeight || 0) + frames
-      setN(Math.max(1, Math.ceil(h / usable)))
+    if (!el || !editor || editor.isDestroyed) return undefined
+    let frame = 0
+    const update = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        if (editor.isDestroyed || !editor.view?.dom?.isConnected) return
+        if (window.matchMedia('(max-width: 640px)').matches) {
+          const signature = `mobile|${pg.width}|${pg.height}`
+          const current = pageLayoutKey.getState(editor.state)
+          if (current?.signature !== signature) editor.view.dispatch(editor.state.tr.setMeta(pageLayoutKey, { decorations: [], signature }))
+          setPages((value) => value === 1 ? value : 1)
+          return
+        }
+        const reservedTopPx = el.querySelector('.hw-gian-head')?.offsetHeight || 0
+        const reservedBottomPx = el.querySelector('.hw-gian-foot')?.offsetHeight || 0
+        const result = measurePageLayout(editor, el, { ...pg, reservedTopPx, reservedBottomPx })
+        const signature = JSON.stringify({
+          page: [pg.width, pg.height, pg.top, pg.right, pg.bottom, pg.left, reservedTopPx, reservedBottomPx],
+          breaks: result.breaks.map((item) => [item.pos, item.endPos || null, Math.round(item.height / 4), item.page, item.kind, item.row]),
+        })
+        const current = pageLayoutKey.getState(editor.state)
+        if (current?.signature !== signature) editor.view.dispatch(editor.state.tr.setMeta(pageLayoutKey, { decorations: result.decorations, signature }))
+        setPages((value) => value === result.breaks.length + 1 ? value : result.breaks.length + 1)
+      })
     }
-    measure()
-    const ro = new ResizeObserver(measure)
+    update()
+    const ro = new ResizeObserver(update)
     ro.observe(el)
-    const pm = el.querySelector('.ProseMirror')
-    if (pm) ro.observe(pm)
-    return () => ro.disconnect()
-  }, [pageRef, pg.height, pg.top, pg.bottom, deps])
-  const usable = pg.height - pg.top - pg.bottom
-  return (
-    <>
-      <style>{`.gd .gd-page{min-height:${n * pg.height}mm !important;}`}</style>
-      {Array.from({ length: n - 1 }, (_, i) => (
-        <div key={i} className="hw-guide" style={{ top: `${pg.top + (i + 1) * usable}mm` }} aria-hidden="true"><span>{i + 1}쪽 끝(대략)</span></div>
-      ))}
-    </>
-  )
+    if (editor.view.dom) ro.observe(editor.view.dom)
+    const mo = new MutationObserver(update)
+    mo.observe(editor.view.dom, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] })
+    window.addEventListener('resize', update)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      ro.disconnect()
+      mo.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [editor, pageRef, pg.width, pg.height, pg.top, pg.right, pg.bottom, pg.left, deps])
+  const totalHeight = pages * pg.height + Math.max(0, pages - 1) * PAGE_GUTTER_PX / MM
+  return <style>{`@media (min-width: 641px) {.gd .gd-page{min-height:${totalHeight}mm !important;}} @media (max-width: 640px) {.gd .gd-page{min-height:0 !important;}}`}</style>
 }
 
 export default function HandoverDoc() {
@@ -1913,7 +1932,7 @@ export default function HandoverDoc() {
               {hwpOn && hwp.preset === '기안문' && <GianHead hwp={hwp} onOpen={() => { setPaneOpen(true); setPaneTab('info') }} />}
               <EditorContent editor={ed} />
               {hwpOn && hwp.preset === '기안문' && <GianFoot hwp={hwp} onOpen={() => { setPaneOpen(true); setPaneTab('info') }} />}
-              <PageGuides pageRef={pageRef} pg={pgBox} deps={`${zoom}|${doc?.id}|${hwpOn}`} />
+              <PageGuides editor={ed} pageRef={pageRef} pg={pgBox} deps={`${zoom}|${doc?.id}|${hwpOn}`} />
               <PageDeco cfg={pageEff} pg={pgBox} />
               {linkBubble && (
                 <div className="gd-linkbubble" style={{ top: linkBubble.top, left: linkBubble.left }}>
