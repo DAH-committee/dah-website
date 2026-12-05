@@ -149,7 +149,7 @@ export function GhostButton({ children, type = 'button', ...rest }) {
     <button
       type={type}
       {...rest}
-      className={`${BUTTON_BASE} border border-border-subtle bg-transparent text-text-pri hover:border-border-strong disabled:border-border-subtle disabled:text-text-disabled ${rest.className || ''}`.trim()}
+      className={`${BUTTON_BASE} bg-glass-bg text-text-pri hover:bg-glass-strong disabled:text-text-disabled ${rest.className || ''}`.trim()}
     >
       {children}
     </button>

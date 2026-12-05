@@ -20,6 +20,7 @@ import {
   Input,
   PageHead,
   PrimaryButton,
+  SaveBar,
   Select,
   TextArea,
   Toggle,
@@ -642,11 +643,11 @@ function ExhibitionAdmin() {
         </div>
         <ErrorText>{copyError}</ErrorText>
         {copySaved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
-        <div>
+        <SaveBar>
           <PrimaryButton type="submit" disabled={copyBusy}>
             {copyBusy ? '저장 중' : '안내 문구 저장'}
           </PrimaryButton>
-        </div>
+        </SaveBar>
       </form>
 
       {/* Y3-1: 과목 관리 — 접수 폼의 과목 선택지가 이 목록을 읽는다 */}
@@ -702,11 +703,11 @@ function ExhibitionAdmin() {
         </div>
         <ErrorText>{subjectError}</ErrorText>
         {subjectSaved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
-        <div>
+        <SaveBar>
           <PrimaryButton type="submit" disabled={subjectBusy || !hydrated}>
             {subjectBusy ? '저장 중' : '과목 저장'}
           </PrimaryButton>
-        </div>
+        </SaveBar>
       </form>
 
       {/* Y3-1: 접수 버튼 노출 — 히어로 편집이 아니라 이 화면에서 바로 켜고 끈다 */}
