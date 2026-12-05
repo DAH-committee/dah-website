@@ -15,6 +15,7 @@ import { QUICK_ACTIONS, buildSystemPrompt } from './aiSheetPrompts'
 
 import { useMcpRelay } from '../../components/ai/mcpRelay'
 import { formatDateTime24 } from '../../utils/format'
+import './sheetMobile.css'
 // AI 창(공용 AiPanel). 파일이 없으면 빈 객체라 빌드가 깨지지 않고 AI 단추도 숨긴다.
 const AI_PANEL = import.meta.glob('../../components/ai/AiPanel.jsx')
 const AI_LOADER = Object.values(AI_PANEL)[0]
@@ -305,6 +306,7 @@ export default function SheetEditor() {
   if (loading || !data) return <div className="p-24 text-small-m text-reading-text">{error || '불러오는 중'}</div>
 
   return (
+    <div className="ws-sheet-page">
     <SheetWorkspace
       title={file.title}
       stateKey={`ws-sheet-${id}`}
@@ -359,5 +361,6 @@ export default function SheetEditor() {
         document.title = `${title} | 디인예 워크스페이스`
       }}
     />
+    </div>
   )
 }

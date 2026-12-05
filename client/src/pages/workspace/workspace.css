@@ -212,3 +212,44 @@
 .ws-thumb--hwptpl b { align-self: center; margin-bottom: 8px; font-size: 13px; color: #111; letter-spacing: 0.3em; }
 .ws-thumb--hwptpl i { display: block; height: 4px; border-radius: 2px; background: #cfcfcf; }
 .ws-thumb--hwptpl i.is-short { width: 60%; }
+
+/* 워크스페이스 모바일: 모든 전환과 검색을 화면 안에 유지한다. */
+@media (max-width: 640px) {
+  .ws { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); scrollbar-gutter: auto; }
+  .ws-top { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; height: auto; gap: 4px 8px; padding: max(4px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); }
+  .ws-top > .ws-iconbtn { grid-column: 1; grid-row: 1; }
+  .ws-brand { grid-column: 2; grid-row: 1; min-width: 0; width: auto; margin: 0; font-size: 18px; }
+  .ws-brand span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .ws-top__right { display: contents; }
+  .ws-top__right > .acct { grid-column: 3; grid-row: 1; justify-self: end; }
+  .ws-top__right > .wst-light { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: space-between; }
+  .ws-top__right > .wst-light a { min-width: 44px; min-height: 44px; }
+  .ws-search { grid-column: 1 / -1; grid-row: 3; width: 100%; max-width: none; min-width: 0; border-radius: 4px; }
+  .ws-iconbtn, .ws-owner__btn, .ws .acct-btn, .ws .acct-login { min-width: 44px; min-height: 44px; }
+  .ws-wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .ws-band__head, .ws-recent__head { height: auto; min-width: 0; align-items: flex-start; flex-direction: column; gap: 8px; padding: 8px 0; }
+  .ws-band__head h2, .ws-recent__title { flex-wrap: wrap; min-width: 0; }
+  .ws-band__team { display: inline-flex; height: auto; min-height: 28px; max-width: 100%; border-radius: 4px; }
+  .ws-owner--row, .ws-recent__tools { flex-wrap: wrap; gap: 4px; width: 100%; margin: 0; }
+  .ws-teamlink { display: inline-flex; }
+  .ws-owner { margin-right: 0; }
+  .ws-tpls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ws-tpl { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 12px; width: 100%; min-height: 64px; }
+  .ws-tpl__thumb { grid-row: 1 / 3; width: 64px; height: 64px; margin: 0; }
+  .ws-tpl strong, .ws-tpl small { min-width: 0; }
+  .ws-grid, .ws-grid--slides, .ws-grid--hwp { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ws-card { min-width: 0; min-height: 88px; flex-direction: row; }
+  .ws-card__thumb, .ws-card__thumb--docs, .ws-card__thumb--sheets, .ws-card__thumb--forms, .ws-card__thumb--boards, .ws-card__thumb--slides, .ws-card__thumb--hwp { flex: 0 0 80px; height: 88px; border-radius: 4px 0 0 4px; }
+  .ws-card__foot { flex: 1; min-width: 0; padding: 8px 8px 8px 12px; }
+  .ws-card__meta { min-height: 44px; height: auto; }
+  .ws-row { grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: 'title more' 'owner more' 'date more'; gap: 0 8px; min-height: 76px; padding: 8px; border-radius: 4px; }
+  .ws-row__title { grid-area: title; }
+  .ws-row__owner { grid-area: owner; display: block; padding-left: 38px; }
+  .ws-row__date { grid-area: date; display: block; padding-left: 38px; }
+  .ws-row__more { grid-area: more; }
+  .ws-row--head { display: none; }
+  .ws-drawer { width: min(288px, 100%); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .ws-brand { min-height: 44px; }
+  .ws-top { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .ws .acct-login { width: max-content; white-space: nowrap; }
+}

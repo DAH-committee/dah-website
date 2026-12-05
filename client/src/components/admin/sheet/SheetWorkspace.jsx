@@ -12,10 +12,12 @@
 // 간격은 토큰 스케일만 쓰고, 색은 reading 토큰과 state 토큰만 쓴다.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AlignCenter, AlignLeft, AlignRight, Baseline, Bold, Filter, Maximize, PaintBucket, Plus, Printer,
+  AlignCenter, AlignLeft, AlignRight, Baseline, Bold, Filter, Maximize, MoveHorizontal, PaintBucket, Plus, Printer,
   Cloud, Lock, MoreVertical, Redo2, RefreshCw, Search, Sheet as SheetIcon, Sparkles, Trash2, Undo2, WrapText, X,
 } from 'lucide-react'
 import './sheetAi.css'
+import './sheetResize.css'
+import { minColumnWidth, resizeColumnWidth } from './sheetResize'
 import ColumnFilter from '../../common/ColumnFilter'
 import { useToast } from '../../common/Toast'
 import { api } from '../../../hooks/useApi'
@@ -141,6 +143,15 @@ export default function SheetWorkspace({
   aiShortcut = '⌘J',
 }) {
   const showToast = useToast()
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false)
+  const [mobileLayout, setMobileLayout] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 640px)')
+    const sync = () => setMobileLayout(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
   const [sheetId, setSheetId] = useState(sheets[0]?.id)
   const sheet = sheets.find((s) => s.id === sheetId) || sheets[0]
   const rowId = (row) => String(row.id)
@@ -271,7 +282,8 @@ export default function SheetWorkspace({
   }, [rawCols, sheet.rows, sheet.formulas, sheet.id, sheets])
   const columns = useMemo(() => allCols.filter((c) => !ui.hidden.includes(c.key)), [allCols, ui.hidden])
   const letterOf = useCallback((col) => colLetter(allCols.findIndex((c) => c.key === col.key)), [allCols])
-  const widthOf = useCallback((col) => ui.widths[col.key] || col.width || DEFAULT_WIDTH, [ui.widths])
+  const minimumWidth = minColumnWidth(mobileLayout, ui.zoom)
+  const widthOf = useCallback((col) => Math.max(minimumWidth, ui.widths[col.key] || col.width || DEFAULT_WIDTH), [ui.widths, minimumWidth])
   const tableWidth = useMemo(() => columns.reduce((sum, c) => sum + widthOf(c), 0), [columns, widthOf])
 
   const [q, setQ] = useState('')
@@ -799,23 +811,37 @@ export default function SheetWorkspace({
     return () => window.removeEventListener('mouseup', stop)
   }, [])
 
-  // 열 너비 끌기
+  // 손잡이의 포인터 캡처가 셀 선택과 스크롤을 막고 드래그 끝까지 입력을 받는다.
+  const resizeRef = useRef(null)
+  const setColumnWidth = (key, width) => setUi((cur) => ({ ...cur, widths: { ...cur.widths, [key]: width } }))
   const startResize = (e, col) => {
+    if (e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return
     e.preventDefault()
     e.stopPropagation()
-    const startX = e.clientX
-    const startW = widthOf(col)
-    const zoom = ui.zoom / 100
-    const move = (ev) => {
-      const w = clamp(Math.round(startW + (ev.clientX - startX) / zoom), 48, 800)
-      setUi((cur) => ({ ...cur, widths: { ...cur.widths, [col.key]: w } }))
-    }
-    const up = () => {
-      window.removeEventListener('mousemove', move)
-      window.removeEventListener('mouseup', up)
-    }
-    window.addEventListener('mousemove', move)
-    window.addEventListener('mouseup', up)
+    const width = widthOf(col)
+    resizeRef.current = { pointerId: e.pointerId, key: col.key, startX: e.clientX, width, lastWidth: width, zoom: ui.zoom, minimum: minimumWidth }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const moveResize = (e) => {
+    const drag = resizeRef.current
+    if (!drag || drag.pointerId !== e.pointerId) return
+    e.preventDefault()
+    e.stopPropagation()
+    const width = resizeColumnWidth(drag.width, drag.startX, e.clientX, drag.zoom, drag.minimum)
+    if (width !== drag.lastWidth) { drag.lastWidth = width; setColumnWidth(drag.key, width) }
+  }
+  const stopResize = (e) => {
+    if (resizeRef.current?.pointerId !== e.pointerId) return
+    e.stopPropagation()
+    resizeRef.current = null
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
+  }
+  const keyResize = (e, col) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    e.preventDefault()
+    e.stopPropagation()
+    const delta = (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 40 : 8)
+    setColumnWidth(col.key, clamp(widthOf(col) + delta, minimumWidth, 800))
   }
 
   // 빈 칸 채우기(스프레드시트처럼 보이게)
@@ -1114,14 +1140,17 @@ export default function SheetWorkspace({
         </div>
       </div>
 
-      <div className="ed-menurow print:hidden">
+      <button type="button" className="sheet-mobile-tools print:hidden" aria-expanded={mobileToolsOpen} aria-controls="sheet-menu-bar sheet-format-tools" onClick={() => setMobileToolsOpen((v) => !v)}>
+        메뉴 및 도구 {mobileToolsOpen ? '접기' : '열기'}
+      </button>
+      <div id="sheet-menu-bar" className={`ed-menurow print:hidden${mobileToolsOpen ? '' : ' sheet-mobile-collapsed'}`}>
         <SheetMenuBar menus={menus} />
       </div>
 
       <div className="relative flex min-h-0 flex-1 print:block">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       {/* 도구 모음 */}
-      <div role="toolbar" aria-label="시트 도구 모음" className="mx-24 mt-4 flex flex-wrap items-center gap-4 rounded-md bg-reading-subtle px-8 py-4 print:hidden">
+      <div id="sheet-format-tools" role="toolbar" aria-label="시트 도구 모음" className={`mx-24 mt-4 flex flex-wrap items-center gap-4 rounded-md bg-reading-subtle px-8 py-4 print:hidden${mobileToolsOpen ? '' : ' sheet-mobile-collapsed'}`}>
         <button type="button" aria-label="실행취소" title="실행취소 (⌘Z)" onClick={undo} disabled={!hist.current.undo.length} className={TB_BTN}><Undo2 size={18} /></button>
         <button type="button" aria-label="재실행" title="재실행 (⌘Y)" onClick={redo} disabled={!hist.current.redo.length} className={TB_BTN}><Redo2 size={18} /></button>
         <button type="button" aria-label="인쇄" title="인쇄" onClick={() => window.print()} className={TB_BTN}><Printer size={18} /></button>
@@ -1330,10 +1359,19 @@ export default function SheetWorkspace({
                         role="separator"
                         aria-orientation="vertical"
                         aria-label={`${col.label} 열 너비 조절`}
-                        onMouseDown={(e) => startResize(e, col)}
+                        tabIndex={0}
+                        aria-valuemin={minimumWidth}
+                        aria-valuemax={800}
+                        aria-valuenow={widthOf(col)}
+                        onPointerDown={(e) => startResize(e, col)}
+                        onPointerMove={moveResize}
+                        onPointerUp={stopResize}
+                        onPointerCancel={stopResize}
+                        onLostPointerCapture={stopResize}
+                        onKeyDown={(e) => keyResize(e, col)}
                         onDoubleClick={() => setUi((cur) => { const w = { ...cur.widths }; delete w[col.key]; return { ...cur, widths: w } })}
-                        className="absolute right-0 top-0 h-full w-4 cursor-col-resize hover:bg-reading-accent"
-                      />
+                        className="sheet-column-resize absolute right-0 top-0 h-full w-4 cursor-col-resize hover:bg-reading-accent"
+                      ><MoveHorizontal size={16} aria-hidden="true" /></span>
                     </th>
                   ))}
                 </tr>

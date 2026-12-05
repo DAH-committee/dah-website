@@ -336,6 +336,10 @@ function FileCard({ file, kind, view, showTeam, onOpen, onRename, onDelete, onNe
     ...extraMenu.map((m) => ({ ...m, onClick: () => m.onClick(file) })),
   ]
   const hasMenu = items.length > 0
+  const onCardKeyDown = (e) => {
+    if (e.target !== e.currentTarget) return
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(file) }
+  }
   const thumb = kind === 'docs' ? <DocThumb text={file.excerpt} /> : kind === 'sheets' ? <SheetThumb head={file.head} rows={file.preview} /> : kind === 'boards' ? <BoardThumb count={file.items} /> : kind === 'slides' ? <SlideThumb title={file.slide_preview?.title || file.title} bg={file.slide_preview?.bg} fg={file.slide_preview?.fg} /> : kind === 'hwp' ? <HwpThumb file={file} /> : <FormThumb title={file.title} fields={file.fields} />
   const tag = file.owner_only
     ? <em className="ws-tag" title="만든 사람만 볼 수 있습니다"><Lock size={12} />나만 보기</em>
@@ -343,7 +347,7 @@ function FileCard({ file, kind, view, showTeam, onOpen, onRename, onDelete, onNe
 
   if (view === 'list') {
     return (
-      <div className="ws-row" onClick={() => onOpen(file)} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && onOpen(file)}>
+      <div className="ws-row" onClick={() => onOpen(file)} role="button" tabIndex={0} onKeyDown={onCardKeyDown}>
         <span className="ws-row__title"><Icon size={24} />{file.title}{tag}</span>
         <span className="ws-row__owner">{file.mine ? '나' : file.created_by || '-'}</span>
         <span className="ws-row__date">{file.trashed ? `${file.days_left}일 뒤 삭제` : fmtDate(file.opened_at || file.updated_at)}</span>
@@ -355,7 +359,7 @@ function FileCard({ file, kind, view, showTeam, onOpen, onRename, onDelete, onNe
     )
   }
   return (
-    <div className="ws-card" role="button" tabIndex={0} onClick={() => onOpen(file)} onKeyDown={(e) => e.key === 'Enter' && onOpen(file)}>
+    <div className="ws-card" role="button" tabIndex={0} onClick={() => onOpen(file)} onKeyDown={onCardKeyDown}>
       <div className={`ws-card__thumb ws-card__thumb--${kind}`}>{thumb}</div>
       <div className="ws-card__foot">
         <strong title={file.title}>{file.title}</strong>

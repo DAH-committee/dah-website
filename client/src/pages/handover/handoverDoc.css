@@ -258,13 +258,22 @@ button.gd-tab__chev:hover { background: rgba(68, 71, 70, 0.12); }
 .gd-page ol { list-style: decimal; }
 .gd-page li::marker { color: #1f1f1f; }
 .gd-page table { table-layout: auto; }
-.gd-page td, .gd-page th { word-break: keep-all; overflow-wrap: normal; }
-.gd-page td:first-child, .gd-page th:first-child { white-space: nowrap; }
-.gd-secret, .gd-secret * { white-space: nowrap !important; word-break: normal !important; }
-.gd-secret__val { min-width: 0; }
-/* 표 셀보다 칩이 넓으면 버튼 줄이 아래로 내려가 셀 안에 들어가게 한다(옆 칸을 덮어 눌리지 않던 문제) */
-.gd-page td .gd-secret, .gd-page th .gd-secret { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; row-gap: 0; }
-.gd-page td .gd-secret__label, .gd-page th .gd-secret__label { flex: 0 1 auto; min-width: 0; }
+/* 긴 주소나 전공명이 표 칸을 밀지 않도록 필요한 지점에서 줄을 바꾼다. */
+.gd-page td, .gd-page th { word-break: keep-all; overflow-wrap: anywhere; }
+.gd-page td:first-child, .gd-page th:first-child { white-space: normal; }
+.gd-page .tableWrapper { max-width: 100%; }
+/* 계정과 설명을 함께 담은 세 열 표는 주소 칸을 넓혀 읽기 쉽게 한다. */
+.gd-page table:has(.gd-secret):has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) { table-layout: fixed; }
+.gd-page table:has(.gd-secret):has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) tr:first-child > :nth-child(1) { width: 24%; }
+.gd-page table:has(.gd-secret):has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) tr:first-child > :nth-child(2) { width: 44%; }
+.gd-page table:has(.gd-secret):has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) tr:first-child > :nth-child(3) { width: 32%; }
+/* 비밀번호 값은 그대로 두고 이름과 버튼만 칸의 폭에 맞춰 배치한다. */
+.gd-secret { display: inline-grid; grid-template-columns: auto minmax(0, 1fr); max-width: 100%; box-sizing: border-box; white-space: normal; row-gap: 0; border-radius: 4px; }
+.gd-secret__label { min-width: 0; overflow-wrap: anywhere; }
+.gd-secret__controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.gd-secret__val { flex: 1 1 0; min-width: 2ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-secret__btn { flex: 0 0 26px; }
+.gd-secret__err { grid-column: 1 / -1; }
 .gd-banner { animation: gd-fade 6s forwards; pointer-events: none; }
 @keyframes gd-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 

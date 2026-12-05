@@ -48,6 +48,7 @@ import { guessPreset, markdownToHtml } from '../hwp/hwpImport'
 import HwpPane from '../hwp/HwpPane'
 import HwpPreview from '../hwp/HwpPreview'
 import '../hwp/hwp.css'
+import './mobile.css'
 import { createDocTools } from './aiDocTools'
 import { buildQuickActions, buildSystemPrompt } from './aiDocPrompts'
 import { getKnowledge } from '../../components/ai/knowledge'
@@ -612,7 +613,8 @@ export default function HandoverDoc() {
   const [access, setAccess] = useState({ loading: true })
   const [lastEdit, setLastEdit] = useState(null)
   const [saveState, setSaveState] = useState('saved')
-  const [mode, setMode] = useState('edit')
+  const [mode, setMode] = useState(() => window.innerWidth <= 640 ? 'view' : 'edit')
+  const [mobileMore, setMobileMore] = useState(false)
   const [active, setActive] = useState(null)
   const [composer, setComposer] = useState(null)
   const [showComments, setShowComments] = useState(true)
@@ -711,7 +713,7 @@ export default function HandoverDoc() {
         setTitleDraft(meta.title)
         setLastEdit(meta.last_edit || null)
         setAccess({ loading: false, access: d.access, canEdit: d.canEdit })
-        setMode(d.canEdit ? 'edit' : 'view')
+        setMode(d.canEdit && window.innerWidth > 640 ? 'edit' : 'view')
         document.title = `${meta.title} | 디인예 워크스페이스`
       } catch (e) {
         if (off) return
@@ -1660,10 +1662,40 @@ export default function HandoverDoc() {
   )
 
   return (
-    <div className={`gd${hwpOn ? ' hw-on' : ''}`}>
+    <div className={`gd${hwpOn ? ' hw-on' : ''}${editing ? ' gd-mobile--editing' : ''}`}>
       <style>{highlightCss}</style>
       {hwpOn && <style>{hwpCss(hwp.preset)}</style>}
       <input ref={importRef} type="file" hidden accept=".hwp,.hwpx,.docx,.pdf" onChange={(e) => { const f = e.target.files[0]; e.target.value = ''; importFile(f) }} />
+      <div className="gd-mobile-bar">
+        <Link to={listHref} className="gd-mobile-icon" aria-label="문서 홈" title="문서 홈"><ArrowLeft size={20} /></Link>
+        <span className="gd-mobile-title" title={docTitle}>{docTitle}</span>
+        {canEdit && <button type="button" className="gd-mobile-icon" aria-label={editing ? '편집 완료' : '편집'} title={editing ? '편집 완료' : '편집'} disabled={historyOpen} onClick={() => { setMode(editing ? 'view' : 'edit'); setMobileMore(false) }}>{editing ? <Check size={20} /> : <Pencil size={20} />}</button>}
+        <button type="button" className="gd-mobile-icon" aria-label="더보기" aria-expanded={mobileMore} aria-controls="gd-mobile-menu" onClick={() => setMobileMore((v) => !v)}><MoreVertical size={20} /></button>
+      </div>
+      {mobileMore && (
+        <div id="gd-mobile-menu" className="gd-mobile-popup">
+          <button type="button" onClick={() => { setShowSidebar(true); setMobileMore(false) }}><PanelLeft size={18} /> 문서 탭과 목차</button>
+          <button type="button" onClick={() => { if (historyOpen) closeHistory(); setShowComments(true); setMobileMore(false); requestAnimationFrame(() => document.querySelector('.gd-rail')?.scrollIntoView({ block: 'start' })) }}><MessageSquareText size={18} /> 댓글</button>
+          <button type="button" onClick={() => { setShareOpen(true); setMobileMore(false) }}><ShareIcon size={18} /> 공유</button>
+          <button type="button" onClick={() => { historyOpen ? closeHistory() : openHistory(); setMobileMore(false) }}><History size={18} /> 버전 기록</button>
+          <button type="button" onClick={() => { toggleAi(); setMobileMore(false) }}><Sparkles size={18} /> AI 창</button>
+          {hwpOn && <button type="button" onClick={() => { setPaneOpen((v) => !v); setMobileMore(false) }}><PanelRight size={18} /> 작업 창</button>}
+          {hwpOn && <button type="button" onClick={() => { saveHwpx(); setMobileMore(false) }}><Download size={18} /> 한글로 저장</button>}
+          {lastEdit || doc.updated_by ? <button type="button" onClick={() => { jumpToLastEdit(); setMobileMore(false) }}>마지막 수정 위치</button> : null}
+          <div className="gd-mobile-modes" role="group" aria-label="문서 모드">
+            <button type="button" aria-pressed={!hwpOn} onClick={() => switchMode('docs')}>Docs</button>
+            <button type="button" aria-pressed={hwpOn} onClick={() => switchMode('hwp')}>한글</button>
+          </div>
+          <nav className="gd-mobile-menus" aria-label="문서 메뉴">
+            {Object.entries(menus).map(([label, items]) => (
+              <Dropdown key={label} trigger={(open) => <button type="button" className={open ? 'is-open' : ''}>{label}</button>}>
+                {(close) => <MenuItems items={items} close={close} />}
+              </Dropdown>
+            ))}
+          </nav>
+          <div className="gd-mobile-meta"><span>{saveState === 'saved' ? '저장됨' : saveState === 'saving' ? '저장 중' : saveState === 'error' ? '저장 실패' : ''}</span>{mcpRelay.badge}<AccountMenu size={40} /></div>
+        </div>
+      )}
       <header className="gd-top ed-row">
         <Link to={listHref} className="ed-icon" aria-label="문서 홈" title="문서 홈"><DocsIcon size={40} /></Link>
         <input

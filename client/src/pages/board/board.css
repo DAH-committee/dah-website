@@ -317,7 +317,6 @@
   .bd-dock { top: auto; bottom: 64px; transform: none; }
   .bd-toolbar { margin: 0 12px 8px; }
   .bd-search input { width: 120px; }
-  .bd-minimap { display: none; }
 }
 .bd-link__main { overflow: hidden; }
 .bd-link--wide .bd-link__img { height: 42%; }
@@ -335,3 +334,13 @@
 .bd-ai-btn.is-on svg { color: #7A3CFF; }
 .bd-ai { width: 384px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; padding: 8px 12px 12px 12px; background: #fff; } /* 공용 패널 폭 360px + 좌우 여백 */
 .bd-ai__loading { padding: 16px; font-size: 13px; color: #5f6368; }
+
+/* 모바일에서도 제목과 작업 버튼을 잘리지 않게 배치한다. */
+@media (max-width: 640px) {
+  .bd-root .ed-row { height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .bd-root .ed-status { min-width: 0; }
+  .bd-row-right { width: 100%; margin-left: 0; flex-wrap: wrap; }
+  .bd-toolbar .bd-popover { position: fixed; top: 25%; left: 12px; right: 12px; width: auto; max-height: 70dvh; overflow: auto; flex-wrap: wrap; }
+  .bd-main { position: relative; }
+  .bd-ai { position: absolute; inset: 0 0 0 auto; width: min(384px, 100%); z-index: 30; }
+}

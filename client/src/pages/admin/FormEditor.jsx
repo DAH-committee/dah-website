@@ -1732,7 +1732,7 @@ function FormEditor() {
   if (!isNew && (error?.status === 401 || error?.status === 403)) return <NoAccess kind="form" />
   if (!isNew && !loading && !data && error?.status === 404) return <NoAccess kind="form" notFound />
   return (
-    <section className="isolate flex h-[100dvh] flex-col bg-bg-base text-text-pri">
+    <section className="fm-editor isolate flex h-[100dvh] flex-col bg-bg-base text-text-pri">
       <header className="relative z-30 shrink-0 bg-bg-panel shadow-[0_1px_3px_rgb(0_0_0/0.12)]">
         <div className="ed-row">
           <button type="button" onClick={leave} className="ed-icon" aria-label="설문지 홈으로 돌아가기" title="설문지 홈">
@@ -1750,7 +1750,7 @@ function FormEditor() {
             {!canEditForm ? '보기 전용' : busy ? '저장 중' : dirty ? '저장 전' : savedAt ? '저장됨' : ''}
           </span>
           {mcpRelay.badge}
-          <div className="ml-auto flex shrink-0 items-center gap-8">
+          <div className="fm-head-actions ml-auto flex shrink-0 items-center gap-8">
             {lastEdit && (
               <button type="button" className="ed-lastedit" onClick={jumpLast} title="수정한 위치로 이동">
                 {lastEdit.by} 님이 마지막으로 수정

@@ -13,3 +13,11 @@
 .fm-ai__note { display: grid; place-items: center; padding: 24px; text-align: center; font-size: 14px; color: #5f6368; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
 @media (max-width: 900px) { .fm-ai { position: absolute; right: 0; top: 0; bottom: 0; width: min(372px, 100%); padding: 0; z-index: 20; background: #f6f6f6; } .fm-ai__privacy { width: auto; border-radius: 0; margin: 0; } }
 @media print { .fm-ai { display: none !important; } }
+
+/* 좁은 화면에서 제목과 모든 작업 버튼을 다음 줄에 배치한다. */
+@media (max-width: 640px) {
+  .fm-editor .ed-row { height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .fm-editor .ed-status { min-width: 0; }
+  .fm-head-actions { width: 100%; margin-left: 0; flex-wrap: wrap; }
+  .fm-head-actions .ed-lastedit { max-width: 100%; }
+}

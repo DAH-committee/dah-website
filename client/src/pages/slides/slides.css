@@ -356,3 +356,24 @@
 .sl-ai-btn.is-on svg { color: #7A3CFF; }
 .sl-ai { width: 372px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; padding: 0 12px 12px 0; } /* 공용 패널 폭 360px + 오른쪽 여백 */
 .sl-ai__loading { padding: 16px; font-size: 13px; color: #5f6368; }
+
+/* 좁은 화면에서는 목록과 작업면, 속성을 세로로 이어서 모두 접근한다. */
+@media (max-width: 640px) {
+  .sl-root .ed-row { height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .sl-root .ed-status { min-width: 0; }
+  .sl-row-right { width: 100%; margin-left: 0; flex-wrap: wrap; }
+  .sl-toolbar__right { margin-left: 0; flex-wrap: wrap; }
+  .sl-toolbar .sl-popover, .sl-row-right .sl-popover { position: fixed; top: 25%; left: 12px; right: 12px; max-height: 70dvh; overflow: auto; }
+  .sl-row-right .sl-menu-list button { height: auto; min-height: 36px; white-space: normal; }
+  .sl-body { flex-direction: column; overflow-y: auto; }
+  .sl-rail { width: 100%; height: 136px; overflow-x: auto; overflow-y: hidden; }
+  .sl-rail__list { display: flex; flex-direction: row; gap: 8px; }
+  .sl-thumb { flex: none; }
+  .sl-main { flex: none; height: 360px; min-height: 0; }
+  .sl-panel, .sl-ai { width: 100%; flex: none; min-height: 320px; }
+  .sl-panel { overflow: visible; }
+  .sl-panel__body { overflow: visible; }
+  .sl-layout-gallery { width: 100%; }
+  .sl-layout-gallery__items { overflow-x: auto; }
+  .sl-icons { width: min(320px, calc(100vw - 64px)); }
+}

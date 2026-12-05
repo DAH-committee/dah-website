@@ -58,18 +58,20 @@ export default function SecretChip({ node, editor }) {
     <NodeViewWrapper as="span" className="gd-secret" contentEditable={false} data-secret-id={id}>
       <KeyRound size={13} aria-hidden="true" className="gd-secret__key" />
       <span className="gd-secret__label">{label}</span>
-      <span className={`gd-secret__val${shown ? ' is-shown' : ''}`}>{shown && value != null ? value : '••••••••••'}</span>
-      <button type="button" className="gd-secret__btn" onClick={toggle} aria-label={shown ? '가리기' : '보기'} title={shown ? '가리기' : '보기'}>
-        {shown ? <EyeOff size={15} /> : <Eye size={15} />}
-      </button>
-      <button type="button" className="gd-secret__btn" onClick={copy} aria-label="복사" title="복사">
-        {copied ? <Check size={15} /> : <Copy size={15} />}
-      </button>
-      {canEdit && (
-        <button type="button" className="gd-secret__btn" onClick={edit} aria-label="값 수정" title="값 수정">
-          <Pencil size={14} />
+      <span className="gd-secret__controls">
+        <span className={`gd-secret__val${shown ? ' is-shown' : ''}`} title={shown && value != null ? value : undefined}>{shown && value != null ? value : '••••••••••'}</span>
+        <button type="button" className="gd-secret__btn" onClick={toggle} aria-label={shown ? '가리기' : '보기'} title={shown ? '가리기' : '보기'}>
+          {shown ? <EyeOff size={15} /> : <Eye size={15} />}
         </button>
-      )}
+        <button type="button" className="gd-secret__btn" onClick={copy} aria-label="복사" title="복사">
+          {copied ? <Check size={15} /> : <Copy size={15} />}
+        </button>
+        {canEdit && (
+          <button type="button" className="gd-secret__btn" onClick={edit} aria-label="값 수정" title="값 수정">
+            <Pencil size={14} />
+          </button>
+        )}
+      </span>
       {copied && <span className="gd-secret__toast">복사됨</span>}
       {err && <span className="gd-secret__err">{err}</span>}
     </NodeViewWrapper>

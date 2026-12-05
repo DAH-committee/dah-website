@@ -1,0 +1,13 @@
+.sheet-mobile-tools { display: none; }
+.sheet-column-resize { touch-action: none; user-select: none; }
+.sheet-column-resize svg { display: none; }
+.sheet-column-resize:focus-visible { outline: 2px solid rgb(var(--dah-reading-accent)); outline-offset: -2px; }
+@media (max-width: 640px) {
+  .sheet-mobile-tools { display: flex; align-items: center; align-self: flex-start; min-height: 44px; margin: 0 16px; padding: 0 12px; color: rgb(var(--dah-reading-text)); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+  .sheet-mobile-tools:focus-visible { outline: 2px solid rgb(var(--dah-reading-accent)); }
+  .sheet-mobile-collapsed { display: none !important; }
+  .sheet-column-resize { position: relative; top: auto; right: auto; left: -6px; display: flex; align-items: center; justify-content: center; width: calc(100% + 12px); min-width: 44px; height: 44px; }
+  .sheet-column-resize svg { display: block; }
+  [role='grid'][style*='zoom: 0.75'] .sheet-column-resize { min-width: 59px; height: 59px; }
+  [role='grid'][style*='zoom: 0.9'] .sheet-column-resize { min-width: 49px; height: 49px; }
+}
