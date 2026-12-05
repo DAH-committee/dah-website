@@ -37,7 +37,7 @@ function SemesterTable({ trackKey, semester, lang, t, offeredNames }) {
   const rows = coursesOf(trackKey, semester)
   if (rows.length === 0) return null
   return (
-    <div className="min-w-0 overflow-hidden rounded-md border border-border-subtle">
+    <div className="min-w-0 overflow-hidden rounded-md shadow-glass ">
       <p className="border-b border-border-subtle bg-bg-elev px-16 py-12 font-mono text-label-m uppercase tracking-label text-text-sec md:text-label-d">
         {t(`curriculum.sem${semester}`)}
       </p>
@@ -104,10 +104,7 @@ function LaneSection({ trackKey, lang, t, offeredNames }) {
       className="scroll-mt-header pt-section-m md:pt-section-d"
     >
       <Reveal>
-        <p className="font-mono text-label-m uppercase tracking-label text-text-sec md:text-label-d">
-          {track ? track.no : 'COMMON'}
-        </p>
-        <h2 className="mt-16 text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:mt-24 md:text-h1-d">
+        <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:mt-24 md:text-h1-d">
           {displayName}
         </h2>
         {summary && (
@@ -119,7 +116,7 @@ function LaneSection({ trackKey, lang, t, offeredNames }) {
       </Reveal>
       {/* J10·J13: 데스크탑 2열(1학기|2학기), 모바일 세로 스택.
           K2-11: items-start — 표 높이는 각자 행 수만큼만(등고 강제 없음) */}
-      <div className="mt-32 grid grid-cols-1 items-start gap-16 md:mt-48 md:grid-cols-2 md:gap-24">
+      <div className="mt-32 md:mt-40 grid grid-cols-1 items-start gap-16 md:grid-cols-2 md:gap-24">
         <SemesterTable
           trackKey={trackKey}
           semester={1}
@@ -309,7 +306,7 @@ function SemesterPicker({ options, active, isCurrent, isEmpty, onPick, t }) {
         aria-label={t('meta.semester')}
       />
       {isCurrent && (
-        <span className="inline-flex items-center rounded-sm border border-border-purple px-12 py-4 font-mono text-caption-m text-purple-light">
+        <span className="inline-flex items-center rounded-sm px-12 py-4 font-mono text-caption-m text-purple-light">
           {t('common.currentSemester')}
         </span>
       )}

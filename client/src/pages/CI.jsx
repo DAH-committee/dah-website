@@ -150,7 +150,7 @@ function CI() {
                 {t('ci.elements')}
               </h2>
             </Reveal>
-            <div className="mt-32 grid grid-cols-1 gap-16 md:mt-48 md:grid-cols-3 md:gap-24">
+            <div className="mt-32 md:mt-40 grid grid-cols-1 gap-16 md:grid-cols-3 md:gap-24">
               {elements.map((el, i) => (
                 <Reveal key={el.title || i} delay={staggerDelay(i)}>
                   <GlassCard className="flex h-full flex-col gap-16 p-24 md:p-32">
@@ -193,7 +193,7 @@ function CI() {
                 </p>
               )}
             </Reveal>
-            <div className="mt-32 grid grid-cols-1 gap-16 md:mt-48 md:grid-cols-2 md:gap-24">
+            <div className="mt-32 md:mt-40 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-24">
               {logoGuide.map((logo, i) => (
                 <Reveal key={logo.title || i} delay={staggerDelay(i)}>
                   <div className="flex flex-col gap-12">
@@ -232,7 +232,7 @@ function CI() {
                 {t('ci.signatures')}
               </h2>
             </Reveal>
-            <div className="mt-32 grid grid-cols-1 gap-16 md:mt-48 md:grid-cols-2 md:gap-24">
+            <div className="mt-32 md:mt-40 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-24">
               {signatures.map((sig, i) => (
                 <Reveal key={sig.title || i} delay={staggerDelay(i)}>
                   <div className="flex flex-col gap-12">
@@ -338,7 +338,7 @@ function CI() {
                 {t('ci.slogan')}
               </h2>
             </Reveal>
-            <div className="mt-32 max-w-prose md:mt-48">
+            <div className="mt-32 md:mt-40 max-w-prose">
               <Reveal>
                 <p className="whitespace-pre-line text-h3-m font-bold leading-snug text-text-pri md:text-h3-d">
                   {slogan}

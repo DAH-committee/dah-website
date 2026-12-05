@@ -54,7 +54,7 @@ function RowBody({ item, isLink }) {
                 key={file.url}
                 href={file.url}
                 download
-                className="inline-flex items-center gap-4 rounded-sm border border-border-subtle px-12 py-4 font-mono text-caption-m text-text-sec transition-colors duration-fast ease-out hover:border-border-strong hover:text-text-pri"
+                className="inline-flex items-center gap-4 rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec transition-colors duration-fast ease-out hover:border-border-strong hover:text-text-pri"
               >
                 <Download size={16} aria-hidden="true" />
                 {file.name}
@@ -127,7 +127,7 @@ function BoardList({
           )}
         </div>
       </div>
-      <div className="min-w-0 overflow-hidden rounded-glass border border-glass-line bg-bg-elev">
+      <div className="min-w-0 overflow-hidden rounded-glass bg-bg-elev shadow-glass">
         {statusText ? (
           <p className="px-24 py-64 font-mono text-caption-m text-text-meta">
             {statusText}

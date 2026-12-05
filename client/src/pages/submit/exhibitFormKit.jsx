@@ -105,7 +105,7 @@ export function LoginGate({ next, children }) {
  */
 export function AccountBar({ user, onLogout }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-center justify-between gap-16 rounded-md border border-border-subtle bg-bg-elev px-16 py-12">
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-16 rounded-md shadow-glass bg-bg-elev px-16 py-12">
       <div className="flex min-w-0 flex-col gap-4">
         <span className="text-caption-m text-text-meta md:text-caption-d">
           로그인 계정
@@ -117,7 +117,7 @@ export function AccountBar({ user, onLogout }) {
       <button
         type="button"
         onClick={onLogout}
-        className="inline-flex shrink-0 cursor-pointer items-center gap-8 rounded-sm border border-border-subtle px-16 py-8 text-small-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:border-border-strong md:text-small-d"
+        className="inline-flex shrink-0 cursor-pointer items-center gap-8 rounded-sm px-16 py-8 text-small-m font-semibold text-text-pri transition-colors duration-fast ease-out md:text-small-d"
       >
         <LogOut size={16} aria-hidden="true" />
         로그아웃
@@ -302,7 +302,7 @@ export function OriginalFilesField({ files, onChange, course, entryId, onUploadi
           {files.map((f, idx) => (
             <li
               key={`${f.url}-${idx}`}
-              className="flex min-w-0 items-center justify-between gap-12 rounded-sm border border-border-subtle bg-bg-elev px-12 py-8"
+              className="flex min-w-0 items-center justify-between gap-12 rounded-sm bg-bg-elev px-12 py-8"
             >
               {/* 예전 저장소(Blob) 주소는 열리지 않으므로 링크 없이 이름만 보인다. 파일은 전시회 드라이브에 사본이 있다 */}
               {/* 작품 파일은 운영위원회 드라이브에 비공개로 저장된다. 학생이 눌러도 열리지 않고 액세스 요청만 가므로 링크 없이 이름만 보인다 */}
@@ -341,7 +341,7 @@ export function OriginalFilesField({ files, onChange, course, entryId, onUploadi
           type="button"
           onClick={() => inputRef.current && inputRef.current.click()}
           disabled={locked || busy || files.length >= MAX_ORIGINAL_FILES}
-          className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm border border-border-subtle bg-bg-panel px-16 text-small-m font-semibold text-purple-primary transition duration-fast ease-out hover:bg-bg-elev focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-bg-panel px-16 text-small-m font-semibold text-purple-primary transition duration-fast ease-out hover:bg-bg-elev focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Upload size={16} aria-hidden="true" />
           {busy ? '업로드 중' : '파일 추가'}
@@ -415,7 +415,7 @@ export function WorkLinksField({ links, onChange, disabled = false }) {
         <button
           type="button"
           onClick={() => onChange([...rows, { label: '', url: '' }])}
-          className="inline-flex h-11 w-fit cursor-pointer items-center justify-center gap-8 rounded-sm border border-border-subtle bg-bg-panel px-16 text-small-m font-semibold text-purple-primary transition duration-fast ease-out hover:bg-bg-elev"
+          className="inline-flex h-11 w-fit cursor-pointer items-center justify-center gap-8 rounded-sm bg-bg-panel px-16 text-small-m font-semibold text-purple-primary transition duration-fast ease-out hover:bg-bg-elev"
         >
           링크 추가
         </button>

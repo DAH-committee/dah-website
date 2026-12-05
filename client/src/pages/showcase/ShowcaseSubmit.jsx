@@ -67,7 +67,7 @@ function Field({ label, required = false, hint, children }) {
 
 function PickButton({ children, onFiles, multiple = false }) {
   return (
-    <label className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:border-border-strong md:h-48 md:text-body-d">
+    <label className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 rounded-sm px-24 text-body-m font-semibold text-text-pri transition-colors duration-fast ease-out md:h-48 md:text-body-d">
       <ImagePlus size={16} aria-hidden="true" />
       {children}
       <input
@@ -90,13 +90,13 @@ function CropThumb({ image, label, onRemove }) {
       <img
         src={image.preview}
         alt={`${label} 16:9 크롭 미리보기`}
-        className="aspect-video w-full rounded-md border border-border-subtle object-cover"
+        className="aspect-video w-full rounded-md shadow-glass object-cover"
       />
       <button
         type="button"
         aria-label={`${label} 제거`}
         onClick={onRemove}
-        className="absolute right-8 top-8 flex cursor-pointer items-center justify-center rounded-sm border border-glass-line bg-glass-strong p-4 text-text-pri transition-colors duration-fast ease-out hover:border-border-strong"
+        className="absolute right-8 top-8 flex cursor-pointer items-center justify-center rounded-sm bg-glass-strong p-4 text-text-pri transition-colors duration-fast ease-out "
       >
         <X size={16} aria-hidden="true" />
       </button>
@@ -319,7 +319,7 @@ function ShowcaseSubmit() {
                   onClick={addTool}
                   aria-label="툴 추가"
                   disabled={!toolInput.trim()}
-                  className="flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-border-subtle p-12 text-text-sec transition-colors duration-fast ease-out hover:border-border-strong hover:text-text-pri disabled:text-text-disabled"
+                  className="flex shrink-0 cursor-pointer items-center justify-center rounded-md shadow-glass p-12 text-text-sec transition-colors duration-fast ease-out hover:text-text-pri disabled:text-text-disabled"
                 >
                   <Plus size={16} aria-hidden="true" />
                 </button>
@@ -329,7 +329,7 @@ function ShowcaseSubmit() {
                   {tools.map((tool) => (
                     <li
                       key={tool}
-                      className="inline-flex items-center gap-4 rounded-sm border border-border-subtle px-12 py-4 font-mono text-caption-m text-text-sec"
+                      className="inline-flex items-center gap-4 rounded-sm px-12 py-4 font-mono text-caption-m text-text-sec"
                     >
                       {tool}
                       <button

@@ -75,7 +75,7 @@ function LectureDetail() {
           <article className="flex min-w-0 flex-col gap-64">
             <div className="grid gap-32 lg:grid-cols-3 lg:gap-48">
               <figure className="w-full lg:col-span-1">
-                <div className="aspect-[2/3] w-full overflow-hidden rounded-glass border border-glass-line bg-bg-elev">
+                <div className="aspect-[2/3] w-full overflow-hidden rounded-glass shadow-glass bg-bg-elev">
                   {item.poster_url ? (
                     <img
                       src={item.poster_url}
@@ -85,7 +85,7 @@ function LectureDetail() {
                     />
                   ) : (
                     <span className="flex h-full w-full items-center justify-center font-mono text-caption-m text-text-meta">
-                      NO POSTER
+                      포스터 없음
                     </span>
                   )}
                 </div>
@@ -134,7 +134,7 @@ function LectureDetail() {
                           href={img.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="block aspect-[4/3] overflow-hidden rounded-md border border-border-subtle bg-bg-elev transition-colors duration-fast ease-out hover:border-border-strong"
+                          className="block aspect-[4/3] overflow-hidden rounded-md shadow-glass bg-bg-elev transition-colors duration-fast ease-out "
                           aria-label={`${title} 갤러리 이미지 ${idx + 1} 원본 새 탭 열기`}
                         >
                           <img

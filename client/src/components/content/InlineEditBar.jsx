@@ -17,7 +17,7 @@ import { ArrowUpDown, Pencil, Plus } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 const PILL =
-  'inline-flex cursor-pointer items-center gap-8 rounded-sm border border-glass-line bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec backdrop-blur-glass-mobile transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
+  'inline-flex cursor-pointer items-center gap-8 rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec backdrop-blur-glass-mobile transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
 
 function InlineEditBar({
   type,
@@ -62,7 +62,7 @@ function InlineEditBar({
           type="button"
           onClick={onToggleSort}
           aria-pressed={sorting}
-          className={`${PILL} ${sorting ? 'border-border-strong bg-glass-strong text-text-pri' : ''}`}
+          className={`${PILL} ${sorting ? 'bg-glass-strong text-text-pri' : ''}`}
         >
           <ArrowUpDown size={16} aria-hidden="true" />
           <span>{sorting ? '정렬 완료' : '정렬'}</span>

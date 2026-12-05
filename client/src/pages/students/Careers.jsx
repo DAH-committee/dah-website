@@ -99,7 +99,7 @@ function Careers() {
               {careersRes.loading ? t('common.loading') : careersRes.error && !careerFallback ? t('common.error') : t('common.empty')}
             </StateMessage>
           ) : (
-            <div className="mt-48 grid gap-16 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))] md:gap-24">
+            <div className="mt-32 md:mt-40 grid gap-16 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))] md:gap-24">
               {/* K2-14: 카드 그리드 유동화 — 300px = 기존 lg 3열 카드폭 근사 하한 */}
               {careerItems.map((career, index) => (
                 <Reveal key={career.id} delay={staggerDelay(index)} className="min-w-0">

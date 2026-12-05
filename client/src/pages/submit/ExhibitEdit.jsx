@@ -426,7 +426,7 @@ function ExhibitEdit() {
                       <button
                         type="button"
                         onClick={() => setSelectedId(entry.id)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-16 rounded-md border border-border-subtle bg-bg-panel p-20 text-left transition-colors duration-fast ease-out hover:border-border-strong"
+                        className="flex w-full cursor-pointer items-center justify-between gap-16 rounded-md shadow-glass bg-bg-panel p-20 text-left transition-colors duration-fast ease-out "
                       >
                         <span className="flex min-w-0 flex-1 flex-col gap-4">
                           <span className="break-keep text-body-m font-medium leading-snug text-text-pri">{entry.fields?.work_title || '(작품명 미입력)'}</span>

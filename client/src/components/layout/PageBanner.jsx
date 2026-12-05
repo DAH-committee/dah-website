@@ -58,7 +58,7 @@ function PageBanner({ titleKo, titleEn, breadcrumb = [], nebulaX = '30%', nebula
             </ol>
           </nav>
         )}
-        {eyebrow && (
+        {false && eyebrow && (
           <p
             className={`font-display text-label-m font-bold uppercase tracking-label text-text-sec md:text-label-d ${
               breadcrumb.length > 0 ? 'mt-24' : ''
@@ -70,7 +70,7 @@ function PageBanner({ titleKo, titleEn, breadcrumb = [], nebulaX = '30%', nebula
         {/* v2: KR 헤드라인 700(font-bold), 800 남발 금지 */}
         <h1
           className={`text-h1-m font-bold leading-tight tracking-display text-text-pri md:text-h1-d ${
-            eyebrow ? 'mt-12' : breadcrumb.length > 0 ? 'mt-24' : ''
+            breadcrumb.length > 0 ? 'mt-24' : ''
           }`}
         >
           {headline}

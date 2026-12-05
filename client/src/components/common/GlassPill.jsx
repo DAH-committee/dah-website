@@ -5,7 +5,7 @@
 function GlassPill({ as: Tag = 'div', className = '', children, ...rest }) {
   return (
     <Tag
-      className={`inline-flex items-center rounded-sm border border-glass-line bg-glass-bg backdrop-blur-glass-mobile md:backdrop-blur-glass ${className}`}
+      className={`inline-flex items-center rounded-sm bg-glass-bg backdrop-blur-glass-mobile md:backdrop-blur-glass ${className}`}
       {...rest}
     >
       {children}

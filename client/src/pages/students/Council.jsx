@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import ImageFrame from '../../components/common/ImageFrame'
+import Button from '../../components/common/Button'
 import StateMessage from '../../components/common/StateMessage'
 import Container from '../../components/layout/Container'
 import { ACCENT } from '../../styles/accents'
@@ -145,16 +146,16 @@ function HyunhoEasterEggModal({ status, onClose, onSubmitted }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="hyunho-easter-title"
-        className="relative z-10 w-full max-w-council-photo rounded-glass border border-border-strong bg-bg-elev p-24 shadow-glass md:p-32"
+        className="relative z-10 w-full max-w-council-photo rounded-glass bg-bg-elev p-24 shadow-glass md:p-32"
       >
         {result ? (
           <div className="flex flex-col items-start gap-16">
-            <p className="font-mono text-label-m uppercase tracking-label text-purple-primary">EASTER EGG FOUND</p>
+            <p className="text-small-m font-semibold text-purple-primary">이스터에그 발견</p>
             <h2 id="hyunho-easter-title" className="text-h2-m font-bold text-text-pri md:text-h2-d">
               축하합니다!
             </h2>
             <p className="whitespace-pre-line text-body-m leading-relaxed text-text-sec md:text-body-d">
-              {result.position}번째로 제작자 주현호의 이스터에그를 발견하셨습니다.\n참여 기록을 저장했습니다.
+              {result.position}번째로 제작자 주현호의 이스터에그를 발견하셨습니다.{'\n'}참여 기록을 저장했습니다.
             </p>
             <button type="button" onClick={onClose} className="mt-8 inline-flex h-11 cursor-pointer items-center rounded-sm bg-button-primary px-24 text-body-m font-semibold text-button-primaryText transition duration-fast ease-out hover:bg-button-primaryHover">
               확인
@@ -163,7 +164,7 @@ function HyunhoEasterEggModal({ status, onClose, onSubmitted }) {
         ) : (
           <form className="flex flex-col gap-20" onSubmit={submit}>
             <div className="flex flex-col gap-8">
-              <p className="font-mono text-label-m uppercase tracking-label text-purple-primary">EASTER EGG FOUND</p>
+              <p className="text-small-m font-semibold text-purple-primary">이스터에그 발견</p>
               <h2 id="hyunho-easter-title" className="text-h2-m font-bold text-text-pri md:text-h2-d">
                 축하합니다!
               </h2>
@@ -195,12 +196,12 @@ function HyunhoEasterEggModal({ status, onClose, onSubmitted }) {
             )}
             {error && <p role="alert" className="text-small-m text-state-error">{error}</p>}
             <div className="flex flex-wrap justify-end gap-8 border-t border-border-subtle pt-16">
-              <button type="button" disabled={saving} onClick={onClose} className="inline-flex h-11 cursor-pointer items-center rounded-sm border border-border-subtle px-16 text-body-m text-text-pri transition duration-fast ease-out hover:border-border-strong disabled:opacity-40">
+              <Button variant="ghost" disabled={saving} onClick={onClose}>
                 닫기
-              </button>
-              {!isFull && <button type="submit" disabled={saving} className="inline-flex h-11 cursor-pointer items-center rounded-sm bg-button-primary px-24 text-body-m font-semibold text-button-primaryText transition duration-fast ease-out hover:bg-button-primaryHover disabled:opacity-40">
+              </Button>
+              {!isFull && <Button type="submit" disabled={saving}>
                 {saving ? '저장 중' : '참여 기록 저장'}
-              </button>}
+              </Button>}
             </div>
           </form>
         )}
@@ -359,10 +360,7 @@ function Council() {
             {/* J6: 구성 — eyebrow + 제목 + 부서별 행 리스트(좌 라벨 / 우 이름, 헤어라인) */}
             <div className="flex flex-col gap-24">
               <div>
-                <p className="font-mono text-label-m uppercase tracking-label text-text-meta md:text-label-d">
-                  COMMITTEE
-                </p>
-                <h3 className="mt-12 text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">
+                <h3 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">
                   {t('council.compositionTitle')}
                 </h3>
               </div>

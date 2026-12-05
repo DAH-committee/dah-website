@@ -191,7 +191,7 @@ function renderNode(node, key, c) {
       return (
         <pre
           key={key}
-          className={`overflow-x-auto rounded-md border p-16 font-mono text-small-m leading-normal md:text-small-d ${c.line} ${c.panel} ${c.body}`}
+          className={`overflow-x-auto rounded-md p-16 font-mono text-small-m leading-normal md:text-small-d ${c.line} ${c.panel} ${c.body}`}
         >
           <code>{children}</code>
         </pre>
@@ -203,7 +203,7 @@ function renderNode(node, key, c) {
           src={node.attrs?.src}
           alt={node.attrs?.alt || ''}
           loading="lazy"
-          className={`w-full rounded-md border ${c.line} ${c.imageBg}`}
+          className={`w-full rounded-md ${c.imageBg}`}
         />
       )
     case 'table':

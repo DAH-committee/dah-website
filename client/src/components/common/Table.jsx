@@ -6,7 +6,7 @@ function Table({ columns, rows, caption, emptyLabel = '등록된 항목이 없�
   const safeColumns = Array.isArray(columns) ? columns : []
   const safeRows = Array.isArray(rows) ? rows : []
   return (
-    <div className="min-w-0 overflow-x-auto rounded-md border border-border-subtle">
+    <div className="min-w-0 overflow-x-auto rounded-md shadow-glass">
       {caption && (
         <p className="border-b border-border-subtle bg-bg-elev px-16 py-12 font-mono text-label-m uppercase tracking-label text-text-sec md:text-label-d">
           {caption}

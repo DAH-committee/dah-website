@@ -29,7 +29,7 @@ function NewsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-64 divide-y divide-border-subtle">
+        <div className="mt-32 md:mt-40 divide-y divide-border-subtle">
           {latest.map((notice, i) => (
             <Reveal key={notice.id} delay={i < 6 ? i * motion.stagger : 0}>
               <NoticeItem notice={notice} />

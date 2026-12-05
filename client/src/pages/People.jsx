@@ -189,7 +189,7 @@ function People() {
             </p>
           ) : (
             // Q5: 데스크탑 4열 — 카드·사진 축소로 섹션 높이 감소. minmax 하한 축소(약 220px)
-            <div className="mt-48 grid gap-16 [grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))] md:gap-24">
+            <div className="mt-32 md:mt-40 grid gap-16 [grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))] md:gap-24">
               {professorList.map((professor, index) => (
                 <Reveal key={professor.id} delay={staggerDelay(index)}>
                   <ProfessorCard professor={professor} lang={lang} />
@@ -213,7 +213,7 @@ function People() {
               {t('common.empty')}
             </p>
           ) : (
-            <div className="mt-48 grid gap-16 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))] md:gap-24">
+            <div className="mt-32 md:mt-40 grid gap-16 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))] md:gap-24">
               {mentors.map((mentor, index) => (
                 <Reveal key={mentor.id} delay={staggerDelay(index)}>
                   <MentorCard mentor={mentor} lang={lang} />

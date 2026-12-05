@@ -40,7 +40,7 @@ function DetailPanel({ category, items, t }) {
     // A4(36_ACCENT_POLISH): 공용 글로우 적용. 이 패널은 GlassCard가 아니라 자체 표면이라
     // 같은 토큰 클래스(shadow-glow-card)를 직접 붙여 다른 카드들과 질감을 통일한다.
     // 마스터-디테일 패널은 hover로 전환되는 구조라 기본 잔광만 두고 hover 상승은 생략한다.
-    <div className="relative flex h-full flex-col rounded-glass border border-glass-line bg-bg-elev p-24 shadow-glow-card backdrop-blur-glass-mobile md:p-32 md:backdrop-blur-glass">
+    <div className="relative flex h-full flex-col rounded-glass bg-bg-elev p-24 shadow-glow-card backdrop-blur-glass-mobile md:p-32 md:backdrop-blur-glass">
       <h3 className="text-h3-m font-bold leading-snug text-text-pri md:text-h3-d">
         {t(`programs.${category.key}.label`)}
       </h3>
@@ -100,7 +100,7 @@ function ProgramShowcase() {
 
         {/* 데스크탑: 좌 카테고리 리스트 + 우 패널 (같은 셀에 4장 겹침, 활성만 표시)
             K2-1: items-stretch로 우측 패널 높이를 좌측 리스트 전체 높이에 정합 */}
-        <div className="mt-64 hidden items-stretch gap-48 lg:grid lg:grid-cols-2">
+        <div className="mt-32 md:mt-40 hidden items-stretch gap-48 lg:grid lg:grid-cols-2">
           {/* Y1-1: 좌측 리스트도 열 높이를 채우게(flex-col + 항목 flex-1) 해 마지막 헤어라인과
               우측 패널 하단(VIEW MORE)이 같은 선에서 끝난다 */}
           <ul className="flex flex-col">

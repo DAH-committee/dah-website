@@ -24,7 +24,7 @@ function TracksSection() {
         </Reveal>
 
         {/* K2-14: 1→3열 급전환 대신 auto-fill — 300px = 3열 기준 카드폭(약 360px) 근사 하한 */}
-        <div className="mt-64 grid gap-24 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))]">
+        <div className="mt-32 md:mt-40 grid gap-24 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))]">
           {tracks.map((track, i) => (
             <Reveal key={track.id} delay={i < 6 ? i * motion.stagger : 0}>
               {/* A5(36_ACCENT_POLISH): 공용 글로우(A4) + 보라 헤어라인 보더.
@@ -34,12 +34,9 @@ function TracksSection() {
               <GlassCard
                 hover
                 glow
-                className="flex h-full flex-col !border-border-purple p-24 transition-colors duration-base ease-out hover:!border-border-purpleStrong md:p-32"
+                className="flex h-full flex-col p-24 transition-colors duration-base ease-out md:p-32"
               >
-                <p className="font-mono text-label-m uppercase tracking-label text-text-meta lg:text-label-d">
-                  {track.no}
-                </p>
-                <h3 className="mt-16 text-h3-m font-bold text-text-pri lg:text-h3-d">
+                <h3 className="text-h3-m font-bold text-text-pri lg:text-h3-d">
                   {t(`tracks.${track.id}`)}
                 </h3>
                 {/* J4.2: clamp 2줄 + 2줄 높이 예약 — 언어별 길이 차 무시 */}

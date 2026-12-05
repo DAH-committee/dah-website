@@ -13,6 +13,8 @@ const RULES = [
   { id: 'pill', re: /rounded-full/g, msg: '알약 모양(언어 토글과 원형 아바타만 예외, allow-pill 표시 필요)' },
   { id: 'eyebrow', re: /<SectionLabel\b/g, msg: '아이브로(제목 위 영문 꼬리표)' },
   { id: 'pulse-dot', re: /animate-(?:pulse|ping)/g, msg: '깜빡이는 점' },
+  { id: 'eyebrow-text', re: /^\s*(?!(?:CSV|PDF|PNG|SVG|AI|HWP|HWPX|URL|JPG|XLSX|PPTX|DOCX|QR|OK)\s*$)[A-Z][A-Z0-9&:/ -]{3,}\s*$/g, msg: '영문 대문자 꼬리표 글자' },
+  { id: 'literal-newline-text', re: />[^<{}'"`]*\\n[^<{}'"`]*</g, msg: 'JSX 글자 안 \\n' },
   { id: 'literal-newline-attr', re: /\s[A-Za-z][\w-]*="[^"{}]*\\n[^"]*"/g, msg: '화면에 \\n 글자가 그대로 보이는 속성' },
 ]
 // 화면 글자 검사(따옴표 문자열과 JSX 글자). 주석 줄은 제외

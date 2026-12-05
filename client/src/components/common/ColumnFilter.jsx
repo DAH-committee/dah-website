@@ -146,7 +146,7 @@ function ColumnFilter({
             role="dialog"
             aria-label={`${label} 필터`}
             style={{ top: rect.top, left: rect.left, width: rect.width }}
-            className="fixed z-[110] flex flex-col rounded-sm border border-reading-hairline bg-reading-surface shadow-glass"
+            className="fixed z-[110] flex flex-col rounded-sm bg-reading-surface shadow-glass"
           >
             {/* 정렬: 구글 시트처럼 한 줄씩 */}
             <div className="flex flex-col border-b border-reading-hairline py-4">
@@ -228,7 +228,7 @@ function ColumnFilter({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="cursor-pointer rounded-sm border border-reading-hairline px-16 py-8 text-caption-m text-reading-text transition-colors duration-fast ease-out hover:bg-reading-subtle"
+                className="cursor-pointer rounded-sm px-16 py-8 text-caption-m text-reading-text transition-colors duration-fast ease-out hover:bg-reading-subtle"
               >
                 취소
               </button>

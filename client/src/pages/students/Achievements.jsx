@@ -233,7 +233,7 @@ function Achievements() {
                 <a
                   key={year}
                   href={`#year-${year}`}
-                  className="rounded-sm border border-border-subtle px-12 py-4 font-mono text-caption-m text-text-sec transition-colors duration-fast ease-out hover:border-border-strong hover:text-text-pri"
+                  className="rounded-sm px-12 py-4 font-mono text-caption-m text-text-sec transition-colors duration-fast ease-out hover:text-text-pri"
                 >
                   {year}
                 </a>

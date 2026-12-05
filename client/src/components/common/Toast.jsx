@@ -72,7 +72,7 @@ export function ToastProvider({ children }) {
             {items.map((t) => (
               <div
                 key={t.id}
-                className="pointer-events-auto rounded-sm border border-glass-line bg-cosmos-depth1/[0.98] px-16 py-12 text-small-m text-text-pri shadow-glass backdrop-blur-glass-mobile md:text-small-d"
+                className="pointer-events-auto rounded-sm bg-cosmos-depth1/[0.98] px-16 py-12 text-small-m text-text-pri shadow-glass backdrop-blur-glass-mobile md:text-small-d"
               >
                 {t.message}
               </div>

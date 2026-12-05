@@ -11,9 +11,9 @@ function GlassCard({ as: Tag = 'div', hover = false, glow = false, className = '
   const hoverShadow = glow ? 'hover:shadow-glow-card-hover' : 'hover:shadow-glass-hover'
   return (
     <Tag
-      className={`relative rounded-glass border border-glass-line bg-glass-bg ${base} backdrop-blur-glass-mobile md:backdrop-blur-glass ${
+      className={`relative rounded-glass bg-glass-bg ${base} backdrop-blur-glass-mobile md:backdrop-blur-glass ${
         hover
-          ? `group/glass overflow-hidden transition-[colors,box-shadow] duration-base ease-out hover:border-border-purple hover:bg-glass-strong focus-within:border-border-focus focus-within:bg-glass-strong ${hoverShadow}`
+          ? `group/glass overflow-hidden transition-[colors,box-shadow] duration-base ease-out hover:bg-glass-strong focus-within:bg-glass-strong ${hoverShadow}`
           : ''
       } ${className}`}
       {...rest}

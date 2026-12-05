@@ -452,7 +452,7 @@ function FormRenderer({ fields = [], value = {}, onChange, errors = {}, onUpload
         </div>
       )}
       {page.section && (
-        <section className="overflow-hidden rounded-md border border-border-subtle border-t-8 border-t-purple-primary bg-bg-panel">
+        <section className="overflow-hidden rounded-md shadow-glass border-t-8 border-t-purple-primary bg-bg-panel">
           <div className="flex flex-col gap-8 p-20 md:p-24">
             <h2 className="text-body-l-m font-bold text-text-pri md:text-body-l-d">{page.section.label_ko || '새 섹션'}</h2>
             {page.section.hint_ko && <p className="whitespace-pre-line text-small-m text-text-sec">{page.section.hint_ko}</p>}
@@ -476,7 +476,7 @@ function FormRenderer({ fields = [], value = {}, onChange, errors = {}, onUpload
       ))}
       {(stack.length > 1 || !isLast) && (
         <div className="flex items-center justify-between gap-12 pt-4">
-          <button type="button" onClick={() => setStack((cur) => (cur.length > 1 ? cur.slice(0, -1) : cur))} disabled={stack.length <= 1} className="inline-flex h-11 cursor-pointer items-center gap-4 rounded-sm border border-border-subtle bg-bg-panel px-16 text-small-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:border-border-strong disabled:invisible">
+          <button type="button" onClick={() => setStack((cur) => (cur.length > 1 ? cur.slice(0, -1) : cur))} disabled={stack.length <= 1} className="inline-flex h-11 cursor-pointer items-center gap-4 rounded-sm bg-bg-panel px-16 text-small-m font-semibold text-text-pri transition-colors duration-fast ease-out disabled:invisible">
             <ChevronLeft size={16} /> 이전
           </button>
           <button type="button" onClick={goNext} disabled={isLast} className="inline-flex h-11 cursor-pointer items-center gap-4 rounded-sm bg-button-primary px-16 text-small-m font-semibold text-button-primaryText transition-colors duration-fast ease-out hover:bg-button-primaryHover disabled:hidden">

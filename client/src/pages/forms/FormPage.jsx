@@ -262,7 +262,7 @@ function EditPanel({ slug, fields, canEdit, editEnd, uploadContext }) {
               <button
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                className="flex w-full cursor-pointer items-center justify-between gap-16 rounded-md border border-border-subtle bg-bg-panel p-20 text-left transition-colors duration-fast ease-out hover:border-border-strong"
+                className="flex w-full cursor-pointer items-center justify-between gap-16 rounded-md shadow-glass bg-bg-panel p-20 text-left transition-colors duration-fast ease-out "
               >
                 <span className="flex min-w-0 flex-col gap-4">
                   <span className="truncate text-body-m font-medium text-text-pri">

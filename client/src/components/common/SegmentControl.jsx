@@ -76,7 +76,7 @@ function SegmentControl({
       <div
         role="group"
         aria-label={ariaLabel}
-        className={`inline-flex items-center gap-4 rounded-sm border border-glass-line bg-glass-bg p-4 ${className}`.trim()}
+        className={`inline-flex items-center gap-4 rounded-sm bg-glass-bg p-4 ${className}`.trim()}
       >
         {options.map((opt) => {
           const on = opt.value === value
@@ -146,7 +146,7 @@ function SegmentControl({
             commit(activeIndex)
           }
         }}
-        className={`inline-flex min-h-11 cursor-pointer items-center gap-8 rounded-sm border border-border-purple bg-glass-bg px-16 py-8 text-body-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:border-border-purpleStrong hover:bg-glass-strong active:bg-bg-panel disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-bg-elev disabled:text-text-disabled ${className}`.trim()}
+        className={`inline-flex min-h-11 cursor-pointer items-center gap-8 rounded-sm bg-glass-bg px-16 py-8 text-body-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:bg-glass-strong active:bg-bg-panel disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-bg-elev disabled:text-text-disabled ${className}`.trim()}
       >
         {selected ? selected.label : '선택'}
         <ChevronDown
@@ -166,7 +166,7 @@ function SegmentControl({
             role="listbox"
             tabIndex={-1}
             style={{ top: rect.top, left: rect.left, width: rect.width }}
-            className="fixed z-[110] max-h-menu-h overflow-y-auto rounded-md border border-glass-line bg-cosmos-depth1/[0.98] p-4 shadow-glass backdrop-blur-glass"
+            className="fixed z-[110] max-h-menu-h overflow-y-auto rounded-md bg-cosmos-depth1/[0.98] p-4 shadow-glass backdrop-blur-glass"
           >
             {options.map((opt, i) => {
               const on = opt.value === value

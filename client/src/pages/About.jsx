@@ -214,9 +214,7 @@ function About() {
         <Container as="section" className="pt-section-m md:pt-section-d">
           <Reveal>
             <div className="mt-32 md:mt-40">
-              <p className="font-mono text-label-m uppercase tracking-label text-text-meta md:text-label-d">
-                Mission
-              </p>
+              <p className="text-small-m font-semibold text-text-sec md:text-small-d">미션</p>
               {/* 폭 상한(max-w-4xl=896px)이 "better" 뒤를 끊고 있었다 — 상한을 풀어
                   데스크탑에서 한 줄로 흐르게 하고 좁은 화면에서만 자연 줄바꿈되게 한다 */}
               <h2 className="mt-16 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
@@ -230,10 +228,8 @@ function About() {
             </div>
           </Reveal>
 
-          <div className="mt-64 md:mt-96">
-            <p className="font-mono text-label-m uppercase tracking-label text-text-meta md:text-label-d">
-              Vision
-            </p>
+          <div className="mt-32 md:mt-40">
+            <p className="text-small-m font-semibold text-text-sec md:text-small-d">비전</p>
             <div className="mt-24 grid gap-32 md:grid-cols-3">
               {copy.vision.map((item, i) => {
                 const Icon = VISION_ICONS[i]
@@ -271,7 +267,7 @@ function About() {
                 {t('sections.history')}
               </h2>
             </Reveal>
-            <div className="mt-48 md:mt-64">
+            <div className="mt-32 md:mt-40">
               {/* K2-7: 최신 연도 최상단(내림차순) — 데이터 원문 순서(오름차순)는 유지, 렌더에서만 정렬 */}
               <HistoryTimeline items={[...historyItems].sort((a, b) => b.date.localeCompare(a.date))} lang={lang} />
             </div>

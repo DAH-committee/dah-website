@@ -274,7 +274,7 @@ function Header() {
                       }`}
                     >
                       {/* 폭은 가장 긴 항목 기준(w-max) + 각 항목 nowrap → 라벨 잘림 없음 */}
-                      <ul className="w-max min-w-menu-w rounded-b-md border border-glass-line bg-cosmos-depth1 py-8">
+                      <ul className="w-max min-w-menu-w rounded-b-md bg-cosmos-depth1 py-8">
                         {item.children.map((child) => (
                           <li key={child.to}>
                             {/* 활성 언어 라벨만 한 줄로 — 국문/영문 병기 금지(언어 단일화) */}
@@ -317,7 +317,7 @@ function Header() {
           {formCta && (
             <Link
               to={`/forms/${formCta.slug}`}
-              className="hidden h-32 items-center gap-8 rounded-sm border border-border-subtle px-16 text-small-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:border-border-strong md:text-small-d lg:mr-8 lg:inline-flex"
+              className="hidden h-32 items-center gap-8 rounded-sm px-16 text-small-m font-semibold text-text-pri transition-colors duration-fast ease-out md:text-small-d lg:mr-8 lg:inline-flex"
             >
               <CalendarCheck size={16} aria-hidden="true" />
               {lang === 'en' ? formCta.button_label_en : formCta.button_label_ko}
@@ -426,7 +426,7 @@ function Header() {
                     </Link>
                   )}
                   {formCta && (
-                    <Link to={`/forms/${formCta.slug}`} onClick={closeSheet} className="flex min-h-48 w-full items-center justify-center gap-8 rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-pri transition-colors duration-fast ease-out hover:border-border-strong active:bg-glass-strong">
+                    <Link to={`/forms/${formCta.slug}`} onClick={closeSheet} className="flex min-h-48 w-full items-center justify-center gap-8 rounded-sm px-24 text-body-m font-semibold text-text-pri transition-colors duration-fast ease-out active:bg-glass-strong">
                       <CalendarCheck size={18} aria-hidden="true" />
                       {lang === 'en' ? formCta.button_label_en : formCta.button_label_ko}
                     </Link>

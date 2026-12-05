@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import { AlertCircle, Check, Copy, LogOut } from 'lucide-react'
 import GoogleLoginButton from '../auth/GoogleLoginButton'
 
-const CARD = 'rounded-md border border-border-subtle bg-bg-panel'
+const CARD = 'rounded-md bg-bg-panel shadow-glass'
 
 /** 화면 전체 바탕. 이 안쪽이 모두 밝은 읽기 표면이다 */
 export function RespondentPage({ children }) {
@@ -122,7 +122,7 @@ export function HintText({ hint }) {
 
 export function QuestionCard({ label, required = false, hint, error, children, as: Tag = 'div', ...rest }) {
   return (
-    <Tag className={`${CARD} flex min-w-0 flex-col gap-12 p-20 md:p-24 ${error ? '!border-state-error' : ''}`} {...rest}>
+    <Tag className={`${CARD} flex min-w-0 flex-col gap-12 p-20 md:p-24 ${error ? 'ring-2 ring-state-error' : ''}`} {...rest}>
       {(label || hint) && (
         <div className="flex min-w-0 flex-col gap-4">
           {label && (

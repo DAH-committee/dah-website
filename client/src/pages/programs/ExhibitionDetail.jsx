@@ -68,7 +68,7 @@ function GallerySection({ label, images, title }) {
               href={img.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block aspect-[4/3] overflow-hidden rounded-md border border-border-subtle bg-bg-elev transition-colors duration-fast ease-out hover:border-border-strong"
+              className="group block aspect-[4/3] overflow-hidden rounded-md shadow-glass bg-bg-elev transition-colors duration-fast ease-out "
               aria-label={`${title} ${label} 이미지 ${idx + 1} 원본 새 탭 열기`}
             >
               <img

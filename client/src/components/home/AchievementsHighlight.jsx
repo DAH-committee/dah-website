@@ -44,7 +44,7 @@ function AchievementsHighlight() {
           </h2>
         </Reveal>
 
-        <ul className="mt-48 border-t border-border-subtle">
+        <ul className="mt-32 md:mt-40 border-t border-border-subtle">
           {latest.map((item, i) => (
             <Reveal
               key={item.id}

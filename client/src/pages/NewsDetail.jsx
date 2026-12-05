@@ -4,6 +4,7 @@ import { Download, ExternalLink, Paperclip } from 'lucide-react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
 import Button from '../components/common/Button'
+import Tag from '../components/common/Tag'
 import RichBody from '../components/content/RichBody'
 import { EditPencil } from '../components/content/EditControls'
 import { useApi, itemOf } from '../hooks/useApi'
@@ -110,7 +111,7 @@ function NewsDetail() {
               <EditPencil type="notice" to={`/admin/posts/notice/${id}/edit`} />
             </div>
 
-            <div className="rounded-glass border border-glass-line bg-bg-elev p-24 shadow-glass md:p-40 lg:p-48">
+            <div className="rounded-glass bg-bg-elev p-24 shadow-glass md:p-40 lg:p-48">
               <header className="border-b border-border-subtle pb-24 md:pb-32">
                 <h1 className="max-w-4xl text-h1-m font-bold leading-snug text-text-pri md:text-h1-d">
                   {title}
@@ -122,9 +123,7 @@ function NewsDetail() {
                     </time>
                   )}
                   {tag && (
-                    <span className="inline-flex items-center rounded-sm border border-border-subtle bg-bg-panel px-8 py-2 text-caption-m text-text-sec">
-                      {tag}
-                    </span>
+                    <Tag>{tag}</Tag>
                   )}
                 </div>
                 {attachments.length > 0 && (
@@ -137,7 +136,7 @@ function NewsDetail() {
               </header>
 
               {post.poster_url && (
-                <figure className="mt-32 overflow-hidden rounded-md border border-border-subtle bg-bg-panel md:mt-40">
+                <figure className="mt-32 overflow-hidden rounded-md shadow-glass bg-bg-panel md:mt-40">
                   <img
                     src={post.poster_url}
                     alt={post.poster_alt || `${title} 썸네일`}
@@ -165,7 +164,7 @@ function NewsDetail() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block overflow-hidden rounded-md border border-border-subtle bg-bg-panel"
+                        className="group block overflow-hidden rounded-md shadow-glass bg-bg-panel"
                       >
                         <img
                           src={url}

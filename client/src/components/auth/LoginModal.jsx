@@ -141,7 +141,7 @@ function LoginModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="login-modal-title"
-        className="dah-scrollbar relative max-h-[calc(100dvh-32px)] w-full max-w-sm overflow-y-auto rounded-glass border border-glass-line bg-cosmos-depth1/[0.96] p-24 backdrop-blur-glass md:p-32"
+        className="dah-scrollbar relative max-h-[calc(100dvh-32px)] w-full max-w-sm overflow-y-auto rounded-glass shadow-glass bg-cosmos-depth1/[0.96] p-24 backdrop-blur-glass md:p-32"
       >
         <button
           type="button"
@@ -153,7 +153,7 @@ function LoginModal() {
         </button>
 
         <p className="font-mono text-label-m uppercase tracking-label text-text-meta">
-          DAH ADMIN
+          관리자
         </p>
         <h2
           id="login-modal-title"

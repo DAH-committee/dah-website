@@ -100,7 +100,7 @@ function CodeSharing() {
             <a
               href={hwpHref}
               download="코드쉐어링_신청서.hwp"
-              className="mt-32 inline-flex h-11 cursor-pointer items-center gap-8 rounded-glass border border-glass-line bg-glass-bg px-24 text-body-m font-semibold text-text-pri backdrop-blur-glass-mobile transition-colors duration-fast ease-out hover:bg-glass-strong md:h-48 md:backdrop-blur-glass md:text-body-d"
+              className="mt-32 inline-flex h-11 cursor-pointer items-center gap-8 rounded-glass shadow-glass bg-glass-bg px-24 text-body-m font-semibold text-text-pri backdrop-blur-glass-mobile transition-colors duration-fast ease-out hover:bg-glass-strong md:h-48 md:backdrop-blur-glass md:text-body-d"
             >
               <Download size={16} aria-hidden="true" />
               {t('actions.download')}
@@ -116,7 +116,7 @@ function CodeSharing() {
                 {t('sections.procedure')}
               </h2>
             </Reveal>
-            <ol className="mt-32 grid gap-24 border-t border-border-subtle pt-24 md:mt-48 md:grid-cols-4 md:gap-32">
+            <ol className="mt-32 md:mt-40 grid gap-24 border-t border-border-subtle pt-24 md:grid-cols-4 md:gap-32">
               {steps.map((step, i) => (
                 <Reveal key={i} delay={i < 6 ? i * motion.stagger : 0} as="li">
                   <p className="font-mono text-small-m text-text-pri md:text-small-d">
@@ -183,7 +183,7 @@ function CodeSharing() {
                 </p>
               )}
             </Reveal>
-            <div className="mt-32 md:mt-48">
+            <div className="mt-32 md:mt-40">
               <Table
                 columns={[
                   { key: 'semester', label: t('codesharing.thSemester') },
@@ -211,7 +211,7 @@ function CodeSharing() {
                 </p>
               )}
             </Reveal>
-            <div className="mt-32 flex flex-wrap gap-8 md:mt-48 md:gap-12">
+            <div className="mt-32 md:mt-40 flex flex-wrap gap-8 md:gap-12">
               {departments.map((dept) => (
                 <Tag key={dept}>{dept}</Tag>
               ))}
@@ -227,7 +227,7 @@ function CodeSharing() {
                 {t('codesharing.graduationTitle')}
               </h2>
             </Reveal>
-            <ol className="mt-32 flex flex-col gap-16 border-t border-border-subtle pt-24 md:mt-48">
+            <ol className="mt-32 md:mt-40 flex flex-col gap-16 border-t border-border-subtle pt-24">
               {graduation.map((g, i) => (
                 <Reveal key={i} delay={i < 6 ? i * motion.stagger : 0} as="li" className="flex gap-12">
                   <span className="font-mono text-small-m text-text-meta md:text-small-d">

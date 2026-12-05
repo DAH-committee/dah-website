@@ -96,20 +96,7 @@ function HeroSection({ settings }) {
 
       <Container className="py-section-m lg:py-section-d">
         <Reveal>
-          <p
-            className={`text-label-m font-medium uppercase tracking-label lg:text-label-d ${ACCENT.eyebrow}`}
-          >
-            {eyebrowParts ? (
-              <>
-                {eyebrowParts[1]}
-                <Accent kind="proper">{eyebrowParts[2]}</Accent>
-                {eyebrowParts[3]}
-              </>
-            ) : (
-              eyebrow
-            )}
-          </p>
-          <h1 className="mt-24 font-display text-display-xl-m font-bold uppercase leading-heading tracking-display text-text-pri md:text-display-xl-d">
+          <h1 className="font-display text-display-xl-m font-bold uppercase leading-heading tracking-display text-text-pri md:text-display-xl-d">
             {(hero.titleEn || []).map((line) => (
               <span key={line} className="block">
                 {line}
