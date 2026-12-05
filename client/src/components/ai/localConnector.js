@@ -4,6 +4,17 @@
 // 계약: connector/README.md, connector/lib/server.mjs
 export const LOCAL_PROVIDER_ID = 'chatgpt-local'
 export const LOCAL_PROVIDER_NAME = '내 컴퓨터의 ChatGPT 연결'
+// 내 컴퓨터의 연결 프로그램이 내 요금제로 대신 부르는 세 가지. 로그인은 각 회사의 공식 방법으로 내 컴퓨터에서만 한다.
+//   chatgpt     ChatGPT 요금제(OpenAI "Sign in with ChatGPT", 연결 프로그램이 로그인)
+//   claude-code 공식 Claude Code(claude -p)를 내 컴퓨터에서 그대로 실행. Anthropic 약관상 웹 사이트가 Claude 로그인을 제공할 수 없어 이 방식만 허용된다.
+//   antigravity 공식 Antigravity CLI(agy)를 내 컴퓨터에서 그대로 실행(Google AI 요금제, Gemini 모델)
+export const LOCAL_PROVIDERS = [
+  { id: 'chatgpt-local', engine: 'chatgpt', name: LOCAL_PROVIDER_NAME, plan: 'ChatGPT 요금제', company: 'ChatGPT', keyHelp: '내 컴퓨터에서 도는 작은 프로그램으로 내 ChatGPT 요금제를 씁니다.' },
+  { id: 'claude-local', engine: 'claude-code', name: '내 컴퓨터의 Claude Code 연결', plan: 'Claude 요금제', company: 'Claude', keyHelp: '내 컴퓨터에 설치한 공식 Claude Code로 내 Claude 요금제를 씁니다.' },
+  { id: 'antigravity-local', engine: 'antigravity', name: '내 컴퓨터의 Antigravity 연결', plan: 'Google AI 요금제', company: 'Google', keyHelp: '내 컴퓨터에 설치한 공식 Antigravity로 내 Google AI 요금제(Gemini)를 씁니다.' },
+]
+export const localInfo = (id) => LOCAL_PROVIDERS.find((p) => p.id === id) || LOCAL_PROVIDERS[0]
+export const engineOf = (id) => localInfo(id).engine
 export const LOCAL_PORTS = [47684, 47685, 47686, 47687, 47688]
 export const USAGE_URL = 'https://chatgpt.com/settings/usage'
 // 연결 프로그램을 받는 곳(별도 공개 저장소). 저장소를 만들면 이 값만 바꾸면 된다.
@@ -11,6 +22,7 @@ export const CONNECTOR_DOWNLOAD_URL = 'https://github.com/hyunho2378/dah-connect
 
 const PAIR_KEY = 'dah-ai:local-pair'
 const MODEL_KEY = 'dah-ai:local-model'
+const modelKey = (engine) => (!engine || engine === 'chatgpt' ? MODEL_KEY : `${MODEL_KEY}:${engine}`)
 const PROBE_TIMEOUT_MS = 1500
 
 /** 이 파일이 던지는 오류(code, message). aiClient 쪽에서 AiError 로 바뀐다 */
@@ -24,7 +36,7 @@ export class LocalError extends Error {
 
 const toError = (m, status) => new LocalError(m.code, m.message, status)
 
-export const isLocalProvider = (id) => id === LOCAL_PROVIDER_ID
+export const isLocalProvider = (id) => LOCAL_PROVIDERS.some((p) => p.id === id)
 
 // ── 저장 ─────────────────────────────────────────────────────
 export function loadPairing(storage = globalThis.localStorage) {
@@ -49,47 +61,52 @@ export function clearPairing(storage = globalThis.localStorage) {
     /* 무시 */
   }
 }
-export function loadLocalModel(storage = globalThis.localStorage) {
+export function loadLocalModel(storage = globalThis.localStorage, engine = 'chatgpt') {
   try {
-    return storage?.getItem(MODEL_KEY) || ''
+    return storage?.getItem(modelKey(engine)) || ''
   } catch {
     return ''
   }
 }
-export function saveLocalModel(id, storage = globalThis.localStorage) {
+export function saveLocalModel(id, storage = globalThis.localStorage, engine = 'chatgpt') {
   try {
-    storage?.setItem(MODEL_KEY, id || '')
+    storage?.setItem(modelKey(engine), id || '')
   } catch {
     /* 무시 */
   }
 }
 
-/** aiClient.listProviders 가 서버 목록 뒤에 붙이는 항목. "연결됨" 은 짝짓기를 마쳤다는 뜻이다(프로그램이 지금 켜져 있는지는 상태 창이 따로 확인) */
-export function localProviderEntry(storage = globalThis.localStorage) {
+/** aiClient.listProviders 가 서버 목록 뒤에 붙이는 항목들. "연결됨" 은 짝짓기를 마쳤다는 뜻이다(프로그램이 지금 켜져 있는지는 상태 창이 따로 확인) */
+export function localProviderEntries(storage = globalThis.localStorage) {
   const p = loadPairing(storage)
-  return {
-    id: LOCAL_PROVIDER_ID,
-    name: LOCAL_PROVIDER_NAME,
+  return LOCAL_PROVIDERS.map((lp) => ({
+    id: lp.id,
+    name: lp.name,
     authType: 'local',
     local: true,
     keyUrl: CONNECTOR_DOWNLOAD_URL,
-    keyHelp: '내 컴퓨터에서 도는 작은 프로그램으로 내 ChatGPT 요금제를 씁니다.',
+    keyHelp: lp.keyHelp,
     connected: Boolean(p),
     keyHint: null,
-    model: loadLocalModel(storage) || null,
+    model: loadLocalModel(storage, lp.engine) || null,
     maxTokens: null,
     needsBaseUrl: false,
     allowBaseUrl: false,
-  }
+  }))
 }
+export const localProviderEntry = (storage) => localProviderEntries(storage)[0]
 
 // ── 오류 ─────────────────────────────────────────────────────
-export const LOCAL_ERROR_CODES = ['LOCAL_NOT_RUNNING', 'LOCAL_NOT_PAIRED', 'LOCAL_RECONNECT']
+export const LOCAL_ERROR_CODES = ['LOCAL_NOT_RUNNING', 'LOCAL_NOT_PAIRED', 'LOCAL_RECONNECT', 'LOCAL_NOT_INSTALLED']
 
 /** 연결 프로그램이 돌려준 {status, json} 를 화면 오류 {code, message} 로. 순수 함수 */
-export function mapConnectorError(status, json) {
+export function mapConnectorError(status, json, engine = 'chatgpt') {
   const code = json?.code
   const msg = typeof json?.error === 'string' ? json.error : ''
+  const cli = engine && engine !== 'chatgpt'
+  if (cli && code === 'NOT_INSTALLED') return { code: 'LOCAL_NOT_INSTALLED', message: msg || '공식 프로그램이 설치되어 있지 않습니다. 공식 안내대로 설치하세요.' }
+  if (cli && (code === 'NOT_LOGGED_IN' || code === 'RECONNECT')) return { code: 'LOCAL_RECONNECT', message: msg || '공식 프로그램에 로그인이 필요합니다. 터미널에서 로그인한 뒤 다시 시도하세요.' }
+  if (cli && code === 'PLAN_LIMIT') return { code, message: msg || '요금제 사용 한도에 도달했습니다. 한도가 풀린 뒤 다시 시도하세요.' }
   if (code === 'UNAUTHORIZED' || (status === 401 && !code)) return { code: 'LOCAL_NOT_PAIRED', message: '연결 프로그램과의 연결이 풀렸습니다. 설정에서 연결 코드를 다시 입력하세요.' }
   if (code === 'NOT_LOGGED_IN') return { code: 'LOCAL_RECONNECT', message: '연결 프로그램에 ChatGPT 로그인이 필요합니다. 연결 프로그램 창에서 로그인하세요.' }
   if (code === 'RECONNECT') return { code: 'LOCAL_RECONNECT', message: 'ChatGPT 로그인이 끊겼습니다(철회되었거나 만료). 연결 프로그램에서 다시 로그인하세요.' }
@@ -211,9 +228,18 @@ async function authedFetch(path, init, { fetchImpl = globalThis.fetch, storage }
   }
 }
 
+/** 연결 프로그램이 찾은 엔진들의 상태 [{id, state, version?, message?, planUsage?, supportsDocTools?, installUrl?}] */
+export async function listEngines(opts = {}) {
+  const res = await authedFetch('/engines', { method: 'GET', signal: opts.signal }, opts)
+  const j = await res.json().catch(() => null)
+  if (!res.ok) throw toError(mapConnectorError(res.status, j), res.status)
+  return Array.isArray(j?.engines) ? j.engines : []
+}
+
 /** 모델 목록 [{id,name}] */
 export async function listLocalModels(opts = {}) {
-  const res = await authedFetch('/models', { method: 'GET', signal: opts.signal }, opts)
+  const engine = opts.engine && opts.engine !== 'chatgpt' ? opts.engine : ''
+  const res = await authedFetch(`/models${engine ? `?engine=${encodeURIComponent(engine)}` : ''}`, { method: 'GET', signal: opts.signal }, opts)
   const j = await res.json().catch(() => null)
   if (!res.ok) throw toError(mapConnectorError(res.status, j), res.status)
   return Array.isArray(j?.models) ? j.models : []
@@ -246,8 +272,12 @@ export function parseSseBuffer(buf) {
 
 /** 연결 프로그램에 보낼 본문. provider 는 빼고, 이 방식이 쓰지 않는 설정(maxTokens, temperature)도 뺀다 */
 export function localBody(body) {
-  const { provider: _p, maxTokens: _m, temperature: _t, ...rest } = body
-  return rest
+  const { provider, maxTokens: _m, temperature: _t, ...rest } = body
+  const engine = engineOf(provider)
+  if (engine === 'chatgpt') return rest
+  // 공식 프로그램은 자기 안에서 에이전트 반복을 돌린다. 도구 목록은 보내지 않고, 문서를 고칠 수 있는 화면이라는 사실만 알린다(MCP 문서 도구용).
+  const { tools, ...others } = rest
+  return { ...others, engine, model: others.model || 'default', useTools: Array.isArray(tools) && tools.length > 0 }
 }
 
 /**
@@ -265,7 +295,7 @@ export async function* streamLocal(body, { signal, makeError, fetchImpl = global
   }
   if (!res.ok) {
     const j = await res.json().catch(() => null)
-    const m = mapConnectorError(res.status, j)
+    const m = mapConnectorError(res.status, j, engineOf(body.provider))
     throw makeError(m.code, m.message, res.status)
   }
   const reader = res.body.getReader()
@@ -280,7 +310,7 @@ export async function* streamLocal(body, { signal, makeError, fetchImpl = global
       buf = r.rest
       for (const ev of r.events) {
         if (ev.type === 'error') {
-          const m = mapConnectorError(0, { code: ev.code, error: ev.message })
+          const m = mapConnectorError(0, { code: ev.code, error: ev.message }, engineOf(body.provider))
           yield { ...ev, code: m.code, message: m.message }
         } else yield ev
       }

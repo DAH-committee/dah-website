@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { LOCAL_PROVIDER_ID, getLocalStatus, listLocalModels, loadPairing, localBody, localProviderEntry, mapConnectorError, pairWithCode, parseSseBuffer, savePairing, streamLocal, unpair } from '../localConnector.js'
+import { engineOf, isLocalProvider, listEngines, loadLocalModel, localProviderEntries, saveLocalModel, LOCAL_PROVIDER_ID, getLocalStatus, listLocalModels, loadPairing, localBody, localProviderEntry, mapConnectorError, pairWithCode, parseSseBuffer, savePairing, streamLocal, unpair } from '../localConnector.js'
 
 const SECRET = 'A'.repeat(43)
 const mem = () => {
@@ -152,4 +152,69 @@ test('연결 끊기: 프로그램이 꺼져 있어도 이 브라우저의 저장
   savePairing({ port: 47684, secret: SECRET }, st)
   await unpair({ fetchImpl: async () => { throw new TypeError('x') }, storage: st })
   assert.equal(loadPairing(st), null)
+})
+
+test('제공업체 세 가지: ChatGPT, Claude Code, Antigravity 가 모두 내 컴퓨터 연결로 잡힌다', () => {
+  const st = mem()
+  assert.deepEqual(localProviderEntries(st).map((e) => e.id), ['chatgpt-local', 'claude-local', 'antigravity-local'])
+  assert.ok(['chatgpt-local', 'claude-local', 'antigravity-local'].every(isLocalProvider))
+  assert.equal(isLocalProvider('anthropic'), false)
+  assert.deepEqual(['chatgpt-local', 'claude-local', 'antigravity-local'].map(engineOf), ['chatgpt', 'claude-code', 'antigravity'])
+  savePairing({ port: 47684, secret: SECRET }, st)
+  assert.ok(localProviderEntries(st).every((e) => e.connected)) // 짝짓기는 세 가지가 함께 쓴다
+})
+
+test('엔진별로 고른 모델을 따로 기억한다(ChatGPT 는 예전 저장 위치 그대로)', () => {
+  const st = mem()
+  saveLocalModel('gpt-x', st)
+  saveLocalModel('opus', st, 'claude-code')
+  assert.equal(loadLocalModel(st), 'gpt-x')
+  assert.equal(loadLocalModel(st, 'claude-code'), 'opus')
+  assert.equal(loadLocalModel(st, 'antigravity'), '')
+  assert.equal(st.getItem('dah-ai:local-model'), 'gpt-x')
+})
+
+test('본문: ChatGPT 는 그대로, 공식 프로그램은 엔진과 문서 도구 여부만 보내고 도구 목록은 빼며 이상한 값은 보내지 않는다', () => {
+  const tools = [{ name: 'replace_text' }]
+  const chatgpt = localBody({ provider: 'chatgpt-local', model: 'm', messages: [], tools, maxTokens: 9 })
+  assert.equal(chatgpt.engine, undefined)
+  assert.deepEqual(chatgpt.tools, tools)
+  const cl = localBody({ provider: 'claude-local', model: 'sonnet', messages: [], tools, system: 's', maxTokens: 9, temperature: 1 })
+  assert.equal(cl.engine, 'claude-code')
+  assert.equal(cl.useTools, true)
+  assert.equal(cl.tools, undefined)
+  assert.equal(cl.maxTokens, undefined)
+  assert.equal(cl.temperature, undefined)
+  assert.equal(cl.provider, undefined)
+  const ag = localBody({ provider: 'antigravity-local', messages: [] })
+  assert.equal(ag.engine, 'antigravity')
+  assert.equal(ag.model, 'default')
+  assert.equal(ag.useTools, false)
+})
+
+test('오류 변환: 공식 프로그램은 연결 프로그램이 준 문구를 그대로 쓰고, 설치 안 됨은 별도 코드', () => {
+  const nl = mapConnectorError(409, { code: 'NOT_LOGGED_IN', error: 'claude auth login 으로 로그인하세요.' }, 'claude-code')
+  assert.equal(nl.code, 'LOCAL_RECONNECT')
+  assert.match(nl.message, /claude auth login/)
+  assert.doesNotMatch(nl.message, /ChatGPT/)
+  assert.equal(mapConnectorError(409, { code: 'NOT_INSTALLED', error: '설치하세요' }, 'antigravity').code, 'LOCAL_NOT_INSTALLED')
+  assert.equal(mapConnectorError(429, { code: 'PLAN_LIMIT', error: '한도' }, 'claude-code').message, '한도')
+  // ChatGPT 쪽 문구는 그대로
+  assert.match(mapConnectorError(409, { code: 'NOT_LOGGED_IN' }).message, /ChatGPT/)
+})
+
+test('엔진 목록과 엔진별 모델 목록을 연결 프로그램에서 가져온다', async () => {
+  const st = mem()
+  savePairing({ port: 47684, secret: SECRET, installId: 'inst1' }, st)
+  const seen = []
+  const fetchImpl = async (url) => {
+    seen.push(url)
+    if (url.endsWith('/engines')) return json(200, { engines: [{ id: 'chatgpt', state: 'ready' }, { id: 'claude-code', state: 'ready' }] })
+    return json(200, { models: [{ id: 'sonnet', name: 'Claude Sonnet' }] })
+  }
+  assert.deepEqual((await listEngines({ fetchImpl, storage: st })).map((e) => e.id), ['chatgpt', 'claude-code'])
+  assert.deepEqual(await listLocalModels({ engine: 'claude-code', fetchImpl, storage: st }), [{ id: 'sonnet', name: 'Claude Sonnet' }])
+  assert.ok(seen.some((u) => u.endsWith('/models?engine=claude-code')))
+  await listLocalModels({ fetchImpl, storage: st })
+  assert.ok(seen.some((u) => u.endsWith('/models')))
 })

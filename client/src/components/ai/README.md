@@ -96,3 +96,11 @@ Tool = {
 - 편집기에서는 AiPanel 에 넘기는 것과 같은 도구 배열로 훅 한 줄을 부른다: `const relay = useMcpRelay({ fileId, kind, tools, canEdit })` 그리고 상단 줄에 `{relay.badge}`. 외부 AI 앱이 부르는 도구는 이 도구 배열의 `run` 으로 실행되므로 실행취소, 자동 저장, 확인 장치가 AI 창과 똑같다. `run` 이 돌려주는 `undo` 는 훅이 기억해 "마지막 변경 되돌리기"(`undo_last_change`)에 쓴다.
 - 새 파일 종류의 서버 실행 도구(예: 한글 파일)는 `registerServerTools(kind, tools)` 한 번 호출로 붙인다.
 - 지우기·덮어쓰기는 도구가 `needsConfirmation` 결과를 돌려주거나(시트), `mcpTools.js` 의 `CONFIRM_GATES` 에 적어 `confirmed:true` 없이는 편집기로 보내지 않는다.
+
+## 내 컴퓨터의 연결 세 가지 (요금제로 쓰기)
+제공업체 id `chatgpt-local`, `claude-local`, `antigravity-local` 은 서버 목록에 없고, 브라우저가 이 컴퓨터의 연결 프로그램(DAH Connect, `http://127.0.0.1:47684~47688`)을 직접 부른다(`localConnector.js`). 짝짓기 코드는 셋이 함께 쓰고, 모델은 엔진별로 따로 기억한다.
+- `chatgpt-local`: ChatGPT 요금제. 기존 계약 그대로(`tools` 를 보내고 `tool_call` 을 받아 패널이 실행).
+- `claude-local`, `antigravity-local`: 내 컴퓨터의 공식 `claude`, `agy` 를 수정 없이 실행한다. Anthropic 과 Google 약관상 웹 사이트가 로그인을 제공할 수 없어 이 방식만 쓴다. 공식 프로그램이 자기 안에서 에이전트 반복을 돌리므로 `tools` 는 보내지 않고 `useTools`(문서를 고칠 수 있는 화면인지)만 보낸다. 문서를 고치는 일은 Claude Code 가 우리 MCP 문서 도구(`dah-workspace`, 위 "외부 AI 앱으로 편집기 쓰기")로 한다. 그래서 패널은 시스템 프롬프트 끝에 `file_id` 를 알려 준다. Antigravity 는 글로만 답한다.
+- 추가 이벤트: `{type:'status', code:'TOOL'|'MCP_NOT_READY', text}` 는 공식 프로그램이 도구를 쓰는 중이거나 문서 도구가 연결되지 않았다는 알림이다. 패널은 응답 중에 한 줄로 보여 준다(`runChat` 의 `onStatus`).
+- 추가 오류 코드: `LOCAL_NOT_INSTALLED`(공식 프로그램 없음). 공식 프로그램의 `NOT_LOGGED_IN` 과 `PLAN_LIMIT` 은 연결 프로그램이 준 문구를 그대로 보여 준다.
+- 계약과 보안 설명: 연결 프로그램 저장소 README (`connector/README.md`).

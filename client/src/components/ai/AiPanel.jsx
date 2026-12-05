@@ -6,7 +6,7 @@ import { confirmDialog } from '../common/AppDialog'
 import AiSettingsDialog from './AiSettingsDialog'
 import { MAX_STEPS, clearHistory, errorText, fileToDataUrl, listModels, listProviders, loadHistory, loadLastChoice, runChat, saveHistory, saveLastChoice } from './aiClient'
 import { STYLE_RULES, cleanChatText, inlineTokens } from './aiText'
-import { LOCAL_ERROR_CODES, USAGE_URL, isLocalProvider } from './localConnector'
+import { LOCAL_ERROR_CODES, USAGE_URL, engineOf, isLocalProvider, localInfo } from './localConnector'
 import './ai.css'
 
 // ── 작은 마크다운 렌더러 ─────────────────────────────────────
@@ -139,6 +139,7 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
   const stickRef = useRef(true)
   const fileRef = useRef(null)
   const taRef = useRef(null)
+  const [statusNote, setStatusNote] = useState('')
   const scopeRef = useRef(scope)
   const toolsRef = useRef(tools)
   const ctxRef = useRef(getContext)
@@ -251,6 +252,7 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
     setImages([])
     setError(null)
     setNotice('')
+    setStatusNote('')
     setBusy(true)
     stickRef.current = true
     const ac = new AbortController()
@@ -271,8 +273,14 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
         } catch {
           ctx = ''
         }
-        return [BASE_PROMPT + (editable && toolList.length ? WITH_TOOLS : '') + (editable ? '' : NO_TOOLS), systemPrompt, ctx && `[지금 화면]\n${ctx}`].filter(Boolean).join('\n\n')
+        // 공식 프로그램(Claude Code)은 이 화면의 도구 대신 연결된 MCP 문서 도구를 쓴다. 문서 번호를 알려 준다.
+        const fileId = /^(?:doc|sheet|slide|board|form):(\d+)$/.exec(scopeRef.current || '')?.[1]
+        const viaMcp = engineOf(providerId) === 'claude-code' && editable && toolList.length && fileId
+          ? `[문서 도구 안내] 이 파일의 번호(file_id)는 ${fileId}입니다. 문서를 고칠 때는 연결된 dah-workspace 도구(doc_로 시작, file_id 필수)를 쓰고, 위에 적힌 다른 도구 이름은 쓰지 마세요.`
+          : ''
+        return [BASE_PROMPT + (editable && toolList.length ? WITH_TOOLS : '') + (editable ? '' : NO_TOOLS), systemPrompt, ctx && `[지금 화면]\n${ctx}`, viaMcp].filter(Boolean).join('\n\n')
       },
+      onStatus: (ev) => setStatusNote(ev.text || ''),
       onMessages: (list) => {
         if (scopeRef.current === scope) setMessages(list)
       },
@@ -293,6 +301,7 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
     if (scopeRef.current === scope) {
       setMessages(r.messages)
       setBusy(false)
+      setStatusNote('')
       setRunningIds(new Set())
       if (r.error) setError(r.error)
       else if (r.stopReason === 'length') setNotice('답이 길어 중간에 멈췄습니다. 이어서 요청하거나 설정에서 최대 출력 토큰을 늘리세요.')
@@ -455,8 +464,9 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
             </>
           ) : <span className="ai-switch__none">연결된 AI 없음</span>}
         </div>
-        {isLocal && <p className="ai-privacy ai-privacy--plan">ChatGPT 요금제 사용 중 / <a href={USAGE_URL} target="_blank" rel="noopener noreferrer">사용량 관리</a></p>}
-        <p className="ai-privacy">{isLocal ? '현재 문서 내용이 내 컴퓨터의 연결 프로그램을 거쳐 ChatGPT로 전송됩니다(우리 서버에는 저장되지 않습니다)' : '현재 문서 내용이 내가 연결한 AI 제공업체로 전송됩니다'}</p>
+        {busy && statusNote && <p className="ai-privacy ai-privacy--plan" role="status">{statusNote}</p>}
+        {isLocal && <p className="ai-privacy ai-privacy--plan">{localInfo(providerId).plan} 사용 중{engineOf(providerId) === 'chatgpt' ? <> / <a href={USAGE_URL} target="_blank" rel="noopener noreferrer">사용량 관리</a></> : null}</p>}
+        <p className="ai-privacy">{isLocal ? `현재 문서 내용이 내 컴퓨터의 연결 프로그램을 거쳐 ${localInfo(providerId).company}로 전송됩니다(우리 서버에는 저장되지 않습니다)` : '현재 문서 내용이 내가 연결한 AI 제공업체로 전송됩니다(우리 서버에는 저장되지 않습니다)'}</p>
       </div>
 
       <AiSettingsDialog

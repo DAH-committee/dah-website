@@ -2,7 +2,7 @@
 // 키는 이 파일 어디에도 저장하지 않는다(서버로 보내기만 한다). 대화 기록(localStorage)에도 키가 들어가지 않는다.
 import { cleanToolArgs } from './aiText'
 import { api, API_BASE } from '../../hooks/useApi'
-import { isLocalProvider, listLocalModels, localProviderEntry, streamLocal } from './localConnector'
+import { engineOf, isLocalProvider, listLocalModels, localProviderEntries, streamLocal } from './localConnector'
 
 export const MAX_STEPS = 8
 const MAX_BODY_CHARS = 480000 // 서버 한도(600KB)보다 작게 보낸다
@@ -18,9 +18,9 @@ export class AiError extends Error {
 }
 
 // ── 연결 관리 ────────────────────────────────────────────────
-// 'chatgpt-local'(내 컴퓨터의 ChatGPT 연결)은 서버 목록에 없고 브라우저에서 이 컴퓨터의 연결 프로그램으로 직접 부른다(localConnector.js)
-export const listProviders = async () => [...(await api.get('/ai/providers')), localProviderEntry()]
-export const listModels = (provider) => (isLocalProvider(provider) ? listLocalModels() : api.get('/ai/models', { provider }))
+// 'chatgpt-local', 'claude-local', 'antigravity-local'(내 컴퓨터의 연결)은 서버 목록에 없고 브라우저에서 이 컴퓨터의 연결 프로그램으로 직접 부른다(localConnector.js)
+export const listProviders = async () => [...(await api.get('/ai/providers')), ...localProviderEntries()]
+export const listModels = (provider) => (isLocalProvider(provider) ? listLocalModels({ engine: engineOf(provider) }) : api.get('/ai/models', { provider }))
 export const testConnection = (body) => api.post('/ai/test', body)
 export const connectProvider = (provider, body) => api.put(`/ai/connections/${encodeURIComponent(provider)}`, body)
 export const disconnectProvider = (provider) => api.del(`/ai/connections/${encodeURIComponent(provider)}`)
@@ -163,7 +163,7 @@ function toolMessage(call, content, extra) {
  * 반환: { messages: 이어 붙인 전체 대화, error?: {code,message}, stopReason, steps, usage }
  * 콜백: onMessages(전체 대화 복사본) 글이 늘거나 도구가 끝날 때마다, onToolStart(call), onToolEnd(call, {summary, undo, error})
  */
-export async function runChat({ provider, model, getSystem, system, messages, tools = [], maxTokens, signal, onMessages, onToolStart, onToolEnd, maxSteps = MAX_STEPS }) {
+export async function runChat({ provider, model, getSystem, system, messages, tools = [], maxTokens, signal, onMessages, onToolStart, onToolEnd, onStatus, maxSteps = MAX_STEPS }) {
   const transcript = [...messages]
   const toolMap = new Map(tools.filter((t) => typeof t.run === 'function').map((t) => [t.name, t]))
   const specs = tools.map(specOf)
@@ -195,6 +195,8 @@ export async function runChat({ provider, model, getSystem, system, messages, to
           }
         } else if (ev.type === 'tool_call') {
           ;(asst.toolCalls ||= []).push({ id: ev.id, name: ev.name, args: ev.args ?? {}, ...(ev.meta !== undefined ? { meta: ev.meta } : {}) })
+        } else if (ev.type === 'status') {
+          onStatus?.(ev) // 공식 프로그램이 직접 문서 도구를 쓰는 중이라는 알림(화면에 잠깐 보여 준다)
         } else if (ev.type === 'done') {
           done = ev
         } else if (ev.type === 'error') {

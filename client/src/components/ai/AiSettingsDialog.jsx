@@ -64,7 +64,7 @@ export default function AiSettingsDialog({ open, onClose, initialProvider, onCha
         setProviders(list)
         const last = loadLastChoice().provider
         // ChatGPT 구독 OAuth를 먼저 제안한다. OpenAI API 키 연결은 별도 제공자로 유지한다.
-        const pick = [last === 'chatgpt-local' ? last : null, 'chatgpt-local', initialRef.current, last, list.find((p) => p.connected && p.id !== 'mock')?.id, 'anthropic'].find((id) => id && list.some((p) => p.id === id))
+        const pick = [isLocalProvider(last) ? last : null, 'chatgpt-local', initialRef.current, last, list.find((p) => p.connected && p.id !== 'mock')?.id, 'anthropic'].find((id) => id && list.some((p) => p.id === id))
         applyProvider(list, pick || list[0]?.id)
         setTimeout(() => keyRef.current?.focus(), 30)
       })
@@ -182,6 +182,8 @@ export default function AiSettingsDialog({ open, onClose, initialProvider, onCha
 
             {isLocal ? (
               <LocalConnectorSection
+                key={sel}
+                providerId={sel}
                 onNote={setNote}
                 onChanged={async () => {
                   const list = await reload()
