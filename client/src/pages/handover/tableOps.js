@@ -1,6 +1,7 @@
 // 표 편집 보조: 선택한 칸(또는 칸 하나, 선택이 없으면 표 전체)에 서식을 준다.
 // 칸 선은 맞닿은 이웃 칸의 반대쪽 선도 함께 바꾼다(border-collapse 에서 이웃 선이 이기지 않게, 워드·한글에서도 같은 모양이 되게).
 import { CellSelection, isInTable, selectedRect } from '@tiptap/pm/tables'
+import { rowSpacerHeight } from './pageLayout'
 
 const OPP = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }
 const DELTA = { top: [-1, 0], bottom: [1, 0], left: [0, -1], right: [0, 1] }
@@ -178,5 +179,23 @@ export function insertTableFixed(editor, rows, cols, withHeaderRow = false) {
   if (!ok) return false
   const w = Math.max(200, (editor.view.dom.clientWidth || 640) - 2)
   distributeColumns(editor, w)
+  return true
+}
+
+/** 행 높이를 모두 같게. 쪽 경계로 늘어난 여백은 빼고 지금 화면 높이의 평균으로 맞춘다 */
+export function distributeRows(editor) {
+  const c = ctx(editor.state)
+  if (!c) return false
+  const heights = []
+  c.table.forEach((row, off) => {
+    const dom = editor.view.nodeDOM(c.tableStart + off)
+    heights.push(dom?.getBoundingClientRect ? Math.max(0, dom.getBoundingClientRect().height - rowSpacerHeight(dom)) : 0)
+  })
+  const pageEl = editor.view.dom.closest('.gd-page')
+  const scale = pageEl ? pageEl.getBoundingClientRect().width / pageEl.offsetWidth || 1 : 1
+  const avg = Math.max(24, Math.round(heights.reduce((a, b) => a + b, 0) / Math.max(1, heights.length) / scale))
+  const tr = editor.state.tr
+  c.table.forEach((row, off) => tr.setNodeMarkup(c.tableStart + off, null, { ...row.attrs, height: avg }))
+  editor.view.dispatch(tr)
   return true
 }

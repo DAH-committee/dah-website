@@ -127,8 +127,7 @@
 @media (max-width: 1100px) { .gd-canvas { grid-template-columns: minmax(0, var(--pg-w, 816px)); } }
 @media print { .dt-bar, .dt-pop { display: none !important; } }
 
-/* 메뉴 안의 하위 메뉴(다운로드 등)는 옆으로 펼치면 세로 스크롤 영역에 잘리므로 항목 아래에 펼친다 */
-.gd-pop .gd-menu__sub { position: static; min-width: 0; padding: 2px 0 2px 16px; background: #f1f1f1; box-shadow: none; border-radius: 0; }
-.gd-pop .gd-menu__subwrap { position: static; }
+/* 하위 메뉴는 항목 오른쪽 옆으로 펼친다(위치는 DocMenu가 화면 고정으로 잡는다) */
+.gd-menu__item.is-open { background: var(--gd-hover); }
 .gd-pop .gd-menu__hint { margin-left: auto; padding-left: 12px; color: #7A3CFF; font-size: 12px; }
 .gd-page .gd-check { font-family: 'Apple Symbols', 'Segoe UI Symbol', 'DejaVu Sans', 'MS Gothic', sans-serif; font-size: 1.05em; }

@@ -92,7 +92,7 @@ function collapsedMargin(a, b) {
   return Math.max(0, a, b) + Math.min(0, a, b)
 }
 
-function rowSpacerHeight(rowDom) {
+export function rowSpacerHeight(rowDom) {
   const marker = rowDom?.querySelector?.('td[data-gd-page-gap], th[data-gd-page-gap]')
   if (!marker) return 0
   const styles = getComputedStyle(marker)

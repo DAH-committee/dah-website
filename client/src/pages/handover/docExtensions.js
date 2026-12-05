@@ -7,7 +7,7 @@ import TableRow from '@tiptap/extension-table-row'
 import TableCell from '@tiptap/extension-table-cell'
 import TableHeader from '@tiptap/extension-table-header'
 import Image from '@tiptap/extension-image'
-import { Plugin, PluginKey } from '@tiptap/pm/state'
+import { Plugin, PluginKey, TextSelection } from '@tiptap/pm/state'
 import { TableMap, columnResizing, tableEditing } from '@tiptap/pm/tables'
 import { PageLayout } from './pageLayout'
 
@@ -366,6 +366,7 @@ export const Checkbox = Node.create({
 // ── 쪽 나눔 ──
 export const PageBreak = Node.create({
   name: 'pageBreak',
+  priority: 1000,
   group: 'block',
   atom: true,
   selectable: true,
@@ -376,7 +377,49 @@ export const PageBreak = Node.create({
     return ['div', { 'data-page-break': '', class: 'gd-pagebreak' }]
   },
   addCommands() {
-    return { insertPageBreak: () => ({ commands }) => commands.insertContent({ type: 'pageBreak' }) }
+    return {
+      insertPageBreak: () => ({ commands }) => commands.insertContent({ type: 'pageBreak' }),
+      // 커서 뒤의 글을 다음 쪽 첫 줄로 보내고 커서도 거기에 둔다(구글 독스의 쪽 나누기와 같은 동작)
+      breakPageAtCursor: () => ({ state, dispatch }) => {
+        const { schema } = state
+        const pb = schema.nodes.pageBreak
+        const para = schema.nodes.paragraph
+        let tr = state.tr
+        if (!tr.selection.empty) tr = tr.deleteSelection()
+        const $from = tr.selection.$from
+        let cursor
+        if ($from.depth === 1 && $from.parent.isTextblock) {
+          const atStart = $from.parentOffset === 0
+          const atEnd = $from.parentOffset === $from.parent.content.size
+          if (atStart && !atEnd) {
+            tr.insert($from.before(), pb.create())
+            cursor = $from.pos + 1
+          } else if (atEnd) {
+            const after = $from.after()
+            tr.insert(after, [pb.create(), para.create()])
+            cursor = after + 2
+          } else {
+            const pos = $from.pos
+            tr.split(pos)
+            tr.insert(pos + 1, pb.create())
+            cursor = pos + 3
+          }
+        } else {
+          const after = $from.after(1)
+          tr.insert(after, [pb.create(), para.create()])
+          cursor = after + 2
+        }
+        tr.setSelection(TextSelection.near(tr.doc.resolve(Math.min(cursor, tr.doc.content.size)), 1)).scrollIntoView()
+        if (dispatch) dispatch(tr)
+        return true
+      },
+    }
+  },
+  addKeyboardShortcuts() {
+    return {
+      'Shift-Enter': () => this.editor.commands.breakPageAtCursor(),
+      'Mod-Enter': () => this.editor.commands.breakPageAtCursor(),
+    }
   },
 })
 

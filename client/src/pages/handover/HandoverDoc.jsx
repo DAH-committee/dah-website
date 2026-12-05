@@ -39,6 +39,8 @@ import { PAGE_GUTTER_PX, measurePageLayout, pageLayoutKey } from './pageLayout'
 import { ImageToolbar, TableToolbar } from './DocTools'
 import PageSetupDialog from './PageSetupDialog'
 import { insertTableFixed } from './tableOps'
+import { MenuItems } from './DocMenu'
+import DocContextMenu from './DocContextMenu'
 import { FORMATS, exportDocument, getDefaultFormat, importDocument, previewDocument, setDefaultFormat, summarizeIssues } from './docExport'
 import { normPage } from '../../lib/docIR/tiptapToIR'
 import { HwpVar, HwpMarks, HwpTextStyle, LineHeight, repaintVars, setHwpView } from '../hwp/hwpExtensions'
@@ -190,34 +192,6 @@ function Dropdown({ trigger, children, align = 'left', className = '', disabled,
         </div>
       )}
     </>
-  )
-}
-
-function MenuItems({ items, close }) {
-  const [sub, setSub] = useState(null)
-  return items.map((it, i) =>
-    it === '-' ? (
-      <div key={i} className="gd-menu__sep" />
-    ) : it.children ? (
-      <div key={i} className="gd-menu__subwrap" onMouseEnter={() => setSub(i)} onMouseLeave={() => setSub(null)}>
-        <button type="button" className="gd-menu__item" onClick={() => setSub(i)}>
-          <span className="gd-menu__check">{it.icon || null}</span>
-          <span className="gd-menu__label">{it.label}</span>
-          <ChevronRight size={16} className="gd-menu__arrow" />
-        </button>
-        {sub === i && (
-          <div className="gd-menu__panel gd-menu__sub">
-            <MenuItems items={it.children} close={close} />
-          </div>
-        )}
-      </div>
-    ) : (
-      <button key={i} type="button" className="gd-menu__item" disabled={it.disabled} onClick={() => { close(); it.onClick?.() }}>
-        <span className="gd-menu__check">{it.checked ? <Check size={16} /> : it.icon || null}</span>
-        <span className="gd-menu__label">{it.label}</span>
-        {it.hint && <span className="gd-menu__hint">{it.hint}</span>}
-      </button>
-    )
   )
 }
 
@@ -569,10 +543,21 @@ function PageGuides({ editor, pageRef, pg, deps }) {
     const el = pageRef.current
     if (!el || !editor || editor.isDestroyed) return undefined
     let frame = 0
+    // 열 너비를 끄는 동안에는 쪽 경계를 다시 계산하지 않고, 놓는 순간 한 번만 계산한다(끄는 중 화면이 출렁이지 않게)
+    let dragging = false
+    const onDown = (e) => {
+      if (e.target.closest?.('.column-resize-handle') || editor.view.dom.classList.contains('resize-cursor')) dragging = true
+    }
+    const onUp = () => {
+      if (!dragging) return
+      dragging = false
+      window.setTimeout(() => update(), 60)
+    }
     const update = () => {
       if (frame) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
+        if (dragging) return
         if (editor.isDestroyed || !editor.view?.dom?.isConnected) return
         if (window.matchMedia('(max-width: 640px)').matches) {
           const signature = `mobile|${pg.width}|${pg.height}`
@@ -600,11 +585,15 @@ function PageGuides({ editor, pageRef, pg, deps }) {
     const mo = new MutationObserver(update)
     mo.observe(editor.view.dom, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] })
     window.addEventListener('resize', update)
+    el.addEventListener('pointerdown', onDown, true)
+    window.addEventListener('pointerup', onUp)
     return () => {
       if (frame) window.cancelAnimationFrame(frame)
       ro.disconnect()
       mo.disconnect()
       window.removeEventListener('resize', update)
+      el.removeEventListener('pointerdown', onDown, true)
+      window.removeEventListener('pointerup', onUp)
     }
   }, [editor, pageRef, pg.width, pg.height, pg.top, pg.right, pg.bottom, pg.left, deps])
   const totalHeight = pages * pg.height + Math.max(0, pages - 1) * PAGE_GUTTER_PX / MM
@@ -647,6 +636,8 @@ export default function HandoverDoc() {
   const [lightbox, setLightbox] = useState(null)
   const [linkBubble, setLinkBubble] = useState(null)
   const [sizeDraft, setSizeDraft] = useState('11')
+  const [ctxMenu, setCtxMenu] = useState(null) // 우클릭 메뉴 위치
+  const openCtxRef = useRef(null)
   const insertImageRef = useRef(null) // useEditor 안의 붙여넣기·드롭 처리가 최신 insertImage를 부르도록
   const [toast, setToast] = useState('')
   const [, force] = useState(0)
@@ -805,6 +796,16 @@ export default function HandoverDoc() {
       editable: false,
       // 캡처 붙여넣기(⌘V)와 파일 끌어다 놓기: 이미지 파일이면 업로드해서 넣는다.
       editorProps: {
+        handleDOMEvents: {
+          // 우클릭: 브라우저 기본 메뉴 대신 문서 전용 메뉴(모바일 폭에서는 기본 메뉴 유지)
+          contextmenu: (view, event) => {
+            if (window.matchMedia('(max-width: 640px)').matches) return false
+            if (event.target.closest?.('[data-gd-page-gap]') && !event.target.closest('td,th')) return false
+            event.preventDefault()
+            openCtxRef.current?.({ x: event.clientX, y: event.clientY })
+            return true
+          },
+        },
         handlePaste: (view, event) => {
           if (!view.editable) return false
           const files = [...(event.clipboardData?.files || [])].filter((f) => /^image\//.test(f.type))
@@ -1294,6 +1295,7 @@ export default function HandoverDoc() {
     }
   }
   insertImageRef.current = insertImage
+  openCtxRef.current = (p) => setCtxMenu(p)
 
   async function insertSecret() {
     const label = await promptDialog({ title: '비밀값 추가', label: '이름 (예: 공식 Gmail 비밀번호)', confirmLabel: '다음' })
@@ -1683,6 +1685,20 @@ export default function HandoverDoc() {
   return (
     <div className={`gd${hwpOn ? ' hw-on' : ''}${editing ? ' gd-mobile--editing' : ''}`}>
       <style>{highlightCss}</style>
+      {ctxMenu && ed && !ed.isDestroyed && (
+        <DocContextMenu
+          editor={ed}
+          x={ctxMenu.x}
+          y={ctxMenu.y}
+          editing={editing}
+          canComment={canEdit}
+          onClose={() => setCtxMenu(null)}
+          onLink={setLink}
+          onComment={startComment}
+          onImage={() => document.getElementById('gd-img-input')?.click()}
+          onNotify={(t) => flash(t, 3600)}
+        />
+      )}
       {hwpOn && <style>{hwpCss(hwp.preset)}</style>}
       <input ref={importRef} type="file" hidden accept=".hwp,.hwpx,.docx,.pdf" onChange={(e) => { const f = e.target.files[0]; e.target.value = ''; importFile(f) }} />
       <div className="gd-mobile-bar">
