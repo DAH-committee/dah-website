@@ -16,6 +16,7 @@ function Analytics() {
 
   useEffect(() => {
     if (loading || user) return
+    if (pathname.startsWith('/auth/')) return // 로그인 콜백 주소에는 1회용 코드가 붙어 있어 보내지 않는다
     sendPageview(pathname + search)
   }, [pathname, search, user, loading])
 

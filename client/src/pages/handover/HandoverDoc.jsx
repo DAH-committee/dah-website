@@ -1731,8 +1731,8 @@ export default function HandoverDoc() {
           editor={ed}
           x={ctxMenu.x}
           y={ctxMenu.y}
-          editing={editing}
-          canComment={canEdit}
+          editing={editing && !historyOpen && ed.isEditable}
+          canComment={canEdit && !historyOpen}
           onClose={() => setCtxMenu(null)}
           onLink={setLink}
           onComment={startComment}

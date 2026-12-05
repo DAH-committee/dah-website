@@ -241,7 +241,7 @@ export async function listLocalModels(opts = {}) {
   const engine = opts.engine && opts.engine !== 'chatgpt' ? opts.engine : ''
   const res = await authedFetch(`/models${engine ? `?engine=${encodeURIComponent(engine)}` : ''}`, { method: 'GET', signal: opts.signal }, opts)
   const j = await res.json().catch(() => null)
-  if (!res.ok) throw toError(mapConnectorError(res.status, j), res.status)
+  if (!res.ok) throw toError(mapConnectorError(res.status, j, engine || 'chatgpt'), res.status)
   return Array.isArray(j?.models) ? j.models : []
 }
 

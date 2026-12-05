@@ -46,13 +46,17 @@ export default function DocContextMenu({ editor, x, y, editing, canComment, onCl
     document.addEventListener('keydown', esc)
     window.addEventListener('resize', onClose)
     window.addEventListener('blur', onClose)
-    document.addEventListener('scroll', onClose, true)
+    const onScroll = (e) => {
+      if (e.target instanceof Element && e.target.closest('.gd-ctx, .gd-menu__sub')) return
+      onClose()
+    }
+    document.addEventListener('scroll', onScroll, true)
     return () => {
       document.removeEventListener('mousedown', off)
       document.removeEventListener('keydown', esc)
       window.removeEventListener('resize', onClose)
       window.removeEventListener('blur', onClose)
-      document.removeEventListener('scroll', onClose, true)
+      document.removeEventListener('scroll', onScroll, true)
     }
   }, [onClose])
 
@@ -157,7 +161,7 @@ export default function DocContextMenu({ editor, x, y, editing, canComment, onCl
         { label: '이미지 삽입', disabled: edit, onClick: onImage },
         { label: '표 삽입 (3 x 3)', disabled: edit || inT, onClick: () => chain().insertTable({ rows: 3, cols: 3, withHeaderRow: false }).run() },
         { label: '가로줄 삽입', disabled: edit, onClick: () => chain().setHorizontalRule().run() },
-        { label: '쪽 나눔 삽입', hint: 'Shift+Enter', disabled: edit, onClick: () => chain().breakPageAtCursor().run() },
+        { label: '쪽 나눔 삽입', hint: '⌘+Enter', disabled: edit, onClick: () => chain().breakPageAtCursor().run() },
         ...(inT ? ['-',
           { label: '행 삭제', disabled: edit, onClick: () => chain().deleteRow().run() },
           { label: '열 삭제', disabled: edit, onClick: () => chain().deleteColumn().run() },

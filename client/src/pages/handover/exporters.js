@@ -272,6 +272,27 @@ export async function toPdf(pageEl, title) {
   page.className = 'gd-page gd-page--export'
   page.innerHTML = pageEl.querySelector('.ProseMirror').innerHTML
   page.querySelectorAll('[data-comment]').forEach((el) => el.removeAttribute('data-comment'))
+  // 화면 전용 쪽 장식(자동 쪽 틈, 표 칸 위 여백)은 내보내기에 넣지 않는다. 저장된 수동 쪽 나눔은 그대로 둔다.
+  page.querySelectorAll('.gd-auto-page-gap').forEach((el) => el.remove())
+  const DECO_VARS = ['--gd-page-gap-height', '--gd-page-gap-white-before', '--gd-page-gap-label-top', '--gd-page-gap-base-padding', '--gd-page-left', '--gd-page-width']
+  page.querySelectorAll('.gd-auto-page-start-cell').forEach((el) => {
+    el.classList.remove('gd-auto-page-start-cell')
+    el.removeAttribute('data-gd-page-gap')
+    el.removeAttribute('data-gd-page-number')
+    DECO_VARS.forEach((v) => el.style.removeProperty(v)) // 칸에 원래 있던 서식(배경, 세로 정렬)은 남긴다
+    if (!el.getAttribute('style')) el.removeAttribute('style')
+  })
+  // 저장된 쪽 나눔은 PDF 쪽 나누기 표시로만 남기고 화면용 "쪽 나눔" 글자와 점선은 뺀다
+  page.querySelectorAll('[data-page-break]').forEach((el) => {
+    el.classList.remove('gd-pagebreak', 'ProseMirror-selectednode')
+    el.style.cssText = 'height:0;margin:0;padding:0;border:0;background:none'
+  })
+  page.querySelectorAll('.gd-pagebreak-layout').forEach((el) => {
+    el.classList.remove('gd-pagebreak-layout')
+    el.removeAttribute('style')
+    el.removeAttribute('data-gd-page-gap')
+    el.removeAttribute('data-page-number')
+  })
   page.querySelectorAll('.gd-secret').forEach((el) => {
     el.replaceWith(document.createTextNode(`[비밀값: ${el.getAttribute('data-label') || el.querySelector('.gd-secret__label')?.textContent || ''}]`))
   })
@@ -285,7 +306,7 @@ export async function toPdf(pageEl, title) {
         image: { type: 'jpeg', quality: 0.95 },
         html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', 'img', 'h2', 'h3'] },
+        pagebreak: { mode: ['css', 'legacy'], after: '[data-page-break]', avoid: ['tr', 'img', 'h2', 'h3'] },
       })
       .from(page)
       .save()

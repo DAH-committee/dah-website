@@ -140,6 +140,8 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
   const fileRef = useRef(null)
   const taRef = useRef(null)
   const [statusNote, setStatusNote] = useState('')
+  const reqRef = useRef(0) // 가장 최근 요청 번호
+  const latestByScope = useRef(new Map()) // 문서마다 가장 최근 요청 번호(기록 저장용)
   const scopeRef = useRef(scope)
   const toolsRef = useRef(tools)
   const ctxRef = useRef(getContext)
@@ -259,6 +261,10 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
     abortRef.current = ac
     const editable = canEdit !== false
     const toolList = editable ? toolsRef.current : []
+    const sentScope = scope // 이 요청을 보낸 문서. 도중에 다른 문서로 옮겨도 기록은 이 문서에만 남긴다
+    const sentId = ++reqRef.current
+    latestByScope.current.set(sentScope, sentId)
+    const isCurrent = () => reqRef.current === sentId && scopeRef.current === sentScope
     const r = await runChat({
       provider: providerId,
       model,
@@ -274,21 +280,25 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
           ctx = ''
         }
         // 공식 프로그램(Claude Code)은 이 화면의 도구 대신 연결된 MCP 문서 도구를 쓴다. 문서 번호를 알려 준다.
-        const fileId = /^(?:doc|sheet|slide|board|form):(\d+)$/.exec(scopeRef.current || '')?.[1]
-        const viaMcp = engineOf(providerId) === 'claude-code' && editable && toolList.length && fileId
-          ? `[문서 도구 안내] 이 파일의 번호(file_id)는 ${fileId}입니다. 문서를 고칠 때는 연결된 dah-workspace 도구(doc_로 시작, file_id 필수)를 쓰고, 위에 적힌 다른 도구 이름은 쓰지 마세요.`
+        // 설문(form:)의 번호는 워크스페이스 파일 번호가 아니라서 안내하지 않는다(다른 파일을 가리킬 수 있다)
+        const m = /^(doc|sheet|slides|board):(\d+)$/.exec(sentScope || '')
+        const prefix = m ? { doc: 'doc_', sheet: 'sheet_', slides: 'slide_', board: 'board_' }[m[1]] : ''
+        const viaMcp = engineOf(providerId) === 'claude-code' && editable && toolList.length && m
+          ? `[문서 도구 안내] 이 파일의 번호(file_id)는 ${m[2]}입니다. 고칠 때는 연결된 dah-workspace 도구 가운데 ${prefix}로 시작하는 도구를 file_id와 함께 쓰고, 위에 적힌 다른 도구 이름은 쓰지 마세요.`
           : ''
         return [BASE_PROMPT + (editable && toolList.length ? WITH_TOOLS : '') + (editable ? '' : NO_TOOLS), systemPrompt, ctx && `[지금 화면]\n${ctx}`, viaMcp].filter(Boolean).join('\n\n')
       },
-      onStatus: (ev) => setStatusNote(ev.text || ''),
+      onStatus: (ev) => { if (isCurrent()) setStatusNote(ev.text || '') },
       onMessages: (list) => {
-        if (scopeRef.current === scope) setMessages(list)
+        if (isCurrent()) setMessages(list)
       },
       onToolStart: (call) => {
+        if (!isCurrent()) return
         setRunningIds((s) => new Set(s).add(call.id))
         stickRef.current = true
       },
       onToolEnd: (call, outcome) => {
+        if (!isCurrent()) return
         if (outcome?.undo) undoRef.current.set(call.id, outcome.undo)
         setRunningIds((s) => {
           const n = new Set(s)
@@ -297,8 +307,8 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
         })
       },
     })
-    persist(r.messages)
-    if (scopeRef.current === scope) {
+    if (latestByScope.current.get(sentScope) === sentId) saveHistory(sentScope, r.messages) // 같은 문서에 더 새 요청이 있으면 덮지 않는다
+    if (isCurrent()) {
       setMessages(r.messages)
       setBusy(false)
       setStatusNote('')

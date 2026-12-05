@@ -21,6 +21,7 @@ const CLI_STATE_TEXT = {
   not_installed: ['공식 프로그램 설치 필요', '아래 설치 안내대로 공식 프로그램을 먼저 설치하세요.'],
   not_logged_in: ['공식 프로그램 로그인 필요', '터미널에서 공식 프로그램에 로그인한 뒤 "다시 확인"을 누르세요.'],
   ready: ['준비됨', '내 요금제로 AI 요청을 보냅니다.'],
+  engine_unknown: ['상태 확인 실패', '연결 프로그램이 최신 버전인지 확인한 뒤 "다시 확인"을 누르세요.'],
 }
 const STEPS = {
   chatgpt: [
@@ -63,6 +64,7 @@ export default function LocalConnectorSection({ providerId = 'chatgpt-local', on
         const e = (await listEngines()).find((x) => x.id === engine)
         st = { ...st, state: e?.state || 'not_installed', message: e?.message || '', account: null, version: e?.version, supportsDocTools: e?.supportsDocTools, installUrl: e?.installUrl }
       } catch (err) {
+        st = { ...st, state: 'engine_unknown', message: '', account: null }
         onNote?.({ kind: 'err', text: err?.message || '공식 프로그램 상태를 가져오지 못했습니다.' })
       }
     }
@@ -127,7 +129,7 @@ export default function LocalConnectorSection({ providerId = 'chatgpt-local', on
 
   const [label, detail] = (isCli ? CLI_STATE_TEXT[status.state] : null) || STATE_TEXT[status.state] || STATE_TEXT.not_running
   const needsCode = status.state === 'not_paired' || status.state === 'bad_pair'
-  const paired = ['ready', 'not_logged_in', 'reconnect', 'plan_disabled', 'not_installed'].includes(status.state)
+  const paired = ['ready', 'not_logged_in', 'reconnect', 'plan_disabled', 'not_installed', 'engine_unknown'].includes(status.state)
 
   return (
     <div className="ai-local">
@@ -163,7 +165,7 @@ export default function LocalConnectorSection({ providerId = 'chatgpt-local', on
 
       {status.state === 'ready' && (
         <label className="ai-field">
-          <span>모델 (내 계정에서 쓸 수 있는 것)</span>
+          <span>모델 (내 계정에서 사용 가능한 모델)</span>
           <select value={models.some((m) => m.id === model) ? model : ''} onChange={(e) => pickModel(e.target.value)}>
             {!model && <option value="">모델을 고르세요</option>}
             {models.map((m) => <option key={m.id} value={m.id}>{m.name && m.name !== m.id ? `${m.name} (${m.id})` : m.id}</option>)}

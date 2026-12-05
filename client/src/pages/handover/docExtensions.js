@@ -384,11 +384,17 @@ export const PageBreak = Node.create({
         const { schema } = state
         const pb = schema.nodes.pageBreak
         const para = schema.nodes.paragraph
-        let tr = state.tr
-        if (!tr.selection.empty) tr = tr.deleteSelection()
-        const $from = tr.selection.$from
+        const tr = state.tr
+        const sel = tr.selection
+        // 선택한 내용은 지우지 않는다. 글자 선택이 아니면(셀, 그림, 전체 선택) 선택이 끝나는 최상위 블록 뒤에 넣는다.
+        const plainCursor = sel instanceof TextSelection && sel.empty
+        const $from = plainCursor ? sel.$from : sel.$to
         let cursor
-        if ($from.depth === 1 && $from.parent.isTextblock) {
+        if (!plainCursor) {
+          const after = $from.depth >= 1 ? $from.after(1) : $from.pos // 깊이 0이면 선택한 최상위 노드 바로 뒤(전체 선택이면 문서 끝)
+          tr.insert(after, [pb.create(), para.create()])
+          cursor = after + 2
+        } else if ($from.depth === 1 && $from.parent.isTextblock) {
           const atStart = $from.parentOffset === 0
           const atEnd = $from.parentOffset === $from.parent.content.size
           if (atStart && !atEnd) {
@@ -417,7 +423,12 @@ export const PageBreak = Node.create({
   },
   addKeyboardShortcuts() {
     return {
-      'Shift-Enter': () => this.editor.commands.breakPageAtCursor(),
+      // 목록과 표 칸 안의 Shift+Enter 는 원래대로 줄바꿈(같은 칸 안)으로 둔다. 본문 문단에서만 다음 쪽으로 보낸다.
+      'Shift-Enter': () => {
+        const { selection } = this.editor.state
+        if (!(selection instanceof TextSelection) || !selection.empty || selection.$from.depth !== 1) return false
+        return this.editor.commands.breakPageAtCursor()
+      },
       'Mod-Enter': () => this.editor.commands.breakPageAtCursor(),
     }
   },
