@@ -13,6 +13,7 @@ import {
   ErrorText,
   GhostButton,
   PageHead,
+  SaveBar,
   PrimaryButton,
   Toggle,
 } from '../../components/admin/FormControls'
@@ -235,7 +236,7 @@ function Dashboard() {
         {/* 38_VISIBILITY: 토글은 초안이고, 저장을 눌러야 공개 사이트에 반영된다.
             변경이 있을 때만 활성화하고 결과를 문구로 알린다. */}
         {hasRole('admin') && (
-          <div className="mt-16 flex flex-wrap items-center gap-16">
+          <SaveBar>
             <PrimaryButton type="button" onClick={saveVisibility} disabled={!isDirty || visSaving}>
               {visSaving ? '저장 중' : '저장'}
             </PrimaryButton>
@@ -243,14 +244,14 @@ function Dashboard() {
               <>
                 <GhostButton onClick={resetVisibility}>되돌리기</GhostButton>
                 <span className="font-mono text-caption-m text-text-meta">
-                  변경 {dirtyKeys.length}건 — 저장해야 공개 사이트에 반영됩니다
+                  변경 {dirtyKeys.length}건, 저장해야 공개 사이트에 반영됩니다
                 </span>
               </>
             )}
             {!isDirty && visSaved && (
               <span className="font-mono text-caption-m text-text-meta">저장했습니다</span>
             )}
-          </div>
+          </SaveBar>
         )}
       </div>
 

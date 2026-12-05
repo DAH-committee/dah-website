@@ -193,6 +193,12 @@ function NanodegreeAdmin() {
 
                 {/* 인정 교과목 표 — 과목번호/교과목명/학점 행 리피터 */}
                 <div className="flex flex-col gap-8 border-t border-border-subtle pt-12">
+                  <div>
+                    <GhostButton onClick={() => addCourse(i)}>
+                      <Plus size={16} aria-hidden="true" />
+                      과목 추가
+                    </GhostButton>
+                  </div>
                   {row.courses.map((c, ci) => (
                     <div key={ci} className="flex items-center gap-8">
                       <div className="grid min-w-0 flex-1 grid-cols-1 gap-8 md:grid-cols-3">
@@ -216,12 +222,6 @@ function NanodegreeAdmin() {
                       </button>
                     </div>
                   ))}
-                  <div>
-                    <GhostButton onClick={() => addCourse(i)}>
-                      <Plus size={16} aria-hidden="true" />
-                      과목 추가
-                    </GhostButton>
-                  </div>
                 </div>
               </div>
             ))}

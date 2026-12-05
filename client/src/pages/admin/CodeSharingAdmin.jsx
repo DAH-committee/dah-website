@@ -147,12 +147,30 @@ function CodeSharingAdmin() {
     }
   }
 
+  const addRecognized = () => {
+    set('recognizedCourses')([
+      ...form.recognizedCourses,
+      { semester: '', code: '', name: '', credit: '', major: '' },
+    ])
+    requestAnimationFrame(() => {
+      const rows = document.querySelectorAll('[data-recognized-row]')
+      rows[rows.length - 1]?.scrollIntoView({ block: 'center' })
+      rows[rows.length - 1]?.querySelector('input')?.focus({ preventScroll: true })
+    })
+  }
+
   return (
     <section className="flex flex-col gap-24">
       <PageHead
         title="코드쉐어링"
         desc="코드쉐어링 페이지 수정"
         offline={offline}
+        actions={hydrated ? (
+          <GhostButton onClick={addRecognized}>
+            <Plus size={16} aria-hidden="true" />
+            과목 추가
+          </GhostButton>
+        ) : null}
       />
 
       {/* G3: 기존 문서가 채워진 뒤에만 폼 렌더 — 빈 폼으로 덮어쓰기 방지 */}
@@ -232,7 +250,7 @@ function CodeSharingAdmin() {
         <Field label={`타과교과목 인정형 교과목 (${form.recognizedCourses.length})`}>
           <div className="flex flex-col gap-8">
             {form.recognizedCourses.map((row, i) => (
-              <div key={i} className="flex items-start gap-8">
+              <div key={i} data-recognized-row className="flex items-start gap-8">
                 <div className="grid min-w-0 flex-1 grid-cols-1 gap-8 md:grid-cols-5">
                   {RECOGNIZED_KEYS.map((k) => (
                     <Input
@@ -256,19 +274,6 @@ function CodeSharingAdmin() {
                 </button>
               </div>
             ))}
-            <div>
-              <GhostButton
-                onClick={() =>
-                  set('recognizedCourses')([
-                    ...form.recognizedCourses,
-                    { semester: '', code: '', name: '', credit: '', major: '' },
-                  ])
-                }
-              >
-                <Plus size={16} aria-hidden="true" />
-                과목 추가
-              </GhostButton>
-            </div>
           </div>
         </Field>
 
