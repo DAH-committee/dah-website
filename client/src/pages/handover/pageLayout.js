@@ -4,6 +4,7 @@ import { Decoration, DecorationSet } from '@tiptap/pm/view'
 
 const MM_TO_PX = 96 / 25.4
 export const PAGE_GUTTER_PX = 24
+const GAP_WING_PX = 12
 export const pageLayoutKey = new PluginKey('handoverPageLayout')
 
 const mm = (value) => Number(value || 0) * MM_TO_PX
@@ -80,10 +81,10 @@ function gapDOM(spec, page) {
   el.setAttribute('aria-hidden', 'true')
   const gutterEnd = spec.whiteBefore + PAGE_GUTTER_PX
   el.style.height = `${spec.height}px`
-  el.style.background = `linear-gradient(to bottom, #fff 0 ${spec.whiteBefore}px, #d9d9da ${spec.whiteBefore}px, #f5f5f5 ${spec.whiteBefore + 3}px, #f5f5f5 ${spec.whiteBefore + 21}px, #d9d9da ${gutterEnd}px, #fff ${gutterEnd}px 100%)`
+  el.style.background = `linear-gradient(to bottom, #fff 0 ${spec.whiteBefore}px, #d9d9da ${spec.whiteBefore}px, #f5f5f5 ${spec.whiteBefore + 3}px, #f5f5f5 ${spec.whiteBefore + 21}px, #d9d9da ${gutterEnd}px, #fff ${gutterEnd}px 100%) ${GAP_WING_PX}px 0 / calc(100% - ${GAP_WING_PX * 2}px) 100% no-repeat, linear-gradient(#f5f5f5, #f5f5f5) 0 ${spec.whiteBefore}px / 100% ${PAGE_GUTTER_PX}px no-repeat`
   el.style.position = 'relative'
-  el.style.left = `-${mm(page.left)}px`
-  el.style.width = `calc(100% + ${mm(page.left) + mm(page.right)}px)`
+  el.style.left = `-${mm(page.left) + GAP_WING_PX}px`
+  el.style.width = `calc(100% + ${mm(page.left) + mm(page.right) + GAP_WING_PX * 2}px)`
   return el
 }
 
@@ -186,7 +187,7 @@ export function measurePageLayout(editor, pageRef, page) {
         class: 'gd-pagebreak-layout',
         'data-gd-page-gap': 'manual',
         'data-page-number': String(spec.page),
-        style: `--gd-page-gap-height:${spec.height}px;--gd-page-gap-white-before:${spec.whiteBefore}px;--gd-page-gap-label-top:${spec.whiteBefore + PAGE_GUTTER_PX / 2 - 8}px;position:relative;left:-${mm(page.left)}px;width:calc(100% + ${mm(page.left) + mm(page.right)}px);`,
+        style: `--gd-page-gap-height:${spec.height}px;--gd-page-gap-white-before:${spec.whiteBefore}px;--gd-page-gap-label-top:${spec.whiteBefore + PAGE_GUTTER_PX / 2 - 8}px;position:relative;left:-${mm(page.left) + GAP_WING_PX}px;width:calc(100% + ${mm(page.left) + mm(page.right) + GAP_WING_PX * 2}px);`,
       })]
     }
     if (spec.row) {
