@@ -129,8 +129,7 @@ const colorOf = () => AVATAR_PURPLE
 
 function fmtTime(iso) {
   if (!iso) return ''
-  const d = new Date(iso)
-  return `${formatTime24(d)} ${d.getMonth() + 1}월 ${d.getDate()}일`
+  return formatDateTime24(iso, { year: false })
 }
 
 function linkify(text) {
