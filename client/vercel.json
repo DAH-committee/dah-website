@@ -28,15 +28,15 @@
     },
     {
       "source": "/en",
-      "destination": "/index-wide.html"
+      "destination": "/index.html"
     },
     {
       "source": "/en/:path*",
-      "destination": "/index-wide.html"
+      "destination": "/index.html"
     },
     {
       "source": "/((?!assets/).*)",
-      "destination": "/index.html"
+      "destination": "/index-plain.html"
     }
   ],
   "headers": [

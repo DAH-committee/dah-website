@@ -14,7 +14,7 @@ import { seoPlugin } from './scripts/vite-seo-plugin.mjs'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const siteUrl = (env.VITE_SITE_URL || '').trim().replace(/\/+$/, '')
-  let wideOutFile = ''
+  let ogOutFile = ''
 
   if (!siteUrl) {
     console.warn(
@@ -32,17 +32,19 @@ export default defineConfig(({ mode }) => {
         transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl),
       },
       {
-        // 공개 페이지(영문 홈과 소개 등)용 큰 사진 카드 판. index.html 은 사진 없는 글자 카드가 기본이다.
-        // 빌드가 끝난 뒤 완성된 index.html 을 읽어 사진 관련 태그만 바꿔 index-wide.html 로 둔다.
-        name: 'dah-wide-og-index',
+        // 공유 미리보기 카드 두 판. 소스 index.html 은 사진 없는 글자 카드(문서, 시트, 워크스페이스, 접수 같은 화면용)이다.
+        // 빌드가 끝난 뒤 글자 카드 판은 index-plain.html 로 두고, index.html 은 큰 사진 카드 판으로 바꾼다.
+        // Vercel 은 index.html 파일이 있으면 홈(/)을 규칙 없이 그 파일로 내주므로 홈이 큰 카드가 되고,
+        // 나머지 주소는 vercel.json 의 마지막 규칙이 index-plain.html 로 보낸다(공개 페이지는 서버가 큰 카드로 만든다).
+        name: 'dah-og-variants',
         apply: 'build',
         configResolved(config) {
-          wideOutFile = resolve(config.root, config.build.outDir, 'index.html')
+          ogOutFile = resolve(config.root, config.build.outDir, 'index.html')
         },
         closeBundle: {
           order: 'post',
           handler() {
-            if (!wideOutFile || !existsSync(wideOutFile)) return
+            if (!ogOutFile || !existsSync(ogOutFile)) return
             const hero = `${siteUrl}/videos/hero-poster.jpg`
             const photo = [
               `<meta property="og:image" content="${hero}" />`,
@@ -52,9 +54,10 @@ export default defineConfig(({ mode }) => {
               '<meta property="og:image:height" content="1080" />',
               `<meta name="twitter:image" content="${hero}" />`,
             ].join('\n  ')
-            const source = readFileSync(wideOutFile, 'utf8')
-              .replace(/<meta name="twitter:card" content="[^"]*" \/>/, `<meta name="twitter:card" content="summary_large_image" />\n  ${photo}`)
-            writeFileSync(resolve(dirname(wideOutFile), 'index-wide.html'), source)
+            const plain = readFileSync(ogOutFile, 'utf8')
+            const wide = plain.replace(/<meta name="twitter:card" content="[^"]*" \/>/, `<meta name="twitter:card" content="summary_large_image" />\n  ${photo}`)
+            writeFileSync(resolve(dirname(ogOutFile), 'index-plain.html'), plain)
+            writeFileSync(ogOutFile, wide)
           },
         },
       },

@@ -12,8 +12,9 @@
 
   <!-- 37_OG: 공유 미리보기(카카오톡·트위터·슬랙). 크롤러는 JS를 실행하지 않으므로
          이 정적 태그가 전 라우트의 미리보기를 담당한다(vercel.json이 모든 경로를 index.html로 리라이트).
-         기본값은 사진 없는 글자 카드다(문서, 시트, 워크스페이스, 접수 같은 화면을 공유할 때 큰 사진이 뜨지 않게 한다).
-         홈과 전공소개 같은 공개 페이지의 큰 사진 카드는 서버(seoRender)와 빌드가 만드는 index-wide.html(영문 주소)이 맡는다.
+         이 파일의 기본값은 사진 없는 글자 카드다(문서, 시트, 워크스페이스, 접수 같은 화면을 공유할 때 큰 사진이 뜨지 않게 한다).
+         빌드(vite.config.js)가 이 글자 카드 판을 dist/index-plain.html 로 두고, dist/index.html(홈과 영문 주소)은 큰 사진 카드 판으로 바꾼다.
+         전공소개 같은 공개 페이지의 큰 사진 카드는 서버(seoRender)가 만든다.
          %SITE_URL%은 vite.config.js가 VITE_SITE_URL 환경변수로 치환한다 — 도메인 하드코딩 금지.
          og:image는 반드시 https 절대 URL이어야 카카오가 읽는다(상대경로는 무시됨). -->
   <link rel="canonical" href="%SITE_URL%/" />
