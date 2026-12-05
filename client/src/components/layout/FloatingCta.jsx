@@ -80,7 +80,7 @@ export default function FloatingCta({ items }) {
               <button type="button" aria-label="말풍선 닫기" onClick={() => close(it.key)} className="flex h-32 w-32 cursor-pointer items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100">
                 <X size={14} aria-hidden="true" />
               </button>
-              <span aria-hidden="true" className="absolute -right-[6px] top-1/2 h-12 w-12 -translate-y-1/2 rotate-45 rounded-[2px] bg-bg-invert" />
+              <span aria-hidden="true" className="absolute -right-8 top-1/2 h-12 w-12 -translate-y-1/2 rotate-45 rounded-sm bg-bg-invert" />
             </div>
           )}
           <Link

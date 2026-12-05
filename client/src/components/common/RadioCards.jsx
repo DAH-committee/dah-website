@@ -22,7 +22,7 @@ function RadioCards({ name, options = [], value, onChange, columns = 2, disabled
         return (
           <label
             key={opt.value}
-            className={`flex min-h-[88px] cursor-pointer flex-col justify-center gap-4 rounded-md border p-16 transition duration-fast ease-out has-[:focus-visible]:border-border-focus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-border-focus ${
+            className={`flex min-h-tap-card cursor-pointer flex-col justify-center gap-4 rounded-md border p-16 transition duration-fast ease-out has-[:focus-visible]:border-border-focus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-border-focus ${
               unavailable ? 'cursor-not-allowed border-border-subtle bg-bg-elev opacity-50' : ''
             } ${
               checked

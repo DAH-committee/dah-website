@@ -36,7 +36,7 @@ import GoogleDriveIcon from '../../components/common/GoogleDriveIcon'
 import { confirmDialog } from '../../components/common/AppDialog'
 import { formatDateTime24 } from '../../utils/format'
 
-const CARD = 'flex min-w-0 flex-col gap-24 rounded-md border border-border-subtle bg-bg-panel p-24 md:p-32'
+const CARD = 'flex min-w-0 flex-col gap-24 rounded-md bg-bg-panel p-24 md:p-32'
 const H3 = 'text-body-l-m font-bold text-text-pri md:text-body-l-d'
 const NOTE = 'text-small-m leading-[1.7] text-text-sec'
 const TERM = 'text-small-m font-bold text-text-meta'
@@ -73,7 +73,7 @@ function StatusPill({ ok, children }) {
       ? 'border-state-success text-state-success'
       : 'border-state-error text-state-error'
   return (
-    <span className={`inline-flex h-32 items-center rounded-sm border px-12 text-small-m font-bold ${tone}`}>
+    <span className={`inline-flex h-32 items-center rounded-sm bg-glass-bg px-12 text-small-m font-bold ${tone}`}>
       {children}
     </span>
   )
@@ -110,7 +110,7 @@ function InlineField({ label, hint, action, children }) {
 /** 접었다 펴는 구역. 자주 쓰지 않는 설정은 여기에 둔다. */
 function Fold({ title, note, children, className = '' }) {
   return (
-    <details className={`group rounded-md border border-border-subtle bg-bg-panel ${className}`.trim()}>
+    <details className={`group rounded-md bg-bg-panel ${className}`.trim()}>
       <summary className="flex cursor-pointer list-none items-center justify-between gap-16 p-24 md:px-32">
         <span className="min-w-0">
           <span className={`block ${H3}`}>{title}</span>
@@ -278,14 +278,14 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
       </div>
 
       {connection.last_error && (
-        <p className="flex items-start gap-8 rounded-sm border border-state-error/40 bg-state-error/5 p-12 text-small-m text-state-error">
+        <p className="flex items-start gap-8 rounded-sm border-state-error/40 bg-state-error/5 p-12 text-small-m text-state-error">
           <AlertTriangle size={16} className="mt-2 shrink-0" aria-hidden="true" />
           {connection.last_error}
         </p>
       )}
 
       {checkResult && (
-        <div className="rounded-sm border border-border-subtle bg-bg-elev p-16">
+        <div className="rounded-sm bg-bg-elev p-16">
           <p className={`text-body-m font-bold ${checkResult.ok ? 'text-state-success' : 'text-state-error'}`}>
             {checkResult.ok ? '확인 결과 정상: 파일 수신 가능' : '확인 결과 문제 발견: 아래 항목 점검'}
           </p>
@@ -328,7 +328,7 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
       </div>
 
       {forms && (
-        <div className="rounded-sm border border-border-subtle bg-bg-elev p-16">
+        <div className="rounded-sm bg-bg-elev p-16">
           <p className="text-body-m font-bold text-text-pri">이 드라이브를 쓰는 신청 폼</p>
           {forms.length === 0 ? (
             <p className={`mt-8 ${NOTE}`}>해당 폼 없음. 신청 폼의 파일 질문에서 저장 위치를 ‘구글 드라이브’로 선택하면 표시</p>
@@ -393,7 +393,7 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
               </InlineField>
 
               {preview && (
-                <div className="flex flex-col gap-12 rounded-sm border border-border-purple bg-glass-bg p-16">
+                <div className="flex flex-col gap-12 rounded-sm bg-glass-bg p-16">
                   <div>
                     <p className="text-body-m font-bold text-text-pri">생성 예정 폴더</p>
                     <ul className="mt-8 text-small-m leading-[1.8] text-text-sec">
@@ -496,7 +496,7 @@ function PendingUploads({ isOwner }) {
           {items.map((row) => (
             <li
               key={row.id}
-              className="flex flex-wrap items-center justify-between gap-12 rounded-sm border border-border-subtle bg-bg-elev p-16"
+              className="flex flex-wrap items-center justify-between gap-12 rounded-sm bg-bg-elev p-16"
             >
               <div className="min-w-0">
                 <p className="truncate text-body-m font-semibold text-text-pri">{row.original_name || row.stored_name}</p>
@@ -612,7 +612,7 @@ function AppsScriptConnect({ ready, onDone }) {
       </div>
 
       {result && (
-        <div className="rounded-sm border border-border-subtle bg-bg-elev p-16">
+        <div className="rounded-sm bg-bg-elev p-16">
           <p className={`text-body-m font-bold ${result.ok ? 'text-state-success' : 'text-state-error'}`}>
             {result.ok ? '확인 결과 정상: 파일 수신 가능' : '확인 결과 문제 발견: 아래 항목 점검'}
           </p>
@@ -645,7 +645,7 @@ function ProblemNotice({ connections, loading }) {
   if (active.some((c) => c.last_check_ok)) return null
   const none = active.length === 0
   return (
-    <div className="flex items-start gap-12 rounded-md border border-state-error/40 bg-state-error/5 p-20">
+    <div className="flex items-start gap-12 rounded-md border-state-error/40 bg-state-error/5 p-20">
       <AlertTriangle size={20} className="mt-2 shrink-0 text-state-error" aria-hidden="true" />
       <div>
         <p className="text-body-l-m font-bold text-state-error md:text-body-l-d">{none ? '연결된 드라이브 없음' : '확인 필요'}</p>
@@ -727,7 +727,7 @@ function StorageDriveAdmin() {
       />
 
       {message && (
-        <p className="flex items-start gap-8 rounded-sm border border-state-success/40 bg-state-success/5 p-16 text-body-m font-semibold text-state-success">
+        <p className="flex items-start gap-8 rounded-sm border-state-success/40 bg-state-success/5 p-16 text-body-m font-semibold text-state-success">
           <Check size={18} className="mt-2 shrink-0" aria-hidden="true" />
           {message}
         </p>
@@ -737,7 +737,7 @@ function StorageDriveAdmin() {
       <ProblemNotice connections={connections} loading={loading} />
 
       {!isOwner && (
-        <p className="rounded-sm border border-border-subtle bg-bg-elev p-16 text-small-m text-text-sec">
+        <p className="rounded-sm bg-bg-elev p-16 text-small-m text-text-sec">
           계정 연결과 연결 끊기: 대표 관리자 전용. 운영 관리자는 신청 폼 제작 시 연결된 드라이브 선택 가능
         </p>
       )}

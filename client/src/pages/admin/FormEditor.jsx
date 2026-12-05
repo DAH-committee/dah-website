@@ -384,7 +384,7 @@ function FileStorageCard({
   const rootLabel = selected?.root_folder_name || selected?.root_folder_id || '(저장 폴더를 아직 정하지 않았습니다)'
 
   return (
-    <div className="overflow-hidden rounded-md border border-border-subtle bg-bg-elev">
+    <div className="overflow-hidden rounded-md bg-bg-elev">
       <div className="flex flex-wrap items-center justify-between gap-12 border-b border-border-subtle bg-bg-panel px-16 py-12">
         <div className="flex items-center gap-8">
           {isDrive ? <GoogleDriveIcon size={19} /> : <UploadCloud size={19} className="text-purple-light" />}
@@ -639,14 +639,14 @@ function TypeMenu({ value, onChange, label }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-48 w-full cursor-pointer items-center gap-12 rounded-sm border ${LINE} bg-bg-panel px-16 text-left text-body-m ${INK} transition hover:bg-glass-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus`}
+        className={`flex h-48 w-full cursor-pointer items-center gap-12 rounded-sm ${LINE} bg-bg-panel px-16 text-left text-body-m ${INK} transition hover:bg-glass-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus`}
       >
         <Icon size={18} className={`shrink-0 ${SUB}`} aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate">{meta.label}</span>
         <ChevronDown size={16} className={SUB} aria-hidden="true" />
       </button>
       {open && (
-        <div role="listbox" aria-label="질문 유형" className={`absolute right-0 top-[calc(100%+4px)] z-40 max-h-[60vh] w-[min(340px,86vw)] overflow-y-auto rounded-sm border ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
+        <div role="listbox" aria-label="질문 유형" className={`absolute right-0 top-[calc(100%+4px)] z-40 max-h-[60vh] w-[min(340px,86vw)] overflow-y-auto rounded-sm ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
           {TYPE_GROUPS.map((group, gi) => (
             <div key={group.join('-')} className={gi ? `mt-8 border-t border-border-subtle pt-8` : ''}>
               {group.map((t) => {
@@ -705,7 +705,7 @@ function MoreMenu({ items, label }) {
         <EllipsisVertical size={18} />
       </button>
       {open && (
-        <div role="menu" className={`absolute bottom-[calc(100%+4px)] right-0 z-40 w-52 rounded-sm border ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
+        <div role="menu" className={`absolute bottom-[calc(100%+4px)] right-0 z-40 w-52 rounded-sm ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
           {items.map((item) => (
             <button
               key={item.label}
@@ -842,7 +842,7 @@ function FieldPreview({ field }) {
       )
     case 'file':
       return (
-        <span className={`inline-flex h-40 items-center gap-8 rounded-sm border ${LINE} px-16 text-body-m text-purple-light`}>
+        <span className={`inline-flex h-40 items-center gap-8 rounded-sm bg-glass-bg ${LINE} px-16 text-body-m text-purple-light`}>
           <Upload size={16} aria-hidden="true" /> 파일 추가
         </span>
       )
@@ -1025,7 +1025,7 @@ function QuestionCard({
                     set('validation')(next)
                   }}
                   placeholder="없음"
-                  className={`h-40 w-96 rounded-sm border ${LINE} bg-bg-elev px-12 text-body-m ${INK}`}
+                  className={`h-40 w-96 rounded-sm ${LINE} bg-bg-elev px-12 text-body-m ${INK}`}
                 />
                 자 이하
               </label>
@@ -1246,7 +1246,7 @@ function SettingsTab({ form, set, setSetting, setSettingInput, publicUrl, onCopy
       <SettingGroup title="주소와 분류">
         <Field label="신청 페이지 주소">
           <div className="flex flex-col gap-8 sm:flex-row sm:items-stretch">
-            <div className={`flex min-w-0 flex-1 items-center overflow-hidden rounded-md border ${LINE} bg-bg-panel`}>
+            <div className={`flex min-w-0 flex-1 items-center overflow-hidden rounded-md ${LINE} bg-bg-panel`}>
               <span className={`hidden shrink-0 bg-bg-elev px-12 py-12 text-small-m ${SUB} sm:block`}>{origin}/forms/</span>
               <input
                 value={form.slug}
@@ -1922,7 +1922,7 @@ function FormEditor() {
 
           <ErrorText>{saveError}</ErrorText>
           {saveIssues.length > 0 && (
-            <ul className="flex flex-col gap-4 rounded-sm border border-state-error/40 bg-bg-elev p-12 text-small-m text-state-error">
+            <ul className="flex flex-col gap-4 rounded-sm border-state-error/40 bg-bg-elev p-12 text-small-m text-state-error">
               {saveIssues.map((issue, i) => (
                 <li key={`${issue.code}-${i}`}>{issue.message}</li>
               ))}
@@ -1967,7 +1967,7 @@ function FormEditor() {
       {shareOpen && wsId && <ShareDialog fileId={wsId} title={form.title_ko || '제목 없는 설문지'} linkPath={`/form/${id}/edit`} onClose={() => { setShareOpen(false); setShareTick((t) => t + 1) }} />}
       {preview && (
         <div role="dialog" aria-modal="true" aria-label="미리보기" className="fixed inset-0 z-[60] overflow-y-auto bg-bg-base/80 p-16 md:p-32" onMouseDown={() => setPreview(false)}>
-          <div className="mx-auto min-h-full w-full max-w-prose overflow-hidden rounded-md border border-border-subtle bg-bg-base" onMouseDown={(e) => e.stopPropagation()}>
+          <div className="mx-auto min-h-full w-full max-w-prose overflow-hidden rounded-md bg-bg-base" onMouseDown={(e) => e.stopPropagation()}>
             <div className="sticky top-0 z-10 flex items-center justify-between gap-12 border-b border-border-subtle bg-bg-panel px-20 py-12">
               <p className="text-body-m font-bold text-text-pri">미리보기</p>
               <button type="button" className={ICON_BTN} onClick={() => setPreview(false)} aria-label="미리보기 닫기"><X size={18} /></button>

@@ -167,7 +167,7 @@ function NanodegreeAdmin() {
             {form.programs.map((row, i) => (
               <div
                 key={i}
-                className="flex flex-col gap-12 rounded-md border border-border-subtle p-16"
+                className="flex flex-col gap-12 rounded-md bg-glass-bg p-16"
               >
                 <div className="flex items-start gap-8">
                   <div className="grid min-w-0 flex-1 grid-cols-1 gap-8 md:grid-cols-2">

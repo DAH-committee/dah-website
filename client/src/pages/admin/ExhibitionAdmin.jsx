@@ -40,7 +40,17 @@ function fromLocalInput(v) {
 }
 
 const PANEL =
-  'flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
+  'flex flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile'
+
+const SETTING_TABS = [
+  ['round', '회차와 접수 현황'],
+  ['schedule', '접수 일정'],
+  ['drive', '원본 드라이브'],
+  ['semester', '회차와 학기'],
+  ['copy', '안내 문구'],
+  ['subjects', '과목'],
+  ['button', '접수 버튼'],
+]
 
 function ExhibitionAdmin() {
   useTitle('전시회 설정')
@@ -51,6 +61,7 @@ function ExhibitionAdmin() {
   // 회차: 진행 중 회차 하나와 지난 회차 목록. 지난 회차는 보기만 한다
   const rounds = useApi('/admin/exhibition/rounds')
   const [viewRound, setViewRound] = useState(null)
+  const [tab, setTab] = useState('round')
   const [cycleBusy, setCycleBusy] = useState(false)
   const [cycleError, setCycleError] = useState(null)
   const roundItems = rounds.data?.items ?? []
@@ -303,12 +314,27 @@ function ExhibitionAdmin() {
   const total = entries.data?.total ?? 0
 
   return (
-    <section className="flex flex-col gap-32">
+    <section className="flex flex-col gap-24">
       <PageHead
         title="전시회 설정"
         desc="회차별 접수 관리"
       />
-
+      <div role="tablist" aria-label="전시회 설정 항목" className="flex flex-wrap gap-4 rounded-sm bg-glass-bg p-4">
+        {SETTING_TABS.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={`h-40 cursor-pointer rounded-sm px-16 text-small-m font-semibold transition-colors duration-fast ease-out md:text-small-d ${tab === key ? 'bg-glass-strong text-text-pri shadow-glass' : 'text-text-sec hover:text-text-pri'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab === 'round' && (
+        <>
       {/* 회차: 구글 폼처럼 학기마다 새 회차를 열고 지난 회차는 보관 */}
       <div className={PANEL}>
         <div className="flex flex-wrap items-center justify-between gap-16">
@@ -353,7 +379,7 @@ function ExhibitionAdmin() {
                 href={`/admin/exhibition-entries/sheet?round=${shownRound.label}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-8 rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-pri transition duration-fast ease-out hover:border-border-strong"
+                className="inline-flex h-11 items-center gap-8 rounded-sm bg-glass-bg px-24 text-body-m font-semibold text-text-pri transition duration-fast ease-out"
               >
                 <ExternalLink size={16} aria-hidden="true" />
                 이 회차 접수 보기
@@ -362,16 +388,19 @@ function ExhibitionAdmin() {
           </div>
         )}
       </div>
-
+        </>
+      )}
+      {tab === 'schedule' && (
+        <>
       {/* 일정 편집 */}
       <form
         onSubmit={save}
-        className="flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile"
+        className="flex flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile"
       >
         <div className="flex flex-wrap items-center gap-12">
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">접수 일정</h3>
           {exhibition && (
-            <span className="inline-flex items-center rounded-sm border border-glass-line bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-meta">
+            <span className="inline-flex items-center rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-meta">
               {exhibition.is_submit_period
                 ? '접수 기간'
                 : exhibition.is_edit_period
@@ -403,7 +432,10 @@ function ExhibitionAdmin() {
           </PrimaryButton>
         </div>
       </form>
-
+        </>
+      )}
+      {tab === 'round' && (
+        <>
       {/* 접수 현황 요약 — 건수 + 전용 시트 바로가기. 사람별 상세는 시트에서 본다 */}
       <div className={PANEL}>
         <div className="flex flex-wrap items-center justify-between gap-16">
@@ -413,7 +445,7 @@ function ExhibitionAdmin() {
             href={currentRound ? `/admin/exhibition-entries/sheet?round=${currentRound.label}` : '/admin/exhibition-entries/sheet'}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm border border-border-subtle px-24 text-body-m font-semibold text-text-pri transition duration-fast ease-out hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+            className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-glass-bg px-24 text-body-m font-semibold text-text-pri transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
           >
             <ExternalLink size={16} aria-hidden="true" />
             접수 현황 바로가기
@@ -424,7 +456,10 @@ function ExhibitionAdmin() {
           {entries.loading ? '불러오는 중' : currentRound ? `${currentRound.label} 접수 ${currentRound.entry_count}건` : `현재 접수 ${total}건`}
         </p>
       </div>
-
+        </>
+      )}
+      {tab === 'drive' && (
+        <>
       {/* 53_DRIVE_STORAGE(전시회 확장): 접수 원본 파일이 저장될 Google Drive 연결 */}
       <form onSubmit={saveDrive} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">작품 원본 파일을 모을 드라이브</h3>
@@ -468,6 +503,10 @@ function ExhibitionAdmin() {
       </form>
 
       {/* H2-2·H2-4: 회차·접수 대상 학기 — 접수 안내 제목과 접수 폼 과목 기본 학기가 이 값을 읽는다 */}
+        </>
+      )}
+      {tab === 'semester' && (
+        <>
       <form onSubmit={saveRound} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">회차와 접수 학기</h3>
         <p className="text-small-m text-text-sec">
@@ -523,6 +562,10 @@ function ExhibitionAdmin() {
       </form>
 
       {/* 53: 접수 안내 문구 — 온보딩·접수 폼이 이 값을 읽는다. 비우면 기본 문구로 표시된다 */}
+        </>
+      )}
+      {tab === 'copy' && (
+        <>
       <form onSubmit={saveCopy} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">접수 안내 문구</h3>
         <p className="text-small-m text-text-sec">
@@ -607,6 +650,10 @@ function ExhibitionAdmin() {
       </form>
 
       {/* Y3-1: 과목 관리 — 접수 폼의 과목 선택지가 이 목록을 읽는다 */}
+        </>
+      )}
+      {tab === 'subjects' && (
+        <>
       <form onSubmit={saveSubjects} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">과목 관리</h3>
         <p className="text-small-m text-text-sec">
@@ -663,6 +710,10 @@ function ExhibitionAdmin() {
       </form>
 
       {/* Y3-1: 접수 버튼 노출 — 히어로 편집이 아니라 이 화면에서 바로 켜고 끈다 */}
+        </>
+      )}
+      {tab === 'button' && (
+        <>
       <form onSubmit={saveButton} className={PANEL}>
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">접수 버튼 노출</h3>
         <p className="text-small-m text-text-sec">
@@ -708,6 +759,8 @@ function ExhibitionAdmin() {
           </PrimaryButton>
         </div>
       </form>
+        </>
+      )}
     </section>
   )
 }

@@ -259,7 +259,7 @@ function EntityCrud({
   const formPanel = form && (
     <form
       onSubmit={save}
-      className="flex w-full flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile"
+      className="flex w-full flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile"
     >
       <div className="flex items-center justify-between gap-16">
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">
@@ -355,7 +355,7 @@ function EntityCrud({
                     src={d.thumb}
                     alt=""
                     loading="lazy"
-                    className="h-48 w-48 shrink-0 rounded-md border border-border-subtle bg-bg-elev object-cover grayscale"
+                    className="h-48 w-48 shrink-0 rounded-md bg-bg-elev object-cover grayscale"
                   />
                 )}
                 <span className="min-w-0 flex-1">

@@ -160,6 +160,13 @@ export const layout = {
   // G4(18_PHASE6): 라디우스 전면 4px 통일. full은 알약형(언어 토글·GlassDock)만 허용.
   radius: { sm: 4, md: 4, lg: 4, full: 9999 },
   headerHeight: { default: 72, shrunk: 56 },
+  // 화면 부품 고정 크기. 임의 px 대신 이 이름을 쓴다(w-, h-, max-w-, min-h- 등 spacing 계열)
+  size: {
+    'logo-h': 28, 'nav-row': 52, 'tap-card': 88, 'sticky-top': 88,
+    'board-col': 104, 'board-col-md': 112, 'council-logo-h': 120, 'council-logo-w': 147, 'council-logo-w-md': 176,
+    'field-s': 180, 'ci-mark': 200, 'menu-w': 220, 'field-m': 240, 'hero-media': 240, 'menu-h': 280,
+    'field-l': 320, poster: 360, dialog: 400, 'field-xl': 420, 'council-photo': 520, media: 560, form: 640, 'deck-lead': 680,
+  },
   // 콘텐츠 폭 규칙: 한 화면 안에서 본문 성격에 따라 이 세 단계만 사용한다.
   // page는 목록·그리드·관리 화면, lead는 넓은 설명, reading은 약관·장문 본문이다.
   contentWidth: { page: 1280, lead: 960, reading: 760, prose: 720 },

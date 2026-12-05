@@ -59,7 +59,7 @@ function HyunhoEasterEggAdmin() {
       ) : (
         <ol className="grid gap-12 md:grid-cols-3">
           {items.map((item, index) => (
-            <li key={item.id} className="flex flex-col gap-12 rounded-glass border border-glass-line bg-glass-bg p-20">
+            <li key={item.id} className="flex flex-col gap-12 rounded-glass bg-glass-bg p-20">
               <p className="font-mono text-label-m uppercase tracking-label text-purple-primary">DISCOVERY {index + 1}</p>
               <dl className="flex flex-col gap-8 text-body-m">
                 <div><dt className="font-mono text-caption-m text-text-meta">이름</dt><dd className="text-text-pri">{item.name}</dd></div>
@@ -72,7 +72,7 @@ function HyunhoEasterEggAdmin() {
         </ol>
       )}
       {confirming && (
-        <div className="rounded-glass border border-state-error/50 bg-bg-elev p-24">
+        <div className="rounded-glass border-state-error/50 bg-bg-elev p-24">
           <h3 className="text-h3-m font-bold text-text-pri">발견 기록을 초기화할까요?</h3>
           <p className="mt-8 text-body-m leading-relaxed text-text-sec">현재 기록이 모두 삭제되고, 공개 화면에서 다시 3명까지 참여할 수 있습니다.</p>
           <div className="mt-20 flex flex-wrap justify-end gap-8">

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-literal-newline.mjs && node scripts/sitemap.mjs && vite build",
+    "build": "node scripts/check-literal-newline.mjs && node scripts/check-design-rules.mjs --strict && node scripts/sitemap.mjs && vite build",
     "pdf": "node scripts/sitemap.mjs && vite build --mode pdf && node scripts/generate-presentation-pdfs.mjs",
     "pdf:list": "node scripts/generate-presentation-pdfs.mjs --list",
     "lint": "oxlint",

@@ -145,7 +145,7 @@ function HyunhoEasterEggModal({ status, onClose, onSubmitted }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="hyunho-easter-title"
-        className="relative z-10 w-full max-w-[520px] rounded-glass border border-border-strong bg-bg-elev p-24 shadow-glass md:p-32"
+        className="relative z-10 w-full max-w-council-photo rounded-glass border border-border-strong bg-bg-elev p-24 shadow-glass md:p-32"
       >
         {result ? (
           <div className="flex flex-col items-start gap-16">
@@ -313,7 +313,7 @@ function Council() {
                 {/* 모든 연도가 같은 로고 칸(147x120, 데스크톱 176x144)을 쓴다. 로고 비율과 크기가 달라도
                     제목 시작 위치가 연도마다 움직이지 않는다. 로고가 없는 해도 데스크톱에서는 칸을 비워 둔다. */}
                 {active.logo_url ? (
-                  <div className="h-[120px] w-[147px] shrink-0 md:h-[144px] md:w-[176px]">
+                  <div className="h-council-logo-h w-council-logo-w shrink-0 md:h-144 md:w-council-logo-w-md">
                     {/* 배경 토글과 상관없이 모든 연도가 같은 배경 칸 안에 로고 전체를 넣는다 */}
                     <ImageFrame
                       src={active.logo_url}
@@ -324,7 +324,7 @@ function Council() {
                     />
                   </div>
                 ) : (
-                  <div aria-hidden="true" className="hidden h-[144px] w-[176px] shrink-0 md:block" />
+                  <div aria-hidden="true" className="hidden h-144 w-council-logo-w-md shrink-0 md:block" />
                 )}
                 <div className="flex min-w-0 flex-wrap items-center gap-12">
                   <h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">
@@ -336,7 +336,7 @@ function Council() {
               {/* 소개문은 모든 연도 글을 같은 칸에 겹쳐 두고 현재 연도만 보인다. 칸 높이가 가장 긴 글에 맞춰
                   고정되어, 연도 탭을 바꿔도 아래 "운영위원회 구성"이 움직이지 않는다. 글자는 크게,
                   줄 끝은 구절 단위로 끊고 마지막 줄에 한두 글자만 남지 않게 한다. */}
-              <div className="grid max-w-[60rem]">
+              <div className="grid max-w-lead">
                 {items.map((c) => {
                   const match = councils.find((x) => String(x.year) === String(c.year_label))
                   const text = lang === 'en' ? match?.introEn ?? c.intro : c.intro
@@ -345,7 +345,7 @@ function Council() {
                     <p
                       key={c.id ?? c.year_label}
                       aria-hidden={isActive ? undefined : true}
-                      className={`col-start-1 row-start-1 whitespace-pre-line break-keep text-[17px] leading-[1.85] text-text-sec [text-wrap:balance] md:text-[20px] ${
+                      className={`col-start-1 row-start-1 whitespace-pre-line break-keep text-h3-m leading-[1.85] text-text-sec [text-wrap:balance] md:text-h2-m ${
                         isActive ? '' : 'invisible'
                       }`}
                     >

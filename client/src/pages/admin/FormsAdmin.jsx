@@ -20,7 +20,7 @@ const NEW_LINK =
   'inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-button-primary px-24 text-body-m font-semibold text-button-primaryText transition duration-fast ease-out hover:bg-button-primaryHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
 
 const ROW_BTN =
-  'inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm border border-border-subtle px-16 text-small-m font-semibold text-text-pri transition duration-fast ease-out hover:border-border-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
+  'inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-glass-bg px-16 text-small-m font-semibold text-text-pri transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
 
 const TONE = {
   ok: 'border-purple-primary text-purple-light',
@@ -67,7 +67,7 @@ function RowMenu({ item, onCopyForm, onCopyLink, onRemove, onToggleOpen, onToggl
         <span className="hidden sm:inline">더보기</span>
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-[calc(100%+4px)] z-20 w-52 overflow-hidden rounded-md border border-border-subtle bg-bg-panel shadow-card-glow">
+        <div role="menu" className="absolute right-0 top-[calc(100%+4px)] z-20 w-52 overflow-hidden rounded-md bg-bg-panel shadow-card-glow">
           <a role="menuitem" href={`/form/${item.id}/responses`} target="_blank" rel="noopener noreferrer" className={entry} onClick={() => setOpen(false)}>
             <BarChart3 size={16} aria-hidden="true" /> 현황 보기
           </a>
@@ -204,7 +204,7 @@ function FormsAdmin() {
       />
 
       {message && (
-        <p role="status" className="rounded-sm border border-border-purple bg-glass-bg p-12 text-small-m font-semibold text-text-pri">
+        <p role="status" className="rounded-sm bg-glass-bg p-12 text-small-m font-semibold text-text-pri">
           {message}
         </p>
       )}
@@ -217,10 +217,10 @@ function FormsAdmin() {
           {items.map((item) => {
             const st = formStatus(item.published, item.settings)
             return (
-              <li key={item.id} className="flex min-w-0 flex-col gap-16 rounded-md border border-border-subtle bg-bg-panel p-20 transition duration-fast ease-out hover:border-border-strong md:flex-row md:items-center md:justify-between md:p-24">
+              <li key={item.id} className="flex min-w-0 flex-col gap-16 rounded-md bg-bg-panel p-20 transition duration-fast ease-out md:flex-row md:items-center md:justify-between md:p-24">
                 <div className="flex min-w-0 flex-col gap-8">
                   <div className="flex flex-wrap items-center gap-8">
-                    <span className={`inline-flex h-32 items-center rounded-sm border px-12 text-small-m font-bold ${TONE[st.tone]}`}>{st.label}</span>
+                    <span className={`inline-flex h-32 items-center rounded-sm bg-glass-bg px-12 text-small-m font-bold ${TONE[st.tone]}`}>{st.label}</span>
                     <span className="text-small-m text-text-meta">{CATEGORY_LABEL[item.category] || CATEGORY_LABEL.other}</span>
                     <span className="text-small-m font-semibold text-text-sec">응답 {item.response_count ?? 0}건</span>
                     {item.settings?.show_button_in_header && <span className="text-small-m font-semibold text-purple-light">사이트 노출</span>}

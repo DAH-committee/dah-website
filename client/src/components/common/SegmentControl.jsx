@@ -166,7 +166,7 @@ function SegmentControl({
             role="listbox"
             tabIndex={-1}
             style={{ top: rect.top, left: rect.left, width: rect.width }}
-            className="fixed z-[110] max-h-[280px] overflow-y-auto rounded-md border border-glass-line bg-cosmos-depth1/[0.98] p-4 shadow-glass backdrop-blur-glass"
+            className="fixed z-[110] max-h-menu-h overflow-y-auto rounded-md border border-glass-line bg-cosmos-depth1/[0.98] p-4 shadow-glass backdrop-blur-glass"
           >
             {options.map((opt, i) => {
               const on = opt.value === value

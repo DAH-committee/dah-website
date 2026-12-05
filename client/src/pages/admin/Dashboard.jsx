@@ -40,7 +40,7 @@ const COUNT_TARGETS = [
 ]
 
 const PANEL =
-  'rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
+  'rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile'
 
 // Y3-3(33_PHASE18): 콘텐츠 유형별 공개/비공개 기본값 — 서버(settings.js DEFAULT_VISIBILITY)와 동일.
 // 비공개 유형은 공개 사이트에서 해당 섹션·메뉴가 숨는다(포트폴리오는 기본 비공개).
@@ -183,7 +183,7 @@ function Dashboard() {
         <p className="font-mono text-label-m uppercase tracking-label text-text-meta">HANDOVER</p>
         <Link
           to="/handover/1"
-          className="mt-16 flex items-center gap-16 rounded-glass border border-glass-line bg-glass-bg p-16 backdrop-blur-glass-mobile transition duration-fast ease-out hover:bg-glass-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+          className="mt-16 flex items-center gap-16 rounded-glass bg-glass-bg p-16 backdrop-blur-glass-mobile transition duration-fast ease-out hover:bg-glass-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
         >
           <span className="inline-grid h-40 w-40 shrink-0 place-items-center rounded-sm bg-purple-primary text-white">
             <FileText size={20} aria-hidden="true" />
@@ -204,7 +204,7 @@ function Dashboard() {
           {targets.map((t) => (
             <li
               key={t.type}
-              className="flex flex-col rounded-glass border border-glass-line bg-glass-bg backdrop-blur-glass-mobile"
+              className="flex flex-col rounded-glass bg-glass-bg backdrop-blur-glass-mobile"
             >
               <Link
                 to={t.to}
@@ -284,7 +284,7 @@ function Dashboard() {
                     src={item.main_img}
                     alt=""
                     loading="lazy"
-                    className="h-48 w-48 shrink-0 rounded-md border border-border-subtle bg-bg-elev object-cover"
+                    className="h-48 w-48 shrink-0 rounded-md bg-bg-elev object-cover"
                   />
                 )}
                 <span className="min-w-0 flex-1">
@@ -297,7 +297,7 @@ function Dashboard() {
                 <button
                   type="button"
                   onClick={() => approve(item)}
-                  className="inline-flex cursor-pointer items-center gap-8 rounded-sm border border-glass-line bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+                  className="inline-flex cursor-pointer items-center gap-8 rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
                 >
                   <Check size={16} aria-hidden="true" />
                   승인

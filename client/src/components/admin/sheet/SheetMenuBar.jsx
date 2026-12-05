@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronRight } from 'lucide-react'
 
 const PANEL =
-  'absolute z-40 min-w-60 rounded-sm border border-reading-hairline bg-reading-surface py-4 shadow-[0_8px_24px_rgb(33_26_49/0.18)]'
+  'absolute z-40 min-w-60 rounded-sm bg-reading-surface py-4 shadow-[0_8px_24px_rgb(33_26_49/0.18)]'
 
 function Items({ items, close }) {
   const [openSub, setOpenSub] = useState(null)

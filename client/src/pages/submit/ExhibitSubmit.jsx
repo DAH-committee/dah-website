@@ -332,7 +332,7 @@ function ExhibitSubmit() {
               </div>
             )}
             <MiniField label="연락처" required>
-              <PhoneInput value={form.phone} onChange={setValue('phone')} className="max-w-[240px]" />
+              <PhoneInput value={form.phone} onChange={setValue('phone')} className="max-w-field-m" />
             </MiniField>
           </QuestionCard>
 

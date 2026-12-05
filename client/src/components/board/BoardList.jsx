@@ -28,7 +28,7 @@ function RowBody({ item, isLink }) {
           </span>
         )}
         {/* 태그 칸은 항상 같은 폭: 태그 글자 길이가 달라도 뱃지 크기와 제목 시작선이 같다 */}
-        <span className="flex w-[104px] shrink-0 md:w-[112px]">{tag && <Tag block>{tag}</Tag>}</span>
+        <span className="flex w-board-col shrink-0 md:w-board-col-md">{tag && <Tag block>{tag}</Tag>}</span>
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-8">
         <span className="flex min-w-0 items-center gap-8">

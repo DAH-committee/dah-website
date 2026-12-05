@@ -8,7 +8,7 @@ import { useTitle } from '../../hooks/useTitle'
 import { ErrorText, Field, Input, PageHead, PrimaryButton, SaveBar } from '../../components/admin/FormControls'
 
 const PANEL =
-  'flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
+  'flex flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile'
 
 const EMPTY_CTA = { label: '', labelEn: '', href: '' }
 

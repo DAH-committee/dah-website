@@ -15,7 +15,7 @@ import {
 import { confirmDialog } from '../../components/common/AppDialog'
 
 const PILL_BTN =
-  'inline-flex cursor-pointer items-center gap-8 rounded-sm border border-glass-line bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
+  'inline-flex cursor-pointer items-center gap-8 rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-sec transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus'
 
 const TABS = [
   { key: 'pending', label: '승인 대기' },
@@ -72,7 +72,7 @@ function ShowcaseQueue() {
               setTab(t.key)
               setPage(1)
             }}
-            className={`inline-flex cursor-pointer items-center rounded-sm border px-16 py-8 text-body-m transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus ${
+            className={`inline-flex cursor-pointer items-center rounded-sm bg-glass-bg px-16 py-8 text-body-m transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus ${
               tab === t.key
                 ? 'border-glass-line bg-glass-strong text-text-pri'
                 : 'border-border-subtle text-text-sec hover:text-text-pri'
@@ -98,14 +98,14 @@ function ShowcaseQueue() {
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex min-w-0 flex-col gap-12 rounded-glass border border-glass-line bg-glass-bg p-16 backdrop-blur-glass-mobile"
+              className="flex min-w-0 flex-col gap-12 rounded-glass bg-glass-bg p-16 backdrop-blur-glass-mobile"
             >
               {item.main_img && (
                 <img
                   src={item.main_img}
                   alt={`${item.title} 메인 이미지`}
                   loading="lazy"
-                  className="aspect-video w-full rounded-md border border-border-subtle bg-bg-elev object-cover"
+                  className="aspect-video w-full rounded-md bg-bg-elev object-cover"
                 />
               )}
               <div className="min-w-0">

@@ -53,7 +53,7 @@ function ConsultationsAdmin() {
           {items.map((item) => (
             <li
               key={item.id}
-              className={`flex flex-col gap-12 rounded-md border p-24 ${
+              className={`flex flex-col gap-12 rounded-md bg-glass-bg p-24 ${
                 item.is_read
                   ? 'border-border-subtle opacity-60'
                   : 'border-border-strong bg-bg-elev'
@@ -62,7 +62,7 @@ function ConsultationsAdmin() {
               <div className="flex flex-wrap items-center justify-between gap-8">
                 <div className="flex min-w-0 flex-wrap items-center gap-12">
                   {!item.is_read && (
-                    <span className="rounded-sm border border-border-strong px-8 py-4 font-mono text-label-m uppercase tracking-label text-text-pri">
+                    <span className="rounded-sm bg-glass-bg px-8 py-4 font-mono text-label-m uppercase tracking-label text-text-pri">
                       미읽음
                     </span>
                   )}

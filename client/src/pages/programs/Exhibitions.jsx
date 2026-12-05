@@ -66,7 +66,7 @@ function FeaturedExhibition({ item }) {
       />
       <div className="grid items-center gap-32 md:grid-cols-[minmax(240px,360px)_minmax(0,1fr)] md:gap-40 lg:gap-56">
         {/* 포스터 유리 프레임 — 포스터 자체는 원색 유지(grayscale 금지) */}
-        <div className={`w-full max-w-[360px] p-12 ${GLASS_SURFACE}`}>
+        <div className={`w-full max-w-poster p-12 ${GLASS_SURFACE}`}>
           <ImageFrame
             src={item.poster_url}
             alt={`${title} ${t('aria.poster')}`}

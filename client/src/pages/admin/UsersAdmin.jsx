@@ -134,7 +134,7 @@ function UsersAdmin() {
       {/* 등록 폼 */}
       <form
         onSubmit={create}
-        className="flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile"
+        className="flex flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile"
       >
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">계정 등록</h3>
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-4">
@@ -198,7 +198,7 @@ function UsersAdmin() {
             return (
               <li
                 key={item.id}
-                className="flex min-w-0 flex-col gap-12 rounded-md border border-border-subtle bg-bg-elev p-16"
+                className="flex min-w-0 flex-col gap-12 rounded-md bg-bg-elev p-16"
               >
                 <span className="min-w-0">
                   <span className="block truncate text-body-m text-text-pri md:text-body-d">
@@ -212,7 +212,7 @@ function UsersAdmin() {
                   </span>
                 </span>
                 {item.must_set_pw && (
-                  <span className="inline-flex w-fit items-center rounded-sm border border-glass-line bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-meta">
+                  <span className="inline-flex w-fit items-center rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-meta">
                     비밀번호 미설정
                   </span>
                 )}

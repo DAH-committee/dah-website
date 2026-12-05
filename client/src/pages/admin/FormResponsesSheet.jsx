@@ -426,7 +426,7 @@ function FormResponsesSheet() {
             표는 항상 렌더한다: 필터를 전부 해제해도 thead와 컬럼 필터는 남아야 되돌릴 수 있다. */}
         <div
           ref={wrapRef}
-          className="min-h-0 w-full min-w-0 flex-1 overflow-auto rounded-sm border border-reading-hairline bg-reading-surface"
+          className="min-h-0 w-full min-w-0 flex-1 overflow-auto rounded-sm bg-reading-surface"
         >
           <table
             className="w-full table-fixed border-separate border-spacing-0 text-small-m"

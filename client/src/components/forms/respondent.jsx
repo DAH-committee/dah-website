@@ -13,7 +13,7 @@ const CARD = 'rounded-md border border-border-subtle bg-bg-panel'
 export function RespondentPage({ children }) {
   return (
     <div className="reading-scope min-h-[70dvh] w-full bg-bg-base text-text-sec">
-      <div className="mx-auto flex w-full max-w-[640px] flex-col gap-12 px-16 py-24 md:py-40">{children}</div>
+      <div className="mx-auto flex w-full max-w-form flex-col gap-12 px-16 py-24 md:py-40">{children}</div>
     </div>
   )
 }

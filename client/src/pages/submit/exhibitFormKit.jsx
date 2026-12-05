@@ -172,7 +172,7 @@ export function SubjectField({ subjects, value, onChange, defaultSemester, disab
       {visible.length === 0 ? (
         <p className="text-small-m text-text-meta">등록된 과목이 없습니다</p>
       ) : (
-        <div className="max-w-[360px]">
+        <div className="max-w-poster">
           <Select
             aria-label="과목"
             value={value}
@@ -381,7 +381,7 @@ export function WorkLinksField({ links, onChange, disabled = false }) {
       {rows.map((l, i) => (
         <div key={i} className="flex min-w-0 flex-wrap items-center gap-8">
           <input
-            className={`${inputCls} max-w-[180px]`}
+            className={`${inputCls} max-w-field-s`}
             value={l.label}
             onChange={update(i, 'label')}
             placeholder="이름 (예: 프로토타입)"

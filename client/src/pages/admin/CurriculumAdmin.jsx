@@ -274,7 +274,7 @@ function CurriculumAdmin() {
   const formPanel = form && (
     <form
       onSubmit={save}
-      className="flex w-full flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile"
+      className="flex w-full flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile"
     >
       <div className="flex items-center justify-between gap-16">
         <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">
@@ -468,7 +468,7 @@ function CurriculumAdmin() {
           </div>
 
           {newSemester && (
-            <div className="flex flex-wrap items-end gap-12 rounded-md border border-border-subtle p-16">
+            <div className="flex flex-wrap items-end gap-12 rounded-md bg-glass-bg p-16">
               <div className="w-36">
                 <Field label="연도">
                   <Input
@@ -505,7 +505,7 @@ function CurriculumAdmin() {
               {offerings.map((o) => (
                 <li
                   key={o.id}
-                  className="flex min-w-0 items-center gap-8 rounded-sm border border-border-subtle bg-bg-elev px-12 py-8"
+                  className="flex min-w-0 items-center gap-8 rounded-sm bg-bg-elev px-12 py-8"
                 >
                   <span className="min-w-0 truncate text-body-m text-text-pri md:text-body-d">
                     {o.name_ko}

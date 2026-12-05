@@ -245,7 +245,7 @@ function BulletList({ items, className = '', tone = 'sec' }) {
     <ul className={`space-y-12 ${className}`.trim()}>
       {items.map((item) => (
         <li key={item} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16">
-          <span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} />
+          <span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-8 w-8 rounded-full bg-purple-light"} />
           <span className={`text-body-l-m leading-[1.7] md:text-body-l-d ${tone === 'pri' ? 'text-text-pri' : 'text-text-sec'}`}>
             {item}
           </span>
@@ -321,7 +321,7 @@ function MobilePreview({ onPresent }) {
           가로 발표 보기
         </button>
       </header>
-      <div className="mx-auto max-w-[680px] space-y-12 px-20 pt-20">
+      <div className="mx-auto max-w-deck-lead space-y-12 px-20 pt-20">
         {SLIDES.map((item, index) => {
           const step = Math.max(item.steps - 1, 0)
           return (
@@ -913,7 +913,7 @@ function MajorCompassExperience() {
                   <h2 className="text-deck-body-m font-bold leading-[1.5] text-text-pri md:text-deck-body-d">{block.title}</h2>
                   <ul className="mt-12 space-y-8">
                     {block.lines.map((line) => (
-                      <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
+                      <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-8 w-8 rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
                     ))}
                   </ul>
                 </div>
@@ -1032,7 +1032,7 @@ function MajorCompassExperience() {
                 <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">{decadeAiGap.rules.label}</p>
                 <ul className="mt-16 space-y-12">
                   {decadeAiGap.rules.items.map((item) => (
-                    <li key={item} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{item}</span></li>
+                    <li key={item} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-8 w-8 rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{item}</span></li>
                   ))}
                 </ul>
               </div>
@@ -1117,7 +1117,7 @@ function MajorCompassExperience() {
               <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">{decadeThenNow.past.year}</p>
               <ul className="mt-16 space-y-8">
                 {decadeThenNow.past.lines.map((line) => (
-                  <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
+                  <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-8 w-8 rounded-full bg-purple-light"} /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
                 ))}
               </ul>
               <p className="mt-20 border-t border-border-subtle pt-16 text-body-l-m leading-[1.7] text-text-meta md:text-body-l-d">
@@ -1167,7 +1167,7 @@ function MajorCompassExperience() {
                 <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">{block.title}</p>
                 <ul className="mt-16 space-y-12">
                   {block.lines.map((line) => (
-                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
+                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-8 w-8 rounded-full bg-purple-light"} /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
                   ))}
                 </ul>
               </div>
@@ -1189,7 +1189,7 @@ function MajorCompassExperience() {
                 <p className="mt-12 text-deck-body-m leading-[1.6] text-text-meta md:text-deck-body-d">{block.subtitle}</p>
                 <ul className="mt-20 space-y-12">
                   {block.lines.map((line) => (
-                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
+                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-8 w-8 rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
                   ))}
                 </ul>
               </div>

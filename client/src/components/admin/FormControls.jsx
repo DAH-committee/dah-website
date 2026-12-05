@@ -40,7 +40,7 @@ export function SaveBar({ children }) {
 export function OfflineBadge({ show = false }) {
   if (!show) return null
   return (
-    <span className="inline-flex items-center rounded-sm border border-glass-line bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-meta">
+    <span className="inline-flex items-center rounded-sm bg-glass-bg px-12 py-4 font-mono text-caption-m text-text-meta">
       실시간 동기화 대기 중
     </span>
   )

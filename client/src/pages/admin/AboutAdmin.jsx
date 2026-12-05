@@ -5,7 +5,7 @@ import { history as defaultHistory } from '../../data/history'
 import { ErrorText, Field, GhostButton, Input, PageHead, PrimaryButton, TextArea, SaveBar } from '../../components/admin/FormControls'
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
-const PANEL = 'flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
+const PANEL = 'flex flex-col gap-16 rounded-glass bg-glass-bg p-24 backdrop-blur-glass-mobile'
 
 function visionText(items) {
   return (items || []).map((item) => `${item.title || ''} | ${item.desc || ''}`).join('\n')

@@ -27,7 +27,7 @@ function ScaleRow({ name, min, max, value, onChange, minLabel, maxLabel, invalid
   return (
     <div role="radiogroup" aria-invalid={invalid || undefined} aria-describedby={describedBy} className="overflow-x-auto">
       <div className="flex min-w-fit items-end justify-between gap-12 sm:justify-start sm:gap-24">
-        {minLabel && <span className="hidden max-w-[96px] pb-8 text-small-m text-text-meta sm:block">{minLabel}</span>}
+        {minLabel && <span className="hidden max-w-96 pb-8 text-small-m text-text-meta sm:block">{minLabel}</span>}
         {nums.map((n) => {
           const checked = String(value) === String(n)
           return (
@@ -43,7 +43,7 @@ function ScaleRow({ name, min, max, value, onChange, minLabel, maxLabel, invalid
             </label>
           )
         })}
-        {maxLabel && <span className="hidden max-w-[96px] pb-8 text-small-m text-text-meta sm:block">{maxLabel}</span>}
+        {maxLabel && <span className="hidden max-w-96 pb-8 text-small-m text-text-meta sm:block">{maxLabel}</span>}
       </div>
       {(minLabel || maxLabel) && (
         <div className="mt-8 flex justify-between gap-12 text-caption-m text-text-meta sm:hidden">
@@ -129,7 +129,7 @@ function GridInput({ field, value, onChange, invalid }) {
             const sel = cur[r]
             return (
               <tr key={r} className={ri % 2 === 0 ? 'bg-bg-elev' : ''}>
-                <th scope="row" className="max-w-[220px] p-8 text-left font-medium">{r}</th>
+                <th scope="row" className="max-w-menu-w p-8 text-left font-medium">{r}</th>
                 {cols.map((c) => {
                   const checked = multi ? Array.isArray(sel) && sel.includes(c) : sel === c
                   const taken = dupCols && sel !== c && Object.values(cur).includes(c)
@@ -156,7 +156,7 @@ function GridInput({ field, value, onChange, invalid }) {
 
 function OtherText({ value, onChange, label }) {
   return (
-    <div className="max-w-[420px] pl-32">
+    <div className="max-w-field-xl pl-32">
       <ShortInput aria-label={`${label} 기타 내용`} value={value} maxLength={190} placeholder="직접 입력" onChange={(e) => onChange(e.target.value)} />
     </div>
   )
@@ -210,7 +210,7 @@ function FormField({
     case 'select':
       return (
         <QuestionCard {...common}>
-          <div className="max-w-[320px]">
+          <div className="max-w-field-l">
             <Select value={isOther ? OTHER_LABEL : str} options={shownOptions.map((o) => ({ value: o, label: o }))} placeholder="선택" aria-label={label} {...errorProps} onChange={(v) => set(v === OTHER_LABEL && otherOn ? OTHER_PREFIX : v)} disabled={isCourse && courseLocked} />
           </div>
           {isOther && <OtherText label={label} value={str.slice(OTHER_PREFIX.length)} onChange={(t) => set(OTHER_PREFIX + t)} />}
@@ -222,7 +222,7 @@ function FormField({
       return (
         <QuestionCard {...common}>
           {shownOptions.length >= DROPDOWN_FROM ? (
-            <div className="max-w-[320px]">
+            <div className="max-w-field-l">
               <Select value={isOther ? OTHER_LABEL : str} options={shownOptions.map((o) => ({ value: o, label: o }))} placeholder="선택" aria-label={label} {...errorProps} onChange={(v) => set(v === OTHER_LABEL && otherOn ? OTHER_PREFIX : v)} disabled={isCourse && courseLocked} />
             </div>
           ) : (
@@ -295,7 +295,7 @@ function FormField({
     case 'date':
       return (
         <QuestionCard {...common}>
-          <div className="max-w-[320px]">
+          <div className="max-w-field-l">
             <DatePicker value={str} onChange={set} aria-label={label} {...errorProps} />
           </div>
         </QuestionCard>
@@ -304,7 +304,7 @@ function FormField({
     case 'time':
       return (
         <QuestionCard {...common}>
-          <ShortInput aria-label={label} inputMode="numeric" maxLength={5} value={str} required={field.required} {...errorProps} placeholder="14:30" className="max-w-[160px]" onChange={(e) => set(formatTime(e.target.value))} />
+          <ShortInput aria-label={label} inputMode="numeric" maxLength={5} value={str} required={field.required} {...errorProps} placeholder="14:30" className="max-w-160" onChange={(e) => set(formatTime(e.target.value))} />
         </QuestionCard>
       )
 

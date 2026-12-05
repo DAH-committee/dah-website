@@ -53,7 +53,7 @@ const KEEP_SCROLL = { scrollIntoView: false }
 // 에디터 내부 콘텐츠 스타일 — 래퍼의 arbitrary variant로만 지정 (전역 CSS 유출 금지)
 const CONTENT_WRAP = [
   'rounded-md border border-border-subtle bg-bg-panel px-16 py-12 transition duration-fast ease-out focus-within:border-border-strong',
-  '[&_.ProseMirror]:min-h-[240px] [&_.ProseMirror]:break-keep [&_.ProseMirror]:outline-none',
+  '[&_.ProseMirror]:min-h-field-m [&_.ProseMirror]:break-keep [&_.ProseMirror]:outline-none',
   '[&_.ProseMirror>*+*]:mt-12',
   '[&_.ProseMirror_p]:text-body-m [&_.ProseMirror_p]:leading-relaxed [&_.ProseMirror_p]:text-text-sec',
   '[&_.ProseMirror_h2]:text-h2-m [&_.ProseMirror_h2]:font-bold [&_.ProseMirror_h2]:leading-snug [&_.ProseMirror_h2]:text-text-pri',
@@ -243,7 +243,7 @@ function RichEditor({ value, onChange, placeholder = '내용 입력' }) {
         role="toolbar"
         aria-label="서식 도구"
         // 긴 글을 고르는 동안에도 볼드 같은 도구가 화면 위에 남도록 사이트 머리글 아래에 고정한다
-        className="sticky top-[88px] z-20 flex flex-wrap items-center gap-4 rounded-sm border border-glass-line bg-bg-panel px-12 py-4"
+        className="sticky top-sticky-top z-20 flex flex-wrap items-center gap-4 rounded-sm border border-glass-line bg-bg-panel px-12 py-4"
         // 버튼을 눌러도 본문 선택이 풀리지 않게 한다(입력칸은 그대로 눌린다)
         onMouseDown={(e) => {
           if (!(e.target instanceof HTMLElement) || !e.target.closest('input, textarea, select')) e.preventDefault()

@@ -29,12 +29,12 @@ function MobileMenuGlyph({ open }) {
   return (
     <span aria-hidden="true" className="relative block h-12 w-20">
       <span
-        className={`absolute left-0 top-[3px] h-px w-20 bg-current transition-transform duration-base ease-out ${
+        className={`absolute left-0 top-4 h-px w-20 bg-current transition-transform duration-base ease-out ${
           open ? 'translate-y-[3px] rotate-45' : ''
         }`}
       />
       <span
-        className={`absolute bottom-[2px] left-0 h-px w-20 bg-current transition-transform duration-base ease-out ${
+        className={`absolute bottom-4 left-0 h-px w-20 bg-current transition-transform duration-base ease-out ${
           open ? '-translate-y-[3px] -rotate-45' : ''
         }`}
       />
@@ -230,7 +230,7 @@ function Header() {
             src={logoUrl}
             alt="디지털인문예술전공 홈"
             style={{ '--logo-glow': cosmos.star }}
-            className="h-[28px] w-auto transition-[filter] duration-base ease-out group-hover/logo:[filter:drop-shadow(0_0_8px_var(--logo-glow))]"
+            className="h-logo-h w-auto transition-[filter] duration-base ease-out group-hover/logo:[filter:drop-shadow(0_0_8px_var(--logo-glow))]"
           />
         </Link>
 
@@ -274,7 +274,7 @@ function Header() {
                       }`}
                     >
                       {/* 폭은 가장 긴 항목 기준(w-max) + 각 항목 nowrap → 라벨 잘림 없음 */}
-                      <ul className="w-max min-w-[220px] rounded-b-md border border-glass-line bg-cosmos-depth1 py-8">
+                      <ul className="w-max min-w-menu-w rounded-b-md border border-glass-line bg-cosmos-depth1 py-8">
                         {item.children.map((child) => (
                           <li key={child.to}>
                             {/* 활성 언어 라벨만 한 줄로 — 국문/영문 병기 금지(언어 단일화) */}
@@ -393,7 +393,7 @@ function Header() {
                     {visibleNav.map((item, index) => {
                       const hasChildren = item.children.length > 0
                       const rowClass =
-                        'group flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-24 border-b border-border-subtle py-12 text-left text-h1-m font-semibold leading-tight tracking-display text-text-pri transition-colors duration-fast ease-out hover:text-purple-light active:text-purple-mid'
+                        'group flex min-h-56 w-full cursor-pointer items-center justify-between gap-24 border-b border-border-subtle py-12 text-left text-h1-m font-semibold leading-tight tracking-display text-text-pri transition-colors duration-fast ease-out hover:text-purple-light active:text-purple-mid'
                       return (
                         <li key={item.to}>
                           {hasChildren ? (
@@ -461,7 +461,7 @@ function Header() {
                     <ul className="flex flex-col">
                       {activeMobileGroup.children.map((child) => (
                         <li key={child.to}>
-                          <Link to={child.to} onClick={closeSheet} className="flex min-h-[52px] items-center border-b border-border-subtle py-12 text-body-l-m font-medium text-text-sec transition-colors duration-fast ease-out hover:text-text-pri active:text-purple-mid">
+                          <Link to={child.to} onClick={closeSheet} className="flex min-h-nav-row items-center border-b border-border-subtle py-12 text-body-l-m font-medium text-text-sec transition-colors duration-fast ease-out hover:text-text-pri active:text-purple-mid">
                             {navLabel(child)}
                           </Link>
                         </li>

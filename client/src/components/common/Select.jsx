@@ -192,7 +192,7 @@ function Select({
             tabIndex={-1}
             aria-activedescendant={`${listId}-${activeIndex}`}
             style={{ top: rect.top, left: rect.left, width: rect.width }}
-            className={`fixed z-[110] max-h-[280px] overflow-y-auto rounded-md p-4 ${scopeClass} ${light ? 'border border-reading-hairline bg-white text-reading-text-strong shadow-[0_12px_30px_rgb(57_43_94/0.18)]' : 'border border-glass-line bg-cosmos-depth1/[0.98] shadow-glass backdrop-blur-glass'}`}
+            className={`fixed z-[110] max-h-menu-h overflow-y-auto rounded-md p-4 ${scopeClass} ${light ? 'border border-reading-hairline bg-white text-reading-text-strong shadow-[0_12px_30px_rgb(57_43_94/0.18)]' : 'border border-glass-line bg-cosmos-depth1/[0.98] shadow-glass backdrop-blur-glass'}`}
           >
             {options.length === 0 && (
               <li className="px-12 py-8 font-mono text-caption-m text-text-meta">

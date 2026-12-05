@@ -150,7 +150,7 @@ function ExhibitionDetail() {
           <article className="flex min-w-0 flex-col gap-48">
             <div className="grid items-start gap-32 lg:grid-cols-[minmax(280px,420px)_minmax(0,1fr)] lg:gap-56">
               <div className="min-w-0">
-                <figure className="w-full max-w-[360px] lg:max-w-[420px]">
+                <figure className="w-full max-w-poster lg:max-w-field-xl">
                   <ImageFrame
                     src={item.poster_url}
                     alt={`${item.title} 포스터`}
@@ -173,7 +173,7 @@ function ExhibitionDetail() {
                     to={`/admin/posts/exhibitions/${id}/edit`}
                   />
                 </div>
-                <dl className="w-full max-w-[560px] border-t border-border-subtle">
+                <dl className="w-full max-w-media border-t border-border-subtle">
                   {item.semester_label && <MetaRow label={t('meta.semester')}>{item.semester_label}</MetaRow>}
                   {periodText(item.start_date, item.end_date, item.held_at) && (
                     <MetaRow label={t('meta.period')}>{periodText(item.start_date, item.end_date, item.held_at)}</MetaRow>

@@ -123,7 +123,7 @@ function ContestDetail() {
                   </div>
                   <EditPencil type="contest" to={`/admin/posts/contest/${id}/edit`} />
                 </div>
-                <dl className="w-full max-w-[560px] border-t border-border-subtle">
+                <dl className="w-full max-w-media border-t border-border-subtle">
                   {host && <MetaRow label={t('meta.host')}>{host}</MetaRow>}
                   {semester && <MetaRow label={t('meta.semester')}>{semester}</MetaRow>}
                   {(item.period || start || end) && (

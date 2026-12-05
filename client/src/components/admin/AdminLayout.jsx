@@ -112,7 +112,7 @@ class AdminErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="flex flex-col items-start gap-16 rounded-md border border-border-subtle bg-bg-elev p-24">
+        <div className="flex flex-col items-start gap-16 rounded-md bg-bg-elev p-24">
           <h2 className="text-h3-m font-bold text-text-pri md:text-h3-d">
             화면 렌더 중 오류가 발생했습니다
           </h2>
@@ -122,7 +122,7 @@ class AdminErrorBoundary extends Component {
           <button
             type="button"
             onClick={() => this.setState({ error: null })}
-            className="cursor-pointer rounded-sm border border-border-subtle px-16 py-8 text-small-m text-text-pri transition duration-fast ease-out hover:border-border-strong"
+            className="cursor-pointer rounded-sm bg-glass-bg px-16 py-8 text-small-m text-text-pri transition duration-fast ease-out"
           >
             다시 시도
           </button>
@@ -168,7 +168,7 @@ function LogoutConfirm({ onCancel, onConfirm }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="logout-confirm-title"
-        className="relative w-full max-w-sm rounded-glass border border-glass-line bg-cosmos-depth1/[0.96] p-24 backdrop-blur-glass md:p-32"
+        className="relative w-full max-w-sm rounded-glass bg-cosmos-depth1/[0.96] p-24 backdrop-blur-glass md:p-32"
       >
         <h2 id="logout-confirm-title" className="text-h3-m font-bold text-text-pri md:text-h3-d">
           로그아웃 하시겠습니까?
@@ -197,7 +197,7 @@ function AdminNav() {
     <>
       <nav
         aria-label="관리 메뉴"
-        className="flex flex-col gap-24 rounded-glass border border-glass-line bg-glass-bg p-16 backdrop-blur-glass-mobile"
+        className="flex flex-col gap-24 rounded-glass bg-glass-bg p-16 backdrop-blur-glass-mobile"
       >
         <div className="flex items-center justify-between gap-8 border-b border-border-subtle pb-16">
           <span className="min-w-0">

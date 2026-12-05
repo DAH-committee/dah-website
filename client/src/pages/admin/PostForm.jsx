@@ -91,7 +91,7 @@ function TagField({ value, onChange }) {
           {tags.map((tag) => (
             <li
               key={tag}
-              className={`inline-flex items-center overflow-hidden rounded-sm border transition duration-fast ease-out ${
+              className={`inline-flex items-center overflow-hidden rounded-sm bg-glass-bg transition duration-fast ease-out ${
                 value === tag
                   ? 'border-bg-invert bg-bg-invert'
                   : 'border-border-subtle bg-transparent hover:border-border-strong'
@@ -252,13 +252,13 @@ function GalleryField({ value = [], onChange, usage = 'exhibition', onUploadingC
                 src={url}
                 alt={`갤러리 이미지 ${i + 1}`}
                 loading="lazy"
-                className="h-64 w-64 rounded-md border border-border-subtle bg-bg-elev object-cover"
+                className="h-64 w-64 rounded-md bg-bg-elev object-cover"
               />
               <button
                 type="button"
                 onClick={() => onChange(value.filter((_, idx) => idx !== i))}
                 aria-label={`갤러리 이미지 ${i + 1} 제거`}
-                className="absolute -right-8 -top-8 flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-glass-line bg-glass-bg text-text-sec backdrop-blur-glass-mobile transition duration-fast ease-out hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus md:h-24 md:w-24"
+                className="absolute -right-8 -top-8 flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm bg-glass-bg text-text-sec backdrop-blur-glass-mobile transition duration-fast ease-out hover:text-text-pri focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus md:h-24 md:w-24"
               >
                 <Trash2 size={12} />
               </button>
@@ -877,7 +877,7 @@ function PostForm() {
               </div>
               {/* Q2: 상단 고정을 켜면 CTA 버튼 입력 노출(표시 여부·텍스트·링크). 끄면 숨김 */}
               {form.is_featured && (
-                <div className="flex flex-col gap-16 rounded-md border border-border-subtle p-16 md:col-span-2">
+                <div className="flex flex-col gap-16 rounded-md bg-glass-bg p-16 md:col-span-2">
                   <div className="flex flex-wrap items-center gap-24">
                     <Field label="버튼 표시">
                       <Toggle

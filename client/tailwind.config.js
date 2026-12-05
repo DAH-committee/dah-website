@@ -88,6 +88,7 @@ export default {
         'gutter-d': px(spacing.gutter.desktop),
         header: px(layout.headerHeight.default),
         'header-s': px(layout.headerHeight.shrunk),
+        ...Object.fromEntries(Object.entries(layout.size).map(([k, v]) => [k, px(v)])),
       },
       maxWidth: {
         container: px(layout.contentWidth.page),

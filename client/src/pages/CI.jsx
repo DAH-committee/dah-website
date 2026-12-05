@@ -99,7 +99,7 @@ function CI() {
           <div className="mt-32 grid grid-cols-1 items-center gap-32 md:mt-40 md:grid-cols-[minmax(0,200px)_1fr] md:gap-64">
             <Reveal>
               {symbol ? (
-                <img src={symbol} alt="디지털인문예술전공 워드마크" className="h-auto w-full max-w-[160px] md:max-w-[200px]" />
+                <img src={symbol} alt="디지털인문예술전공 워드마크" className="h-auto w-full max-w-160 md:max-w-ci-mark" />
               ) : null}
             </Reveal>
             <Reveal delay={motion.stagger}>

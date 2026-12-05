@@ -161,7 +161,7 @@ function CIAdmin() {
               {form.elements.map((row, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-8 rounded-md border border-border-subtle p-16"
+                  className="flex items-start gap-8 rounded-md bg-glass-bg p-16"
                 >
                   <div className="flex min-w-0 flex-1 flex-col gap-8">
                     <Input
@@ -208,7 +208,7 @@ function CIAdmin() {
               {form.logoGuide.map((row, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-8 rounded-md border border-border-subtle p-16"
+                  className="flex items-start gap-8 rounded-md bg-glass-bg p-16"
                 >
                   <div className="flex min-w-0 flex-1 flex-col gap-8">
                     <Input
@@ -248,7 +248,7 @@ function CIAdmin() {
               {form.signatures.map((row, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-8 rounded-md border border-border-subtle p-16"
+                  className="flex items-start gap-8 rounded-md bg-glass-bg p-16"
                 >
                   <div className="flex min-w-0 flex-1 flex-col gap-8">
                     <Input
@@ -292,7 +292,7 @@ function CIAdmin() {
                     value={/^#[0-9a-fA-F]{6}$/.test(row.hex) ? row.hex : '#100D18'}
                     onChange={(e) => setRow('colors', i, { hex: e.target.value })}
                     aria-label={`색상 ${i + 1} 선택`}
-                    className="h-32 w-40 shrink-0 cursor-pointer rounded-sm border border-border-subtle bg-transparent"
+                    className="h-32 w-40 shrink-0 cursor-pointer rounded-sm bg-transparent"
                   />
                   <Input
                     value={row.name}
@@ -331,7 +331,7 @@ function CIAdmin() {
               {form.downloads.map((row, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-8 rounded-md border border-border-subtle p-16"
+                  className="flex items-start gap-8 rounded-md bg-glass-bg p-16"
                 >
                   <div className="flex min-w-0 flex-1 flex-col gap-8">
                     <Input

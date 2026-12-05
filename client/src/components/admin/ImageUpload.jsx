@@ -69,7 +69,7 @@ function ImageUpload({
         <img
           src={value}
           alt="업로드 미리보기"
-          className={`w-full rounded-md border border-border-subtle bg-bg-elev object-contain ${
+          className={`w-full rounded-md bg-bg-elev object-contain ${
             usage === 'poster' ? 'aspect-[2/3] max-w-60' : 'aspect-video max-w-sm'
           }`}
         />

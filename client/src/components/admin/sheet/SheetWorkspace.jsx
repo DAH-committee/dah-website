@@ -79,7 +79,7 @@ function Pop({ label, trigger, children, wide = false }) {
         {trigger}
       </button>
       {open && (
-        <div className="absolute left-0 top-[calc(100%+4px)] z-40 rounded-sm border border-reading-hairline bg-reading-surface p-8 shadow-[0_8px_24px_rgb(33_26_49/0.18)]">
+        <div className="absolute left-0 top-[calc(100%+4px)] z-40 rounded-sm bg-reading-surface p-8 shadow-[0_8px_24px_rgb(33_26_49/0.18)]">
           {children(() => setOpen(false))}
         </div>
       )}
@@ -95,7 +95,7 @@ function Dialog({ title, onClose, children, footer }) {
   }, [onClose])
   return (
     <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-reading-text/40 px-16 py-80" onMouseDown={onClose}>
-      <div className="w-full max-w-md rounded-md border border-reading-hairline bg-reading-bg text-reading-text" onMouseDown={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-md rounded-md bg-reading-bg text-reading-text" onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-12 border-b border-reading-hairline px-24 py-16">
           <h2 className="text-body-l-m font-bold text-reading-textStrong md:text-body-l-d">{title}</h2>
           <button type="button" onClick={onClose} aria-label="닫기" className={TB_BTN}>
