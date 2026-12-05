@@ -21,7 +21,7 @@ import {
   TextArea,
   Toggle,
   DateInput,
-  Select,
+  Select, SaveBar
 } from '../../components/admin/FormControls'
 import { POST_TYPES } from './postTypes'
 import { exhibitionFullTitle } from '../../data/exhibitionTitle'
@@ -1003,7 +1003,7 @@ function PostForm() {
         </div>
 
         <ErrorText>{saveError || (enGateBlocked ? gateMsg : null)}</ErrorText>
-        <div className="flex items-center gap-8">
+        <SaveBar>
           <PrimaryButton
             type="submit"
             disabled={!canSave}
@@ -1011,7 +1011,7 @@ function PostForm() {
             {busy ? '저장 중' : uploading > 0 ? '업로드 완료 대기' : '저장'}
           </PrimaryButton>
           <GhostButton onClick={() => navigate(backTo)}>취소</GhostButton>
-        </div>
+        </SaveBar>
       </form>
       )}
     </section>

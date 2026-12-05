@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, useApi } from '../../hooks/useApi'
 import { ABOUT_COPY } from '../About'
 import { history as defaultHistory } from '../../data/history'
-import { ErrorText, Field, GhostButton, Input, PageHead, PrimaryButton, TextArea } from '../../components/admin/FormControls'
+import { ErrorText, Field, GhostButton, Input, PageHead, PrimaryButton, TextArea, SaveBar } from '../../components/admin/FormControls'
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const PANEL = 'flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
@@ -90,8 +90,8 @@ function AboutAdmin() {
         {['ko', 'en'].map((lang) => <div key={lang} className={PANEL}>
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">{lang === 'ko' ? '국문 본문' : '영문 본문'}</h3>
           <Field label="What is DAH"><TextArea rows={5} value={content[lang].what} onChange={(e) => setField(lang, 'what', e.target.value)} /></Field>
-          <Field label="Why DAH — 첫 문장"><TextArea rows={3} value={content[lang].whyStatement} onChange={(e) => setField(lang, 'whyStatement', e.target.value)} /></Field>
-          <Field label="Why DAH — 본문"><TextArea rows={5} value={content[lang].whyLead} onChange={(e) => setField(lang, 'whyLead', e.target.value)} /></Field>
+          <Field label="Why DAH 첫 문장"><TextArea rows={3} value={content[lang].whyStatement} onChange={(e) => setField(lang, 'whyStatement', e.target.value)} /></Field>
+          <Field label="Why DAH 본문"><TextArea rows={5} value={content[lang].whyLead} onChange={(e) => setField(lang, 'whyLead', e.target.value)} /></Field>
           <Field label="Mission"><TextArea rows={3} value={content[lang].missionKr} onChange={(e) => setField(lang, 'missionKr', e.target.value)} /></Field>
           <Field label="Vision 3개" hint="한 줄에 ‘제목 | 설명’ 형식으로 입력합니다."><TextArea rows={7} value={visionText(content[lang].vision)} onChange={(e) => setField(lang, 'vision', parseVision(e.target.value))} /></Field>
         </div>)}
@@ -111,7 +111,7 @@ function AboutAdmin() {
           <div><GhostButton onClick={addHistory}>연혁 추가</GhostButton></div>
         </div>
         <ErrorText>{error}</ErrorText>{saved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
-        <div><PrimaryButton type="submit" disabled={busy}>{busy ? '저장 중' : '저장'}</PrimaryButton></div>
+        <SaveBar><PrimaryButton type="submit" disabled={busy}>{busy ? '저장 중' : '저장'}</PrimaryButton></SaveBar>
       </form>}
     </section>
   )

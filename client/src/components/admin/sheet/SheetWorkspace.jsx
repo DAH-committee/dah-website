@@ -95,7 +95,7 @@ function Dialog({ title, onClose, children, footer }) {
   }, [onClose])
   return (
     <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-reading-text/40 px-16 py-80" onMouseDown={onClose}>
-      <div className="w-full max-w-[480px] rounded-md border border-reading-hairline bg-reading-bg text-reading-text" onMouseDown={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-md rounded-md border border-reading-hairline bg-reading-bg text-reading-text" onMouseDown={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between gap-12 border-b border-reading-hairline px-24 py-16">
           <h2 className="text-body-l-m font-bold text-reading-textStrong md:text-body-l-d">{title}</h2>
           <button type="button" onClick={onClose} aria-label="닫기" className={TB_BTN}>
@@ -1151,7 +1151,7 @@ export default function SheetWorkspace({
           {(close) => (
             <div className="flex gap-8">
               {TEXT_COLORS.map((t) => (
-                <button key={t.key || 'none'} type="button" aria-label={t.label} title={t.label} onClick={() => { applyFormat(() => ({ color: t.key })); close() }} className={`h-24 w-24 cursor-pointer rounded-full ${t.swatch}`} />
+                <button key={t.key || 'none'} type="button" aria-label={t.label} title={t.label} onClick={() => { applyFormat(() => ({ color: t.key })); close() }} className={`h-24 w-24 cursor-pointer rounded-sm ${t.swatch}`} />
               ))}
             </div>
           )}
@@ -1160,7 +1160,7 @@ export default function SheetWorkspace({
           {(close) => (
             <div className="flex gap-8">
               {FILL_COLORS.map((t) => (
-                <button key={t.key || 'none'} type="button" aria-label={t.label} title={t.label} onClick={() => { applyFormat(() => ({ fill: t.key })); close() }} className={`h-24 w-24 cursor-pointer rounded-full ${t.swatch}`} />
+                <button key={t.key || 'none'} type="button" aria-label={t.label} title={t.label} onClick={() => { applyFormat(() => ({ fill: t.key })); close() }} className={`h-24 w-24 cursor-pointer rounded-sm ${t.swatch}`} />
               ))}
             </div>
           )}
@@ -1184,13 +1184,13 @@ export default function SheetWorkspace({
           onChange={(e) => setQ(e.target.value)}
           placeholder="검색"
           aria-label="검색"
-          className="ml-auto h-32 w-full max-w-[200px] min-w-0 rounded-sm !bg-reading-surface px-12 text-small-m text-reading-text outline-none placeholder:text-reading-textMeta focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-reading-accent"
+          className="ml-auto h-32 w-full max-w-52 min-w-0 rounded-sm !bg-reading-surface px-12 text-small-m text-reading-text outline-none placeholder:text-reading-textMeta focus:outline focus:outline-2 focus:outline-offset-[-2px] focus:outline-reading-accent"
         />
       </div>
 
       {/* 수식 입력줄 */}
       <div className="mx-24 mt-4 flex items-center gap-8 print:hidden">
-        <div aria-label="칸 이름" className="flex h-32 w-[96px] shrink-0 items-center justify-center rounded-sm bg-reading-subtle text-small-m font-semibold text-reading-textStrong">
+        <div aria-label="칸 이름" className="flex h-32 w-96 shrink-0 items-center justify-center rounded-sm bg-reading-subtle text-small-m font-semibold text-reading-textStrong">
           {bounds ? rangeName(bounds) : ''}
         </div>
         <span aria-hidden="true" className="shrink-0 text-small-m font-semibold italic text-reading-textMeta">fx</span>
@@ -1291,7 +1291,7 @@ export default function SheetWorkspace({
                     <th
                       key={col.key}
                       scope="col"
-                      className={`relative bg-reading-subtle px-6 py-[3px] text-left text-[13px] ${CELL_LINE} ${c < ui.freezeCols ? 'z-30' : 'z-20'} sticky`}
+                      className={`relative bg-reading-subtle px-6 py-0.5 text-left text-small-m ${CELL_LINE} ${c < ui.freezeCols ? 'z-30' : 'z-20'} sticky`}
                       style={{ top: LETTER_H, ...(c < ui.freezeCols ? { left: frozenLeft[c] } : {}) }}
                     >
                       <span className="flex items-center justify-between gap-4">
@@ -1304,7 +1304,7 @@ export default function SheetWorkspace({
                             onBlur={commitHead}
                             onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter') commitHead(); if (e.key === 'Escape') setHeadEdit(null) }}
                             onFocus={(e) => e.target.select()}
-                            className="min-w-0 flex-1 rounded-sm bg-reading-surface px-4 text-[13px] font-semibold text-reading-textStrong outline outline-2 outline-reading-accent"
+                            className="min-w-0 flex-1 rounded-sm bg-reading-surface px-4 text-small-m font-semibold text-reading-textStrong outline outline-2 outline-reading-accent"
                           />
                         ) : (
                           <span
@@ -1407,7 +1407,7 @@ export default function SheetWorkspace({
                               }}
                               className={
                                 isEditing
-                                  ? 'absolute inset-0 z-[1] block h-full w-full bg-reading-surface px-6 py-[2px] text-[13px] text-reading-text outline outline-2 outline-offset-[-2px] outline-reading-accent'
+                                  ? 'absolute inset-0 z-[1] block h-full w-full bg-reading-surface px-6 py-0.5 text-small-m text-reading-text outline outline-2 outline-offset-[-2px] outline-reading-accent'
                                   : 'pointer-events-none absolute inset-0 block h-full w-full opacity-0'
                               }
                               style={isEditing && f.size ? { fontSize: f.size } : undefined}
@@ -1425,7 +1425,7 @@ export default function SheetWorkspace({
                             }}
                             onMouseEnter={() => dragging.current && setSel((prev) => (prev ? { ...prev, focus: { r, c } } : prev))}
                             onDoubleClick={() => startEdit(r, c)}
-                            className={`relative block min-h-[24px] w-full cursor-cell px-6 py-[2px] text-[13px] leading-[20px] ${f.align ? ALIGN_CLASS[f.align] : sheet.formulas && /^-?\d+(\.\d+)?$/.test(value) ? 'text-right' : 'text-left'} ${f.b ? 'font-bold' : ''} ${spillOwner ? 'sh-spill' : errText ? 'text-state-error' : color || 'text-reading-text'} ${ui.wrap ? 'whitespace-pre-wrap break-words' : 'truncate'} ${
+                            className={`relative block min-h-24 w-full cursor-cell px-6 py-0.5 text-small-m leading-5 ${f.align ? ALIGN_CLASS[f.align] : sheet.formulas && /^-?\d+(\.\d+)?$/.test(value) ? 'text-right' : 'text-left'} ${f.b ? 'font-bold' : ''} ${spillOwner ? 'sh-spill' : errText ? 'text-state-error' : color || 'text-reading-text'} ${ui.wrap ? 'whitespace-pre-wrap break-words' : 'truncate'} ${
                               isActive
                                 ? 'outline outline-2 outline-offset-[-2px] outline-reading-accent'
                                 : on
@@ -1479,7 +1479,7 @@ export default function SheetWorkspace({
               {sheet.id === item.id && (onRenameSheet || onDuplicateSheet || onDeleteSheet) && (
                 <Pop label="시트 메뉴" trigger={<MoreVertical size={16} />}>
                   {(close) => (
-                    <div className="flex min-w-[140px] flex-col">
+                    <div className="flex min-w-36 flex-col">
                       {onRenameSheet && <button type="button" className="h-32 cursor-pointer rounded-sm px-12 text-left text-small-m hover:bg-reading-subtle" onClick={() => { close(); askText({ title: '시트 이름 바꾸기', label: '시트 이름', value: item.label, okLabel: '바꾸기', onOk: (v) => v.trim() && onRenameSheet(item.id, v.trim().slice(0, 30)) }) }}>이름 바꾸기</button>}
                       {onDuplicateSheet && <button type="button" className="h-32 cursor-pointer rounded-sm px-12 text-left text-small-m hover:bg-reading-subtle" onClick={async () => { close(); const id = await onDuplicateSheet(item.id); if (id) setSheetId(id) }}>복제</button>}
                       {onDeleteSheet && sheets.length > 1 && <button type="button" className="h-32 cursor-pointer rounded-sm px-12 text-left text-small-m text-state-error hover:bg-reading-subtle" onClick={() => { close(); askText({ title: `"${item.label}" 시트 삭제`, label: '삭제하려면 시트 이름을 그대로 입력', value: '', okLabel: '삭제', onOk: (v) => v.trim() === item.label ? onDeleteSheet(item.id) : showToast('이름이 달라 삭제하지 않았습니다') }) }}>삭제</button>}

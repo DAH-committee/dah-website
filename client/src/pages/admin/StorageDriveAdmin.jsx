@@ -715,7 +715,7 @@ function StorageDriveAdmin() {
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="연결 이름 (예: 2027 운영위원장 드라이브)"
                 aria-label="연결 이름"
-                className="md:w-[280px]"
+                className="md:w-72"
               />
               <PrimaryButton onClick={connect} disabled={busy}>
                 <HardDrive size={16} aria-hidden="true" />

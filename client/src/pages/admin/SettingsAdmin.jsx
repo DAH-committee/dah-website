@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react'
 import { useApi, api } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
-import { ErrorText, Field, Input, PageHead, PrimaryButton } from '../../components/admin/FormControls'
+import { ErrorText, Field, Input, PageHead, PrimaryButton, SaveBar } from '../../components/admin/FormControls'
 
 const PANEL =
   'flex flex-col gap-16 rounded-glass border border-glass-line bg-glass-bg p-24 backdrop-blur-glass-mobile'
@@ -96,11 +96,11 @@ function SettingsAdmin() {
         </div>
         <ErrorText>{saveError}</ErrorText>
         {saved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
-        <div>
+        <SaveBar>
           <PrimaryButton type="submit" disabled={busy || !hydrated}>
             {busy ? '저장 중' : '저장'}
           </PrimaryButton>
-        </div>
+        </SaveBar>
       </form>
     </section>
   )

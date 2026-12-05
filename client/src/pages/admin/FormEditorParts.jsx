@@ -205,13 +205,13 @@ export function RuleEditor({ field, setValidation }) {
     const r = rule?.kind === 'choices' ? rule : null
     return (
       <div className="flex flex-wrap items-center gap-8 text-small-m text-text-sec">
-        <div className="w-[220px]"><Select value={r ? '1' : ''} options={[{ value: '', label: '선택 개수 제한 없음' }, { value: '1', label: '선택 개수 제한' }]} onChange={(e) => setValidation({ rule: e.target.value ? { kind: 'choices', op: 'atLeast', n: 1 } : undefined })} aria-label="선택 개수 제한" /></div>
+        <div className="w-52"><Select value={r ? '1' : ''} options={[{ value: '', label: '선택 개수 제한 없음' }, { value: '1', label: '선택 개수 제한' }]} onChange={(e) => setValidation({ rule: e.target.value ? { kind: 'choices', op: 'atLeast', n: 1 } : undefined })} aria-label="선택 개수 제한" /></div>
         {r && (
           <>
             <div className="w-112"><Select value={r.op} options={opOptions('choices')} onChange={(e) => set({ op: e.target.value })} aria-label="개수 조건" /></div>
             <input type="number" min="1" max="200" value={r.n ?? 1} onChange={(e) => set({ n: Math.max(1, Math.min(200, Number(e.target.value) || 1)) })} aria-label="개수" className={`${INPUT} w-80`} />
             <span>개</span>
-            <input value={r.message || ''} maxLength={200} onChange={(e) => set({ message: e.target.value })} placeholder="오류 문구 (선택)" className={`${INPUT} min-w-[160px] flex-1`} />
+            <input value={r.message || ''} maxLength={200} onChange={(e) => set({ message: e.target.value })} placeholder="오류 문구 (선택)" className={`${INPUT} min-w-160 flex-1`} />
           </>
         )}
       </div>
@@ -227,7 +227,7 @@ export function RuleEditor({ field, setValidation }) {
         }} aria-label="검증 규칙 종류" /></div>
         {kind && <div className="w-160"><Select value={rule.op} options={opOptions(kind)} onChange={(e) => set({ op: e.target.value })} aria-label="검증 조건" /></div>}
         {kind === 'length' && <><input type="number" min="0" value={rule.n ?? 0} onChange={(e) => set({ n: Math.max(0, Number(e.target.value) || 0) })} aria-label="글자 수" className={`${INPUT} w-96`} /><span>자</span></>}
-        {NEEDS_VALUE(rule) && <input value={rule.value ?? ''} maxLength={kind === 'regex' ? 200 : 100} onChange={(e) => set({ value: e.target.value })} placeholder={kind === 'regex' ? '예: ^[0-9]{3}$' : '값'} aria-label="기준값" className={`${INPUT} min-w-[120px] flex-1`} />}
+        {NEEDS_VALUE(rule) && <input value={rule.value ?? ''} maxLength={kind === 'regex' ? 200 : 100} onChange={(e) => set({ value: e.target.value })} placeholder={kind === 'regex' ? '예: ^[0-9]{3}$' : '값'} aria-label="기준값" className={`${INPUT} min-w-28 flex-1`} />}
         {kind === 'number' && ['between', 'notBetween'].includes(rule.op) && <input value={rule.value2 ?? ''} onChange={(e) => set({ value2: e.target.value })} placeholder="끝 값" aria-label="끝 값" className={`${INPUT} w-112`} />}
       </div>
       {kind && (
@@ -257,7 +257,7 @@ export function QuizKeyEditor({ field, onChange }) {
             const on = (q.correct || []).includes(o)
             return (
               <button key={o} type="button" role="radio" aria-checked={on} onClick={() => set({ correct: [o] })} className="flex min-h-11 cursor-pointer items-center gap-12 py-4 text-left">
-                <span aria-hidden="true" className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-purple-primary' : 'border-border-strong'}`}>{on && <span className="h-8 w-8 rounded-full bg-purple-primary" />}</span>
+                <span aria-hidden="true" data-allow-pill="radio" className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-purple-primary' : 'border-border-strong'}`}>{on && <span className="h-8 w-8 rounded-full bg-purple-primary" />}</span>
                 <span className={`min-w-0 break-words text-body-m ${INK}`}>{o || '(빈 보기)'}</span>
               </button>
             )
@@ -332,7 +332,7 @@ export function QuizSettings({ settings, setSetting, fields }) {
         <>
           <div className="flex flex-col gap-4">
             <p className={`text-small-m ${SUB}`}>점수 공개</p>
-            <div className="max-w-[360px]"><Select value={q.release} options={RELEASE} onChange={(e) => set({ release: e.target.value })} aria-label="점수 공개 방식" /></div>
+            <div className="max-w-sm"><Select value={q.release} options={RELEASE} onChange={(e) => set({ release: e.target.value })} aria-label="점수 공개 방식" /></div>
           </div>
           {q.release === 'manual' && <SwitchLine title="지금 점수 공개하기" checked={q.released === true} onChange={(on) => set({ released: on })} />}
           {q.release !== 'never' && <SwitchLine title="점수와 함께 정답 보여주기" checked={q.show_answers === true} onChange={(on) => set({ show_answers: on })} />}

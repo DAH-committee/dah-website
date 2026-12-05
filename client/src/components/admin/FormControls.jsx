@@ -14,7 +14,7 @@ const BUTTON_BASE =
 /** 페이지 상단 — 제목(명사형) + 액션 + 오프라인 배지 */
 export function PageHead({ title, desc, actions, offline = false }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-16 border-b border-border-subtle pb-24">
+    <div className="flex flex-wrap items-start justify-between gap-16 pb-8">
       <div className="flex min-w-0 flex-col gap-8">
         <div className="flex flex-wrap items-center gap-12">
           <h2 className="text-h2-m font-bold text-text-pri md:text-h2-d">{title}</h2>
@@ -23,6 +23,15 @@ export function PageHead({ title, desc, actions, offline = false }) {
         {desc && <p className="text-body-m text-text-sec md:text-body-d">{desc}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-8">{actions}</div>}
+    </div>
+  )
+}
+
+/** 저장 줄: 긴 입력 화면에서도 저장 버튼이 늘 화면 아래에 보이게 폼 끝에 붙여 둔다 */
+export function SaveBar({ children }) {
+  return (
+    <div className="sticky bottom-0 z-20 -mx-16 flex flex-wrap items-center gap-8 bg-bg-base/95 px-16 py-16 shadow-glass backdrop-blur-glass-mobile md:backdrop-blur-glass">
+      {children}
     </div>
   )
 }
@@ -103,19 +112,19 @@ export function Toggle({ checked = false, onChange, label, disabled = false, ton
       disabled={disabled}
       onClick={() => onChange && onChange(!checked)}
       // 모바일 조작 상자는 44px, 실제 트랙은 40×24로 유지해 시각 밀도와 터치 정확도를 분리한다.
-      className="relative inline-flex h-[44px] w-[52px] shrink-0 cursor-pointer items-center justify-center rounded-full transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus disabled:cursor-default disabled:opacity-40"
+      className="relative inline-flex h-11 w-14 shrink-0 cursor-pointer items-center justify-center rounded-sm transition duration-fast ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus disabled:cursor-default disabled:opacity-40"
     >
       <span
         aria-hidden="true"
-        className={`relative h-[26px] w-[44px] rounded-full border-2 transition duration-fast ease-out ${
+        className={`relative h-24 w-11 rounded-sm border-2 transition duration-fast ease-out ${
           checked
-            ? (light ? 'border-[#6246c7] bg-[#7457dc]' : 'border-purple-primary bg-purple-primary')
-            : (light ? 'border-[#827993] bg-[#eeebf3]' : 'border-border-strong bg-transparent')
+            ? (light ? 'border-reading-accentStrong bg-reading-accent' : 'border-purple-primary bg-purple-primary')
+            : (light ? 'border-reading-textMeta bg-reading-subtle' : 'border-border-strong bg-transparent')
         }`}
       >
         <span
-          className={`absolute left-[3px] top-1/2 h-[16px] w-[16px] -translate-y-1/2 rounded-full shadow-sm transition duration-fast ease-out ${
-            checked ? 'translate-x-[18px] bg-white' : (light ? 'translate-x-0 bg-[#655d73]' : 'translate-x-0 bg-text-meta')
+          className={`absolute left-4 top-1/2 h-16 w-16 -translate-y-1/2 rounded-sm shadow-sm transition duration-fast ease-out ${
+            checked ? 'translate-x-20 bg-white' : (light ? 'translate-x-0 bg-reading-textMeta' : 'translate-x-0 bg-text-meta')
           }`}
         />
       </span>

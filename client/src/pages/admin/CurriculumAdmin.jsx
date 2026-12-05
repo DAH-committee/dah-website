@@ -442,7 +442,7 @@ function CurriculumAdmin() {
             z-10은 sticky 층 — 드롭다운(30)·모달(100)보다 낮다. */}
         <div
           {...dropProps}
-          className={`flex min-h-[320px] min-w-0 flex-col gap-16 rounded-glass border bg-glass-bg p-24 transition-colors duration-fast ease-out lg:sticky lg:top-[calc(theme(spacing.header)+theme(spacing.24))] lg:z-10 lg:max-h-[calc(100vh-theme(spacing.128))] lg:overflow-y-auto ${
+          className={`flex min-h-72 min-w-0 flex-col gap-16 rounded-glass border bg-glass-bg p-24 transition-colors duration-fast ease-out lg:sticky lg:top-[calc(theme(spacing.header)+theme(spacing.24))] lg:z-10 lg:max-h-[calc(100vh-theme(spacing.128))] lg:overflow-y-auto ${
             dropOver ? 'border-border-focus' : 'border-glass-line'
           }`}
         >
@@ -469,7 +469,7 @@ function CurriculumAdmin() {
 
           {newSemester && (
             <div className="flex flex-wrap items-end gap-12 rounded-md border border-border-subtle p-16">
-              <div className="w-[140px]">
+              <div className="w-36">
                 <Field label="연도">
                   <Input
                     type="number"

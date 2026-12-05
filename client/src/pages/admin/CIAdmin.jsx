@@ -15,7 +15,7 @@ import {
   Input,
   PageHead,
   PrimaryButton,
-  TextArea,
+  TextArea, SaveBar
 } from '../../components/admin/FormControls'
 
 const ICON_BTN =
@@ -146,7 +146,7 @@ function CIAdmin() {
 
       {(hydrated || bodyEmpty) && (
         <form onSubmit={save} className="flex flex-col gap-24">
-          <Field label="소개" hint="CI의 의미">
+          <Field label="소개" hint="CI 소개">
             <TextArea rows={4} value={form.intro} onChange={(e) => set('intro')(e.target.value)} />
           </Field>
 
@@ -374,11 +374,11 @@ function CIAdmin() {
 
           <ErrorText>{saveError}</ErrorText>
           {saved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
-          <div>
+          <SaveBar>
             <PrimaryButton type="submit" disabled={busy}>
               {busy ? '저장 중' : '저장'}
             </PrimaryButton>
-          </div>
+          </SaveBar>
         </form>
       )}
     </section>

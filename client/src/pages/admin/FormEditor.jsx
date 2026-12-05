@@ -112,7 +112,7 @@ const SHARE_MODES = [
   { value: 'link', label: '링크를 아는 사람은 누구나 볼 수 있음' },
 ]
 const DEFAULT_TEMPLATES = [
-  { value: 'exhibition_original', label: '전시회 원본 — 학기 / 폼명 / 과목 / 원본', needs_course: true, needs_semester: true },
+  { value: 'exhibition_original', label: '전시회 원본: 학기 / 폼명 / 과목 / 원본', needs_course: true, needs_semester: true },
   { value: 'course_leaf', label: '과목 / 원본 (학기 폴더를 저장 폴더로 정했을 때)', needs_course: true, needs_semester: false },
   { value: 'semester_course_field', label: '학기 / 과목 / 파일 질문명', needs_course: true, needs_semester: true },
   { value: 'semester_category_form_field', label: '학기 또는 연도 / 분류 / 폼명 / 파일 질문명', needs_course: false, needs_semester: true },
@@ -646,7 +646,7 @@ function TypeMenu({ value, onChange, label }) {
         <ChevronDown size={16} className={SUB} aria-hidden="true" />
       </button>
       {open && (
-        <div role="listbox" aria-label="질문 유형" className={`absolute right-0 top-[calc(100%+4px)] z-40 max-h-[420px] w-[min(340px,86vw)] overflow-y-auto rounded-sm border ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
+        <div role="listbox" aria-label="질문 유형" className={`absolute right-0 top-[calc(100%+4px)] z-40 max-h-[60vh] w-[min(340px,86vw)] overflow-y-auto rounded-sm border ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
           {TYPE_GROUPS.map((group, gi) => (
             <div key={group.join('-')} className={gi ? `mt-8 border-t border-border-subtle pt-8` : ''}>
               {group.map((t) => {
@@ -705,7 +705,7 @@ function MoreMenu({ items, label }) {
         <EllipsisVertical size={18} />
       </button>
       {open && (
-        <div role="menu" className={`absolute bottom-[calc(100%+4px)] right-0 z-40 w-[220px] rounded-sm border ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
+        <div role="menu" className={`absolute bottom-[calc(100%+4px)] right-0 z-40 w-52 rounded-sm border ${LINE} bg-bg-panel py-8 shadow-card-glow`}>
           {items.map((item) => (
             <button
               key={item.label}
@@ -733,7 +733,7 @@ function OptionList({ type, options, onChange }) {
   const refs = useRef([])
   const marker = (i) =>
     type === 'radio' ? (
-      <span aria-hidden="true" className="h-20 w-20 shrink-0 rounded-full border-2 border-border-strong" />
+      <span aria-hidden="true" data-allow-pill="radio" className="h-20 w-20 shrink-0 rounded-full border-2 border-border-strong" />
     ) : type === 'checkbox' ? (
       <span aria-hidden="true" className="h-20 w-20 shrink-0 rounded-sm border-2 border-border-strong" />
     ) : (
@@ -824,7 +824,7 @@ function FieldPreview({ field }) {
           {opts.length === 0 && <p className={`text-body-m ${SUB}`}>보기가 없습니다</p>}
           {opts.slice(0, 6).map((o, i) => (
             <div key={`${o}-${i}`} className={`flex items-center gap-12 text-body-m ${INK}`}>
-              <span aria-hidden="true" className={`h-20 w-20 shrink-0 border-2 border-border-strong ${field.type === 'radio' ? 'rounded-full' : 'rounded-sm'}`} />
+              <span aria-hidden="true" data-allow-pill="radio" className={`h-20 w-20 shrink-0 border-2 border-border-strong ${field.type === 'radio' ? 'rounded-full' : 'rounded-sm'}`} />
               <span className="min-w-0 break-words">{o || '(빈 보기)'}</span>
             </div>
           ))}
@@ -855,7 +855,7 @@ function FieldPreview({ field }) {
           {nums.map((n) => (
             <span key={n} className="flex flex-col items-center gap-4">
               <span className={INK}>{n}</span>
-              <span aria-hidden="true" className="h-20 w-20 rounded-full border-2 border-border-strong" />
+              <span aria-hidden="true" data-allow-pill="radio" className="h-20 w-20 rounded-full border-2 border-border-strong" />
             </span>
           ))}
           {field.validation?.scaleMaxLabel && <span className={SUB}>{field.validation.scaleMaxLabel}</span>}
@@ -962,7 +962,7 @@ function QuestionCard({
               {field.label_ko || '제목 없는 질문'}
               {field.required && <span className="ml-4 text-state-error" aria-label="필수">*</span>}
             </p>
-            <span className={`shrink-0 rounded-full bg-bg-elev px-12 py-4 text-caption-m ${SUB}`}>{meta.label}</span>
+            <span className={`shrink-0 rounded-sm bg-bg-elev px-12 py-4 text-caption-m ${SUB}`}>{meta.label}</span>
           </div>
           {field.hint_ko && <p className={`whitespace-pre-wrap text-small-m ${SUB}`}>{field.hint_ko}</p>}
           <FieldPreview field={field} />
@@ -1152,7 +1152,7 @@ function SectionCard({ field, index, pageNo, targets = [], active, onActivate, o
 function AddToolbar({ onAdd, inline = false }) {
   const btn = `flex h-48 w-full cursor-pointer items-center gap-12 rounded-sm px-16 text-left text-small-m font-semibold ${INK} transition hover:bg-glass-strong hover:text-purple-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-border-focus`
   return (
-    <div role="toolbar" aria-label="질문 추가 도구" className={`mt-12 flex flex-col rounded-md bg-bg-panel p-4 shadow-[0_1px_2px_rgb(0_0_0/0.18)] sm:flex-row ${inline ? '' : 'lg:absolute lg:-right-[176px] lg:top-0 lg:mt-0 lg:w-[160px] lg:flex-col'}`}>
+    <div role="toolbar" aria-label="질문 추가 도구" className={`mt-12 flex flex-col rounded-md bg-bg-panel p-4 shadow-[0_1px_2px_rgb(0_0_0/0.18)] sm:flex-row ${inline ? '' : 'lg:absolute lg:left-full lg:top-0 lg:ml-16 lg:mt-0 lg:w-160 lg:flex-col'}`}>
       <button type="button" onClick={() => onAdd('radio')} className={btn}>
         <PlusCircle size={20} className="shrink-0 text-purple-light" aria-hidden="true" /> 질문 추가
       </button>
@@ -1264,7 +1264,7 @@ function SettingsTab({ form, set, setSetting, setSettingInput, publicUrl, onCopy
           {publicUrl && <span className={`break-all text-caption-m ${SUB}`}>{publicUrl}</span>}
         </Field>
         <Field label="분류">
-          <div className="max-w-[320px]">
+          <div className="max-w-xs">
             <Select value={form.category} options={CATEGORY_OPTIONS} onChange={(e) => set('category')(e.target.value)} />
           </div>
         </Field>
@@ -1756,7 +1756,7 @@ function FormEditor() {
                 {lastEdit.by} 님이 마지막으로 수정
               </button>
             )}
-            <button type="button" onClick={() => setTab('settings')} className={`h-32 cursor-pointer rounded-full bg-bg-elev px-12 text-small-m font-semibold ${STATUS_TONE[status.tone]}`} title="공개 설정으로 이동">
+            <button type="button" onClick={() => setTab('settings')} className={`h-32 cursor-pointer rounded-sm bg-bg-elev px-12 text-small-m font-semibold ${STATUS_TONE[status.tone]}`} title="공개 설정으로 이동">
               {status.label}
             </button>
             {AiPanelLazy && (
@@ -1764,10 +1764,10 @@ function FormEditor() {
                 <Sparkles size={16} aria-hidden="true" /> AI
               </button>
             )}
-            <button type="button" onClick={() => setPreview(true)} aria-label="미리보기" title="미리보기" className="flex h-40 w-40 cursor-pointer items-center justify-center rounded-full text-text-sec transition hover:bg-bg-elev">
+            <button type="button" onClick={() => setPreview(true)} aria-label="미리보기" title="미리보기" className="flex h-40 w-40 cursor-pointer items-center justify-center rounded-sm text-text-sec transition hover:bg-bg-elev">
               <Eye size={20} aria-hidden="true" />
             </button>
-            <button type="button" onClick={copyPublicUrl} disabled={!form.slug} aria-label="신청 페이지 주소 복사" title={copied ? '복사됨' : '신청 페이지 주소 복사'} className="flex h-40 w-40 cursor-pointer items-center justify-center rounded-full text-text-sec transition hover:bg-bg-elev disabled:opacity-40">
+            <button type="button" onClick={copyPublicUrl} disabled={!form.slug} aria-label="신청 페이지 주소 복사" title={copied ? '복사됨' : '신청 페이지 주소 복사'} className="flex h-40 w-40 cursor-pointer items-center justify-center rounded-sm text-text-sec transition hover:bg-bg-elev disabled:opacity-40">
               {copied ? <Check size={20} aria-hidden="true" /> : <LinkIcon size={20} aria-hidden="true" />}
             </button>
             {wsId && (
@@ -1775,7 +1775,7 @@ function FormEditor() {
                 <ShareIcon size={16} aria-hidden="true" /> 공유
               </button>
             )}
-            <button type="submit" form="form-editor" disabled={busy || !canEditForm || (!dirty && !isNew)} className="h-40 cursor-pointer rounded-full bg-button-primary px-24 text-small-m font-semibold text-button-primaryText transition hover:bg-button-primaryHover disabled:cursor-default disabled:!bg-bg-elev disabled:!text-text-meta">
+            <button type="submit" form="form-editor" disabled={busy || !canEditForm || (!dirty && !isNew)} className="h-40 cursor-pointer rounded-sm bg-button-primary px-24 text-small-m font-semibold text-button-primaryText transition hover:bg-button-primaryHover disabled:cursor-default disabled:!bg-bg-elev disabled:!text-text-meta">
               {busy ? '저장 중' : '저장'}
             </button>
             <AccountMenu size={40} />
@@ -1789,11 +1789,11 @@ function FormEditor() {
               role="tab"
               aria-selected={tab === key}
               onClick={() => setTab(key)}
-              className={`h-32 cursor-pointer rounded-full px-24 text-small-m font-semibold transition ${tab === key ? 'bg-bg-elev text-purple-light' : 'text-text-sec hover:bg-bg-elev'}`}
+              className={`h-32 cursor-pointer rounded-sm px-24 text-small-m font-semibold transition ${tab === key ? 'bg-bg-elev text-purple-light' : 'text-text-sec hover:bg-bg-elev'}`}
             >
               {label}
               {key === 'responses' && typeof responseCount === 'number' && (
-                <span className="ml-8 rounded-full bg-purple-primary px-8 py-[2px] text-caption-m text-button-primaryText">{responseCount}</span>
+                <span className="ml-8 rounded-sm bg-purple-primary px-8 py-0.5 text-caption-m text-button-primaryText">{responseCount}</span>
               )}
             </button>
           ))}
@@ -1813,7 +1813,7 @@ function FormEditor() {
           )}
         </div>
       ) : (
-        <form id="form-editor" onSubmit={save} onKeyDown={(e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault() }} className="mx-auto mt-24 flex w-full max-w-[770px] flex-col gap-16 px-16 md:px-0">
+        <form id="form-editor" onSubmit={save} onKeyDown={(e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault() }} className="mx-auto mt-24 flex w-full max-w-reading flex-col gap-16 px-16 md:px-0">
           {tab === 'questions' && (
             <>
               <div data-card-id="header" className="relative">
@@ -1845,7 +1845,7 @@ function FormEditor() {
                   onClick={() => addField('radio')}
                   className={`flex min-h-160 w-full cursor-pointer flex-col items-center justify-center gap-12 rounded-md border-2 border-dashed border-border-purple bg-bg-panel px-24 text-center ${INK} transition hover:border-purple-primary hover:bg-glass-bg`}
                 >
-                  <span className="flex h-40 w-40 items-center justify-center rounded-full bg-glass-bg text-purple-light">
+                  <span className="flex h-40 w-40 items-center justify-center rounded-sm bg-glass-bg text-purple-light">
                     <Plus size={20} aria-hidden="true" />
                   </span>
                   <span className="text-body-m font-semibold">첫 질문 추가</span>
@@ -1967,13 +1967,13 @@ function FormEditor() {
       {shareOpen && wsId && <ShareDialog fileId={wsId} title={form.title_ko || '제목 없는 설문지'} linkPath={`/form/${id}/edit`} onClose={() => { setShareOpen(false); setShareTick((t) => t + 1) }} />}
       {preview && (
         <div role="dialog" aria-modal="true" aria-label="미리보기" className="fixed inset-0 z-[60] overflow-y-auto bg-bg-base/80 p-16 md:p-32" onMouseDown={() => setPreview(false)}>
-          <div className="mx-auto min-h-full w-full max-w-[704px] overflow-hidden rounded-md border border-border-subtle bg-bg-base" onMouseDown={(e) => e.stopPropagation()}>
+          <div className="mx-auto min-h-full w-full max-w-prose overflow-hidden rounded-md border border-border-subtle bg-bg-base" onMouseDown={(e) => e.stopPropagation()}>
             <div className="sticky top-0 z-10 flex items-center justify-between gap-12 border-b border-border-subtle bg-bg-panel px-20 py-12">
               <p className="text-body-m font-bold text-text-pri">미리보기</p>
               <button type="button" className={ICON_BTN} onClick={() => setPreview(false)} aria-label="미리보기 닫기"><X size={18} /></button>
             </div>
             <div className="reading-scope bg-bg-base text-text-sec">
-              <div className="mx-auto flex w-full max-w-[640px] flex-col gap-12 px-16 py-24">
+              <div className="mx-auto flex w-full max-w-screen-sm flex-col gap-12 px-16 py-24">
                 <HeaderCard title={form.title_ko || '제목 없는 폼'}>
                   {form.description_ko && <p className="whitespace-pre-line text-body-m leading-relaxed text-text-sec">{form.description_ko}</p>}
                 </HeaderCard>

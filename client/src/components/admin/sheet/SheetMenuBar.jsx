@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronRight } from 'lucide-react'
 
 const PANEL =
-  'absolute z-40 min-w-[240px] rounded-sm border border-reading-hairline bg-reading-surface py-4 shadow-[0_8px_24px_rgb(33_26_49/0.18)]'
+  'absolute z-40 min-w-60 rounded-sm border border-reading-hairline bg-reading-surface py-4 shadow-[0_8px_24px_rgb(33_26_49/0.18)]'
 
 function Items({ items, close }) {
   const [openSub, setOpenSub] = useState(null)
@@ -79,7 +79,7 @@ export default function SheetMenuBar({ menus }) {
             aria-expanded={open === menu.label}
             onClick={() => setOpen(open === menu.label ? null : menu.label)}
             onMouseEnter={() => open !== null && setOpen(menu.label)}
-            className={`h-32 cursor-pointer rounded-sm px-12 text-[14px] text-reading-text transition-colors duration-fast ease-out hover:bg-reading-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-reading-accent ${open === menu.label ? 'bg-reading-subtle' : ''}`}
+            className={`h-32 cursor-pointer rounded-sm px-12 text-small-d text-reading-text transition-colors duration-fast ease-out hover:bg-reading-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-reading-accent ${open === menu.label ? 'bg-reading-subtle' : ''}`}
           >
             {menu.label}
           </button>

@@ -70,7 +70,7 @@ function ImageUpload({
           src={value}
           alt="업로드 미리보기"
           className={`w-full rounded-md border border-border-subtle bg-bg-elev object-contain ${
-            usage === 'poster' ? 'aspect-[2/3] max-w-[240px]' : 'aspect-video max-w-sm'
+            usage === 'poster' ? 'aspect-[2/3] max-w-60' : 'aspect-video max-w-sm'
           }`}
         />
       )}
@@ -107,7 +107,7 @@ function ImageUpload({
         </p>
       )}
       {driveEnabled && uploadDisabled && (
-        <p className="font-mono text-caption-m text-[#7a5b1f]">
+        <p className="font-mono text-caption-m text-state-error">
           {disabledMessage || '필수 항목을 먼저 선택하세요.'}
         </p>
       )}

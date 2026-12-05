@@ -67,7 +67,7 @@ function RowMenu({ item, onCopyForm, onCopyLink, onRemove, onToggleOpen, onToggl
         <span className="hidden sm:inline">더보기</span>
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 top-[calc(100%+4px)] z-20 w-[220px] overflow-hidden rounded-md border border-border-subtle bg-bg-panel shadow-card-glow">
+        <div role="menu" className="absolute right-0 top-[calc(100%+4px)] z-20 w-52 overflow-hidden rounded-md border border-border-subtle bg-bg-panel shadow-card-glow">
           <a role="menuitem" href={`/form/${item.id}/responses`} target="_blank" rel="noopener noreferrer" className={entry} onClick={() => setOpen(false)}>
             <BarChart3 size={16} aria-hidden="true" /> 현황 보기
           </a>

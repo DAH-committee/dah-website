@@ -17,7 +17,7 @@ import {
   PrimaryButton,
   Select,
   TextArea,
-  Toggle,
+  Toggle, SaveBar
 } from './FormControls'
 import { alertDialog, confirmDialog } from '../common/AppDialog'
 
@@ -284,12 +284,12 @@ function EntityCrud({
         ))}
       </div>
       <ErrorText>{saveError}</ErrorText>
-      <div className="flex items-center gap-8">
+      <SaveBar>
         <PrimaryButton type="submit" disabled={busy || uploading > 0}>
           {busy ? '저장 중' : uploading > 0 ? '업로드 완료 대기' : '저장'}
         </PrimaryButton>
         <GhostButton onClick={close}>취소</GhostButton>
-      </div>
+      </SaveBar>
     </form>
   )
 
