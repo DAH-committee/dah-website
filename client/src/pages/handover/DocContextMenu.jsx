@@ -20,14 +20,23 @@ export default function DocContextMenu({ editor, x, y, editing, canComment, onCl
   const ref = useRef(null)
   const [pos, setPos] = useState({ top: y, left: x, ready: false })
 
+  // 마우스 위치에 띄우되 화면 가장자리에서 잘리지 않게 다시 재서 맞춘다(글꼴과 아이콘이 그려진 뒤 크기가 바뀔 수 있어 크기가 바뀔 때마다 반복)
   useLayoutEffect(() => {
     const p = ref.current
-    if (!p) return
-    const w = p.offsetWidth
-    const h = Math.min(p.scrollHeight, window.innerHeight - VIEW_GAP * 2)
-    const left = Math.max(VIEW_GAP, Math.min(x, window.innerWidth - w - VIEW_GAP))
-    const top = Math.max(VIEW_GAP, Math.min(y, window.innerHeight - h - VIEW_GAP))
-    setPos({ top, left, ready: true })
+    if (!p) return undefined
+    const place = () => {
+      const w = p.offsetWidth
+      const h = Math.min(p.scrollHeight, window.innerHeight - VIEW_GAP * 2)
+      const left = Math.max(VIEW_GAP, Math.min(x, window.innerWidth - w - VIEW_GAP))
+      const top = Math.max(VIEW_GAP, Math.min(y, window.innerHeight - h - VIEW_GAP))
+      setPos((cur) => (cur.top === top && cur.left === left && cur.ready ? cur : { top, left, ready: true }))
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(p)
+    const frame = window.requestAnimationFrame(place)
+    document.fonts?.ready?.then(place)
+    return () => { ro.disconnect(); window.cancelAnimationFrame(frame) }
   }, [x, y])
 
   useEffect(() => {
