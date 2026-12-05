@@ -20,7 +20,7 @@ export function formatKst(iso) {
 export function submitErrorMessage(err) {
   // 41: 공개 인증이 끊긴 경우 서버 원문('google login required') 대신 재로그인을 안내한다
   if (err?.status === 401) return '로그인이 풀렸습니다. 구글 로그인을 다시 해주세요.'
-  if (err?.status === 403) return err.message || '접수·수정 기간이 아닙니다.'
+  if (err?.status === 403) return err.message || '접수와 수정 기간이 아닙니다.'
   if (err?.status === 429)
     return '요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요.'
   const parts = [err?.message, err?.hint].filter(Boolean)

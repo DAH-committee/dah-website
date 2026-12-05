@@ -820,7 +820,7 @@ export default function HwpFileEditor() {
     />
   )
 
-  const saveLabel = { saved: `저장됨 · v${current}`, saving: '저장 중', error: '저장 실패' }[saveState]
+  const saveLabel = { saved: `저장됨 / v${current}`, saving: '저장 중', error: '저장 실패' }[saveState]
   const headings = outline?.headings || []
   const tablesList = outline?.tables || []
   const fieldsList = outline?.fields || []
@@ -893,7 +893,7 @@ export default function HwpFileEditor() {
           <Rows3 size={16} /> 아래에 행 추가
         </button>
         <span className="hf-pageno">
-          {curPage} / {pageCount}쪽{info.render_mode === 'reflow' ? ' · 자체 조판' : ''}
+          {curPage} / {pageCount}쪽{info.render_mode === 'reflow' ? ' / 자체 조판' : ''}
         </span>
       </div>
 
@@ -942,7 +942,7 @@ export default function HwpFileEditor() {
                 tablesList.map((t, i) => (
                   <button key={i} type="button" className="hf-outline" onClick={() => jumpTo({ block: t.block })}>
                     <span>
-                      표 {i + 1}: {t.rows}행 {t.cols}열{(t.header || []).length ? ` · ${(t.header || []).filter(Boolean).slice(0, 3).join(', ')}` : ''}
+                      표 {i + 1}: {t.rows}행 {t.cols}열{(t.header || []).length ? ` / ${(t.header || []).filter(Boolean).slice(0, 3).join(', ')}` : ''}
                     </span>
                     {t.page ? <em>{t.page}</em> : null}
                   </button>

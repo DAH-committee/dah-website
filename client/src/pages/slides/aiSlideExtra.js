@@ -399,7 +399,7 @@ export function createExtraSlideTools({ mutating, reading }) {
   return [
     {
       name: 'check_deck',
-      description: '발표 디자인을 규칙으로 검사한다(결정적 검사, 내용 평가 아님). 슬라이드는 1920x1080px, 글자는 pt 로 말한다(18pt=36px). 규칙: overflow(글이 상자를 넘칠 추정), small_text(본문 18pt 미만, 아무 글 12pt 미만), too_many_bullets(6개 초과), low_contrast(WCAG 글자 4.5:1, 큰 글 3:1, 테마 색 해석), out_of_bounds, overlap(묶이지 않은 요소), inconsistent_size(같은 레이아웃 제목·본문 크기 다름), missing_alt, empty_placeholder(템플릿 빈 칸), no_title. 항목마다 id, rule, slide, element, severity, message, fix, auto(fix_deck 으로 자동 고침 가능). 최대 80개. "정리해줘/점검해줘/글자 작은 곳" 요청에 먼저 부르고, auto 항목은 fix_deck 으로, 나머지는 edit_slide_text, style_text, arrange_elements 로 고친다.',
+      description: '발표 디자인을 규칙으로 검사한다(결정적 검사, 내용 평가 아님). 슬라이드는 1920x1080px, 글자는 pt 로 말한다(18pt=36px). 규칙: overflow(글이 상자를 넘칠 추정), small_text(본문 18pt 미만, 아무 글 12pt 미만), too_many_bullets(6개 초과), low_contrast(WCAG 글자 4.5:1, 큰 글 3:1, 테마 색 해석), out_of_bounds, overlap(묶이지 않은 요소), inconsistent_size(같은 레이아웃 제목과 본문 크기 다름), missing_alt, empty_placeholder(템플릿 빈 칸), no_title. 항목마다 id, rule, slide, element, severity, message, fix, auto(fix_deck 으로 자동 고침 가능). 최대 80개. "정리해줘/점검해줘/글자 작은 곳" 요청에 먼저 부르고, auto 항목은 fix_deck 으로, 나머지는 edit_slide_text, style_text, arrange_elements 로 고친다.',
       parameters: { type: 'object', properties: { slides: { type: 'array', items: S(), maxItems: 60, description: '검사할 슬라이드 번호들(생략하면 전체)' } } },
       run: reading((deck, a) => {
         if (!deck.slides.length) fail('슬라이드가 없습니다')
@@ -416,7 +416,7 @@ export function createExtraSlideTools({ mutating, reading }) {
     },
     {
       name: 'arrange_elements',
-      description: `한 슬라이드의 요소를 정렬하거나 간격을 맞춘다(편집기의 정렬·분배와 같은 계산, 묶음은 한 덩어리). ids 는 read_slide 의 요소 id. op: align_left, center_h(가로 가운데), align_right, align_top, center_v(세로 가운데), align_bottom (요소 여러 개면 선택 범위의 가장자리 기준, 하나면 슬라이드 기준), distribute_h/distribute_v(3개 이상 균등 간격, gap 을 주면 2개부터 그 간격), tidy(줄을 찾아 가로·세로 간격을 같게), stack_row(윗선을 맞추고 gap 간격으로 가로 배열), stack_column(왼선을 맞추고 세로 배열). gap 은 px(기본 24). 잠긴 요소는 움직이지 않는다. 결과의 boxes 로 새 자리를 확인한다.`,
+      description: `한 슬라이드의 요소를 정렬하거나 간격을 맞춘다(편집기의 정렬과 분배와 같은 계산, 묶음은 한 덩어리). ids 는 read_slide 의 요소 id. op: align_left, center_h(가로 가운데), align_right, align_top, center_v(세로 가운데), align_bottom (요소 여러 개면 선택 범위의 가장자리 기준, 하나면 슬라이드 기준), distribute_h/distribute_v(3개 이상 균등 간격, gap 을 주면 2개부터 그 간격), tidy(줄을 찾아 가로와 세로 간격을 같게), stack_row(윗선을 맞추고 gap 간격으로 가로 배열), stack_column(왼선을 맞추고 세로 배열). gap 은 px(기본 24). 잠긴 요소는 움직이지 않는다. 결과의 boxes 로 새 자리를 확인한다.`,
       parameters: { type: 'object', properties: { slide: S(), ids: { type: 'array', items: { type: 'string' }, maxItems: 100 }, op: { type: 'string', enum: ARRANGE_OPS }, gap: { type: 'integer', minimum: 0, maximum: 600 } }, required: ['slide', 'ids', 'op'] },
       run: mutating(opArrange),
     },

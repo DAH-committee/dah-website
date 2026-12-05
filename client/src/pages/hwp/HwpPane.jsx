@@ -5,7 +5,7 @@ import { HWP_FONTS, HWP_SIZES, LINE_SPACINGS, PRESETS, RATIOS, SPACINGS, fontCss
 import { chipText, newVarKey, nextOrder, varList } from './hwpVars'
 
 const TABS = [
-  { key: 'char', label: '글자·문단' },
+  { key: 'char', label: '글자와 문단' },
   { key: 'vars', label: '자료값' },
   { key: 'info', label: '문서 정보' },
   { key: 'lint', label: '공문 검사' },

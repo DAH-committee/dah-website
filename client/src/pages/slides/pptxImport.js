@@ -1164,7 +1164,7 @@ export function bakeThemeColors(slides, theme) {
 
 /** 건너뛴 것 요약(한국어). 없으면 '' */
 export function skippedSummary(skipped) {
-  const NAMES = { charts: '차트', smartart: 'SmartArt', media: '동영상·소리', images: '그림', shapes: '모양', ole: '개체', animations: '애니메이션이 있는 슬라이드', ink: '잉크', other: '기타' }
+  const NAMES = { charts: '차트', smartart: 'SmartArt', media: '동영상과 소리', images: '그림', shapes: '모양', ole: '개체', animations: '애니메이션이 있는 슬라이드', ink: '잉크', other: '기타' }
   return Object.entries(skipped || {})
     .filter(([, v]) => v > 0)
     .map(([k, v]) => `${NAMES[k] || k} ${v}개`)

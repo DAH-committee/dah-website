@@ -27,7 +27,7 @@ const FORM_SETTINGS = {
 const f = (id, label_ko, type, extra = {}) => ({ id, label_ko, type, required: false, options: [], ...extra })
 // 개인정보 수집·이용 동의(공개 대학 동의서의 공통 요소: 수집 항목, 목적, 보유 기간, 거부 권리와 불이익). 보유 기간은 행사에 맞게 고친다.
 const consent = (id, items, purpose) =>
-  f(id, '개인정보 수집·이용 동의', 'radio', {
+  f(id, '개인정보 수집과 이용 동의', 'radio', {
     required: true,
     options: ['동의합니다', '동의하지 않습니다'],
     hint_ko: `수집 항목: ${items}\n이용 목적: ${purpose}\n보유 기간: 목적 달성 후 ○년(행사에 맞게 수정)\n동의를 거부할 수 있으며, 거부하면 신청이 제한될 수 있습니다.`,
@@ -57,7 +57,7 @@ const FORM_TEMPLATES = [
       f('f2', '학번', 'studentid'),
       f('f3', '성명', 'text', { required: true }),
       f('f4', '남길 말', 'textarea', { required: true }),
-      f('f5', '남긴 말을 전시·홍보에 공개해도 될까요?', 'radio', { required: true, options: ['공개해도 됩니다', '공개하지 않습니다'] }),
+      f('f5', '남긴 말을 전시와 홍보에 공개해도 될까요?', 'radio', { required: true, options: ['공개해도 됩니다', '공개하지 않습니다'] }),
     ],
   },
   {
@@ -91,11 +91,11 @@ const FORM_TEMPLATES = [
     ],
   },
   {
-    id: 'mentoring', name: '멘토링·특강 결과 보고', sub: '활동, 의견, 만족도', title: '멘토링·특강 결과 보고', category: 'other',
+    id: 'mentoring', name: '멘토링과 특강 결과 보고', sub: '활동, 의견, 만족도', title: '멘토링과 특강 결과 보고', category: 'other',
     desc: '멘토링 또는 특강이 끝난 뒤 작성합니다.',
     fields: [
       f('f1', '이름', 'text', { required: true }),
-      f('f2', '학과·전공', 'text', { required: true }),
+      f('f2', '학과와 전공', 'text', { required: true }),
       f('f3', '학번', 'studentid', { required: true }),
       f('f4', '활동 날짜', 'date', { required: true }),
       f('f5', '활동 시간(시간)', 'text', { required: true }),
@@ -255,7 +255,7 @@ function TemplateThumb({ kind, tpl }) {
 
 // 한글(HWPX) 양식: 같은 문서 템플릿을 kordoc으로 공문서 서식의 HWPX로 만든 파일(client/public/templates)
 const HWPX_FILES = [
-  { name: '행사·전시 기획안', href: '/templates/dah-plan.hwpx' },
+  { name: '행사와 전시 기획안', href: '/templates/dah-plan.hwpx' },
   { name: '행사 결과 보고서', href: '/templates/dah-report.hwpx' },
   { name: '회의록', href: '/templates/dah-minutes.hwpx' },
   { name: '공모전 안내', href: '/templates/dah-contest.hwpx' },
@@ -263,7 +263,7 @@ const HWPX_FILES = [
 ]
 
 const DOC_PREVIEW = {
-  plan: '행사·전시 기획안\n행사명 슬로건 일시 장소\n1. 기획 의도 및 목적\n2. 실행 방안\n현장 프로그램 공간 구성\n홍보 방안\n3. 필요 물품 및 예산\n4. 추진 일정\n5. 운영 인원',
+  plan: '행사와 전시 기획안\n행사명 슬로건 일시 장소\n1. 기획 의도 및 목적\n2. 실행 방안\n현장 프로그램 공간 구성\n홍보 방안\n3. 필요 물품 및 예산\n4. 추진 일정\n5. 운영 인원',
   report: '행사 결과 보고서\n행사명 일시 장소\n참석 인원 추진 목적\n1. 주요 행사 내용\n2. 행사 효과\n3. 행사 현장 사진\n4. 정산\n참여자 명단',
   minutes: '회의록\n1. 회의 개요\n2. 참석자\n3. 상정 안건\n4. 논의 내용\n5. 결정 사항\n6. 기타',
   contest: '공모전 안내\n접수 기간 참가 대상\n1. 공모 주제\n2. 출품 양식\n3. 시상 내용\n4. 세부 일정\n5. 출품 방법\n6. 유의 사항',

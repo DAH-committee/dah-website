@@ -140,7 +140,7 @@ export function TableToolbar({ editor, editing, flash }) {
       <span className="dt-sep" />
       <Btn icon={TableCellsMerge} label="칸 합치기" disabled={!can('mergeCells')} onClick={() => c().mergeCells().run()} />
       <Btn icon={TableCellsSplit} label="칸 나누기" disabled={!can('splitCell')} onClick={() => c().splitCell().run()} />
-      <Btn icon={Heading} label="제목 행 켜기·끄기" active={info.headerRow} onClick={() => c().toggleHeaderRow().run()} />
+      <Btn icon={Heading} label="제목 행 켜기와 끄기" active={info.headerRow} onClick={() => c().toggleHeaderRow().run()} />
       <span className="dt-sep" />
       <Pop title="칸 채우기" trigger={<span className="dt-fill"><PaintBucket size={17} strokeWidth={1.8} /><i style={{ background: ca.background || '#FFFFFF' }} /></span>}>
         {(close) => <ColorPicker value={ca.background} onPick={(h) => { setCellProps(editor, { background: h }); close() }} onNone={() => { setCellProps(editor, { background: null }); close() }} />}

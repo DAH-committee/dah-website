@@ -21,7 +21,7 @@ export const ko = {
   },
   titles: {
     about: 'About',
-    people: '교수진·멘토',
+    people: '교수진과 멘토',
     faculty: '교수진',
     mentors: '멘토',
     curriculum: '교육과정',
@@ -78,9 +78,9 @@ export const ko = {
   },
   programs: {
     exhibitions: { label: '프로젝트 전시회', desc: '학기별 전공 프로젝트 전시회 아카이브' },
-    contests: { label: '공모전', desc: '전공과 교내외 공모전의 모집·결과 안내' },
-    lectures: { label: '특강', desc: '산업·학계 연사 초청 특강 안내' },
-    showcase: { label: '쇼케이스', desc: '재학생 웹·앱 프로젝트 쇼케이스' },
+    contests: { label: '공모전', desc: '전공과 교내외 공모전의 모집과 결과 안내' },
+    lectures: { label: '특강', desc: '산업과 학계 연사 초청 특강 안내' },
+    showcase: { label: '쇼케이스', desc: '재학생 웹과 앱 프로젝트 쇼케이스' },
   },
   actions: {
     viewAll: '전체 보기',
@@ -125,7 +125,7 @@ export const ko = {
     period: '기간',
     datetime: '일시',
     topic: '주제',
-    team: '팀·개인',
+    team: '팀과 개인',
     description: '설명',
     tools: '활용 툴',
     projectLink: '프로젝트 링크',
@@ -256,22 +256,22 @@ export const ko = {
     message: '문의',
     emailPlaceholder: 'example@hallym.ac.kr',
     contactPlaceholder: '010-0000-0000',
-    privacyTitle: '개인정보 수집·이용 안내 (상담 신청)',
+    privacyTitle: '개인정보 수집과 이용 안내 (상담 신청)',
     privacyItems:
       '수집 항목: 이름, 학년, 주전공, 복수전공, 이메일, 연락처(전화 또는 이메일), 문의 내용',
-    privacyPurpose: '이용 목적: 복수전공·교육과정 상담 응대',
+    privacyPurpose: '이용 목적: 복수전공과 교육과정 상담 응대',
     privacyRetention:
-      '보유·이용 기간: 상담 종료 후 지체 없이 파기(관계 법령에 따른 보관 의무가 있는 경우 제외)',
+      '보유와 이용 기간: 상담 종료 후 지체 없이 파기(관계 법령에 따른 보관 의무가 있는 경우 제외)',
     privacyRefusal:
       '동의 거부 권리: 동의를 거부할 수 있으며, 이 경우 상담 신청이 제한될 수 있습니다.',
     privacyLink: '개인정보처리방침 전문 보기',
-    agree: '상담을 위한 개인정보 수집·이용에 동의합니다.',
+    agree: '상담을 위한 개인정보 수집과 이용에 동의합니다.',
     submit: '상담 신청하기',
     submitting: '신청 중',
     errorName: '이름을 입력해 주세요.',
     errorEmail: '이메일 형식을 확인해 주세요 (예: example@hallym.ac.kr)',
     errorContact: '연락처를 010-0000-0000 형식으로 입력해 주세요.',
-    errorAgree: '개인정보 수집·이용에 동의해 주세요.',
+    errorAgree: '개인정보 수집과 이용에 동의해 주세요.',
     errorSubmit: '신청에 실패했습니다. 잠시 후 다시 시도해 주세요.',
   },
   footer: {

@@ -1,4 +1,4 @@
-// /programs/lectures/:id — 특강 상세 (T2 포스터형)
+// /programs/lectures/:id | 특강 상세 (T2 포스터형)
 import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
@@ -17,7 +17,7 @@ function LectureDetail() {
   const { id } = useParams()
   const { data, loading } = useApi(`/content/lecture/${id}`)
   const item = itemOf(data)
-  // R1(27_I18N): EN 모드는 영문 제목·본문 우선(특강 영문 필수 — 없으면 국문 폴백 뱃지)
+  // R1(27_I18N): EN 모드는 영문 제목·본문 우선(특강 영문 필수 | 없으면 국문 폴백 뱃지)
   const isEn = lang === 'en'
   const title = (isEn && item?.title_en) || item?.title_ko || item?.title
   const body = isEn && item?.body_en ? item.body_en : item?.body
@@ -36,7 +36,7 @@ function LectureDetail() {
       }
     : null
   useSeo({
-    title: title ? `${title} | ${departmentName}${isEn ? ' — Lectures' : ' 특강'}` : undefined,
+    title: title ? `${title} | ${departmentName}${isEn ? ' | Lectures' : ' 특강'}` : undefined,
     description: item
       ? plainText(body) || (isEn ? `${title} is a lecture hosted by ${departmentName}.` : `${title} 관련 ${departmentName} 특강 정보입니다.`)
       : null,

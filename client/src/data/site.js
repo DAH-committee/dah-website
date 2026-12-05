@@ -57,7 +57,7 @@ export const hero = {
   subKr: '미래를 디자인하는 창의적 리더 양성',
   // H4.3: EN 대역(정보 증감 없는 번역) — /en 미러에서 히어로 문구 교체용
   subEn: 'Educating creative leaders who design the future',
-  body: '디지털인문예술전공은 글로벌 혁신을 주도하는 디지털·정보통신기술, 인간을 위한 가치를 구현하는 디자인, 그리고 사람과 사회를 이해하는 인문사회학적 소양을 융합하여 미래의 주역이 될 인재를 양성하는 새로운 융합 프로그램입니다.',
+  body: '디지털인문예술전공은 글로벌 혁신을 주도하는 디지털과 정보통신기술, 인간을 위한 가치를 구현하는 디자인, 그리고 사람과 사회를 이해하는 인문사회학적 소양을 융합하여 미래의 주역이 될 인재를 양성하는 새로운 융합 프로그램입니다.',
   bodyEn: 'Digital Arts and Humanities is a new convergence program that unites digital and information technologies driving global innovation, design that realizes human-centered value, and humanistic insight into people and society, educating students who will lead the future.',
   ctas: [
     { label: '트랙 살펴보기', to: '/tracks', external: false },
@@ -95,7 +95,7 @@ export const finalCta = {
  * @type {{ what: string, why: string, mission: { en: string, kr: string }, vision: Array<{ title: string, body: string }> }}
  */
 export const about = {
-  what: '한림대학교 디지털인문예술전공은 AI와 디지털 트랜스포메이션과 같이 글로벌 혁신을 주도하는 디지털·정보통신기술, 인간을 위한 가치를 구현하는 디자인, 그리고 사람과 사회를 이해하는 인문사회학적 소양이 융합하여 미래의 주역이 될 인재를 양성하는 새로운 융합 프로그램입니다.',
+  what: '한림대학교 디지털인문예술전공은 AI와 디지털 트랜스포메이션과 같이 글로벌 혁신을 주도하는 디지털과 정보통신기술, 인간을 위한 가치를 구현하는 디자인, 그리고 사람과 사회를 이해하는 인문사회학적 소양이 융합하여 미래의 주역이 될 인재를 양성하는 새로운 융합 프로그램입니다.',
   why: '앞으로는 한 전문 영역의 경계를 넘어 다방면의 지식을 통섭할 수 있어야 합니다. 디지털인문예술에서는 개개인의 삶의 질을 높이고 사회의 발전을 이끌고자 인문사회학적 지성에 기술과 디자인을 융합하여 혁신을 창안하는 역량을 키우고자 합니다.',
   mission: {
     en: 'We combine human insight and digital creativity to build a better future.',

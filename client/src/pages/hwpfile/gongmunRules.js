@@ -141,7 +141,7 @@ export function fixGongmunText(text, only) {
 
 export const RULE_KO = {
   date_korean: '날짜 표기(연월일 글자를 온점으로)',
-  date: '날짜 표기(월·일의 0 빼기, 온점)',
+  date: '날짜 표기(월과 일의 0 빼기, 온점)',
   time: '시각 24시각제',
   attachment_space: '붙임 뒤 2칸',
   end_mark: '끝 표시 앞 2칸',

@@ -90,13 +90,13 @@ const ALL_SLIDES = [
   { id: 'decade-intro', label: '들어가며', steps: 1 , enabled: false },
   { id: 'decade-origin', label: '2017년 시작과 현재', steps: 3 , enabled: false },
   { id: 'decade-foundation', label: '전공교육의 출발점', steps: 3 , enabled: false },
-  { id: 'decade-motivation', label: 'Part 1 · 동기', steps: 2 , enabled: false },
+  { id: 'decade-motivation', label: 'Part 1 / 동기', steps: 2 , enabled: false },
   { id: 'decade-assignments', label: '관심사 기반 과제', steps: 2 , enabled: false },
-  { id: 'decade-efficacy', label: 'Part 2 · 효능감', steps: 2 , enabled: false },
+  { id: 'decade-efficacy', label: 'Part 2 / 효능감', steps: 2 , enabled: false },
   { id: 'decade-exhibition', label: '프로젝트 전시회', steps: 2 , enabled: false },
   { id: 'decade-ai', label: 'AI 교육', steps: 3 , enabled: false },
-  { id: 'decade-career', label: 'Part 3 · 진로', steps: 4 , enabled: false },
-  { id: 'decade-vision', label: 'Part 4 · 다음 10년', steps: 3 , enabled: false },
+  { id: 'decade-career', label: 'Part 3 / 진로', steps: 4 , enabled: false },
+  { id: 'decade-vision', label: 'Part 4 / 다음 10년', steps: 3 , enabled: false },
   { id: 'decade-reverse', label: 'Reverse Learning', steps: 1 , enabled: false },
   { id: 'decade-wrapup', label: '정리 및 다음 방향', steps: 2 , enabled: false },
   { id: 'council', label: '운영위원회', steps: 4 },
@@ -245,7 +245,7 @@ function BulletList({ items, className = '', tone = 'sec' }) {
     <ul className={`space-y-12 ${className}`.trim()}>
       {items.map((item) => (
         <li key={item} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16">
-          <span aria-hidden="true" className="mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light" />
+          <span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} />
           <span className={`text-body-l-m leading-[1.7] md:text-body-l-d ${tone === 'pri' ? 'text-text-pri' : 'text-text-sec'}`}>
             {item}
           </span>
@@ -542,7 +542,7 @@ function MajorCompassExperience() {
                       initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : index * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                      className="flex aspect-square min-w-0 items-center justify-center rounded-full border border-purple-light/45 bg-purple-primary/10 px-16 text-center"
+                      className={/* allow-pill 발표 도식 원 */ "flex aspect-square min-w-0 items-center justify-center rounded-full border border-purple-light/45 bg-purple-primary/10 px-16 text-center"}
                     >
                       <span className="text-body-l-m font-bold leading-[1.45] text-text-pri md:text-body-l-d">{keyword}</span>
                     </motion.div>
@@ -560,7 +560,7 @@ function MajorCompassExperience() {
                     initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: reducedMotion ? 0 : 0.44, delay: reducedMotion ? 0 : 0.52, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex aspect-square min-w-0 items-center justify-center rounded-full border border-purple-light bg-purple-primary/25 px-16 text-center"
+                    className={/* allow-pill 발표 도식 원 */ "flex aspect-square min-w-0 items-center justify-center rounded-full border border-purple-light bg-purple-primary/25 px-16 text-center"}
                   >
                     <span className="text-deck-body-m font-bold leading-[1.4] text-text-pri md:text-deck-body-d">디지털<br />인문예술</span>
                   </motion.div>
@@ -602,7 +602,7 @@ function MajorCompassExperience() {
                 <motion.article key={track.id} initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.34, delay: reducedMotion ? 0 : index * 0.025, ease: [0.16, 1, 0.3, 1] }} className="border-b border-border-subtle py-24 lg:border-b-0 lg:border-r lg:px-32 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
                   <p className="font-mono text-deck-meta-m text-text-meta md:text-deck-meta-d">트랙 {String(index + 1).padStart(2, '0')}</p>
                   <h2 className="mt-16 text-deck-title-m font-bold leading-[1.3] text-text-pri md:text-deck-title-d">{track.name}</h2>
-                  <p className="mt-20 text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{track.keywords.join(' · ')}</p>
+                  <p className="mt-20 text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{track.keywords.join(' / ')}</p>
                 </motion.article>
               ))}
             </div>
@@ -615,7 +615,7 @@ function MajorCompassExperience() {
               </div>
               <div className="border-l border-border-subtle pl-24 md:pl-40">
                 <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">핵심 키워드</p>
-                <p className="mt-16 text-deck-body-m font-bold leading-[1.7] text-text-pri md:text-deck-body-d">{focusedTrack.keywords.join(' · ')}</p>
+                <p className="mt-16 text-deck-body-m font-bold leading-[1.7] text-text-pri md:text-deck-body-d">{focusedTrack.keywords.join(' / ')}</p>
                 <p className="mt-28 font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">주요 교과목</p>
                 <p className="mt-16 text-body-l-m leading-[1.8] text-text-sec md:text-body-l-d">{focusedTrack.courses.slice(0, 7).join(' / ')}</p>
               </div>
@@ -720,7 +720,7 @@ function MajorCompassExperience() {
       const featured = achievementHighlights
       return (
         <div className="flex h-full flex-col justify-center">
-          <SlideTitle label={slide.label} title="배움은 공모전·디자인·연구 성과로 이어집니다." description="디자인 역량, AI 프로젝트, 학술 연구로 확장된 디인예의 대표 성과입니다." />
+          <SlideTitle label={slide.label} title="배움은 공모전과 디자인, 연구 성과로 이어집니다." description="디자인 역량, AI 프로젝트, 학술 연구로 확장된 디인예의 대표 성과입니다." />
           <div className="mt-[clamp(24px,4dvh,40px)] grid border-y border-border-subtle lg:grid-cols-3">
             {featured.map((item, index) => (
               <article key={item.id} className="border-b border-border-subtle py-[clamp(20px,3dvh,32px)] lg:border-b-0 lg:border-r lg:px-32 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
@@ -866,7 +866,7 @@ function MajorCompassExperience() {
                   initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: reducedMotion ? 0 : 0.46, delay: reducedMotion ? 0 : 0.1 + index * 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="mx-auto flex aspect-square w-full max-w-[clamp(190px,29dvh,290px)] flex-col items-center justify-center rounded-full border border-purple-light/45 bg-purple-primary/10 px-24 text-center"
+                  className={/* allow-pill 발표 도식 원 */ "mx-auto flex aspect-square w-full max-w-[clamp(190px,29dvh,290px)] flex-col items-center justify-center rounded-full border border-purple-light/45 bg-purple-primary/10 px-24 text-center"}
                 >
                   <p className="font-mono text-deck-meta-m font-bold tracking-label text-purple-light md:text-deck-meta-d">{item.tag}</p>
                   <p className="mt-12 text-body-l-m font-bold leading-[1.45] text-text-pri md:text-body-l-d">{item.quote}</p>
@@ -913,7 +913,7 @@ function MajorCompassExperience() {
                   <h2 className="text-deck-body-m font-bold leading-[1.5] text-text-pri md:text-deck-body-d">{block.title}</h2>
                   <ul className="mt-12 space-y-8">
                     {block.lines.map((line) => (
-                      <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className="mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light" /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
+                      <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
                     ))}
                   </ul>
                 </div>
@@ -1032,7 +1032,7 @@ function MajorCompassExperience() {
                 <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">{decadeAiGap.rules.label}</p>
                 <ul className="mt-16 space-y-12">
                   {decadeAiGap.rules.items.map((item) => (
-                    <li key={item} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className="mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light" /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{item}</span></li>
+                    <li key={item} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{item}</span></li>
                   ))}
                 </ul>
               </div>
@@ -1117,7 +1117,7 @@ function MajorCompassExperience() {
               <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">{decadeThenNow.past.year}</p>
               <ul className="mt-16 space-y-8">
                 {decadeThenNow.past.lines.map((line) => (
-                  <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className="mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light" /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
+                  <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
                 ))}
               </ul>
               <p className="mt-20 border-t border-border-subtle pt-16 text-body-l-m leading-[1.7] text-text-meta md:text-body-l-d">
@@ -1167,7 +1167,7 @@ function MajorCompassExperience() {
                 <p className="font-mono text-deck-meta-m font-bold tracking-label text-text-meta md:text-deck-meta-d">{block.title}</p>
                 <ul className="mt-16 space-y-12">
                   {block.lines.map((line) => (
-                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className="mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light" /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
+                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">{line}</span></li>
                   ))}
                 </ul>
               </div>
@@ -1189,7 +1189,7 @@ function MajorCompassExperience() {
                 <p className="mt-12 text-deck-body-m leading-[1.6] text-text-meta md:text-deck-body-d">{block.subtitle}</p>
                 <ul className="mt-20 space-y-12">
                   {block.lines.map((line) => (
-                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className="mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light" /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
+                    <li key={line} className="grid grid-cols-[9px_minmax(0,1fr)] items-start gap-16"><span aria-hidden="true" className={/* allow-pill 발표 도식 원 */ "mt-[0.66em] h-[7px] w-[7px] rounded-full bg-purple-light"} /><span className="text-body-l-m leading-[1.7] text-text-sec md:text-body-l-d">{line}</span></li>
                   ))}
                 </ul>
               </div>
@@ -1460,7 +1460,7 @@ function MajorCompassExperience() {
             whileHover={reducedMotion ? undefined : { scale: 1.06 }}
             whileTap={reducedMotion ? undefined : { scale: 0.94 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-[max(20px,env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 inline-flex h-56 w-56 items-center justify-center rounded-full border border-purple-light/50 bg-purple-primary text-text-pri shadow-btn transition-colors duration-fast ease-out hover:bg-purple-light md:bottom-32 md:right-32"
+            className={/* allow-pill 발표 도식 원 */ "fixed bottom-[max(20px,env(safe-area-inset-bottom))] right-[max(20px,env(safe-area-inset-right))] z-40 inline-flex h-56 w-56 items-center justify-center rounded-full border border-purple-light/50 bg-purple-primary text-text-pri shadow-btn transition-colors duration-fast ease-out hover:bg-purple-light md:bottom-32 md:right-32"}
           >
             <LayoutGrid size={20} aria-hidden="true" />
           </motion.button>

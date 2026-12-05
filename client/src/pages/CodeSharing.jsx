@@ -1,7 +1,6 @@
 import { Download } from 'lucide-react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
-import SectionLabel from '../components/common/SectionLabel'
 import Reveal from '../components/common/Reveal'
 import Tag from '../components/common/Tag'
 import Table from '../components/common/Table'
@@ -86,7 +85,6 @@ function CodeSharing() {
         <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
             <div className="flex flex-wrap items-center gap-12">
-              <SectionLabel index="01" text="OVERVIEW" />
               <KoreanOnlyBadge />
               {/* 코드쉐어링 단일 문서 편집(admin+, 13_CMS_SPEC 1절) — 비로그인 미렌더 */}
               <EditPencil type="codesharing" to="/admin/codesharing" />
@@ -114,8 +112,7 @@ function CodeSharing() {
         {steps.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="02" text="PROCESS" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('sections.procedure')}
               </h2>
             </Reveal>
@@ -137,8 +134,7 @@ function CodeSharing() {
         {/* 03 교과목 대체형 코드쉐어링 — 값(없음) */}
         <Container as="section" className="pt-section-m md:pt-section-d">
           <Reveal>
-            <SectionLabel index="03" text="SUBSTITUTE" />
-            <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+            <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
               {t('codesharing.substituteType')}
             </h2>
             <p className="mt-16 max-w-lead text-body-m leading-relaxed text-text-sec md:text-body-d">
@@ -178,8 +174,7 @@ function CodeSharing() {
         {recognizedCourses.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="04" text="RECOGNITION" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('codesharing.recognizedType')}
               </h2>
               {recognizedNote && (
@@ -207,8 +202,7 @@ function CodeSharing() {
         {departments.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="05" text="CREDIT" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('codesharing.creditType')}
               </h2>
               {creditNote && (
@@ -229,8 +223,7 @@ function CodeSharing() {
         {graduation.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="06" text="GRADUATION" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('codesharing.graduationTitle')}
               </h2>
             </Reveal>

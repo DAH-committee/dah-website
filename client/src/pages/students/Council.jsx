@@ -189,7 +189,7 @@ function HyunhoEasterEggModal({ status, onClose, onSubmitted }) {
                 </label>
                 <label className="flex cursor-pointer items-start gap-8 text-small-m leading-relaxed text-text-sec">
                   <input required type="checkbox" checked={form.privacy_agreed} onChange={(e) => setForm((v) => ({ ...v, privacy_agreed: e.target.checked }))} className="mt-4 h-16 w-16 accent-purple-primary" />
-                  <span>이름·학번·전화번호를 이스터에그 참여 기록과 경품 안내 목적으로 수집하는 데 동의합니다.</span>
+                  <span>이름과 학번, 전화번호를 이스터에그 참여 기록과 경품 안내 목적으로 수집하는 데 동의합니다.</span>
                 </label>
               </>
             )}

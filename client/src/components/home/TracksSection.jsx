@@ -1,4 +1,3 @@
-import SectionLabel from '../common/SectionLabel'
 import Reveal from '../common/Reveal'
 import GlassCard from '../common/GlassCard'
 import Tag from '../common/Tag'
@@ -19,8 +18,7 @@ function TracksSection() {
     <section className="py-section-m lg:py-section-d">
       <Container>
         <Reveal>
-          <SectionLabel index="02" text="TRACKS" />
-          <h2 className="mt-24 max-w-2xl text-h1-m font-extrabold leading-snug tracking-display text-text-pri lg:text-h1-d">
+          <h2 className="max-w-2xl text-h1-m font-extrabold leading-snug tracking-display text-text-pri lg:text-h1-d">
             {t('sections.tracks')}
           </h2>
         </Reveal>

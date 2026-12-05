@@ -307,7 +307,7 @@ export function VersionsPanel({ ctx }) {
             </div>
             <p className="hf-ver__note">
               {v.note || '(설명 없음)'}
-              {v.created_by ? ` · ${v.created_by}` : ''}
+              {v.created_by ? ` / ${v.created_by}` : ''}
             </p>
             {v.version !== current && (
               <div className="hf-actions hf-actions--row">

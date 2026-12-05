@@ -1,7 +1,7 @@
-// /students/clubs/:id — 동아리 상세 (Y3-5, 33_PHASE18)
+// /students/clubs/:id | 동아리 상세 (Y3-5, 33_PHASE18)
 // 로고·이름·분야·소개·활동·추천 대상 + 사이트 링크 버튼(새 탭). 목록 카드 클릭으로 진입한다.
 // 데이터: GET /content/club/:id. 오프라인·미존재 시 data/clubs.js 원문 폴백(id 매칭).
-// 원문 보존 — 소개·활동·추천 대상 문장은 시드 원문 그대로 렌더한다.
+// 원문 보존 | 소개·활동·추천 대상 문장은 시드 원문 그대로 렌더한다.
 import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
@@ -32,7 +32,7 @@ function normalize(row, isEn) {
     logo: row.poster_url || null,
     hasBg: Boolean(row.has_bg),
     siteUrl: row.site_url || row.external_url || null,
-    // 정적 폴백(문자열 id)은 어드민 수정 대상이 아니다 — 편집 연필은 DB 행에만
+    // 정적 폴백(문자열 id)은 어드민 수정 대상이 아니다 | 편집 연필은 DB 행에만
     isRemote: typeof row.id === 'number',
   }
 }
@@ -73,7 +73,7 @@ function ClubDetail() {
     : '한림대학교 디지털인문예술전공'
 
   useSeo({
-    title: club?.title ? `${club.title} | ${departmentName}${isEn ? ' — Clubs' : ' 동아리'}` : undefined,
+    title: club?.title ? `${club.title} | ${departmentName}${isEn ? ' | Clubs' : ' 동아리'}` : undefined,
     description: club?.intro || null,
     image: club?.logo,
     jsonLd: club ? breadcrumbJsonLd([

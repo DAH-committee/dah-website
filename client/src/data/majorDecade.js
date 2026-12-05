@@ -27,7 +27,7 @@ export const decadeIntro = {
 export const decadeOrigin = {
   title: '디인예전공의 시작과 현재',
   past: {
-    label: '2017년 2학기 · 첫 프로젝트 전시회',
+    label: '2017년 2학기 / 첫 프로젝트 전시회',
     images: [
       {
         src: '/images/decade/exhibition-2017.webp',
@@ -38,7 +38,7 @@ export const decadeOrigin = {
     ],
   },
   present: {
-    label: '2026년 1학기 · 제18회 프로젝트 전시회',
+    label: '2026년 1학기 / 제18회 프로젝트 전시회',
     images: [
       {
         src: '/images/decade/exhibition-2026-hero.webp',
@@ -116,7 +116,7 @@ export const decadeParts = {
 }
 
 export const decadeFamiliar = {
-  label: 'Part 1 · 동기',
+  label: 'Part 1 / 동기',
   title: '익숙한 것을 낯설게 보기',
   blocks: [
     {
@@ -144,7 +144,7 @@ export const decadeFamiliar = {
 }
 
 export const decadeAssignments = {
-  label: 'Part 1 · 동기',
+  label: 'Part 1 / 동기',
   title: '학생 관심사로 만든 과제들',
   items: [
     { title: '엔터테인먼트 컬처 분석', detail: '좋아하는 콘텐츠를 데이터로 분석해봅니다. 덕질이 그대로 분석 훈련이 됩니다' },
@@ -161,14 +161,14 @@ export const decadeAssignments = {
 }
 
 export const decadeProject = {
-  label: 'Part 2 · 효능감',
+  label: 'Part 2 / 효능감',
   title: '수업마다 결과물이 남게 했습니다',
   lead: '모든 전공 수업을 프로젝트 기반으로 운영하고, 공개할 수 있는 결과물로 마무리합니다.',
   steps: [
     { title: '문제 발견', detail: '학생이 스스로 주제 선정' },
-    { title: '조사 · 분석', detail: '데이터 수집, 사용자 조사' },
+    { title: '조사 / 분석', detail: '데이터 수집, 사용자 조사' },
     { title: '제작', detail: 'AI 도구로 직접 구현' },
-    { title: '공개', detail: '포스터 · 웹사이트 · 영상' },
+    { title: '공개', detail: '포스터 / 웹사이트 / 영상' },
     { title: '축적', detail: '개인 포트폴리오로 누적' },
   ],
   footer: [
@@ -178,7 +178,7 @@ export const decadeProject = {
 }
 
 export const decadeExhibition = {
-  label: 'Part 2 · 효능감',
+  label: 'Part 2 / 효능감',
   title: '프로젝트 전시회',
   lead: '2017년 2학기, 첫 전시회 이후 매 학기 열고 있습니다.',
   stats: [
@@ -192,7 +192,7 @@ export const decadeExhibition = {
   },
   output: {
     label: '산출물 형태',
-    detail: '포스터  ·  앱 디자인/개발  ·  웹사이트  ·  유튜브 영상  ·  데이터 대시보드 등',
+    detail: '포스터 / 앱 디자인/개발 / 웹사이트 / 유튜브 영상 / 데이터 대시보드 등',
   },
   shot: {
     image: '/images/decade/exhibition-2026-works.webp',
@@ -202,7 +202,7 @@ export const decadeExhibition = {
 }
 
 export const decadeAiGap = {
-  label: 'Part 2 · 효능감',
+  label: 'Part 2 / 효능감',
   title: 'AI 수업은 격차를 확인하는 것부터',
   titleNote: 'AI 격차에 대한 메타인지',
   lead: '사용법부터 가르치면 잘 쓰는 학생은 더 잘 쓰고 못 쓰는 학생은 포기합니다. 학기 초에 격차를 스스로 확인하는 과제를 먼저 냅니다.',
@@ -217,13 +217,13 @@ export const decadeAiGap = {
     items: [
       'AI를 쓰게 하되 쓴 과정을 기록하게 합니다',
       '수업마다 AI 사용 기준을 밝힙니다 (교수학습센터, 교양과 연계)',
-      '주 도구: ChatGPT · Claude · Gemini · Notion',
+      '주 도구: ChatGPT / Claude / Gemini / Notion',
     ],
   },
 }
 
 export const decadeStorybook = {
-  label: 'Part 2 · 효능감',
+  label: 'Part 2 / 효능감',
   title: '제미나이 스토리북 사례',
   images: [
     { src: '/images/decade/ai-storybook-strip.webp', alt: '제미나이 스토리북으로 만든 결과물 장면', w: 928, h: 320 },
@@ -232,7 +232,7 @@ export const decadeStorybook = {
 }
 
 export const decadeDemo = {
-  label: 'Part 2 · 효능감',
+  label: 'Part 2 / 효능감',
   title: '교수가 직접 써서 보여줍니다',
   lead: 'AI 격차를 확인한 다음이 중요합니다. 교수가 써보고 좋았던 것 한두 개를 그 자리에서 보여주면 학습효과가 높습니다.',
   listLabel: '수업에서 보여주는 것',
@@ -251,20 +251,20 @@ export const decadeDemo = {
 }
 
 export const decadeJobMap = {
-  label: 'Part 3 · 진로',
+  label: 'Part 3 / 진로',
   title: '1주차에 보여주는 직군 지도',
   lead: '이 전공을 하면 어떤 일을 하게 되는지를 네 묶음으로 먼저 보여줍니다.',
   groups: [
-    { title: 'UX/UI 디자인 기획 · 제작', detail: 'UX 디자이너, 시각 디자이너\n사회혁신디자인, 크리에이터 · 디지털 마케터' },
-    { title: '데이터 분석 · 활용', detail: '데이터 사이언티스트 · AI 연구원\n비즈니스 애널리스트' },
-    { title: 'AI 서비스 기획 · 개발', detail: 'AI 서비스 기획자/디자이너/개발자, 프로덕트 매니저' },
+    { title: 'UX/UI 디자인 기획 / 제작', detail: 'UX 디자이너, 시각 디자이너\n사회혁신디자인, 크리에이터 / 디지털 마케터' },
+    { title: '데이터 분석 / 활용', detail: '데이터 사이언티스트 / AI 연구원\n비즈니스 애널리스트' },
+    { title: 'AI 서비스 기획 / 개발', detail: 'AI 서비스 기획자/디자이너/개발자, 프로덕트 매니저' },
     { title: '엔터테인먼트산업', detail: '디지털 아트 디렉터, 문화콘텐츠 기획자, 전시 기획자,\nK-Culture 기획자/제작자' },
   ],
   footer: '교수와 학생이 전공에 대한 소속감과 방향성을 공유합니다.',
 }
 
 export const decadeSolopreneurShot = {
-  label: 'Part 3 · 진로',
+  label: 'Part 3 / 진로',
   title: '대융합의 시대이자, AI솔로프리너의 시대!',
   image: '/images/decade/stack-2017-2026.webp',
   alt: '2017년과 2026년의 기술 스택 차이를 키 높이로 비교한 그림',
@@ -272,7 +272,7 @@ export const decadeSolopreneurShot = {
 }
 
 export const decadeThenNow = {
-  label: 'Part 3 · 진로',
+  label: 'Part 3 / 진로',
   title: '2017년 vs. 2026년',
   lead: '한 사람이 혼자 할 수 있는 일의 범위가 이만큼 달라졌습니다.',
   past: {
@@ -283,22 +283,22 @@ export const decadeThenNow = {
   present: {
     year: '2026',
     items: [
-      { title: '기획 · 리서치', detail: '문제를 찾고 정의' },
-      { title: '디자인 · 프로토타입', detail: '화면과 흐름을 직접 제작' },
+      { title: '기획 / 리서치', detail: '문제를 찾고 정의' },
+      { title: '디자인 / 프로토타입', detail: '화면과 흐름을 직접 제작' },
       { title: '데이터 분석', detail: '근거를 확인' },
-      { title: '개발 · 배포', detail: '노코드와 바이브 코딩으로' },
-      { title: '콘텐츠 · 영상', detail: '알리는 것까지 직접' },
-      { title: '운영 · 개선', detail: '공유하고 개선' },
+      { title: '개발 / 배포', detail: '노코드와 바이브 코딩으로' },
+      { title: '콘텐츠 / 영상', detail: '알리는 것까지 직접' },
+      { title: '운영 / 개선', detail: '공유하고 개선' },
     ],
   },
   footer: '예전에는 이걸 다 배워야 혼자 할 수 있었습니다. 지금은 AI와 함께 할 수 있습니다.',
 }
 
 export const decadeCompetency = {
-  label: 'Part 4 · 디인예 비전',
+  label: 'Part 4 / 디인예 비전',
   title: '프로젝트의 기반 다섯가지 역량',
   lead: '문제를 찾는 것부터 해결까지를 한 흐름으로 두고 그 안에 다섯 역량(feat. AI)을 넣었습니다.',
-  flow: ['문제 발굴', '문제 정의', '해결안 설계', '프로토타입 구현', '공개 · 검증'],
+  flow: ['문제 발굴', '문제 정의', '해결안 설계', '프로토타입 구현', '공개 / 검증'],
   items: [
     { title: '지역과 글로벌 이슈 탐색', detail: '문제를 사람의 경험으로 다시 살펴보기' },
     { title: '디자인 씽킹', detail: '무엇을 개선하고 해결하고 목표로 하고 있는가' },
@@ -310,7 +310,7 @@ export const decadeCompetency = {
 }
 
 export const decadeSolopreneur = {
-  label: 'Part 4 · 디인예 비전',
+  label: 'Part 4 / 디인예 비전',
   title: 'AI 솔로프리너',
   definition: 'AI를 팀처럼 써서 혼자서도 기획부터 제작, 출시, 운영까지 해내는 사람',
   blocks: [
@@ -335,7 +335,7 @@ export const decadeSolopreneur = {
 }
 
 export const decadeReverse = {
-  label: 'Part 4 · 디인예 비전',
+  label: 'Part 4 / 디인예 비전',
   title: '새로운 시도: Reverse Learning & Scaling Up',
   lead: '가르치는 순서와 목표를 다르게!',
   blocks: [

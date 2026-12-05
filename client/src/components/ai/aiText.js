@@ -34,7 +34,7 @@ function cleanProse(p) {
     // 표: 구분선은 버리고 칸은 가운뎃점으로 이어 한 줄로
     if (/^\s*\|.*\|\s*$/.test(line)) {
       if (/^[\s|:\-]+$/.test(line)) continue
-      line = line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()).filter(Boolean).join(' · ')
+      line = line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()).filter(Boolean).join(' / ')
     }
     // 가로줄
     if (/^\s*([-*_]\s*){3,}$/.test(line)) continue

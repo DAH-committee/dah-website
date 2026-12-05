@@ -2099,7 +2099,7 @@ export default function SlidesEditor() {
             <Pop label="가져오기" align="right" icon={<Upload size={18} />} text="가져오기" className="sl-pop--row">
               {(close) => (
                 <div className="sl-menu-list">
-                  <button type="button" onClick={() => { close(); importInput.current?.click() }}>PPTX 가져오기 (키노트·파워포인트·구글 슬라이드)</button>
+                  <button type="button" onClick={() => { close(); importInput.current?.click() }}>PPTX 가져오기 (키노트와 파워포인트, 구글 슬라이드)</button>
                 </div>
               )}
             </Pop>

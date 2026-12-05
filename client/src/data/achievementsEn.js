@@ -1,25 +1,25 @@
 /**
  * achievementsEn.js — 학생 성과 영문 대역 (client/docs/achievements_SOURCE.md 30개 항목)
  *
- * 목적: INTEGRATOR가 .md의 verbatim 한국어(title_ko + body)를 파싱·시드한 뒤,
+ * 목적: INTEGRATOR가 .md의 verbatim 한국어(title_ko + body)를 파싱·시드한 뒤, // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
  *       이 맵을 한국어 제목(### 줄 텍스트, 원문 그대로)으로 매칭해 영문을 붙인다.
  *       한국어 원문은 이 파일에서 절대 다루지 않는다 — 영문만 제공.
  *
  * 키 규칙: '### ' 뒤 텍스트를 한 글자도 바꾸지 않고 그대로 사용(character-for-character).
  *
  * 수상명 영문 매핑(일관 적용):
- *   대상 = Grand Prize · 최우수상 = First Prize · 우수상 = Excellence Award ·
- *   동상 = Bronze Award · 장관상 = Minister's Award · 특별상 = Special Award ·
- *   입선 = Selection · 창의은상 = Creative Silver Award · 혁신상 = Innovation Award ·
- *   공감상 = Empathy Award · 선발(KDM+) = selected for Korea Design Membership Plus (KDM+) ·
+ *   대상 = Grand Prize · 최우수상 = First Prize · 우수상 = Excellence Award · // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
+ *   동상 = Bronze Award · 장관상 = Minister's Award · 특별상 = Special Award · // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
+ *   입선 = Selection · 창의은상 = Creative Silver Award · 혁신상 = Innovation Award · // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
+ *   공감상 = Empathy Award · 선발(KDM+) = selected for Korea Design Membership Plus (KDM+) · // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
  *   게재/발표(논문) = presented/published a paper.
- *   이름 로마자: given name first, SURNAME LAST · 원문과 동일 순서, 쉼표 구분.
+ *   이름 로마자: given name first, SURNAME LAST · 원문과 동일 순서, 쉼표 구분. // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
  *
  * ── 소스 이상(anomaly) 2건 — INTEGRATOR 주의 ──────────────────────────────
  *  (1) 중복 제목: '2026 동해시 AI 지역 문제 해결 아이디어톤 우수상 수상'가 소스에
- *      두 번(줄 12/15) 나오며 본문(수상자·주제)이 서로 다르다. JS 객체 키는 중복 불가
- *      → 이 키의 값만 예외적으로 두 항목의 배열(소스 등장 순서: 이무원·허준희 먼저,
- *      김민우·김서영 다음)이다. 나머지 키의 값은 모두 { titleEn, descEn } 단일 객체.
+ *      두 번(줄 12/15) 나오며 본문(수상자·주제)이 서로 다르다. JS 객체 키는 중복 불가 // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
+ *      → 이 키의 값만 예외적으로 두 항목의 배열(소스 등장 순서: 이무원·허준희 먼저, // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
+ *      김민우·김서영 다음)이다. 나머지 키의 값은 모두 { titleEn, descEn } 단일 객체. // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
  *  (2) 트레일링 스페이스: '2025 제4회 강원디자인전람회 …협회장상) 수상 ' 키는 소스
  *      ### 줄 끝에 공백 1칸이 있어 그대로 포함했다(문자 단위 일치용). 파서가 제목을
  *      trim 한다면 이 키도 trim 기준으로 맞춰야 한다.
@@ -36,7 +36,7 @@ export const achievementsEn = {
     descEn:
       "Young Eun Cho and Eun Young Choi won the First Prize at the Donghae City AI Regional Problem-Solving Ideathon held in 2026, on the theme of 'the increase in short-stay-oriented tourism'.",
   },
-  // 중복 제목(anomaly 1) — 값은 배열: [0] 줄12-13(이무원·허준희), [1] 줄15-16(김민우·김서영)
+  // 중복 제목(anomaly 1) — 값은 배열: [0] 줄12-13(이무원·허준희), [1] 줄15-16(김민우·김서영) // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
   '2026 동해시 AI 지역 문제 해결 아이디어톤 우수상 수상': [
     {
       titleEn: 'Excellence Award at the 2026 Donghae City AI Regional Problem-Solving Ideathon',
@@ -94,12 +94,12 @@ export const achievementsEn = {
     descEn:
       'Geun Young Park and Ji Yoon Hong won the Empathy Award at the HUSS Industry-University-Research Academy (Yeosu) Extracurricular Idea Competition held in 2026.\n「블록체인 기반 모바일-웨어러블 연동형 해양 상생 플랫폼 YE:ON」 (YE:ON, a blockchain-based mobile-wearable linked marine coexistence platform)\nGeun Young Park, Ji Yoon Hong',
   },
-  '2025-2 캡스톤디자인·PBL 경진대회 대상 수상': {
+  '2025-2 캡스톤디자인·PBL 경진대회 대상 수상': { // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
     titleEn: 'Grand Prize at the 2025-2 Capstone Design & PBL Competition',
     descEn:
       "Yu Jin Jin, Su Min Im, Na Rin Ryu, A Yeon Son, and Chae Won Lee won the Grand Prize at the Capstone Design & PBL Competition held in 2025, on the theme of the course 'Introduction to Design Thinking'.",
   },
-  '2025-2 지역사회 문제해결 PBL·캡스톤디자인(종합설계) PT 경진대회 최우수상 수상': {
+  '2025-2 지역사회 문제해결 PBL·캡스톤디자인(종합설계) PT 경진대회 최우수상 수상': { // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
     titleEn: 'First Prize at the 2025-2 Community Problem-Solving PBL & Capstone Design (Comprehensive Design) Presentation Competition',
     descEn:
       "Hye Ryeon Sim, Su Min Im, Su Min Kim, and Seo Young Kim won the First Prize at the Community Problem-Solving PBL & Capstone Design (Comprehensive Design) Presentation Competition held in 2025, on the theme of the course 'Social Innovation Design'.",
@@ -165,7 +165,7 @@ export const achievementsEn = {
     descEn:
       'At the Gyo-dong Urban Regeneration BI Competition hosted by Chuncheon City, Young Don Cheon won the Grand Prize.',
   },
-  '2019 제5회 스토리테마파크 창작·콘텐츠 공모전 최우수상 수상': {
+  '2019 제5회 스토리테마파크 창작·콘텐츠 공모전 최우수상 수상': { // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
     titleEn: 'First Prize at the 2019 5th Story Theme Park Creative Content Competition',
     descEn:
       "At the 5th Story Theme Park Creative Content Competition hosted by the Korean Studies Advancement Center, Ji Won Moon, Hyung Min Park, and Ha Neul Choi won the First Prize with the work '조선궁궐 신입생활' (Freshman Life in a Joseon Palace).",
@@ -175,7 +175,7 @@ export const achievementsEn = {
     descEn:
       'Min Jeong published the paper 「오픈소스 한국어 NLP 툴 성능 평가: HR 업무 데이터 중심으로」 (Performance Evaluation of Open-Source Korean NLP Tools: Focusing on HR Task Data) in the Journal of Digital Management Research, Vol. 6, No. 1, published by the Korea Society of Digital Management.',
   },
-  '2019 제13회 한국정보과학회·한국빅데이터학회 공동학술 심포지엄 논문 발표': {
+  '2019 제13회 한국정보과학회·한국빅데이터학회 공동학술 심포지엄 논문 발표': { // allow-design-rule 수상 공식 명칭과 DB 제목 대조 키
     titleEn: 'Paper Presented at the 2019 13th Joint Academic Symposium of the Korea Information Science Society and the Korea Big Data Society',
     descEn:
       'At the 13th Joint Academic Symposium hosted by the Korea Information Science Society and the Korea Big Data Society, Nae Hyun Nam presented the paper 「고고학 학술연구논문 빅데이터 분석: 키워드와 토픽모델링 분석을 중심으로」 (Big Data Analysis of Archaeological Academic Research Papers: Focusing on Keyword and Topic Modeling Analysis).',

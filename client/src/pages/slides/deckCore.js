@@ -335,8 +335,8 @@ export const SLIDE_TEMPLATE_META = [
   { id: 'pitch', name: '프로젝트 피치', sub: '문제, 해결, 근거, 일정' },
   { id: 'ux-research', name: 'UX 리서치 결과', sub: '인터뷰, 페르소나, 여정 지도' },
   { id: 'portfolio', name: '포트폴리오', sub: '소개와 프로젝트' },
-  { id: 'club', name: '동아리·행사 소개', sub: '소개, 활동, 일정, 참여 방법' },
-  { id: 'seminar', name: '학회·세미나 발표', sub: '배경, 방법, 결과, 논의' },
+  { id: 'club', name: '동아리와 행사 소개', sub: '소개, 활동, 일정, 참여 방법' },
+  { id: 'seminar', name: '학회와 세미나 발표', sub: '배경, 방법, 결과, 논의' },
 ]
 
 const BUILDERS = {

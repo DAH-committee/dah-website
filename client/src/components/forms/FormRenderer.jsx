@@ -36,9 +36,9 @@ function ScaleRow({ name, min, max, value, onChange, minLabel, maxLabel, invalid
               <input type="radio" name={name} value={n} checked={checked} onChange={() => onChange(String(n))} className="peer sr-only" />
               <span
                 aria-hidden="true"
-                className={`flex h-24 w-24 items-center justify-center rounded-full border-2 transition-colors duration-fast ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-border-focus peer-focus-visible:ring-offset-2 ${checked ? 'border-purple-primary' : 'border-border-strong'}`}
+                className={/* allow-pill 라디오 동그라미 */ `flex h-24 w-24 items-center justify-center rounded-full border-2 transition-colors duration-fast ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-border-focus peer-focus-visible:ring-offset-2 ${checked ? 'border-purple-primary' : 'border-border-strong'}`}
               >
-                {checked && <span className="h-12 w-12 rounded-full bg-purple-primary" />}
+                {checked && <span className={/* allow-pill 라디오 동그라미 */ "h-12 w-12 rounded-full bg-purple-primary"} />}
               </span>
             </label>
           )
@@ -137,8 +137,8 @@ function GridInput({ field, value, onChange, invalid }) {
                     <td key={c} className="p-0 text-center">
                       <label className={`flex min-h-11 min-w-11 items-center justify-center ${taken ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'}`}>
                         <input type={multi ? 'checkbox' : 'radio'} name={`${field.id}-${ri}`} checked={Boolean(checked)} disabled={taken} onChange={() => toggle(r, c)} className="peer sr-only" aria-label={`${r}: ${c}`} />
-                        <span aria-hidden="true" className={`flex h-20 w-20 items-center justify-center border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-border-focus peer-focus-visible:ring-offset-2 ${multi ? 'rounded-sm' : 'rounded-full'} ${checked ? 'border-purple-primary' : 'border-border-strong'} ${multi && checked ? 'bg-purple-primary' : ''}`}>
-                          {checked && !multi && <span className="h-8 w-8 rounded-full bg-purple-primary" />}
+                        <span aria-hidden="true" className={`flex h-20 w-20 items-center justify-center border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-border-focus peer-focus-visible:ring-offset-2 ${/* allow-pill 라디오 동그라미 */ multi ? 'rounded-sm' : 'rounded-full'} ${checked ? 'border-purple-primary' : 'border-border-strong'} ${multi && checked ? 'bg-purple-primary' : ''}`}>
+                          {checked && !multi && <span className={/* allow-pill 라디오 동그라미 */ "h-8 w-8 rounded-full bg-purple-primary"} />}
                           {checked && multi && <span className="h-8 w-8 rounded-sm bg-bg-panel" />}
                         </span>
                       </label>
@@ -193,7 +193,7 @@ function FormField({
   const errorId = `${field.id}-error`
   const label = field.label_ko || field.label_en || field.id
   const pts = field.quiz?.points > 0 ? `${field.quiz.points}점` : ''
-  const common = { label, required: field.required, hint: [pts, field.hint_ko].filter(Boolean).join(' · ') || undefined, error }
+  const common = { label, required: field.required, hint: [pts, field.hint_ko].filter(Boolean).join(' / ') || undefined, error }
   const errorProps = error ? { 'aria-invalid': 'true', 'aria-describedby': errorId } : {}
   const isCourse = field.id === courseFieldId
   const lockNote = isCourse && courseLocked ? <p className="text-small-m text-text-meta">{COURSE_LOCK_NOTE}</p> : null

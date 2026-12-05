@@ -1,4 +1,4 @@
-// /news/:id — 공지 상세
+// /news/:id | 공지 상세
 import { useParams } from 'react-router-dom'
 import { Download, ExternalLink, Paperclip } from 'lucide-react'
 import PageBanner from '../components/layout/PageBanner'
@@ -47,7 +47,7 @@ function NewsDetail() {
   const fallback = offline ? notices.find((n) => n.id === id) : null
   const post = itemOf(data) ?? fallback
 
-  // R1(27_I18N): EN 모드는 영문 필드 우선(공지는 영문 선택 — 없으면 국문 폴백 + Korean only 뱃지)
+  // R1(27_I18N): EN 모드는 영문 필드 우선(공지는 영문 선택 | 없으면 국문 폴백 + Korean only 뱃지)
   const isEn = lang === 'en'
   const title = (isEn && post?.title_en) || post?.title_ko || post?.title || ''
   const body = isEn && post?.body_en ? post.body_en : post?.body
@@ -61,7 +61,7 @@ function NewsDetail() {
   // K2-3 데이터 계약: posts.gallery = 이미지 URL 배열 → 본문 아래 갤러리
   const gallery = (Array.isArray(post?.gallery) ? post.gallery : []).filter(Boolean)
   useSeo({
-    title: title ? `${title} | ${departmentName}${isEn ? ' — Notices' : ''}` : undefined,
+    title: title ? `${title} | ${departmentName}${isEn ? ' | Notices' : ''}` : undefined,
     description: post
       ? plainText(body) || (isEn ? `${title} is a notice from ${departmentName}.` : `${title} 관련 ${departmentName} 공지사항입니다.`)
       : null,
@@ -156,7 +156,7 @@ function NewsDetail() {
                 </p>
               )}
 
-              {/* K2-3: 이미지 갤러리 — 본문 아래 그리드, 원본은 새 탭 */}
+              {/* K2-3: 이미지 갤러리 | 본문 아래 그리드, 원본은 새 탭 */}
               {gallery.length > 0 && (
                 <ul className="mt-32 grid grid-cols-2 gap-12 md:grid-cols-3 md:gap-16">
                   {gallery.map((url, i) => (

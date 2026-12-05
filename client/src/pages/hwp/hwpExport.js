@@ -112,7 +112,7 @@ export function toHwpxPayload(json, settings) {
   const listLines = (list, depth, out) => {
     for (const item of list.content || []) {
       const [first, ...rest] = item.content || []
-      const check = list.type === 'taskList' ? (item.attrs?.checked ? '☑ ' : '☐ ') : ''
+      const check = list.type === 'taskList' ? (item.attrs?.checked ? '☑ ' : '☐ ') : '' // allow-design-rule 체크박스 기호
       const lv = standard ? base + depth : depth
       const text = first?.type === 'paragraph' ? `${paraMark(first)}${check}${inline(first.content)}` : check
       out.push(`${'  '.repeat(Math.max(0, lv - 1))}- ${text || ' '}`)

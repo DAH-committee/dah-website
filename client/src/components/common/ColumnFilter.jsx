@@ -124,7 +124,7 @@ function ColumnFilter({
         ref={btnRef}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`${label} 필터·정렬`}
+        aria-label={`${label} 필터와 정렬`}
         onClick={() => {
           if (!open) openPanel()
           setOpen((v) => !v)

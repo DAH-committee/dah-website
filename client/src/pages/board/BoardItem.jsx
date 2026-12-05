@@ -327,7 +327,7 @@ function LinkBody({ item, selected, readOnly }) {
         <div className="bd-card__head bd-video__head">
           <Dot color={item.color} />
           <Link2 size={14} aria-hidden="true" />
-          <span className="bd-card__meta">{title && title !== host ? `${site} · ${title}` : site}</span>
+          <span className="bd-card__meta">{title && title !== host ? `${site} / ${title}` : site}</span>
           {open}
         </div>
         <div className="bd-video__frame bd-embed__frame">

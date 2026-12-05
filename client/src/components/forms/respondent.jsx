@@ -193,11 +193,11 @@ export function RadioList({ name, options, value, onChange, disabled = false, in
             <input type="radio" name={name} value={opt.value} checked={checked} disabled={off} onChange={() => onChange?.(opt.value)} className="peer sr-only" />
             <span
               aria-hidden="true"
-              className={`mt-4 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-fast ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-border-focus peer-focus-visible:ring-offset-2 ${
+              className={/* allow-pill 라디오 동그라미 */ `mt-4 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-fast ease-out peer-focus-visible:ring-2 peer-focus-visible:ring-border-focus peer-focus-visible:ring-offset-2 ${
                 checked ? 'border-purple-primary' : 'border-border-strong'
               }`}
             >
-              {checked && <span className="h-8 w-8 rounded-full bg-purple-primary" />}
+              {checked && <span className={/* allow-pill 라디오 동그라미 */ "h-8 w-8 rounded-full bg-purple-primary"} />}
             </span>
             <span className="min-w-0 text-body-m text-text-pri">
               {opt.label}

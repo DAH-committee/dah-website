@@ -362,7 +362,7 @@ export default function ShareDialog({ fileId, title, linkPath, onClose, onChange
               )}
             </div>
             {state.kind === 'form' && ['major', 'public'].includes(g.id) && (
-              <p className="share__warn">이 설문지를 열 수 있는 사람은 응답(이름·학번 등 개인정보 포함)도 볼 수 있습니다. 응답을 모으는 설문지는 제한됨이나 팀을 권장합니다.</p>
+              <p className="share__warn">이 설문지를 열 수 있는 사람은 응답(이름과 학번 등 개인정보 포함)도 볼 수 있습니다. 응답을 모으는 설문지는 제한됨이나 팀을 권장합니다.</p>
             )}
             {g.id === 'public' && state.general_role === 'editor' && (
               <p className="share__warn">링크가 있는 사람은 로그인 없이 이 파일을 고칠 수 있습니다. 링크를 아는 사람에게만 전달하세요.</p>

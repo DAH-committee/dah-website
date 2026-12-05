@@ -88,7 +88,7 @@ export default function FloatingCta({ items }) {
             aria-label={it.label}
             title={it.label}
             onClick={() => markSeen(it.key)}
-            className="flex h-56 w-56 items-center justify-center rounded-full bg-button-primary text-button-primaryText shadow-btn transition duration-fast ease-out hover:bg-button-primaryHover active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+            className="flex h-56 w-56 items-center justify-center rounded-sm bg-button-primary text-button-primaryText shadow-btn transition duration-fast ease-out hover:bg-button-primaryHover active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
           >
             <CalendarCheck size={22} aria-hidden="true" />
           </Link>

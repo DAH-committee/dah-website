@@ -1,4 +1,4 @@
-// /showcase/:id — 쇼케이스 상세 (T3: 메인 16:9 + 메타 + 서브 이미지 2)
+// /showcase/:id | 쇼케이스 상세 (T3: 메인 16:9 + 메타 + 서브 이미지 2)
 import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
@@ -20,7 +20,7 @@ function ShowcaseDetail() {
   const item = itemOf(data)
   useSeo({
     title: item?.title
-      ? `${item.title} | ${isEn ? 'Digital Arts & Humanities, Hallym University — Web & App Showcase' : '한림대학교 디지털인문예술전공 웹·앱 쇼케이스'}`
+      ? `${item.title} | ${isEn ? 'Digital Arts & Humanities, Hallym University | Web & App Showcase' : '한림대학교 디지털인문예술전공 웹과 앱 쇼케이스'}`
       : undefined,
     description: item?.description || null,
     image: item?.main_img,

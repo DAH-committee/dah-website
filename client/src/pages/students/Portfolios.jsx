@@ -1,7 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
-import SectionLabel from '../../components/common/SectionLabel'
 import Reveal from '../../components/common/Reveal'
 import StateMessage from '../../components/common/StateMessage'
 import InlineEditBar from '../../components/content/InlineEditBar'
@@ -47,7 +46,6 @@ function Portfolios() {
       <PageBanner titleKo="재학생 포트폴리오" titleEn="PORTFOLIO" breadcrumb={[{ label: t('nav.home'), to: '/' }, { label: t('nav.activities') }, { label: t('sections.portfolio'), to: '/students/portfolios' }]} nebulaX="50%" nebulaY="24%" />
       <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
         <Reveal>
-          <SectionLabel index="02" text="PORTFOLIO" />
           <div className="mt-24 flex flex-wrap items-center justify-between gap-16">
             <h1 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">{t('sections.portfolio')}</h1>
             <InlineEditBar type="portfolios" addTo="/admin/careers" manageTo="/admin/careers" />

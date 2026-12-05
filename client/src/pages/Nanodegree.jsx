@@ -3,7 +3,6 @@
 // EN 모드는 En 필드(introEn/certEn/programsEn) 사용, 없으면 국문 폴백.
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
-import SectionLabel from '../components/common/SectionLabel'
 import Reveal from '../components/common/Reveal'
 import GlassCard from '../components/common/GlassCard'
 import Table from '../components/common/Table'
@@ -57,11 +56,10 @@ function Nanodegree() {
         <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
             <div className="flex flex-wrap items-center gap-12">
-              <SectionLabel index="01" text="OVERVIEW" />
               {/* 나노디그리 단일 문서 편집(admin+). 비로그인 미렌더 */}
               <EditPencil type="nanodegree" to="/admin/nanodegree" />
             </div>
-            <h2 className="mt-24 text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:mt-32 md:text-h1-d">
+            <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
               {t('sections.nanodegree')}
             </h2>
             <p className="mt-24 max-w-lead text-body-l-m leading-relaxed text-text-sec md:mt-32 md:text-body-l-d">
@@ -73,8 +71,7 @@ function Nanodegree() {
         {/* 02 인증기준 — 원문 cert */}
         <Container as="section" className="pt-section-m md:pt-section-d">
           <Reveal>
-            <SectionLabel index="02" text="CERTIFICATION" />
-            <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+            <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
               {t('nanodegree.cert')}
             </h2>
             <p className="mt-16 max-w-lead text-body-l-m leading-relaxed text-text-sec md:mt-24 md:text-body-l-d">
@@ -87,8 +84,7 @@ function Nanodegree() {
         {programs.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
-              <SectionLabel index="03" text="PROGRAMS" />
-              <h2 className="mt-24 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:mt-32 md:text-h2-d">
+              <h2 className="text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
                 {t('nanodegree.programs')}
               </h2>
             </Reveal>

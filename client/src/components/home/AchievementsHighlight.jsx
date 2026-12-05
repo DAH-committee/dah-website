@@ -1,4 +1,3 @@
-import SectionLabel from '../common/SectionLabel'
 import Reveal from '../common/Reveal'
 import ArrowLink from '../common/ArrowLink'
 import Container from '../layout/Container'
@@ -40,8 +39,7 @@ function AchievementsHighlight() {
     <section className="py-section-m lg:py-section-d">
       <Container>
         <Reveal>
-          <SectionLabel index="03" text="ACHIEVEMENTS" />
-          <h2 className="mt-24 text-h1-m font-bold leading-snug tracking-display text-text-pri lg:text-h1-d">
+          <h2 className="text-h1-m font-bold leading-snug tracking-display text-text-pri lg:text-h1-d">
             {t('sections.achievements')}
           </h2>
         </Reveal>

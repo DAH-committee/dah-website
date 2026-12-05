@@ -1,7 +1,7 @@
 // 시트 AI 창의 한국어 시스템 프롬프트와 빠른 실행 버튼.
 // 지원 함수 목록과 사용 설명서(knowledge/sheets.md)는 호출하는 쪽이 넣어 준다(이 파일은 순수 문자열만 다룬다).
 
-const CATEGORY_KO = { math: '수학', stat: '통계', logical: '논리', info: '정보', text: '텍스트', date: '날짜', lookup: '찾기·참조', array: '배열', query: '쿼리', fin: '재무', eng: '공학', op: '연산자' }
+const CATEGORY_KO = { math: '수학', stat: '통계', logical: '논리', info: '정보', text: '텍스트', date: '날짜', lookup: '찾기와 참조', array: '배열', query: '쿼리', fin: '재무', eng: '공학', op: '연산자' }
 
 /** listFunctions() 결과를 분류별 이름 목록 글로 만든다 */
 export function compactFunctionList(functions) {
@@ -45,7 +45,7 @@ const BASE = `너는 디인예 워크스페이스 스프레드시트(DAH Sheet) 
 export function buildSystemPrompt({ functions, knowledge } = {}) {
   const parts = [BASE]
   if (functions?.length) {
-    parts.push(`지원 함수(이 이름만 쓴다. 인수 형식이 헷갈리면 compute 로 시험한다)\n${compactFunctionList(functions)}\n${functions.some((f) => f.name === 'ARRAYFORMULA' || f.name === 'FILTER') ? '배열 결과를 내는 수식(FILTER, SORT, UNIQUE, QUERY, ARRAYFORMULA 등)은 결과가 아래·오른쪽 칸으로 펼쳐진다. 펼쳐질 칸에는 다른 값이 있으면 안 되고, 겹치면 #REF! 가 난다.' : ''}`.trim())
+    parts.push(`지원 함수(이 이름만 쓴다. 인수 형식이 헷갈리면 compute 로 시험한다)\n${compactFunctionList(functions)}\n${functions.some((f) => f.name === 'ARRAYFORMULA' || f.name === 'FILTER') ? '배열 결과를 내는 수식(FILTER, SORT, UNIQUE, QUERY, ARRAYFORMULA 등)은 결과가 아래와 오른쪽 칸으로 펼쳐진다. 펼쳐질 칸에는 다른 값이 있으면 안 되고, 겹치면 #REF! 가 난다.' : ''}`.trim())
   }
   // 설명서가 아직 "작성 예정" 자리표시뿐이면 넣지 않는다
   if (knowledge && knowledge.trim().length > 40 && !/^#[^\n]*\n+\(작성 예정\)$/.test(knowledge.trim())) parts.push(`이 프로그램의 사용 설명서\n${knowledge}`)

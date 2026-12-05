@@ -1,4 +1,4 @@
-// /programs/contests/:id — 공모전 상세 (T2 포스터형)
+// /programs/contests/:id | 공모전 상세 (T2 포스터형)
 // 좌 포스터 2:3 / 우 메타 표 / 하단 갤러리(원본 새탭) / 공유 / 외부 접수 버튼.
 import { useParams } from 'react-router-dom'
 import PageBanner from '../../components/layout/PageBanner'
@@ -28,7 +28,7 @@ function ContestDetail() {
   const { id } = useParams()
   const { data, loading, error, offline, refetch } = useApi(`/content/contest/${id}`)
   const item = itemOf(data)
-  // R1(27_I18N): EN 모드는 영문 제목 우선(공모전 영문 필수 — 없으면 국문 폴백 뱃지). 본문은 구조화(주최·회차)라 EN 대역 없음
+  // R1(27_I18N): EN 모드는 영문 제목 우선(공모전 영문 필수 | 없으면 국문 폴백 뱃지). 본문은 구조화(주최·회차)라 EN 대역 없음
   const isEn = lang === 'en'
   const title = (isEn && item?.title_en) || item?.title_ko || item?.title
   const koFallback = isEn && item && !item.title_en
@@ -60,7 +60,7 @@ function ContestDetail() {
       }
     : null
   useSeo({
-    title: title ? `${title} | ${departmentName}${isEn ? ' — Contests' : ' 공모전'}` : undefined,
+    title: title ? `${title} | ${departmentName}${isEn ? ' | Contests' : ' 공모전'}` : undefined,
     description, image: posterUrl,
     jsonLd: item ? [event, breadcrumbJsonLd([
       { name: t('nav.home'), path: '/' }, { name: t('titles.contests'), path: '/programs/contests' },

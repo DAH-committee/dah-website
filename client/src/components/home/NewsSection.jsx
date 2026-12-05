@@ -1,4 +1,3 @@
-import SectionLabel from '../common/SectionLabel'
 import Reveal from '../common/Reveal'
 import ArrowLink from '../common/ArrowLink'
 import NoticeItem from '../common/NoticeItem'
@@ -22,7 +21,6 @@ function NewsSection() {
     <section className="py-section-m lg:py-section-d">
       <Container>
         <Reveal>
-          <SectionLabel index="04" text="NEWS" />
           <div className="mt-24 flex flex-wrap items-center gap-12">
             <h2 className="max-w-2xl text-h1-m font-extrabold leading-snug tracking-display text-text-pri lg:text-h1-d">
               {t('sections.news')}

@@ -18,7 +18,7 @@ export async function startGoogleLogin(hint) {
   if (/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|DaumApps|; wv\)/i.test(navigator.userAgent)) {
     const go = await confirmDialog({
       title: '브라우저에서 열어 주세요',
-      message: '앱 안의 브라우저에서는 구글 로그인이 막힐 수 있습니다. 오른쪽 위(또는 아래) 메뉴에서 "다른 브라우저로 열기" 또는 "사파리·크롬으로 열기"를 선택한 뒤 로그인하세요.',
+      message: '앱 안의 브라우저에서는 구글 로그인이 막힐 수 있습니다. 오른쪽 위(또는 아래) 메뉴에서 "다른 브라우저로 열기" 또는 "사파리와 크롬으로 열기"를 선택한 뒤 로그인하세요.',
       confirmLabel: '그래도 로그인',
     })
     if (!go) return

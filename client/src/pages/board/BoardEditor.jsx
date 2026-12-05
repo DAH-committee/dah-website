@@ -2616,7 +2616,7 @@ export default function BoardEditor() {
         {!presenting && (
           <div className="bd-floating bd-corner" style={comments ? { right: 352 } : undefined}>
             {showMap && board.items.length > 0 && <Minimap items={board.items} vp={vp} size={stageSize} onJump={centerOn} />}
-            <div className="bd-zoom" role="group" aria-label="확대·축소">
+            <div className="bd-zoom" role="group" aria-label="확대와 축소">
               <button type="button" className="bd-icon-btn" onClick={() => setSnapGrid((v) => !v)} aria-pressed={snapGrid} aria-label="격자에 맞추기" title={`격자에 맞추기 (${MOD}')`}>
                 <Magnet size={16} />
               </button>

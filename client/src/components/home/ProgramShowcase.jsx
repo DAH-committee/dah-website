@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Link from '../common/LangLink'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import SectionLabel from '../common/SectionLabel'
 import Reveal from '../common/Reveal'
 import ArrowLink from '../common/ArrowLink'
 import Container from '../layout/Container'
@@ -94,8 +93,7 @@ function ProgramShowcase() {
     <section className="py-section-m lg:py-section-d">
       <Container>
         <Reveal>
-          <SectionLabel index="01" text="PROGRAMS" />
-          <h2 className="mt-24 text-h1-m font-extrabold leading-snug tracking-display text-text-pri lg:text-h1-d">
+          <h2 className="text-h1-m font-extrabold leading-snug tracking-display text-text-pri lg:text-h1-d">
             {t('sections.programs')}
           </h2>
         </Reveal>

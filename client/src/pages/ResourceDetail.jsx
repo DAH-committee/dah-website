@@ -1,4 +1,4 @@
-// /resources/:id — 자료실 상세 (N1-1, 23_PHASE11)
+// /resources/:id | 자료실 상세 (N1-1, 23_PHASE11)
 // NewsDetail과 동일 구조: 타이틀 블록 + 첨부 줄(파일명·미리보기·다운로드) + 리치 본문 + 갤러리.
 // 자료실은 정적 폴백이 없어 itemOf만 사용.
 import { useParams } from 'react-router-dom'
@@ -55,7 +55,7 @@ function ResourceDetail() {
 
   const post = isMajorCompass ? majorCompassResource : isAnnualReport ? annualReportResource : isClosingDeck ? closingDeckResource : itemOf(data)
 
-  // R1(27_I18N): EN 모드는 영문 본문·제목 우선(자료실은 영문 필수 — 없으면 국문 폴백 뱃지)
+  // R1(27_I18N): EN 모드는 영문 본문·제목 우선(자료실은 영문 필수 | 없으면 국문 폴백 뱃지)
   const isEn = lang === 'en'
   const title = (isEn && post?.title_en) || post?.title_ko || post?.title || ''
   const body = isEn && post?.body_en ? post.body_en : post?.body
@@ -68,7 +68,7 @@ function ResourceDetail() {
   const attachments = (post?.attachments ?? post?.files ?? []).filter((f) => f && f.url)
   const gallery = (Array.isArray(post?.gallery) ? post.gallery : []).filter(Boolean)
   useSeo({
-    title: title ? `${title} | ${departmentName}${isEn ? ' — Resources' : ' 자료실'}` : undefined,
+    title: title ? `${title} | ${departmentName}${isEn ? ' | Resources' : ' 자료실'}` : undefined,
     description: post
       ? plainText(body) || (isEn ? `${title} is a resource from ${departmentName}.` : `${title} 관련 ${departmentName} 자료입니다.`)
       : null,
@@ -152,7 +152,7 @@ function ResourceDetail() {
                 </figure>
               )}
 
-              {/* 본문 — 밝은 표면 대비(reading.text 15.0:1) */}
+              {/* 본문 | 밝은 표면 대비(reading.text 15.0:1) */}
               {body ? (
                 <div className="max-w-4xl pt-32 md:pt-40">
                   <RichBody body={body} />
@@ -187,7 +187,7 @@ function ResourceDetail() {
                 </p>
               )}
 
-              {/* 이미지 갤러리 — 본문 아래 그리드, 원본은 새 탭 */}
+              {/* 이미지 갤러리 | 본문 아래 그리드, 원본은 새 탭 */}
               {gallery.length > 0 && (
                 <ul className="mt-32 grid grid-cols-2 gap-12 md:grid-cols-3 md:gap-16">
                   {gallery.map((url, i) => (

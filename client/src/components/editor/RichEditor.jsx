@@ -209,7 +209,7 @@ function RichEditor({ value, onChange, placeholder = '내용 입력' }) {
         .insertContent({ type: 'googleSlides', attrs: { src: url } })
         .run()
     } else {
-      setUrlError('유튜브·피그마·구글 슬라이드 URL만 임베드할 수 있습니다.')
+      setUrlError('유튜브와 피그마, 구글 슬라이드 URL만 임베드할 수 있습니다.')
       return
     }
     setUrlMode(null)
@@ -339,7 +339,7 @@ function RichEditor({ value, onChange, placeholder = '내용 입력' }) {
           <TableIcon size={16} />
         </ToolButton>
         <ToolButton
-          label="임베드 (유튜브·피그마·슬라이드)"
+          label="임베드 (유튜브와 피그마, 슬라이드)"
           active={urlMode === 'embed'}
           onClick={() => openUrlInput('embed')}
         >
@@ -385,7 +385,7 @@ function RichEditor({ value, onChange, placeholder = '내용 입력' }) {
               if (e.key === 'Escape') setUrlMode(null)
             }}
             placeholder={
-              urlMode === 'link' ? '링크 URL' : '유튜브 · 피그마 · 구글 슬라이드 URL'
+              urlMode === 'link' ? '링크 URL' : '유튜브 / 피그마 / 구글 슬라이드 URL'
             }
             aria-label={urlMode === 'link' ? '링크 URL' : '임베드 URL'}
             className="h-32 min-w-0 flex-1 bg-transparent font-mono text-small-m text-text-pri outline-none placeholder:text-text-meta"

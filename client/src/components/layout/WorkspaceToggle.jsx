@@ -5,7 +5,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { FileText, FileType, ListChecks, Presentation, StickyNote, Table2 } from 'lucide-react'
 import './workspaceToggle.css'
 
-const seg = 'flex h-32 w-32 items-center justify-center rounded-full transition-colors duration-fast ease-out lg:h-20 lg:w-24'
+/* allow-pill 언어 토글과 같은 전환 토글 */ const seg = 'flex h-32 w-32 items-center justify-center rounded-full transition-colors duration-fast ease-out lg:h-20 lg:w-24'
 const ITEMS = [
   { id: 'docs', label: 'DAH Docs', to: '/workspace/docs', Icon: FileText },
   { id: 'sheets', label: 'DAH Sheet', to: '/workspace/sheets', Icon: Table2 },
@@ -45,7 +45,7 @@ export default function WorkspaceToggle({ className = '', light = false }) {
     <div
       role="group"
       aria-label="DAH Docs, Sheet, Form, Board, Slides, 한글"
-      className={`inline-flex min-h-11 items-center gap-4 rounded-full border border-glass-line bg-glass-bg p-4 lg:min-h-0 ${className}`}
+      className={/* allow-pill 언어 토글과 같은 전환 토글 */ `inline-flex min-h-11 items-center gap-4 rounded-full border border-glass-line bg-glass-bg p-4 lg:min-h-0 ${className}`}
     >
       {ITEMS.map(({ id, label, to, Icon }) => (
         <Link

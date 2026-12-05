@@ -61,7 +61,7 @@ export const tracks = [
     no: 'TRACK 03',
     name: '엔터컬쳐 트랙',
     summary:
-      '엔터컬쳐 트랙은 디지털 기술과 문화예술의 융합을 기반으로 한 창의적인 콘텐츠의 기획과 개발을 추구합니다. 디지털 콘텐츠의 본질을 이해하고 디지털 기술을 활용한 혁신적인 문화·예술 콘텐츠를 창안하는데 중점을 두며, 콘텐츠 기획 및 분석에 있어 인문학적 기반의 견고한 이론 지식과 디지털 기술을 활용한 새로운 표현의 가능성을 탐구합니다.',
+      '엔터컬쳐 트랙은 디지털 기술과 문화예술의 융합을 기반으로 한 창의적인 콘텐츠의 기획과 개발을 추구합니다. 디지털 콘텐츠의 본질을 이해하고 디지털 기술을 활용한 혁신적인 문화와 예술 콘텐츠를 창안하는데 중점을 두며, 콘텐츠 기획 및 분석에 있어 인문학적 기반의 견고한 이론 지식과 디지털 기술을 활용한 새로운 표현의 가능성을 탐구합니다.',
     keywords: ['콘텐츠 기획', '문화예술', '디지털 기술'],
     summaryEn:
       'The Enter-Culture Track pursues the planning and development of creative content grounded in the convergence of digital technology and the arts. It focuses on understanding the nature of digital content and creating innovative cultural and artistic content with digital technology, exploring solid humanities-based theory and new expressive possibilities.',

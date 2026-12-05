@@ -39,7 +39,7 @@ export const confirmDialog = (opts = {}) => open({ type: 'confirm', ...(typeof o
 export const alertDialog = (opts = {}) => open({ type: 'alert', ...(typeof opts === 'string' ? { message: opts } : opts) })
 export const promptDialog = (opts = {}) => open({ type: 'prompt', ...(typeof opts === 'string' ? { label: opts } : opts) })
 
-const BTN = 'inline-flex h-40 cursor-pointer items-center justify-center rounded-full px-24 text-small-m font-semibold transition duration-fast ease-out'
+const BTN = 'inline-flex h-40 cursor-pointer items-center justify-center rounded-sm px-24 text-small-m font-semibold transition duration-fast ease-out'
 
 function Panel({ item }) {
   const { id, type, title, message, label, defaultValue = '', multiline = false, placeholder = '', tone = 'default', light } = item
@@ -86,7 +86,7 @@ function Panel({ item }) {
         aria-label={title || message || label}
         className={`app-dialog__panel relative w-full max-w-[400px] rounded-glass bg-cosmos-depth1/[0.97] p-24 shadow-glass backdrop-blur-glass ${light ? 'shadow-[0_8px_32px_rgb(0_0_0/0.28)]' : 'border border-glass-line'}`}
       >
-        <button type="button" aria-label="닫기" onClick={() => done(type === 'alert' ? undefined : cancelValue)} className="absolute right-12 top-12 flex h-40 w-40 cursor-pointer items-center justify-center rounded-full text-text-sec transition-colors duration-fast ease-out hover:bg-glass-strong hover:text-text-pri">
+        <button type="button" aria-label="닫기" onClick={() => done(type === 'alert' ? undefined : cancelValue)} className="absolute right-12 top-12 flex h-40 w-40 cursor-pointer items-center justify-center rounded-sm text-text-sec transition-colors duration-fast ease-out hover:bg-glass-strong hover:text-text-pri">
           <X size={18} aria-hidden="true" />
         </button>
         {title && <h2 className="pr-40 text-body-l-m font-bold text-text-pri">{title}</h2>}

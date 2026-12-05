@@ -455,7 +455,7 @@ export default function AiPanel({ open, onClose, scope = 'default', title = 'AI'
             </>
           ) : <span className="ai-switch__none">연결된 AI 없음</span>}
         </div>
-        {isLocal && <p className="ai-privacy ai-privacy--plan">ChatGPT 요금제 사용 중 · <a href={USAGE_URL} target="_blank" rel="noopener noreferrer">사용량 관리</a></p>}
+        {isLocal && <p className="ai-privacy ai-privacy--plan">ChatGPT 요금제 사용 중 / <a href={USAGE_URL} target="_blank" rel="noopener noreferrer">사용량 관리</a></p>}
         <p className="ai-privacy">{isLocal ? '현재 문서 내용이 내 컴퓨터의 연결 프로그램을 거쳐 ChatGPT로 전송됩니다(우리 서버에는 저장되지 않습니다)' : '현재 문서 내용이 내가 연결한 AI 제공업체로 전송됩니다'}</p>
       </div>
 

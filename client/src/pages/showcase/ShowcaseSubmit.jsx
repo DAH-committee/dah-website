@@ -276,7 +276,7 @@ function ShowcaseSubmit() {
                 placeholder="프로젝트 주제"
               />
             </Field>
-            <Field label="팀·개인 이름" required>
+            <Field label="팀과 개인 이름" required>
               <input
                 type="text"
                 required

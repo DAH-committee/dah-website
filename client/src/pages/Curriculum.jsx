@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
-import SectionLabel from '../components/common/SectionLabel'
 import Reveal from '../components/common/Reveal'
 import SegmentControl from '../components/common/SegmentControl'
 import { EditPencil } from '../components/content/EditControls'
@@ -352,7 +351,6 @@ function Curriculum() {
         {curriculum.length > 0 && (
           <Container as="section" className="pt-page-start-m md:pt-page-start-d">
             <Reveal>
-              <SectionLabel index="05" text="ROADMAP" />
               <div className="mt-24 flex flex-wrap items-center gap-12 md:mt-32">
                 <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
                   {t('sections.roadmap')}

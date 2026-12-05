@@ -1,7 +1,6 @@
 import PageBanner from '../components/layout/PageBanner'
 import { ABOUT_COPY } from '../data/aboutCopy'
 import Container from '../components/layout/Container'
-import SectionLabel from '../components/common/SectionLabel'
 import Reveal from '../components/common/Reveal'
 import { useTitle } from '../hooks/useTitle'
 import { useApi } from '../hooks/useApi'
@@ -174,12 +173,11 @@ function About() {
 
       <div className="pb-section-m md:pb-section-d">
         <Container className="pt-16 md:pt-20">
-          <EditPencil type="settings" to="/admin/about" label="전공 소개·연혁 편집" />
+          <EditPencil type="settings" to="/admin/about" label="전공 소개와 연혁 편집" />
         </Container>
         {/* 01 개요 — What is DAH / Why DAH를 좌우 번갈아 배치. 원문 재배치만이고 문구 추가·삭제 없음 */}
         <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
-            <SectionLabel index="01" text="OVERVIEW" />
           </Reveal>
           {/* 지그재그의 핵심은 제목이 양 끝에 번갈아 붙는 것이다. 2등분 + gap-32면
               본문 컬럼이 592px(가독 폭 520~600 안)이고, What은 제목이 좌측 경계에
@@ -215,7 +213,6 @@ function About() {
         {/* 02 미션·비전 */}
         <Container as="section" className="pt-section-m md:pt-section-d">
           <Reveal>
-            <SectionLabel index="02" text="MISSION & VISION" />
             <div className="mt-32 md:mt-40">
               <p className="font-mono text-label-m uppercase tracking-label text-text-meta md:text-label-d">
                 Mission
@@ -269,9 +266,8 @@ function About() {
           <Container as="section" id="history" className="scroll-mt-header pt-section-m md:pt-section-d">
             <Reveal>
               <div className="flex flex-wrap items-center gap-12">
-                <SectionLabel index="03" text="HISTORY" />
               </div>
-              <h2 className="mt-24 text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:mt-32 md:text-h1-d">
+              <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
                 {t('sections.history')}
               </h2>
             </Reveal>

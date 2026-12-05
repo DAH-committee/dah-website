@@ -1,4 +1,4 @@
-// /programs/exhibitions/:id — 전시회 상세 (T2 확장)
+// /programs/exhibitions/:id | 전시회 상세 (T2 확장)
 // 좌 포스터 2:3 / 우 메타 표 / RichBody / 하단 현장·작품 갤러리(라이트박스 없이 원본 새탭) / 공유.
 import { useParams } from 'react-router-dom'
 import Container from '../../components/layout/Container'
@@ -90,7 +90,7 @@ function ExhibitionDetail() {
   const { id } = useParams()
   const { data, loading, error, offline, refetch } = useApi(`/content/exhibitions/${id}`)
   const item = itemOf(data)
-  // R1(27_I18N): EN 모드는 영문 제목·소개·본문 우선(전시회 영문 필수 — 없으면 국문 폴백 뱃지)
+  // R1(27_I18N): EN 모드는 영문 제목·소개·본문 우선(전시회 영문 필수 | 없으면 국문 폴백 뱃지)
   const isEn = lang === 'en'
   const title = (isEn && item?.title_en) || item?.title
   const body = isEn && item?.body_en ? item.body_en : item?.body
@@ -122,7 +122,7 @@ function ExhibitionDetail() {
     : null
   useSeo({
     title: title
-      ? `${item?.semester_label ? `${item.semester_label} ` : ''}${title} | ${departmentName}${isEn ? ' — Exhibitions' : ' 프로젝트 전시회'}`
+      ? `${item?.semester_label ? `${item.semester_label} ` : ''}${title} | ${departmentName}${isEn ? ' | Exhibitions' : ' 프로젝트 전시회'}`
       : undefined,
     description,
     image: item?.poster_url,

@@ -1,7 +1,6 @@
 // /students/careers — 취업 현황
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
-import SectionLabel from '../../components/common/SectionLabel'
 import Reveal from '../../components/common/Reveal'
 import StateMessage from '../../components/common/StateMessage'
 import ArrowLink from '../../components/common/ArrowLink'
@@ -88,7 +87,6 @@ function Careers() {
       <Container>
         <section className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
           <Reveal>
-            <SectionLabel index="01" text="EMPLOYMENT" />
             <div className="mt-24 flex flex-wrap items-center justify-between gap-16">
               <h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">
                 {t('sections.employment')}

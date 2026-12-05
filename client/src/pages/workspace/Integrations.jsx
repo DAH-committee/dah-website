@@ -50,7 +50,7 @@ function Card({ spec, state, onChanged }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const connected = Boolean(state?.connected)
-  const who = [state?.meta?.name, state?.meta?.workspace].filter(Boolean).join(' · ')
+  const who = [state?.meta?.name, state?.meta?.workspace].filter(Boolean).join(' / ')
 
   async function connect(e) {
     e.preventDefault()
@@ -128,9 +128,9 @@ function AiCard() {
     <section className="ig-card" aria-label="AI 모델">
       <div className="ig-card__head">
         <h2>AI 모델</h2>
-        <span className={`ig-status${on.length ? ' is-on' : ''}`}><i />{on.length ? `연결됨 · ${on.length}곳` : '연결되지 않음'}</span>
+        <span className={`ig-status${on.length ? ' is-on' : ''}`}><i />{on.length ? `연결됨 / ${on.length}곳` : '연결되지 않음'}</span>
       </div>
-      <p className="ig-lead">문서·시트·발표·보드 AI는 내 ChatGPT 구독 OAuth 연결 또는 Claude·OpenAI·Gemini API 키를 사용할 수 있습니다. ChatGPT 구독 연결은 내 컴퓨터의 연결 프로그램에서 로그인하고, API 키는 각 제공업체가 별도로 청구합니다.</p>
+      <p className="ig-lead">문서와 시트, 발표, 보드 AI는 내 ChatGPT 구독 OAuth 연결 또는 Claude/OpenAI/Gemini API 키를 사용할 수 있습니다. ChatGPT 구독 연결은 내 컴퓨터의 연결 프로그램에서 로그인하고, API 키는 각 제공업체가 별도로 청구합니다.</p>
       {on.length > 0 && (
         <ul className="ai-connected">
           {on.map((p) => <li key={p.id}><b>{p.name}</b><span>{p.model || '모델 미지정'}</span></li>)}
@@ -257,7 +257,7 @@ function McpCard() {
     <section className="ig-card ig-card--wide" aria-label="AI 앱 연결(MCP)">
       <div className="ig-card__head">
         <h2>AI 앱 연결(MCP)</h2>
-        <span className={`ig-status${items?.length ? ' is-on' : ''}`}><i />{items?.length ? `연결됨 · ${items.length}곳` : '연결되지 않음'}</span>
+        <span className={`ig-status${items?.length ? ' is-on' : ''}`}><i />{items?.length ? `연결됨 / ${items.length}곳` : '연결되지 않음'}</span>
       </div>
       <p className="ig-lead">내가 쓰는 Claude, ChatGPT, Codex, Gemini CLI 같은 AI 앱에서 이 워크스페이스의 문서, 시트, 발표, 보드, 설문을 읽고 고치게 합니다. 사용 요금은 각 AI 앱의 내 구독이 내며, 이 서비스는 AI 계정 정보를 받지 않습니다. 앱은 내가 열 수 있는 파일만 다루고, 공유 설정 변경과 영구 삭제는 할 수 없습니다.</p>
       <div className="mcp-url">
@@ -277,7 +277,7 @@ function McpCard() {
             <ul className="mcp-apps">
               {items.map((it) => (
                 <li key={it.id}>
-                  <span className="mcp-apps__main"><b>{it.name}</b><small>{it.host ? `${it.host} · ` : ''}{it.can_write ? '읽기와 수정' : '읽기만'} · 마지막 사용 {ago(it.last_used_at)}</small></span>
+                  <span className="mcp-apps__main"><b>{it.name}</b><small>{it.host ? `${it.host} / ` : ''}{it.can_write ? '읽기와 수정' : '읽기만'} / 마지막 사용 {ago(it.last_used_at)}</small></span>
                   <button type="button" className="mb-ghost ig-btn" disabled={busy === it.id} onClick={() => revoke(it)}><Trash2 size={16} />해제</button>
                 </li>
               ))}

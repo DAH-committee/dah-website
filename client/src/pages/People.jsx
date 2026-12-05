@@ -1,7 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
-import SectionLabel from '../components/common/SectionLabel'
 import Reveal from '../components/common/Reveal'
 import GlassCard from '../components/common/GlassCard'
 import ImageFrame from '../components/common/ImageFrame'
@@ -163,7 +162,7 @@ function People() {
   return (
     <>
       <PageBanner
-        titleKo="교수진·멘토"
+        titleKo="교수진과 멘토"
         titleEn="PEOPLE"
         breadcrumb={[
           { label: t('nav.home'), to: '/' },
@@ -177,7 +176,6 @@ function People() {
       <Container>
         <section className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
           <Reveal>
-            <SectionLabel index="01" text="FACULTY" />
             <div className="mt-24 flex flex-wrap items-center gap-12">
               <h2 className="text-h2-m font-extrabold leading-snug text-text-pri md:text-h2-d">
                 {t('sections.faculty')}
@@ -203,7 +201,6 @@ function People() {
         <Divider />
         <section id="mentors" className="scroll-mt-header py-section-m lg:py-section-d">
           <Reveal>
-            <SectionLabel index="02" text="INDUSTRY MENTORS" />
             <div className="mt-24 flex flex-wrap items-center gap-12">
               <h2 className="text-h2-m font-extrabold leading-snug text-text-pri md:text-h2-d">
                 {t('sections.mentors')}

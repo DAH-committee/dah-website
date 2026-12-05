@@ -32,7 +32,7 @@ function ShowcaseCard({ item }) {
             {item.title}
           </h3>
           <p className="font-mono text-caption-m text-text-meta">
-            {[item.topic, item.creator].filter(Boolean).join(' · ')}
+            {[item.topic, item.creator].filter(Boolean).join(' / ')}
           </p>
           {tools.length > 0 && (
             <div className="mt-auto flex flex-wrap gap-8 pt-4">

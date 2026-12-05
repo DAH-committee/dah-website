@@ -1614,7 +1614,7 @@ export default function HandoverDoc() {
     삽입: [
       { label: '이미지', icon: <ImagePlus size={16} />, onClick: () => document.getElementById('gd-img-input')?.click(), disabled: !editing },
       { label: '표', icon: <TableIcon size={16} />, onClick: () => insertTableFixed(ed, 3, 3, false), disabled: !editing },
-      { label: '체크박스 ☐', icon: <SquareCheck size={16} />, onClick: () => ed.chain().focus().insertCheckbox().run(), disabled: !editing },
+      { label: '체크박스 ☐', icon: <SquareCheck size={16} />, onClick: () => ed.chain().focus().insertCheckbox().run(), disabled: !editing }, // allow-design-rule 체크박스 기호
       { label: '링크', hint: '⌘K', icon: <Link2 size={16} />, onClick: setLink, disabled: !editing },
       { label: '가로줄', onClick: () => ed.chain().focus().setHorizontalRule().run(), disabled: !editing },
       { label: '체크리스트', icon: <ListChecks size={16} />, onClick: () => ed.chain().focus().toggleTaskList().run(), disabled: !editing },
@@ -1636,7 +1636,7 @@ export default function HandoverDoc() {
       { label: '서식 지우기', hint: '⌘\\', icon: <RemoveFormatting size={16} />, onClick: () => ed.chain().focus().unsetAllMarks().clearNodes().run(), disabled: !editing },
     ],
     도구: [
-      { label: '글자 수', onClick: () => flash(`글자 수 ${ed.state.doc.textContent.length.toLocaleString()}자 · 댓글 ${comments.length}개`) },
+      { label: '글자 수', onClick: () => flash(`글자 수 ${ed.state.doc.textContent.length.toLocaleString()}자 / 댓글 ${comments.length}개`) },
       { label: 'AI 창 열기', hint: '⌘J', icon: <Sparkles size={16} />, checked: aiOpen && !historyOpen, onClick: () => toggleAi() },
       { label: '공문 검사', icon: <SpellCheck size={16} />, onClick: runLint },
       { label: '한글 미리보기', icon: <FileSearch size={16} />, onClick: openPreview },

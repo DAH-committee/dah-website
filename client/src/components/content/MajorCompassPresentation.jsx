@@ -30,9 +30,9 @@ const AWARD_WORKS = [
 ]
 
 const TRACKS = [
-  { id: 'common', title: '공통기초', description: '1학년부터 인문·기술·디자인을 함께 다루는 기초를 만듭니다.' },
+  { id: 'common', title: '공통기초', description: '1학년부터 인문과 기술, 디자인을 함께 다루는 기초를 만듭니다.' },
   { id: 'track-1', title: '디자인', description: '사용자 경험과 시각 언어를 바탕으로 서비스를 설계합니다.' },
-  { id: 'track-2', title: 'AI·데이터', description: '데이터와 AI를 인문적 질문과 연결해 탐구합니다.' },
+  { id: 'track-2', title: 'AI/데이터', description: '데이터와 AI를 인문적 질문과 연결해 탐구합니다.' },
   { id: 'track-3', title: '엔터컬처', description: '문화와 콘텐츠의 흐름을 읽고 새로운 경험을 기획합니다.' },
 ]
 

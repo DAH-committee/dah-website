@@ -177,7 +177,7 @@ function textBodyXml(html, base, theme, opts = {}) {
       if (p.list === 'ol') {
         counters[lv] = (counters[lv] || 0) + 1
         bu = `<a:buFont typeface="+mj-lt"/><a:buAutoNum type="${lv ? 'alphaLcPeriod' : 'arabicPeriod'}"/>`
-      } else bu = `<a:buFont typeface="Arial"/><a:buChar char="${lv ? '–' : '•'}"/>`
+      } else bu = `<a:buFont typeface="Arial"/><a:buChar char="${lv ? '–' : '•'}"/>` // allow-design-rule pptx 글머리 기호
     }
     const runs = p.runs
       .map((r) => (r.br ? '<a:br><a:rPr lang="ko-KR"/></a:br>' : `<a:r>${rPr(r, base, theme)}<a:t>${x(lower(r.text, base))}</a:t></a:r>`))
