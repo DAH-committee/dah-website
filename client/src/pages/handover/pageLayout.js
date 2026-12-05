@@ -80,15 +80,10 @@ function gapDOM(spec, page) {
   el.setAttribute('aria-hidden', 'true')
   const gutterEnd = spec.whiteBefore + PAGE_GUTTER_PX
   el.style.height = `${spec.height}px`
-  el.style.background = `linear-gradient(to bottom, #fff 0 ${spec.whiteBefore}px, #e8e9eb ${spec.whiteBefore}px ${gutterEnd}px, #fff ${gutterEnd}px 100%)`
+  el.style.background = `linear-gradient(to bottom, #fff 0 ${spec.whiteBefore}px, #d9d9da ${spec.whiteBefore}px, #f5f5f5 ${spec.whiteBefore + 3}px, #f5f5f5 ${spec.whiteBefore + 21}px, #d9d9da ${gutterEnd}px, #fff ${gutterEnd}px 100%)`
   el.style.position = 'relative'
-  el.style.marginLeft = `-${mm(page.left)}px`
+  el.style.left = `-${mm(page.left)}px`
   el.style.width = `calc(100% + ${mm(page.left) + mm(page.right)}px)`
-  const label = document.createElement('span')
-  label.className = 'gd-auto-page-gap-label'
-  label.textContent = `${spec.page}쪽`
-  label.style.top = `${spec.whiteBefore + PAGE_GUTTER_PX / 2 - 8}px`
-  el.append(label)
   return el
 }
 
@@ -191,7 +186,7 @@ export function measurePageLayout(editor, pageRef, page) {
         class: 'gd-pagebreak-layout',
         'data-gd-page-gap': 'manual',
         'data-page-number': String(spec.page),
-        style: `--gd-page-gap-height:${spec.height}px;--gd-page-gap-white-before:${spec.whiteBefore}px;--gd-page-gap-label-top:${spec.whiteBefore + PAGE_GUTTER_PX / 2 - 8}px;margin-left:-${mm(page.left)}px;width:calc(100% + ${mm(page.left) + mm(page.right)}px);`,
+        style: `--gd-page-gap-height:${spec.height}px;--gd-page-gap-white-before:${spec.whiteBefore}px;--gd-page-gap-label-top:${spec.whiteBefore + PAGE_GUTTER_PX / 2 - 8}px;position:relative;left:-${mm(page.left)}px;width:calc(100% + ${mm(page.left) + mm(page.right)}px);`,
       })]
     }
     if (spec.row) {
