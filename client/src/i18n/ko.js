@@ -98,7 +98,7 @@ export const ko = {
     clubSite: '웹사이트',
     applyExternal: '접수 페이지',
     applyLecture: '신청 페이지',
-    contestPage: '대회 페이지',
+    contestPage: '관련 기사',
   },
   common: {
     koreanOnly: 'Korean only',
