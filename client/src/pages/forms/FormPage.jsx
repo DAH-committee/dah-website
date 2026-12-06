@@ -372,7 +372,7 @@ function FormPage() {
       {!done && (
         <HeaderCard title={form.title_ko}>
           {form.description_ko && (
-            <p className="whitespace-pre-line break-keep text-body-m leading-relaxed text-text-sec">
+            <p className="whitespace-pre-line break-keep text-balance text-body-m leading-relaxed text-text-sec">
               <AccountText text={form.description_ko} />
             </p>
           )}
