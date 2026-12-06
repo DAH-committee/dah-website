@@ -416,6 +416,7 @@ function normalizeSettings(raw) {
   if (s.confirmation_ko !== undefined) s.confirmation_ko = String(s.confirmation_ko ?? '').slice(0, 1000)
   if (s.allowed_email_domains !== undefined) s.allowed_email_domains = allowedDomainsOf(s)
   if (s.one_response_per_account !== undefined) s.one_response_per_account = s.one_response_per_account === true
+  if (s.vote_wording !== undefined) s.vote_wording = s.vote_wording === true
   return s
 }
 

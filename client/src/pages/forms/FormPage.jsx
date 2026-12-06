@@ -55,8 +55,15 @@ function toFieldErrors(err) {
   return Object.fromEntries(list.map((item) => [item.field, errorText(item)]))
 }
 
-function errorMessage(err) {
+// 투표 폼(settings.vote_wording)은 접수·제출 대신 투표라는 말을 쓴다
+const VOTE_ERROR = {
+  'submission period closed': '투표 기간이 아닙니다.',
+  'already submitted': '이미 투표한 계정입니다. 계정당 한 번만 투표할 수 있습니다.',
+}
+
+function errorMessage(err, vote = false) {
   if (err?.message === 'account not allowed') return err.hint || '허용된 학교 계정으로 로그인해 주세요.'
+  if (vote && VOTE_ERROR[err?.message]) return VOTE_ERROR[err.message]
   return SERVER_ERROR[err?.message] ?? submitErrorMessage(err)
 }
 
@@ -126,6 +133,7 @@ function ResponseForm({
   initial,
   submitLabel,
   busyLabel,
+  vote = false,
   locked = false,
   notice,
   onSubmit,
@@ -153,7 +161,7 @@ function ResponseForm({
       setMessage(
         Object.keys(fieldErrors).length
           ? '입력하지 않았거나 형식이 맞지 않은 항목이 있습니다'
-          : errorMessage(err)
+          : errorMessage(err, vote)
       )
       setBusy(false)
       return
@@ -335,6 +343,8 @@ function FormPage() {
   // 설정에서 '구글 로그인 후 제출'을 끈 폼은 로그인하지 않은 사람에게도 문항을 바로 보여 준다
   const loginRequired =
     form?.settings?.require_google_auth !== false || (form?.settings?.allowed_email_domains?.length ?? 0) > 0
+  // 투표 폼은 접수·제출 대신 투표라는 말을 쓴다
+  const vote = form?.settings?.vote_wording === true
   useTitle(form?.title_ko)
 
   if (loading) {
@@ -359,8 +369,8 @@ function FormPage() {
   const showEditEnd =
     Boolean(win.edit_end) && (!win.accept_start || new Date(win.edit_end) > new Date(win.accept_start))
   const schedule = [
-    { label: '접수 시작', value: formatKst(win.accept_start) },
-    { label: '접수 마감', value: formatKst(win.accept_end) },
+    { label: vote ? '투표 시작' : '접수 시작', value: formatKst(win.accept_start) },
+    { label: vote ? '투표 마감' : '접수 마감', value: formatKst(win.accept_end) },
     ...(showEditEnd ? [{ label: '수정 마감', value: formatKst(win.edit_end) }] : []),
   ]
   const uploadContext = { formSlug: slug, courseFieldId: form.settings?.drive_course_field_id }
@@ -410,7 +420,7 @@ function FormPage() {
         )
       ) : done ? (
         <NoticeCard
-          title="제출 완료"
+          title={vote ? '투표 완료' : '제출 완료'}
           actions={
             <>
               {canEdit && (
@@ -424,13 +434,13 @@ function FormPage() {
             </>
           }
         >
-          {done?.confirmation_ko || '제출이 접수되었습니다.'}
+          {done?.confirmation_ko || (vote ? '투표가 접수되었습니다.' : '제출이 접수되었습니다.')}
           {canEdit ? ` 내용 수정은 제출에 사용한 구글 계정으로 로그인해 가능합니다${editEnd ? ` (수정 마감: ${editEnd})` : ''}.` : ''}
           <QuizResult quiz={done?.quiz} />
         </NoticeCard>
       ) : !win.can_submit ? (
         <NoticeCard
-          title={beforeStart ? '접수 시작 전' : '접수 마감'}
+          title={beforeStart ? (vote ? '투표 시작 전' : '접수 시작 전') : vote ? '투표 마감' : '접수 마감'}
           actions={
             canEdit &&
             !authLoading &&
@@ -445,9 +455,11 @@ function FormPage() {
         >
           {beforeStart
             ? startAt
-              ? `접수는 ${startAt}에 시작합니다.`
-              : '접수 시작 일정이 아직 공지되지 않았습니다.'
-            : '접수가 마감되어 새로 제출할 수 없습니다.'}
+              ? `${vote ? '투표' : '접수'}는 ${startAt}에 시작합니다.`
+              : `${vote ? '투표' : '접수'} 시작 일정이 아직 공지되지 않았습니다.`
+            : vote
+              ? '투표가 마감되었습니다.'
+              : '접수가 마감되어 새로 제출할 수 없습니다.'}
           {!beforeStart && canEdit && editEnd ? ` 제출한 내용 수정은 ${editEnd}까지 가능합니다.` : ''}
         </NoticeCard>
       ) : loginRequired && authLoading ? (
@@ -458,7 +470,7 @@ function FormPage() {
         <div key="blocked" className="page-fade flex min-w-0 flex-col gap-12">
           <AccountStrip user={user} onLogout={logout} />
           <NoticeCard title="학교 계정으로 로그인">
-            {`이 폼은 ${blockedAccount(form.settings, user.email).map((d) => `@${d}`).join(' 또는 ')} 계정만 제출할 수 있습니다. 현재 ${user.email} 계정으로 로그인되어 있습니다.`}
+            {`${blockedAccount(form.settings, user.email).map((d) => `@${d}`).join(' 또는 ')} 계정만 ${vote ? '투표' : '제출'}할 수 있습니다. 현재 ${user.email} 계정으로 로그인되어 있습니다.`}
           </NoticeCard>
         </div>
       ) : user || !loginRequired ? (
@@ -466,8 +478,9 @@ function FormPage() {
           {user && <AccountStrip user={user} onLogout={logout} />}
           <ResponseForm
             fields={form.fields ?? []}
-            submitLabel="제출"
-            busyLabel="제출 중"
+            submitLabel={vote ? '투표' : '제출'}
+            busyLabel={vote ? '투표 중' : '제출 중'}
+            vote={vote}
             uploadContext={uploadContext}
             onSubmit={async (value) => {
               const res = await api.post(`/forms/${slug}/submit`, { data: value })
