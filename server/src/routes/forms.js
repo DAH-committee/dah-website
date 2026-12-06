@@ -169,6 +169,25 @@ export function withScore(form, data) {
  * 어드민 편집기에 있는 스위치가 실제로 동작해야 하므로 무조건 requirePublicAuth를 걸지 않는다.
  * 조회·수정(/mine, PUT)은 신원으로 본인을 찾는 동작이라 언제나 로그인이 필요하다.
  */
+/** 허용 이메일 도메인 목록. 비어 있으면 제한이 없다. 입력은 소문자와 점과 하이픈만 남긴다 */
+export function allowedDomainsOf(settings) {
+  const raw = settings?.allowed_email_domains
+  if (!Array.isArray(raw)) return []
+  return raw
+    .map((d) => String(d ?? '').trim().toLowerCase().replace(/^@/, ''))
+    .filter((d) => /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?\.[a-z]{2,}$/.test(d))
+    .slice(0, 10)
+}
+
+/** 이메일의 @ 뒤 도메인이 허용 목록과 정확히 같을 때만 통과한다. 하위 도메인은 목록에 적은 것만 허용한다 */
+export function emailAllowed(settings, email) {
+  const domains = allowedDomainsOf(settings)
+  if (!domains.length) return true
+  const at = String(email ?? '').toLowerCase().lastIndexOf('@')
+  if (at < 1) return false
+  return domains.includes(String(email).toLowerCase().slice(at + 1))
+}
+
 function googleGate(req, res, next) {
   optionalPublicAuth(req, res, () => {
     if (req.publicUser) return next()
@@ -237,7 +256,8 @@ router.post(
     const form = await findBySlug(req.params.slug)
     if (!form || !form.published) return res.status(404).json({ error: 'form not found' })
     req.form = form
-    req.formRequiresAuth = form.settings?.require_google_auth !== false
+    // 허용 도메인이 있으면 로그인 없이 받을 수 없다
+    req.formRequiresAuth = form.settings?.require_google_auth !== false || allowedDomainsOf(form.settings).length > 0
     next()
   }),
   googleGate,
@@ -247,6 +267,21 @@ router.post(
     const state = windowState(form.settings)
     if (!state.can_submit) {
       return res.status(403).json({ error: 'submission period closed', window: state })
+    }
+
+    if (!emailAllowed(form.settings, req.publicUser?.email)) {
+      return res.status(403).json({
+        error: 'account not allowed',
+        hint: `허용된 학교 계정(${allowedDomainsOf(form.settings).map((d) => `@${d}`).join(', ')})으로 로그인해 주세요.`,
+      })
+    }
+
+    if (form.settings?.one_response_per_account === true && req.publicUser) {
+      const { rows: prior } = await query(
+        'SELECT 1 FROM custom_form_responses WHERE form_id = $1 AND (public_user_id = $2 OR lower(google_email) = lower($3)) LIMIT 1',
+        [form.id, req.publicUser.id, req.publicUser.email]
+      )
+      if (prior.length) return res.status(409).json({ error: 'already submitted' })
     }
 
     const max = Number(form.settings?.max_responses)
@@ -379,6 +414,8 @@ function normalizeSettings(raw) {
   const s = raw && typeof raw === 'object' && !Array.isArray(raw) ? { ...raw } : {}
   if (s.quiz !== undefined) s.quiz = cleanSettingsQuiz(s.quiz)
   if (s.confirmation_ko !== undefined) s.confirmation_ko = String(s.confirmation_ko ?? '').slice(0, 1000)
+  if (s.allowed_email_domains !== undefined) s.allowed_email_domains = allowedDomainsOf(s)
+  if (s.one_response_per_account !== undefined) s.one_response_per_account = s.one_response_per_account === true
   return s
 }
 

@@ -328,3 +328,22 @@ test('요약: 집계만 만들고 문자 응답은 개수만', () => {
   assert.equal(JSON.stringify(sum[3]).includes('홍길동'), false)
   assert.equal(sum[4].number.mean, 30)
 })
+
+test('허용 계정: 학교 도메인 두 개만 통과하고 비슷한 도메인과 빈 값은 거절한다', () => {
+  const s = { allowed_email_domains: ['hallym.ac.kr', 'glab.hallym.ac.kr'] }
+  assert.equal(forms.emailAllowed(s, 'h20222583@hallym.ac.kr'), true)
+  assert.equal(forms.emailAllowed(s, 'H20222583@GLAB.Hallym.ac.kr'), true)
+  assert.equal(forms.emailAllowed(s, 'someone@gmail.com'), false)
+  assert.equal(forms.emailAllowed(s, 'x@hallym.ac.kr.evil.com'), false)
+  assert.equal(forms.emailAllowed(s, 'x@evilhallym.ac.kr'), false)
+  assert.equal(forms.emailAllowed(s, 'x@sub.hallym.ac.kr'), false)
+  assert.equal(forms.emailAllowed(s, ''), false)
+  assert.equal(forms.emailAllowed(s, undefined), false)
+  assert.equal(forms.emailAllowed({}, 'anyone@gmail.com'), true)
+  assert.equal(forms.emailAllowed({ allowed_email_domains: [] }, 'anyone@gmail.com'), true)
+})
+
+test('허용 계정: 목록은 소문자와 앞의 @ 제거, 모양이 틀린 값은 버린다', () => {
+  assert.deepEqual(forms.allowedDomainsOf({ allowed_email_domains: ['@Hallym.ac.kr', ' glab.hallym.ac.kr ', 'bad domain', '<script>', 5, null] }), ['hallym.ac.kr', 'glab.hallym.ac.kr'])
+  assert.deepEqual(forms.allowedDomainsOf({ allowed_email_domains: 'hallym.ac.kr' }), [])
+})

@@ -220,6 +220,8 @@ const EMPTY = {
     accept_end: '',
     edit_end: '',
     require_google_auth: true,
+    school_accounts_only: false,
+    one_response_per_account: false,
     confirmation_mail: true,
     max_responses: '',
     show_button_in_header: false,
@@ -236,6 +238,8 @@ const EMPTY = {
     quiz: { enabled: false, release: 'immediate', released: false, show_answers: false },
   },
 }
+
+const SCHOOL_DOMAINS = ['hallym.ac.kr', 'glab.hallym.ac.kr']
 
 function fromItem(item) {
   const s = item.settings || {}
@@ -256,6 +260,8 @@ function fromItem(item) {
       accept_end: toLocalInput(s.accept_end),
       edit_end: toLocalInput(s.edit_end),
       require_google_auth: s.require_google_auth !== false,
+      school_accounts_only: Array.isArray(s.allowed_email_domains) && s.allowed_email_domains.length > 0,
+      one_response_per_account: s.one_response_per_account === true,
       confirmation_mail: s.confirmation_mail !== false,
       max_responses: s.max_responses == null ? '' : String(s.max_responses),
       show_button_in_header: Boolean(s.show_button_in_header),
@@ -291,6 +297,8 @@ function toPayload(form) {
       accept_end: fromLocalInput(s.accept_end),
       edit_end: fromLocalInput(s.edit_end),
       require_google_auth: s.require_google_auth,
+      allowed_email_domains: s.school_accounts_only ? SCHOOL_DOMAINS : [],
+      one_response_per_account: s.one_response_per_account,
       confirmation_mail: s.confirmation_mail,
       max_responses: s.max_responses === '' ? null : Number(s.max_responses),
       show_button_in_header: s.show_button_in_header,
@@ -1194,7 +1202,9 @@ function SettingsTab({ form, set, setSetting, setSettingInput, publicUrl, onCopy
       </SettingGroup>
 
       <SettingGroup title="응답자">
-        <SwitchRow title="구글 로그인 후 제출" checked={s.require_google_auth} onChange={setSetting('require_google_auth')} label="구글 로그인 필요 여부" />
+        <SwitchRow title="구글 로그인 후 제출" checked={s.require_google_auth || s.school_accounts_only} onChange={setSetting('require_google_auth')} label="구글 로그인 필요 여부" />
+        <SwitchRow title="한림대 계정만 제출 (@hallym.ac.kr, @glab.hallym.ac.kr)" checked={s.school_accounts_only} onChange={setSetting('school_accounts_only')} label="한림대 계정만 제출" />
+        <SwitchRow title="계정당 한 번만 제출" checked={s.one_response_per_account} onChange={setSetting('one_response_per_account')} label="계정당 한 번만 제출" />
         <SwitchRow title="제출 확인 메일" checked={s.confirmation_mail} onChange={setSetting('confirmation_mail')} label="제출 확인 메일 보내기" />
       </SettingGroup>
 

@@ -45,6 +45,7 @@ const SERVER_ERROR = {
   'edit period closed': '수정 기간이 지났습니다.',
   'response limit reached': '접수 인원이 모두 찼습니다.',
   'not your response': '본인이 제출한 내역만 수정할 수 있습니다.',
+  'already submitted': '이미 제출한 계정입니다. 계정당 한 번만 제출할 수 있습니다.',
   'form not found': '폼을 찾을 수 없습니다.',
 }
 
@@ -55,7 +56,16 @@ function toFieldErrors(err) {
 }
 
 function errorMessage(err) {
+  if (err?.message === 'account not allowed') return err.hint || '허용된 학교 계정으로 로그인해 주세요.'
   return SERVER_ERROR[err?.message] ?? submitErrorMessage(err)
+}
+
+/** 허용 도메인이 있는 폼에서 로그인한 계정이 허용 목록에 없는지 판별한다 */
+function blockedAccount(settings, email) {
+  const domains = Array.isArray(settings?.allowed_email_domains) ? settings.allowed_email_domains : []
+  if (!domains.length || !email) return null
+  const domain = String(email).toLowerCase().split('@').pop()
+  return domains.includes(domain) ? null : domains
 }
 
 /** 목록 라벨로 쓸 첫 응답값. 보통 이름 필드가 걸린다 */
@@ -323,7 +333,8 @@ function FormPage() {
   // 로그인 없이 받는 폼은 내 제출을 찾을 방법이 없으므로 '제출 내역 확인과 수정'을 보이지 않는다
   const canEdit = Boolean(win?.can_edit) && form?.settings?.require_google_auth !== false
   // 설정에서 '구글 로그인 후 제출'을 끈 폼은 로그인하지 않은 사람에게도 문항을 바로 보여 준다
-  const loginRequired = form?.settings?.require_google_auth !== false
+  const loginRequired =
+    form?.settings?.require_google_auth !== false || (form?.settings?.allowed_email_domains?.length ?? 0) > 0
   useTitle(form?.title_ko)
 
   if (loading) {
@@ -440,6 +451,13 @@ function FormPage() {
         <p className={statusCls} aria-live="polite">
           로그인 상태 확인 중
         </p>
+      ) : user && blockedAccount(form.settings, user.email) ? (
+        <div key="blocked" className="page-fade flex min-w-0 flex-col gap-12">
+          <AccountStrip user={user} onLogout={logout} />
+          <NoticeCard title="학교 계정으로 로그인">
+            {`이 폼은 ${blockedAccount(form.settings, user.email).map((d) => `@${d}`).join(' 또는 ')} 계정만 제출할 수 있습니다. 현재 ${user.email} 계정으로 로그인되어 있습니다.`}
+          </NoticeCard>
+        </div>
       ) : user || !loginRequired ? (
         <div key="account" className="page-fade flex min-w-0 flex-col gap-12">
           {user && <AccountStrip user={user} onLogout={logout} />}
