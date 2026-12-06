@@ -355,10 +355,13 @@ function FormPage() {
   // 접수 전과 접수 후 둘 다 can_submit false다. 어느 쪽인지는 문구 선택에만 쓴다.
   const beforeStart =
     !win.can_submit && win.accept_start && Date.now() < new Date(win.accept_start).getTime()
+  // 수정 마감이 접수 시작 이전이면 수정을 받지 않는 폼이라 일정에 보이지 않는다
+  const showEditEnd =
+    Boolean(win.edit_end) && (!win.accept_start || new Date(win.edit_end) > new Date(win.accept_start))
   const schedule = [
     { label: '접수 시작', value: formatKst(win.accept_start) },
     { label: '접수 마감', value: formatKst(win.accept_end) },
-    { label: '수정 마감', value: formatKst(win.edit_end) },
+    ...(showEditEnd ? [{ label: '수정 마감', value: formatKst(win.edit_end) }] : []),
   ]
   const uploadContext = { formSlug: slug, courseFieldId: form.settings?.drive_course_field_id }
 
