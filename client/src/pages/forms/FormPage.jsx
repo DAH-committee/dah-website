@@ -382,9 +382,14 @@ function FormPage() {
       {!done && (
         <HeaderCard title={form.title_ko}>
           {form.description_ko && (
-            <p className="whitespace-pre-line break-keep text-balance text-body-m leading-relaxed text-text-sec">
-              <AccountText text={form.description_ko} />
-            </p>
+            // 줄마다 따로 균형 있게 끊는다. 한 덩어리로 두면 6줄을 넘어 균형 맞춤이 꺼진다
+            <div className="break-keep text-body-m leading-relaxed text-text-sec">
+              {form.description_ko.split('\n').map((line, i) => (
+                <p key={i} className="text-balance">
+                  <AccountText text={line || '\u00A0'} />
+                </p>
+              ))}
+            </div>
           )}
           <ScheduleInline rows={schedule} />
         </HeaderCard>
