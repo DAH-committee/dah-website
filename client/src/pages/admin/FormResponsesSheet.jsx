@@ -303,6 +303,10 @@ function FormResponsesSheet() {
       },
     [range]
   )
+  const focusedRow = range ? visibleRows[range.focus.r] : null
+  const focusedColumn = range ? columns[range.focus.c] : null
+  const focusedValue = focusedRow && focusedColumn ? focusedColumn.get(focusedRow) : ''
+  const showLongValue = Boolean(focusedValue && (focusedValue.length > 40 || focusedValue.includes('\n')))
   const inRange = (r, c) =>
     rangeBounds &&
     r >= rangeBounds.r0 &&
@@ -414,6 +418,26 @@ function FormResponsesSheet() {
             </button>
           </div>
         </div>
+
+        {showLongValue && (
+          <section aria-label="선택한 응답 내용" className="max-h-48 shrink-0 overflow-y-auto rounded-sm bg-reading-subtle px-16 py-12 md:max-h-80">
+            <div className="mb-8 flex items-center justify-between gap-12">
+              <h2 className="text-small-m font-semibold leading-snug text-reading-textStrong">
+                응답 {focusedRow.seq}번, {focusedColumn.label}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setRange(null)}
+                className="shrink-0 rounded-sm px-12 py-8 text-small-m font-semibold leading-snug text-reading-text hover:bg-reading-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-reading-accent"
+              >
+                닫기
+              </button>
+            </div>
+            <p className="whitespace-pre-wrap break-words text-body-m leading-relaxed text-reading-text">
+              {focusedValue}
+            </p>
+          </section>
+        )}
 
         {/* 상태 문구는 표를 대체하지 않고 표 위에 함께 둔다 */}
         {error && <p className="font-mono text-caption-m text-reading-accent">{error}</p>}

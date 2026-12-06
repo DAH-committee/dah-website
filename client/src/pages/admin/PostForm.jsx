@@ -797,7 +797,7 @@ function PostForm() {
                   onChange={(e) => set('year')(e.target.value === '' ? '' : Number(e.target.value))}
                 />
               </Field>
-              <Field label="대회 URL">
+              <Field label="관련 기사">
                 <Input type="url" value={form.external_url} onChange={setInput('external_url')} />
               </Field>
             </>

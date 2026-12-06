@@ -420,7 +420,7 @@ router.get(
     await purgeExpired().catch(() => {})
     const { rows } = await query(
       `SELECT f.*, (SELECT COUNT(*)::int FROM custom_form_responses r WHERE r.form_id = f.id) AS response_count
-       FROM custom_forms f ORDER BY f.created_at DESC, f.id DESC`
+       FROM custom_forms f ORDER BY f.updated_at DESC, f.created_at DESC, f.id DESC`
     )
     const recent = new Set((await query('SELECT ws_id FROM ws_recent WHERE email = ANY($1::text[])', [idn.emails])).rows.map((r) => r.ws_id))
     const items = []
