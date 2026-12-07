@@ -24,8 +24,8 @@ export default function SecretChip({ node, editor }) {
     try {
       if (!shown) await load()
       setShown((s) => !s)
-    } catch {
-      setErr('불러오기 실패')
+    } catch (e) {
+      setErr(e?.status === 401 || e?.status === 403 ? '로그인한 계정에 문서 열람 권한이 없음' : '불러오기 실패')
     }
   }
 

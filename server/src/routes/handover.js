@@ -1,7 +1,7 @@
 // 문서(인수인계 포함) API.
 // 접근 권한은 구글 독스 방식의 공유 설정으로 정한다(lib/wsAccess.js).
 // 읽기: viewer 이상, 편집·댓글: editor. 비밀값(공식 계정 비밀번호 등)은 문서 본문에 넣지 않고 handover_secrets에 따로 두며,
-// 운영위원회 및 교수진(스태프) 계정이 눈 아이콘·복사 버튼을 누를 때만 이 API로 값을 받는다.
+// 문서를 열 수 있는 사람이 눈 아이콘·복사 버튼을 누를 때만 이 API로 값을 받는다.
 import { Router } from 'express'
 import { query } from '../db.js'
 import { optionalAuth, hasRole } from '../middleware/auth.js'
@@ -10,12 +10,21 @@ import { authorOf, fileRow, identityOf, levelFor, touchRecent } from '../lib/wsA
 const router = Router()
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next)
 
-// 스태프(운영위원회·교수진) 전용: 공식 계정 비밀값
-async function requireStaff(req, res, next) {
-  const id = await identityOf(req, res)
-  if (!id.staff) return res.status(req.user || req.publicUser ? 403 : 401).json({ error: 'staff only' })
-  next()
-}
+// 비밀값 접근: 인수인계 문서를 볼 수 있는 사람이면 값을 받는다(학교 계정이 아니어도 된다).
+// 문서의 공유 설정이 곧 접근 범위다. 읽기는 viewer 이상, 쓰기는 editor 이상이고, 사이트 스태프 계정은 항상 가능하다.
+const secretAccess = (need) =>
+  async function (req, res, next) {
+    const id = await identityOf(req, res)
+    if (id.staff) return next()
+    const ws = await gatedWsId()
+    const file = ws === null ? null : await fileRow(ws)
+    const level = file ? await levelFor(req, res, file) : null
+    const ok = need === 'editor' ? level === 'editor' : Boolean(level)
+    if (!ok) return res.status(req.user || req.publicUser ? 403 : 401).json({ error: 'not allowed' })
+    next()
+  }
+const requireSecretRead = secretAccess('viewer')
+const requireSecretWrite = secretAccess('editor')
 
 async function gatedWsId() {
   const r = await query("SELECT id FROM ws_files WHERE kind = 'doc' AND gated = true ORDER BY id LIMIT 1")
@@ -336,7 +345,7 @@ router.delete(
 // 비밀값: 목록은 이름만, 값은 단건 요청으로만 내려간다.
 router.get(
   '/handover/secrets',
-  requireStaff,
+  requireSecretRead,
   wrap(async (req, res) => {
     const { rows } = await query('SELECT id, label, updated_at FROM handover_secrets ORDER BY id')
     res.json({ items: rows })
@@ -345,7 +354,7 @@ router.get(
 
 router.get(
   '/handover/secrets/:sid',
-  requireStaff,
+  requireSecretRead,
   wrap(async (req, res) => {
     const { rows } = await query('SELECT id, label, value FROM handover_secrets WHERE id = $1', [
       parseInt(req.params.sid, 10),
@@ -358,7 +367,7 @@ router.get(
 
 router.post(
   '/handover/secrets',
-  requireStaff,
+  requireSecretWrite,
   wrap(async (req, res) => {
     const label = String(req.body?.label || '').slice(0, 120)
     const value = String(req.body?.value || '').slice(0, 2000)
@@ -373,7 +382,7 @@ router.post(
 
 router.put(
   '/handover/secrets/:sid',
-  requireStaff,
+  requireSecretWrite,
   wrap(async (req, res) => {
     const sid = parseInt(req.params.sid, 10)
     const sets = []
