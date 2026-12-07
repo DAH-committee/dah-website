@@ -254,20 +254,23 @@ export function SubmitRow({ children, aside }) {
  */
 export function AccountStrip({ user, onLogout }) {
   return (
-    <div className="flex min-w-0 items-start justify-between gap-12 px-4">
-      <div className="flex min-w-0 flex-col gap-4 text-small-m">
+    <div className="flex min-w-0 flex-col gap-16">
+      <div className="flex min-w-0 flex-col gap-4 px-4 text-small-m">
         <span className="text-text-meta">현재 로그인한 계정</span>
         <span className="min-w-0 truncate text-text-sec">
           {user.name ? `${user.name} (${user.email})` : user.email}
         </span>
       </div>
-      <button
-        type="button"
-        onClick={onLogout}
-        className="shrink-0 cursor-pointer whitespace-nowrap text-small-m text-text-sec transition-colors duration-fast ease-out hover:text-text-pri md:text-small-d"
-      >
-        로그아웃
-      </button>
+      {/* 비로그인 상태의 "로그인" 버튼(LoginCard)과 같은 자리(왼쪽)와 같은 크기로 둔다 */}
+      <div className="flex flex-wrap items-center gap-16">
+        <button
+          type="button"
+          onClick={onLogout}
+          className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-glass-bg px-24 text-body-m font-semibold text-text-pri shadow-glass transition duration-fast ease-out hover:bg-glass-strong active:opacity-90 md:h-48 md:text-body-d"
+        >
+          로그아웃
+        </button>
+      </div>
     </div>
   )
 }
