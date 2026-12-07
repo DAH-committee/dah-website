@@ -347,3 +347,10 @@ test('허용 계정: 목록은 소문자와 앞의 @ 제거, 모양이 틀린 �
   assert.deepEqual(forms.allowedDomainsOf({ allowed_email_domains: ['@Hallym.ac.kr', ' glab.hallym.ac.kr ', 'bad domain', '<script>', 5, null] }), ['hallym.ac.kr', 'glab.hallym.ac.kr'])
   assert.deepEqual(forms.allowedDomainsOf({ allowed_email_domains: 'hallym.ac.kr' }), [])
 })
+
+test('결과 비공개: results_owner_only가 true일 때만 켜진 것으로 본다', () => {
+  assert.equal(forms.resultsOwnerOnly({ results_owner_only: true }), true)
+  assert.equal(forms.resultsOwnerOnly({ results_owner_only: 'true' }), false)
+  assert.equal(forms.resultsOwnerOnly({}), false)
+  assert.equal(forms.resultsOwnerOnly(undefined), false)
+})

@@ -17,7 +17,8 @@ router.get(
     const { rows: entries } = await query(
       `SELECT id, semester_label, entry_type, fields, email, created_at, updated_at FROM exhibition_entries ORDER BY id ASC`
     )
-    const { rows: forms } = await query('SELECT id, slug, title_ko, fields FROM custom_forms ORDER BY id ASC')
+    // 결과 비공개 폼(예: 위원장단 투표)의 응답은 백업 시트로 내보내지 않는다
+    const { rows: forms } = await query("SELECT id, slug, title_ko, fields FROM custom_forms WHERE COALESCE(settings->>'results_owner_only', 'false') <> 'true' ORDER BY id ASC")
     const withResponses = []
     for (const form of forms) {
       const { rows } = await query(

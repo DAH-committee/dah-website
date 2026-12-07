@@ -9,6 +9,7 @@
 // 네이티브 select, date, radio, checkbox 금지. 전부 공용 커스텀 컴포넌트로 그린다.
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useAuth } from '../../context/AuthContext'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   AlignLeft, ArrowDown, ArrowLeft, ArrowUp, Calendar, Check, ChevronDown, ChevronDownCircle, ChevronUp,
@@ -223,6 +224,7 @@ const EMPTY = {
     school_accounts_only: false,
     one_response_per_account: false,
     vote_wording: false,
+    results_owner_only: false,
     confirmation_mail: true,
     max_responses: '',
     show_button_in_header: false,
@@ -264,6 +266,7 @@ function fromItem(item) {
       school_accounts_only: Array.isArray(s.allowed_email_domains) && s.allowed_email_domains.length > 0,
       one_response_per_account: s.one_response_per_account === true,
       vote_wording: s.vote_wording === true,
+      results_owner_only: s.results_owner_only === true,
       confirmation_mail: s.confirmation_mail !== false,
       max_responses: s.max_responses == null ? '' : String(s.max_responses),
       show_button_in_header: Boolean(s.show_button_in_header),
@@ -302,6 +305,7 @@ function toPayload(form) {
       allowed_email_domains: s.school_accounts_only ? SCHOOL_DOMAINS : [],
       one_response_per_account: s.one_response_per_account,
       vote_wording: s.vote_wording,
+      results_owner_only: s.results_owner_only,
       confirmation_mail: s.confirmation_mail,
       max_responses: s.max_responses === '' ? null : Number(s.max_responses),
       show_button_in_header: s.show_button_in_header,
@@ -1180,6 +1184,7 @@ function SwitchRow({ title, checked, onChange, label }) {
 
 function SettingsTab({ form, set, setSetting, setSettingInput, publicUrl, onCopy, copied }) {
   const s = form.settings
+  const { user: me } = useAuth()
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   return (
     <div className="flex flex-col gap-16">
@@ -1209,6 +1214,9 @@ function SettingsTab({ form, set, setSetting, setSettingInput, publicUrl, onCopy
         <SwitchRow title="한림대 계정만 제출 (@hallym.ac.kr, @glab.hallym.ac.kr)" checked={s.school_accounts_only} onChange={setSetting('school_accounts_only')} label="한림대 계정만 제출" />
         <SwitchRow title="계정당 한 번만 제출" checked={s.one_response_per_account} onChange={setSetting('one_response_per_account')} label="계정당 한 번만 제출" />
         <SwitchRow title="투표 문구 사용" checked={s.vote_wording} onChange={setSetting('vote_wording')} label="투표 문구 사용" />
+        {me?.role === 'owner' && (
+          <SwitchRow title="결과는 오너만 보기" checked={s.results_owner_only} onChange={setSetting('results_owner_only')} label="결과는 오너만 보기" />
+        )}
         <SwitchRow title="제출 확인 메일" checked={s.confirmation_mail} onChange={setSetting('confirmation_mail')} label="제출 확인 메일 보내기" />
       </SettingGroup>
 

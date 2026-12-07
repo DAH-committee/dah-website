@@ -14,7 +14,7 @@
 // 검증은 서버가 최종 권한이다. 클라이언트 검증은 사용자 편의일 뿐 신뢰하지 않는다.
 import { Router } from 'express'
 import { query } from '../db.js'
-import { optionalAuth } from '../middleware/auth.js'
+import { optionalAuth, hasRole } from '../middleware/auth.js'
 import { canDeleteFile, canManageTrash, daysLeft, formFile, identityOf, isOwnerOf, levelFor, purgeExpired, teamRoleOf, touchRecent, trashFile } from '../lib/wsAccess.js'
 import { requirePublicAuth, optionalPublicAuth } from '../middleware/publicAuth.js'
 import { submitLimiter } from '../middleware/rateLimit.js'
@@ -46,6 +46,22 @@ const formGuard = (need = 'viewer') => [
     next()
   }),
 ]
+/**
+ * 결과 비공개 폼(settings.results_owner_only). 이 값이 켜진 폼의 응답은 사이트 오너 계정만 읽고 지울 수 있다.
+ * 폼 공유 설정(편집자·뷰어)이나 사이트 관리자 등급으로는 열리지 않는다(예: 위원장단 투표).
+ */
+export function resultsOwnerOnly(settings) {
+  return settings?.results_owner_only === true
+}
+
+async function requireResultsAccess(req, res, next) {
+  const { rows } = await query('SELECT settings FROM custom_forms WHERE id = $1', [req.params.id])
+  if (rows[0] && resultsOwnerOnly(rows[0].settings) && !(req.user && hasRole(req.user, 'owner'))) {
+    return res.status(403).json({ error: 'owner only', hint: '이 폼의 결과는 사이트 오너만 볼 수 있습니다.' })
+  }
+  next()
+}
+
 const signedIn = [
   optionalAuth,
   wrap(async (req, res, next) => {
@@ -417,6 +433,7 @@ function normalizeSettings(raw) {
   if (s.allowed_email_domains !== undefined) s.allowed_email_domains = allowedDomainsOf(s)
   if (s.one_response_per_account !== undefined) s.one_response_per_account = s.one_response_per_account === true
   if (s.vote_wording !== undefined) s.vote_wording = s.vote_wording === true
+  if (s.results_owner_only !== undefined) s.results_owner_only = s.results_owner_only === true
   return s
 }
 
@@ -574,6 +591,13 @@ router.put(
     const cols = Object.keys(data)
     if (!cols.length) return res.status(400).json({ error: 'empty body' })
     const { rows: current } = await query('SELECT * FROM custom_forms WHERE id = $1', [req.params.id])
+    // "결과는 오너만 보기"는 사이트 오너만 바꿀 수 있다. 다른 편집자가 보낸 값은 현재 값으로 되돌린다
+    if (data.settings && !(req.user && hasRole(req.user, 'owner'))) {
+      const next = JSON.parse(data.settings)
+      if (resultsOwnerOnly(current[0]?.settings)) next.results_owner_only = true
+      else delete next.results_owner_only
+      data.settings = JSON.stringify(next)
+    }
     const defIssues = definitionIssues(req.body || {}, current[0] || null)
     if (defIssues.length) return res.status(400).json({ error: defIssues[0].message, issues: defIssues })
     // 편집 권한이 있으면 누구나 공개할 수 있다(파일 질문이 있어도 같다). 저장소 설정이 덜 되어 파일을 잃을 수 있을 때만 아래 사전검사가 막는다.
@@ -611,6 +635,7 @@ router.delete(
 router.get(
   '/admin/forms/:id/responses',
   ...formGuard('viewer'),
+  wrap(requireResultsAccess),
   wrap(async (req, res) => {
     const { rows: formRows } = await query('SELECT * FROM custom_forms WHERE id = $1', [req.params.id])
     const form = formRows[0]
@@ -630,6 +655,7 @@ router.get(
 router.delete(
   '/admin/forms/:id/responses',
   ...formGuard('editor'),
+  wrap(requireResultsAccess),
   wrap(async (req, res) => {
     const { rows } = await query('SELECT id, title_ko FROM custom_forms WHERE id = $1', [req.params.id])
     if (!rows[0]) return res.status(404).json({ error: 'not found' })
@@ -647,6 +673,7 @@ function csvCell(v) {
 router.get(
   '/admin/forms/:id/responses/export',
   ...formGuard('viewer'),
+  wrap(requireResultsAccess),
   wrap(async (req, res) => {
     const { rows: formRows } = await query('SELECT * FROM custom_forms WHERE id = $1', [req.params.id])
     const form = formRows[0]
