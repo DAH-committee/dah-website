@@ -4,7 +4,7 @@
 //   입력은 밑줄 한 줄, 선택은 동그라미(라디오)와 네모(체크)다.
 // 색은 .reading-scope(index.css)가 다크 토큰을 읽기 표면 값으로 다시 연결해 주므로 토큰 클래스를 그대로 쓴다.
 import { useEffect, useState } from 'react'
-import { AlertCircle, Check, Copy, LogOut } from 'lucide-react'
+import { AlertCircle, Check, Copy } from 'lucide-react'
 import GoogleLoginButton from '../auth/GoogleLoginButton'
 
 const CARD = 'rounded-md bg-bg-panel shadow-glass'
@@ -247,15 +247,25 @@ export function SubmitRow({ children, aside }) {
   )
 }
 
-/** 로그인한 계정 한 줄. 구글 폼의 "계정 전환" 자리 */
+/**
+ * 로그인한 계정 한 줄. 구글 폼의 "계정 전환" 자리.
+ * 로그아웃은 헤더의 로그인 버튼과 같은 모양(글자만, 아이콘 없음, 같은 크기와 색)으로 오른쪽 끝에 둔다.
+ * 계정 이름은 "현재"를 붙여 윗줄에, 이메일은 아랫줄에 둔다.
+ */
 export function AccountStrip({ user, onLogout }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-center justify-between gap-12 px-4 text-small-m text-text-meta">
-      <span className="min-w-0 truncate">
-        {user.name ? `${user.name} (${user.email})` : user.email}
-      </span>
-      <button type="button" onClick={onLogout} className="inline-flex cursor-pointer items-center gap-8 font-semibold text-text-sec transition-colors duration-fast ease-out hover:text-purple-primary">
-        <LogOut size={14} aria-hidden="true" />
+    <div className="flex min-w-0 items-start justify-between gap-12 px-4">
+      <div className="flex min-w-0 flex-col gap-4 text-small-m">
+        <span className="text-text-meta">현재 로그인한 계정</span>
+        <span className="min-w-0 truncate text-text-sec">
+          {user.name ? `${user.name} (${user.email})` : user.email}
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={onLogout}
+        className="shrink-0 cursor-pointer whitespace-nowrap text-small-m text-text-sec transition-colors duration-fast ease-out hover:text-text-pri md:text-small-d"
+      >
         로그아웃
       </button>
     </div>
