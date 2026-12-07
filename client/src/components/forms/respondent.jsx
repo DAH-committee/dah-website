@@ -266,7 +266,7 @@ export function AccountStrip({ user, onLogout }) {
         <button
           type="button"
           onClick={onLogout}
-          className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-glass-bg px-24 text-body-m font-semibold text-text-pri shadow-glass transition duration-fast ease-out hover:bg-glass-strong active:opacity-90 md:h-48 md:text-body-d"
+          className="inline-flex h-11 cursor-pointer items-center justify-center gap-8 whitespace-nowrap rounded-sm bg-button-primary px-24 text-body-m font-semibold text-button-primaryText shadow-btn transition duration-fast ease-out hover:bg-button-primaryHover hover:shadow-btn-hover active:bg-button-primaryPressed active:shadow-btn md:h-48 md:text-body-d"
         >
           로그아웃
         </button>
