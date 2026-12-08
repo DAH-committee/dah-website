@@ -162,7 +162,7 @@ function PostList() {
           {items.map((item, index) => (
             <li
               key={item.id}
-              className={`flex min-w-0 items-center gap-12 border-b border-border-subtle py-12 transition duration-fast ease-out first:border-t hover:bg-bg-elev ${
+              className={`flex min-w-0 flex-wrap items-center gap-x-12 gap-y-8 border-b border-border-subtle py-12 transition duration-fast ease-out first:border-t hover:bg-bg-elev md:flex-nowrap ${
                 dragIndex === index ? 'opacity-40' : ''
               } ${
                 overIndex === index && dragIndex !== null && dragIndex !== index
@@ -172,13 +172,13 @@ function PostList() {
               {...(sorting ? rowProps(index) : {})}
             >
               {sorting && <DragHandle />}
-              <span className="w-96 shrink-0 font-mono text-caption-m text-text-meta">
+              <span className="mr-auto shrink-0 font-mono text-caption-m text-text-meta md:mr-0 md:w-96">
                 {metaOf(item)}
               </span>
-              <span className="min-w-0 flex-1">
+              <span className="order-first w-full min-w-0 md:order-none md:w-auto md:flex-1">
                 <Link
                   to={`/admin/posts/${type}/${item.id}/edit${page > 1 ? `?page=${page}` : ''}`}
-                  className="block truncate text-body-m text-text-pri underline-offset-4 hover:underline md:text-body-d"
+                  className="block line-clamp-2 text-body-m text-text-pri underline-offset-4 md:truncate hover:underline md:text-body-d"
                 >
                   {titleOf(item)}
                 </Link>

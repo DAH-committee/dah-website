@@ -201,24 +201,24 @@ function Dashboard() {
         <p className="font-mono text-label-m uppercase tracking-label text-text-meta">CONTENT</p>
         <ErrorText>{countError}</ErrorText>
         <ErrorText>{visError}</ErrorText>
-        <ul className="mt-16 grid grid-cols-2 gap-12 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-12 lg:grid-cols-5">
           {targets.map((t) => (
             <li
               key={t.type}
-              className="flex flex-col rounded-glass bg-glass-bg backdrop-blur-glass-mobile"
+              className="flex flex-row items-center rounded-glass bg-glass-bg backdrop-blur-glass-mobile md:flex-col md:items-stretch"
             >
               <Link
                 to={t.to}
-                className="flex flex-col gap-8 rounded-glass p-16 transition duration-fast ease-out hover:bg-glass-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
+                className="flex min-w-0 flex-1 flex-row items-center justify-between gap-8 rounded-glass px-16 py-12 transition md:flex-none md:flex-col md:items-stretch md:justify-start md:p-16 duration-fast ease-out hover:bg-glass-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
               >
                 <span className="font-mono text-caption-m text-text-meta">{t.label}</span>
-                <span className="font-display text-h1-m font-bold tracking-display text-text-pri">
+                <span className="font-display text-h3-m font-bold tracking-display text-text-pri md:text-h1-m">
                   {counts[t.type] ?? '-'}
                 </span>
               </Link>
               {/* Y3-3: 공개/비공개 — 끄면 공개 사이트에서 해당 섹션·메뉴가 숨는다 */}
               {hasRole('admin') && (
-                <div className="flex items-center justify-between gap-8 border-t border-border-subtle px-16 py-12">
+                <div className="flex items-center gap-8 pr-12 md:justify-between md:border-t md:border-border-subtle md:px-16 md:py-12">
                   <span className="font-mono text-caption-m text-text-meta">
                     {visibility[t.type] ? '공개' : '비공개'}
                   </span>

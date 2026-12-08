@@ -6,8 +6,8 @@
 
 import { Component, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { NavLink, Outlet } from 'react-router-dom'
-import { LogOut } from 'lucide-react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LogOut, Menu, ChevronDown } from 'lucide-react'
 import Container from '../layout/Container'
 import { GhostButton, PrimaryButton } from './FormControls'
 import { RequireRole, useAuth } from '../../context/AuthContext'
@@ -186,12 +186,19 @@ function LogoutConfirm({ onCancel, onConfirm }) {
 function AdminNav() {
   const { user, logout, hasRole } = useAuth()
   const [confirmOpen, setConfirmOpen] = useState(false)
+  // 모바일: 메뉴 30여 개를 기본 접어 두고 현재 위치만 보여준다. lg 이상은 항상 펼침.
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  useEffect(() => { setMenuOpen(false) }, [pathname])
 
   // 항목 단위 권한 필터 — 볼 수 있는 항목이 하나도 없는 그룹은 제목까지 감춘다
   const visibleGroups = NAV_GROUPS.map((group) => ({
     ...group,
     items: group.items.filter((item) => hasRole(item.role) && (!item.hyunhoOnly || user?.name === '주현호')),
   })).filter((group) => group.items.length > 0)
+
+  const allItems = visibleGroups.flatMap((g) => g.items)
+  const current = allItems.filter((i) => pathname === i.to || pathname.startsWith(i.to + '/')).sort((a, b) => b.to.length - a.to.length)[0]
 
   return (
     <>
@@ -218,8 +225,18 @@ function AdminNav() {
           </button>
         </div>
 
+        <button
+          type="button"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+          className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-8 rounded-md bg-glass-strong px-12 text-body-m font-semibold text-text-pri lg:hidden"
+        >
+          <span className="flex min-w-0 items-center gap-8"><Menu size={16} aria-hidden="true" /><span className="truncate">{current?.label || '관리 메뉴'}</span></span>
+          <ChevronDown size={16} aria-hidden="true" className={menuOpen ? 'rotate-180' : ''} />
+        </button>
+
         {visibleGroups.map((group) => (
-          <div key={group.label} className="flex flex-col gap-8">
+          <div key={group.label} className={`${menuOpen ? 'flex' : 'hidden'} flex-col gap-8 lg:flex`}>
             <p className="font-mono text-label-m uppercase tracking-label text-text-meta">
               {group.label}
             </p>
@@ -255,7 +272,7 @@ function AdminLayout() {
       <Container className="pb-section-m pt-32 lg:grid lg:grid-cols-[240px,minmax(0,1fr)] lg:items-start lg:gap-32">
         {/* J1: 사이드바 독립 스크롤 — 뷰포트 기준 sticky + 내부 overflow */}
         <aside
-          className="dah-scrollbar mb-32 rounded-md outline-none transition-shadow duration-fast focus-visible:ring-2 focus-visible:ring-border-focus lg:sticky lg:top-96 lg:mb-0 lg:max-h-[calc(100vh-theme(spacing.128))] lg:overflow-y-auto"
+          className="dah-scrollbar mb-16 rounded-md outline-none transition-shadow duration-fast focus-visible:ring-2 focus-visible:ring-border-focus lg:sticky lg:top-96 lg:mb-0 lg:max-h-[calc(100vh-theme(spacing.128))] lg:overflow-y-auto"
           tabIndex={0}
           aria-label="관리 메뉴, 위아래 화살표 키 또는 스크롤로 이동"
         >
