@@ -496,3 +496,10 @@ html[data-dah-easter-egg='on'] {
 @media (prefers-reduced-motion: reduce) {
   .fab-bubble { animation: none; }
 }
+
+
+/* 편집기 짧은 라벨 줄바꿈 방지 */
+.sl-pop-wrap button, .sl-pop--row, .sl-tb--text, .sl-present-btn__main, .sl-btn, .bd-tb--text, .bd-card__open, .ed-share, .gd-share {
+  white-space: nowrap;
+  word-break: keep-all;
+}
