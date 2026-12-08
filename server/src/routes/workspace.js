@@ -555,11 +555,20 @@ router.get(
     const code = String(req.params.code || '')
     if (!/^[A-Za-z0-9_-]{6,16}$/.test(code)) return res.status(404).json({ error: 'not found' })
     const { rows } = await query(
-      "SELECT short_path, share_token, general_access FROM ws_files WHERE short_code = $1 AND deleted_at IS NULL",
+      "SELECT id, short_path, share_token, general_access FROM ws_files WHERE short_code = $1 AND deleted_at IS NULL",
       [code]
     )
     const f = rows[0]
     if (!f || !f.short_path) return res.status(404).json({ error: 'not found' })
+    // 연결된 탭이 삭제됐다면 같은 문서의 첫 탭으로 대신 연다(교수님께 드린 링크가 끊기지 않게)
+    const tabM = f.short_path.match(/^\/(docs|handover)\/(\d+)$/)
+    if (tabM) {
+      const alive = await query('SELECT 1 FROM handover_docs WHERE id = $1 AND ws_id = $2', [parseInt(tabM[2], 10), f.id])
+      if (!alive.rows[0]) {
+        const first = await query('SELECT id FROM handover_docs WHERE ws_id = $1 ORDER BY sort, id LIMIT 1', [f.id])
+        if (first.rows[0]) f.short_path = `/${tabM[1]}/${first.rows[0].id}`
+      }
+    }
     // 링크 공유가 꺼졌다면 키를 주지 않는다(일반 권한 검사에 맡긴다)
     res.set('Cache-Control', 'no-store').json({ path: f.short_path, k: f.general_access === 'public' ? f.share_token : null })
   })
