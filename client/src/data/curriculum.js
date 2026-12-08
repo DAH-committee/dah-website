@@ -15,20 +15,17 @@
  * @property {string} credit
  */
 export const curriculum = [
-  // 공통기초 1학기
-  { track: 'common', semester: 1, year: 1, name: '디지털인문예술입문', nameEn: 'Introduction to Digital Arts and Humanities', credit: '3-3-0' },
-  { track: 'common', semester: 1, year: 1, name: '문화콘텐츠 기초', nameEn: 'Foundations of Cultural Content', credit: '3-3-0' },
   // 공통기초 2학기
   { track: 'common', semester: 2, year: 1, name: '디자인 씽킹', nameEn: 'Design Thinking', credit: '3-3-0' },
   { track: 'common', semester: 2, year: 1, name: 'AI 활용 데이터 리터러시', nameEn: 'Data Literacy with AI', credit: '3-3-0' },
   { track: 'common', semester: 2, year: 1, name: '서브컬처 가이드', nameEn: 'Guide to Subculture', credit: '3-3-0' },
 
   // 디자인 트랙 1학기
+  { track: 'track-1', semester: 1, year: 1, name: '디지털 디자인1', nameEn: 'Digital Design 1', credit: '3-2-2' },
+  { track: 'track-1', semester: 1, year: 2, name: 'AI디자인', nameEn: 'AI Design', credit: '3-3-0' },
   { track: 'track-1', semester: 1, year: 2, name: 'UX디자인', nameEn: 'UX Design', credit: '3-2-2' },
-  { track: 'track-1', semester: 1, year: 2, name: '디지털 디자인1', nameEn: 'Digital Design 1', credit: '3-2-2' },
-  { track: 'track-1', semester: 1, year: 3, name: 'AI디자인', nameEn: 'AI Design', credit: '3-3-0' },
-  { track: 'track-1', semester: 1, year: 3, name: '경험 디자인의 고급과정1', nameEn: 'Advanced Experience Design 1', credit: '3-2-2' },
-  { track: 'track-1', semester: 1, year: 3, name: '디지털 디자인3', nameEn: 'Digital Design 3', credit: '3-2-2' },
+  { track: 'track-1', semester: 1, year: 3, name: '엔터컬처 콘텐츠 디자인', nameEn: 'Entertainment Culture Content Design', credit: '3-3-0' },
+  { track: 'track-1', semester: 1, year: 3, name: '데이터 중심 디자인', nameEn: 'Data-Driven Design', credit: '3-2-2' },
   { track: 'track-1', semester: 1, year: 4, name: '캡스톤디자인:디인예프로젝트', nameEn: 'Capstone Design: DAH Project', credit: '3-3-0' },
   // 디자인 트랙 2학기
   { track: 'track-1', semester: 2, year: 2, name: '디지털 디자인2', nameEn: 'Digital Design 2', credit: '3-2-2' },
@@ -40,10 +37,11 @@ export const curriculum = [
   { track: 'track-1', semester: 2, year: 4, name: '캡스톤디자인:디인예프로젝트', nameEn: 'Capstone Design: DAH Project', credit: '3-3-0' },
 
   // AI 트랙 1학기
-  { track: 'track-2', semester: 1, year: 2, name: '빅데이터인문학', nameEn: 'Big Data Humanities', credit: '3-3-0' },
-  { track: 'track-2', semester: 1, year: 3, name: '공간 인문학', nameEn: 'Spatial Humanities', credit: '3-3-0' },
-  { track: 'track-2', semester: 1, year: 3, name: '인문데이터마이닝', nameEn: 'Humanities Data Mining', credit: '3-3-0' },
+  { track: 'track-2', semester: 1, year: 1, name: 'AI 활용 업무 혁신', nameEn: 'AI-Driven Work Innovation', credit: '3-3-0' },
+  { track: 'track-2', semester: 1, year: 2, name: 'AI와 엔터컬처데이터', nameEn: 'AI and Entertainment Culture Data', credit: '3-3-0' },
+  { track: 'track-2', semester: 1, year: 3, name: 'AI 활용 리서치 1', nameEn: 'AI-Driven Research 1', credit: '3-3-0' },
   { track: 'track-2', semester: 1, year: 3, name: '지역혁신연구방법론', nameEn: 'Research Methods for Regional Innovation', credit: '3-3-0' },
+  { track: 'track-2', semester: 1, year: 3, name: 'AI 서비스와 오디언스 분석', nameEn: 'AI Services and Audience Analytics', credit: '3-3-0' },
   { track: 'track-2', semester: 1, year: 4, name: '캡스톤디자인:디인예프로젝트', nameEn: 'Capstone Design: DAH Project', credit: '3-3-0' },
   // AI 트랙 2학기
   { track: 'track-2', semester: 2, year: 2, name: 'AI 서비스와 DB', nameEn: 'AI Services and Databases', credit: '3-3-0' },
@@ -53,10 +51,11 @@ export const curriculum = [
   { track: 'track-2', semester: 2, year: 4, name: '캡스톤디자인:디인예프로젝트', nameEn: 'Capstone Design: DAH Project', credit: '3-3-0' },
 
   // 엔터컬쳐 트랙 1학기
-  { track: 'track-3', semester: 1, year: 2, name: '디지털문화콘텐츠마케팅', nameEn: 'Digital Cultural Content Marketing', credit: '3-3-0' },
-  { track: 'track-3', semester: 1, year: 2, name: '문화원형과 고전콘텐츠', nameEn: 'Cultural Archetypes and Classical Content', credit: '3-3-0' },
-  { track: 'track-3', semester: 1, year: 3, name: '스토리텔링 창작실습', nameEn: 'Storytelling Writing Practice', credit: '3-3-0' },
-  { track: 'track-3', semester: 1, year: 3, name: '한국문화와 콘텐츠개발', nameEn: 'Korean Culture and Content Development', credit: '3-3-0' },
+  { track: 'track-3', semester: 1, year: 1, name: '엔터컬처의 생태계', nameEn: 'Entertainment Culture Ecosystem', credit: '3-3-0' },
+  { track: 'track-3', semester: 1, year: 2, name: '엔터컬처 비즈니스', nameEn: 'Entertainment Culture Business', credit: '3-3-0' },
+  { track: 'track-3', semester: 1, year: 2, name: 'AI 스토리텔링', nameEn: 'AI Storytelling', credit: '3-3-0' },
+  { track: 'track-3', semester: 1, year: 3, name: 'AI 크리에이터 스튜디오 1', nameEn: 'AI Creator Studio 1', credit: '3-3-0' },
+  { track: 'track-3', semester: 1, year: 3, name: 'K-컬처와 지역콘텐츠', nameEn: 'K-Culture and Local Content', credit: '3-3-0' },
   { track: 'track-3', semester: 1, year: 4, name: '캡스톤디자인:디인예프로젝트', nameEn: 'Capstone Design: DAH Project', credit: '3-3-0' },
   // 엔터컬쳐 트랙 2학기
   { track: 'track-3', semester: 2, year: 2, name: '플랫폼 콘텐츠 기획과 전략', nameEn: 'Platform Content Planning and Strategy', credit: '3-3-0' },
