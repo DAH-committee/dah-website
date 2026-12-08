@@ -216,7 +216,6 @@ export const ko = {
     partner: '유관 기관',
     criteria: '이수기준',
     completion: '이수 규칙',
-    thCode: '과목번호',
     thCourse: '교과목명',
     thCredit: '학점',
   },

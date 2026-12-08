@@ -212,7 +212,6 @@ export const en = {
     partner: 'Partner Organization',
     criteria: 'Criteria',
     completion: 'Completion',
-    thCode: 'Course No.',
     thCourse: 'Course',
     thCredit: 'Credit',
   },

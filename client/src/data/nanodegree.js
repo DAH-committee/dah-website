@@ -5,7 +5,6 @@
  * introEn·certEn·programsEn: 정보 증감 없는 영문 대역. 과목명은 curriculum.js nameEn과 일치.
  *
  * @typedef {Object} NanodegreeCourse
- * @property {string} code - 과목번호
  * @property {string} name - 교과목명
  * @property {string} credit - 학점-강의-실습
  *
@@ -33,12 +32,13 @@ export const nanodegree = {
       name: 'AI 디자인',
       criteria: '9학점',
       partner: '파이미디어',
-      completion: '4과목 중 3과목 이수하면 수료',
+      completion: '5과목 중 3과목 이수하면 수료',
       courses: [
-        { code: '713014', name: 'UX디자인', credit: '3-3-0' },
-        { code: '713037', name: 'AI디자인', credit: '3-3-0' },
-        { code: '713031', name: '서비스디자인', credit: '3-3-0' },
-        { code: '713035', name: 'AI 이해의 기초', credit: '3-3-0' },
+        { name: 'AI디자인', credit: '3-3-0' },
+        { name: 'AI 중심의 경험 디자인', credit: '3-3-0' },
+        { name: 'AI 서비스 기획과 프로토타이핑', credit: '3-3-0' },
+        { name: 'AI 크리에이터 스튜디오 1', credit: '3-3-0' },
+        { name: 'AI 크리에이터 스튜디오 2', credit: '3-3-0' },
       ],
     },
     {
@@ -47,10 +47,10 @@ export const nanodegree = {
       partner: 'H9',
       completion: '4과목 중 3과목 이수하면 수료',
       courses: [
-        { code: '713014', name: 'UX디자인', credit: '3-3-0' },
-        { code: '713044', name: '경험디자인의 고급과정1', credit: '3-2-2' },
-        { code: '713031', name: '서비스디자인', credit: '3-3-0' },
-        { code: '713033', name: '경험디자인의 고급과정2', credit: '3-1-4' },
+        { name: 'UX디자인', credit: '3-2-2' },
+        { name: '서비스디자인', credit: '3-3-0' },
+        { name: 'UI 디자인', credit: '3-2-2' },
+        { name: '경험디자인특강', credit: '3-3-0' },
       ],
     },
     {
@@ -59,10 +59,10 @@ export const nanodegree = {
       partner: '루아흐 스튜디오',
       completion: '4과목 중 3과목 이수하면 수료',
       courses: [
-        { code: '713010', name: '디지털디자인1', credit: '3-2-2' },
-        { code: '713007', name: '디지털디자인2', credit: '3-2-2' },
-        { code: '713043', name: '디지털디자인3', credit: '3-2-2' },
-        { code: '713042', name: '디지털디자인4', credit: '3-2-2' },
+        { name: '디지털디자인1', credit: '3-2-2' },
+        { name: '디지털디자인2', credit: '3-2-2' },
+        { name: '디지털디자인3', credit: '3-2-2' },
+        { name: 'UI 디자인', credit: '3-2-2' },
       ],
     },
     {
@@ -71,9 +71,9 @@ export const nanodegree = {
       partner: '파이미디어',
       completion: '인정교과목 모두 이수하면 수료',
       courses: [
-        { code: '108522', name: '도시의 탄생과 인간 삶의 이해', credit: '4-2-2' },
-        { code: '713035', name: 'AI 이해의 기초', credit: '3-3-0' },
-        { code: '713045', name: '생성형AI와 지역문화데이터', credit: '3-3-0' },
+        { name: '도시의 탄생과 인간 삶의 이해', credit: '3-2-2' },
+        { name: 'AI 활용 데이터 리터러시', credit: '3-3-0' },
+        { name: '생성형AI와 지역문화데이터', credit: '3-3-0' },
       ],
     },
   ],
@@ -85,12 +85,13 @@ export const nanodegree = {
       name: 'AI Design',
       criteria: '9 credits',
       partner: 'Pi Media',
-      completion: 'Complete 3 of the 4 courses to finish',
+      completion: 'Complete 3 of the 5 courses to finish',
       courses: [
-        { code: '713014', name: 'UX Design', credit: '3-3-0' },
-        { code: '713037', name: 'AI Design', credit: '3-3-0' },
-        { code: '713031', name: 'Service Design', credit: '3-3-0' },
-        { code: '713035', name: 'AI Fundamentals', credit: '3-3-0' },
+        { name: 'AI Design', credit: '3-3-0' },
+        { name: 'AI-Driven Experience Design', credit: '3-3-0' },
+        { name: 'AI Service Planning and Prototyping', credit: '3-3-0' },
+        { name: 'AI Creator Studio 1', credit: '3-3-0' },
+        { name: 'AI Creator Studio 2', credit: '3-3-0' },
       ],
     },
     {
@@ -99,10 +100,10 @@ export const nanodegree = {
       partner: 'H9',
       completion: 'Complete 3 of the 4 courses to finish',
       courses: [
-        { code: '713014', name: 'UX Design', credit: '3-3-0' },
-        { code: '713044', name: 'Advanced Experience Design 1', credit: '3-2-2' },
-        { code: '713031', name: 'Service Design', credit: '3-3-0' },
-        { code: '713033', name: 'Advanced Experience Design 2', credit: '3-1-4' },
+        { name: 'UX Design', credit: '3-2-2' },
+        { name: 'Service Design', credit: '3-3-0' },
+        { name: 'UI Design', credit: '3-2-2' },
+        { name: 'Special Topics in Experience Design', credit: '3-3-0' },
       ],
     },
     {
@@ -111,10 +112,10 @@ export const nanodegree = {
       partner: 'Ruach Studio',
       completion: 'Complete 3 of the 4 courses to finish',
       courses: [
-        { code: '713010', name: 'Digital Design 1', credit: '3-2-2' },
-        { code: '713007', name: 'Digital Design 2', credit: '3-2-2' },
-        { code: '713043', name: 'Digital Design 3', credit: '3-2-2' },
-        { code: '713042', name: 'Digital Design 4', credit: '3-2-2' },
+        { name: 'Digital Design 1', credit: '3-2-2' },
+        { name: 'Digital Design 2', credit: '3-2-2' },
+        { name: 'Digital Design 3', credit: '3-2-2' },
+        { name: 'UI Design', credit: '3-2-2' },
       ],
     },
     {
@@ -123,9 +124,9 @@ export const nanodegree = {
       partner: 'Pi Media',
       completion: 'Complete all recognized courses to finish',
       courses: [
-        { code: '108522', name: 'The Birth of Cities and Understanding Human Life', credit: '4-2-2' },
-        { code: '713035', name: 'AI Fundamentals', credit: '3-3-0' },
-        { code: '713045', name: 'Generative AI and Local Culture Data', credit: '3-3-0' },
+        { name: 'The Birth of Cities and Understanding Human Life', credit: '3-2-2' },
+        { name: 'AI Data Literacy', credit: '3-3-0' },
+        { name: 'Generative AI and Local Culture Data', credit: '3-3-0' },
       ],
     },
   ],

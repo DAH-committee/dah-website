@@ -27,7 +27,6 @@ const PROGRAM_KEYS = [
 ]
 
 const COURSE_KEYS = [
-  { key: 'code', label: '과목번호' },
   { key: 'name', label: '교과목명' },
   { key: 'credit', label: '학점' },
 ]
@@ -50,7 +49,7 @@ function NanodegreeAdmin() {
     setForm({
       intro: item.body.intro || '',
       cert: item.body.cert || '',
-      // 신규 shape {name, criteria, partner, completion, courses:[{code,name,credit}]}로 정규화.
+      // 신규 shape {name, criteria, partner, completion, courses:[{name,credit}]}로 정규화.
       // 구 shape(courses 문자열·rule·note)는 courses 배열 없음 → 빈 행으로 관대하게 시작.
       programs: Array.isArray(item.body.programs)
         ? item.body.programs.map((p) => ({
@@ -60,7 +59,6 @@ function NanodegreeAdmin() {
             completion: p.completion || '',
             courses: Array.isArray(p.courses)
               ? p.courses.map((c) => ({
-                  code: c.code || '',
                   name: c.name || '',
                   credit: c.credit || '',
                 }))
@@ -87,7 +85,7 @@ function NanodegreeAdmin() {
   }
   const setCourse = (pi, ci, key, v) =>
     mapCourses(pi, (courses) => courses.map((c, cdx) => (cdx === ci ? { ...c, [key]: v } : c)))
-  const addCourse = (pi) => mapCourses(pi, (courses) => [...courses, { code: '', name: '', credit: '' }])
+  const addCourse = (pi) => mapCourses(pi, (courses) => [...courses, { name: '', credit: '' }])
   const removeCourse = (pi, ci) => mapCourses(pi, (courses) => courses.filter((_, cdx) => cdx !== ci))
 
   const save = async (e) => {
@@ -191,7 +189,7 @@ function NanodegreeAdmin() {
                   </button>
                 </div>
 
-                {/* 인정 교과목 표 — 과목번호/교과목명/학점 행 리피터 */}
+                {/* 인정 교과목 표 — 교과목명/학점 행 리피터 */}
                 <div className="flex flex-col gap-8 border-t border-border-subtle pt-12">
                   <div>
                     <GhostButton onClick={() => addCourse(i)}>
@@ -201,7 +199,7 @@ function NanodegreeAdmin() {
                   </div>
                   {row.courses.map((c, ci) => (
                     <div key={ci} className="flex items-center gap-8">
-                      <div className="grid min-w-0 flex-1 grid-cols-1 gap-8 md:grid-cols-3">
+                      <div className="grid min-w-0 flex-1 grid-cols-1 gap-8 md:grid-cols-2">
                         {COURSE_KEYS.map((k) => (
                           <Input
                             key={k.key}

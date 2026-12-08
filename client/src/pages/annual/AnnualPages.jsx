@@ -597,9 +597,9 @@ export const pages = [
       <>
         <Head title="나노디그리" sub="과정별 인정 교과목" />
         <Table
-          head={['과정', '과목번호', '교과목명', '학점']}
+          head={['과정', '교과목명', '학점']}
           cols={['28%', '16%', '42%', '14%']}
-          rows={nanodegree.programs.flatMap((p, i) => p.courses.map((c, k) => [k === 0 ? `${i + 1}  ${p.name}` : '', c.code, c.name, c.credit]))}
+          rows={nanodegree.programs.flatMap((p, i) => p.courses.map((c, k) => [k === 0 ? `${i + 1}  ${p.name}` : '', c.name, c.credit]))}
           small
           dense
         />

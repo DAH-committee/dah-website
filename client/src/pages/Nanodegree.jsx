@@ -109,7 +109,6 @@ function Nanodegree() {
                     </div>
                     <Table
                       columns={[
-                        { key: 'code', label: t('nanodegree.thCode'), mono: true },
                         { key: 'name', label: t('nanodegree.thCourse') },
                         { key: 'credit', label: t('nanodegree.thCredit'), mono: true, nowrap: true },
                       ]}
