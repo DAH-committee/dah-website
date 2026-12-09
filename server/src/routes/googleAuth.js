@@ -23,11 +23,15 @@ import { optionalAuth } from '../middleware/auth.js'
 import { optionalPublicAuth } from '../middleware/publicAuth.js'
 import { signUploadToken } from '../middleware/uploadToken.js'
 import { wrap } from './content.js'
+import { createConnection, disconnectConnection, ENV_CONNECTION_ID, listConnections, rebindConnectionReferences } from '../lib/driveConnections.js'
+import { createDriveClient, probeFolder } from '../lib/googleDrive.js'
+import { isSecretBoxConfigured } from '../lib/secretBox.js'
 
 const router = Router()
 
 const AUTH_ENDPOINT = 'https://accounts.google.com/o/oauth2/v2/auth'
 const TOKEN_ENDPOINT = 'https://oauth2.googleapis.com/token'
+const TOKEN_INFO_ENDPOINT = 'https://oauth2.googleapis.com/tokeninfo'
 const VALID_ISS = ['accounts.google.com', 'https://accounts.google.com']
 
 // CSRF용 1회성 state. 랜덤 nonce와 복귀 경로를 담은 단기 서명 JWT다.
@@ -90,6 +94,72 @@ function handoffRedirect(res, next, session) {
   const jti = crypto.randomBytes(12).toString('hex')
   const h = jwt.sign({ typ: 'handoff', jti, staffId: session.staffId || null, pub: session.pub || null }, jwtSecret(), { expiresIn: HANDOFF_TTL_SEC })
   return res.redirect(`${clientOrigin()}/auth/finish?h=${encodeURIComponent(h)}&next=${encodeURIComponent(safeNext(next))}`)
+}
+
+async function finishDriveConnection(res, state, cfg, tokenBody) {
+  const back = (params) => res.redirect(`${clientOrigin()}/admin/storage/drive?${new URLSearchParams(params)}`)
+  if (!tokenBody?.refresh_token) return back({ drive_error: 'no_refresh_token' })
+  if (!isSecretBoxConfigured()) return back({ drive_error: 'storage_not_ready' })
+
+  const idToken = String(tokenBody.id_token || '')
+  const verifyUrl = new URL(TOKEN_INFO_ENDPOINT)
+  verifyUrl.searchParams.set('id_token', idToken)
+  const verifyRes = await fetch(verifyUrl)
+  if (!verifyRes.ok) return back({ drive_error: 'identity_check_failed' })
+  const claims = await verifyRes.json()
+  const verified = claims.aud === cfg.clientId && VALID_ISS.includes(claims.iss) &&
+    claims.sub && claims.email && (claims.email_verified === true || claims.email_verified === 'true')
+  if (!verified) return back({ drive_error: 'identity_check_failed' })
+
+  const email = String(claims.email).trim().toLowerCase()
+  const drive = await createDriveClient({
+    mode: 'oauth',
+    clientId: cfg.clientId,
+    clientSecret: cfg.clientSecret,
+    refreshToken: tokenBody.refresh_token,
+  })
+  let root = null
+  const existing = (await listConnections()).find((c) => c.active && c.account_email?.toLowerCase() === email)
+  if (existing?.root_folder_id) {
+    try {
+      const found = await drive.files.get({ fileId: existing.root_folder_id, fields: 'id,name,webViewLink,mimeType' })
+      if (found.data?.mimeType === 'application/vnd.google-apps.folder') root = found.data
+    } catch {
+      root = null
+    }
+  }
+  if (!root) {
+    const created = await drive.files.create({
+      requestBody: {
+        name: '디지털인문예술전공 파일 보관함',
+        mimeType: 'application/vnd.google-apps.folder',
+      },
+      fields: 'id,name,webViewLink,mimeType',
+    })
+    root = created.data
+  }
+  if (!root?.id) return back({ drive_error: 'folder_create_failed' })
+  const probe = await probeFolder(drive, root.id)
+  if (!probe.ok) return back({ drive_error: 'folder_create_failed' })
+
+  const connection = await createConnection({
+    label: '운영위원회 파일 보관함',
+    accountEmail: email,
+    refreshToken: tokenBody.refresh_token,
+    scope: tokenBody.scope || 'https://www.googleapis.com/auth/drive.file',
+    rootFolderId: root.id,
+    createdBy: state.uid ?? null,
+  })
+  await query(
+    `UPDATE google_drive_connections SET last_check_at = now(), last_check_ok = TRUE, last_error = '', updated_at = now() WHERE id = $1`,
+    [connection.id]
+  )
+  if (state.replace !== false) {
+    const previous = (await listConnections()).filter((row) => row.id !== connection.id && row.id !== ENV_CONNECTION_ID)
+    await rebindConnectionReferences({ oldIds: previous.map((row) => row.id), newId: connection.id })
+    for (const old of previous) await disconnectConnection(old.id)
+  }
+  return back({ drive: 'connected', connection: String(connection.id) })
 }
 
 router.post(
@@ -174,8 +244,7 @@ router.get(
       const sep = nextPath.includes('?') ? '&' : '?'
       return res.redirect(`${clientOrigin()}${nextPath}${sep}login_error=${encodeURIComponent(msg)}`)
     }
-
-    if (req.query.error) return fail('구글 로그인이 취소되었습니다. 다시 시도하세요.')
+    const failDrive = (key) => res.redirect(`${clientOrigin()}/admin/storage/drive?drive_error=${encodeURIComponent(key)}`)
 
     // 1순위: 구글이 되돌려준 state(서명 JWT)를 검증한다. 쿠키 없이도 성립한다.
     //   서명(HMAC jwtSecret)이 위조를, 만료(10분)가 재사용을 막는다.
@@ -186,9 +255,13 @@ router.get(
       statePayload = null
     }
     if (!statePayload) return fail('로그인 요청이 만료되었습니다. 처음부터 다시 시도하세요.')
+    if (req.query.error) {
+      if (statePayload.purpose === 'drive-connect') return failDrive('consent_cancelled')
+      return fail('구글 로그인이 취소되었습니다. 다시 시도하세요.')
+    }
     // 2순위(선택): 쿠키가 도착한 정상 브라우저는 nonce 일치까지 확인(추가 CSRF 바인딩).
     //   쿠키가 유실된 브라우저(Safari ITP·서드파티 차단)는 위 서명 검증만으로 통과시킨다.
-    if (stateCookie) {
+    if (statePayload.purpose !== 'drive-connect' && stateCookie) {
       try {
         const cookiePayload = jwt.verify(String(stateCookie), jwtSecret())
         if (cookiePayload.nonce !== statePayload.nonce) return fail('로그인 요청이 다른 창에서 시작되었습니다. 처음부터 다시 시도하세요.')
@@ -198,7 +271,7 @@ router.get(
     }
 
     const code = String(req.query.code || '')
-    if (!code) return fail('구글 로그인이 완료되지 않았습니다. 다시 시도하세요.')
+    if (!code) return statePayload.purpose === 'drive-connect' ? failDrive('missing_code') : fail('구글 로그인이 완료되지 않았습니다. 다시 시도하세요.')
 
     const tokenRes = await fetch(TOKEN_ENDPOINT, {
       method: 'POST',
@@ -213,10 +286,19 @@ router.get(
     })
     if (!tokenRes.ok) {
       console.error('[auth/google] 토큰 교환 실패:', tokenRes.status, await tokenRes.text())
-      return fail('구글 로그인 확인에 실패했습니다. 잠시 뒤 다시 시도하세요.')
+      return statePayload.purpose === 'drive-connect' ? failDrive('token_exchange_failed') : fail('구글 로그인 확인에 실패했습니다. 잠시 뒤 다시 시도하세요.')
     }
 
-    const claims = decodeIdToken((await tokenRes.json()).id_token)
+    const tokenBody = await tokenRes.json()
+    if (statePayload.purpose === 'drive-connect') {
+      try {
+        return await finishDriveConnection(res, statePayload, cfg, tokenBody)
+      } catch (err) {
+        console.error('[drive] 연결 완료 처리 실패:', err.message)
+        return res.redirect(`${clientOrigin()}/admin/storage/drive?drive_error=connection_failed`)
+      }
+    }
+    const claims = decodeIdToken(tokenBody.id_token)
     if (!claims || claims.aud !== cfg.clientId || !VALID_ISS.includes(claims.iss)) return fail('구글 로그인 확인에 실패했습니다. 다시 시도하세요.')
     if (!claims.sub || !claims.email || claims.email_verified !== true) return fail('이메일 인증이 끝난 구글 계정으로 로그인하세요.')
 

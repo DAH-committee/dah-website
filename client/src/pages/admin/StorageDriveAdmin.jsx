@@ -11,15 +11,10 @@ import { useSearchParams } from 'react-router-dom'
 import {
   Check,
   ChevronDown,
-  Copy,
   ExternalLink,
-  FolderPlus,
   HardDrive,
-  Link2,
   RefreshCw,
   Trash2,
-  Unplug,
-  UploadCloud,
 } from 'lucide-react'
 import { api, useApi } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
@@ -27,7 +22,6 @@ import { useAuth } from '../../context/AuthContext'
 import {
   ErrorText,
   GhostButton,
-  Input,
   PageHead,
   PrimaryButton,
 } from '../../components/admin/FormControls'
@@ -42,12 +36,15 @@ const TERM = 'text-small-m font-bold text-text-meta'
 const DANGER_BTN = '!border-state-error/50 !text-state-error hover:!border-state-error'
 
 const CONNECT_ERROR = {
-  consent_cancelled: '구글 화면에서 연결 취소. 다시 시도해 주세요.',
-  invalid_state: '연결 시간 초과. 처음부터 다시 시도해 주세요.',
-  missing_code: '구글의 확인 정보 미수신. 다시 시도해 주세요.',
-  token_exchange_failed: '구글 연결 과정 오류. 개발 담당에게 문의해 주세요.',
-  no_refresh_token:
-    '이미 허용한 적이 있는 계정이라 새 연결 불가. 구글 계정의 보안 설정에서 이 사이트의 접근 권한을 삭제한 뒤 다시 시도해 주세요.',
+  consent_cancelled: 'Google 계정 연결을 취소했습니다.',
+  invalid_state: '연결 시간이 초과됐습니다. 다시 시도해 주세요.',
+  missing_code: 'Google에서 승인 결과를 받지 못했습니다. 다시 시도해 주세요.',
+  token_exchange_failed: 'Google 계정 확인에 실패했습니다. 다시 시도해 주세요.',
+  identity_check_failed: 'Google 계정 확인에 실패했습니다. 다시 시도해 주세요.',
+  folder_create_failed: 'Drive 파일 보관함을 만들지 못했습니다. 권한을 확인하고 다시 시도해 주세요.',
+  storage_not_ready: '연결 정보를 저장할 수 없습니다. 관리자에게 문의해 주세요.',
+  no_refresh_token: '파일 저장 권한을 받지 못했습니다. Google 계정을 다시 연결해 주세요.',
+  connection_failed: '계정 연결을 마치지 못했습니다. 다시 시도해 주세요.',
 }
 
 function formatDate(value) {
@@ -88,24 +85,6 @@ function Item({ term, children }) {
   )
 }
 
-/**
- * 입력칸과 버튼이 한 줄에 같은 높이로 놓이는 한 행.
- * 설명(hint)은 줄 아래에 둔다. Field처럼 설명을 입력칸과 같은 칸에 넣으면
- * 옆 버튼이 입력칸이 아니라 입력칸과 설명의 가운데 높이에 맞춰져 어긋난다.
- */
-function InlineField({ label, hint, action, children }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-8">
-      <span className="text-body-m font-bold text-text-pri">{label}</span>
-      <div className="flex flex-col gap-12 sm:flex-row sm:items-stretch">
-        <div className="min-w-0 flex-1">{children}</div>
-        <div className="flex shrink-0 flex-wrap items-stretch gap-8 [&>button]:h-auto [&>button]:min-h-11 [&>button]:w-full sm:[&>button]:w-auto">{action}</div>
-      </div>
-      {hint && <p className={NOTE}>{hint}</p>}
-    </div>
-  )
-}
-
 /** 접었다 펴는 구역. 자주 쓰지 않는 설정은 여기에 둔다. */
 function Fold({ title, note, children, className = '' }) {
   return (
@@ -125,21 +104,9 @@ function Fold({ title, note, children, className = '' }) {
 /** 연결 카드 1장: 현재 상태가 가장 크고, 설정 변경과 연결 관리는 접어 둔다. */
 function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
   const [busy, setBusy] = useState('')
-  const [rootInput, setRootInput] = useState(connection.root_folder_id || '')
-  const [nameInput, setNameInput] = useState(connection.label || '')
-  const [newFolderName, setNewFolderName] = useState('')
-  const [preview, setPreview] = useState(null)
   const [error, setError] = useState(null)
   const [forms, setForms] = useState(null)
   const [checkResult, setCheckResult] = useState(null)
-
-  useEffect(() => {
-    setRootInput(connection.root_folder_id || '')
-  }, [connection.root_folder_id])
-
-  useEffect(() => {
-    setNameInput(connection.label || '')
-  }, [connection.label])
 
   const run = async (key, fn) => {
     setBusy(key)
@@ -157,40 +124,6 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
     run('check', async () => {
       const res = await api.post(`/admin/drive/connections/${connection.id}/check`, {})
       setCheckResult(res)
-      onChanged()
-    })
-
-  const saveName = () =>
-    run('name', async () => {
-      await api.put(`/admin/drive/connections/${connection.id}`, { label: nameInput.trim() })
-      onMessage('이름 변경 완료')
-      onChanged()
-    })
-
-  const saveRoot = () =>
-    run('root', async () => {
-      await api.put(`/admin/drive/connections/${connection.id}`, { root_folder_id: rootInput })
-      onMessage('저장 폴더 변경 완료')
-      onChanged()
-    })
-
-  const previewFolder = () =>
-    run('preview', async () => {
-      const res = await api.post(`/admin/drive/connections/${connection.id}/root-folder`, {
-        name: newFolderName,
-        dry_run: true,
-      })
-      setPreview(res.preview || [])
-    })
-
-  const createFolder = () =>
-    run('create', async () => {
-      const res = await api.post(`/admin/drive/connections/${connection.id}/root-folder`, {
-        name: newFolderName,
-      })
-      setPreview(null)
-      setNewFolderName('')
-      onMessage(`새 저장 폴더 생성 완료: ${res.root?.name || newFolderName}`)
       onChanged()
     })
 
@@ -213,12 +146,6 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
       if (!await confirmDialog({ message: '연결을 끊으면 이 사이트가 이 계정으로 파일을 보낼 수 없게 됩니다. 드라이브에 이미 있는 파일은 지워지지 않습니다. 계속할까요?', tone: 'danger', confirmLabel: '연결 끊기' })) return
       await api.del(`/admin/drive/connections/${connection.id}`)
       onMessage('연결 끊기 완료. 드라이브의 파일은 그대로 유지')
-      onChanged()
-    })
-
-  const toggleActive = () =>
-    run('active', async () => {
-      await api.put(`/admin/drive/connections/${connection.id}`, { active: !connection.active })
       onChanged()
     })
 
@@ -343,90 +270,12 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
       )}
 
       {isOwner && !connection.is_env && (
-        <details className="group border-t border-border-subtle pt-24">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-16">
-            <span>
-              <span className="block text-body-m font-bold text-text-pri">설정 변경</span>
-              <span className={`mt-4 block ${NOTE}`}>이름, 저장 폴더, 연결 관리</span>
-            </span>
-            <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-text-meta transition-transform duration-fast group-open:rotate-180" />
-          </summary>
-
-          <div className="mt-24 flex flex-col gap-32">
-            <InlineField
-              label="연결 이름"
-              hint="알아보기 쉬운 이름. 예: 2027 운영위원장 드라이브"
-              action={
-                <GhostButton onClick={saveName} disabled={Boolean(busy) || !nameInput.trim() || nameInput.trim() === connection.label}>
-                  {busy === 'name' ? '저장 중' : '이름 변경'}
-                </GhostButton>
-              }
-            >
-              <Input value={nameInput} onChange={(e) => setNameInput(e.target.value)} />
-            </InlineField>
-
-            <InlineField
-              label="저장 폴더 변경"
-              hint="구글 드라이브 폴더 주소 붙여넣기. 변경 전 접근 가능 여부 자동 확인"
-              action={
-                <GhostButton onClick={saveRoot} disabled={Boolean(busy)}>
-                  {busy === 'root' ? '확인 중' : '이 폴더로 변경'}
-                </GhostButton>
-              }
-            >
-              <Input value={rootInput} onChange={(e) => setRootInput(e.target.value)} placeholder="https://drive.google.com/drive/folders/..." />
-            </InlineField>
-
-            <div className="flex flex-col gap-12">
-              <InlineField
-                label="새 저장 폴더 생성"
-                hint="내 드라이브 맨 위에 새 폴더 생성. ‘미리보기’로 먼저 확인"
-                action={
-                  <GhostButton onClick={previewFolder} disabled={Boolean(busy) || !newFolderName.trim()}>
-                    미리보기
-                  </GhostButton>
-                }
-              >
-                <Input value={newFolderName} onChange={(e) => { setNewFolderName(e.target.value); setPreview(null) }} placeholder="2027 한림대학교 디지털인문예술전공" />
-              </InlineField>
-
-              {preview && (
-                <div className="flex flex-col gap-12 rounded-sm bg-glass-bg p-16">
-                  <div>
-                    <p className="text-body-m font-bold text-text-pri">생성 예정 폴더</p>
-                    <ul className="mt-8 text-small-m leading-[1.8] text-text-sec">
-                      {preview.map((step) => (
-                        <li key={step.name}>
-                          내 드라이브 / {step.name} ({step.missing ? '새로 생성' : '기존 폴더 사용'})
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <PrimaryButton onClick={createFolder} disabled={Boolean(busy)}>
-                      <FolderPlus size={16} aria-hidden="true" />
-                      {busy === 'create' ? '생성 중' : '확인 후 생성'}
-                    </PrimaryButton>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-12 border-t border-border-subtle pt-24">
-              <span className="text-body-m font-bold text-text-pri">연결 관리</span>
-              <div className="flex flex-wrap items-center gap-12">
-                <GhostButton onClick={toggleActive} disabled={Boolean(busy)}>
-                  {connection.active ? '사용 중지' : '사용 재개'}
-                </GhostButton>
-                <GhostButton onClick={disconnect} disabled={Boolean(busy)} className={DANGER_BTN}>
-                  <Unplug size={16} aria-hidden="true" />
-                  연결 끊기
-                </GhostButton>
-              </div>
-              <p className={NOTE}>사용 중지: 파일 수신만 일시 중단. 연결 끊기: 로그인 정보 삭제, 드라이브의 파일은 유지</p>
-            </div>
-          </div>
-        </details>
+        <div className="flex justify-end border-t border-border-subtle pt-16">
+          <GhostButton onClick={disconnect} disabled={Boolean(busy)} className={DANGER_BTN}>
+            <Unplug size={16} aria-hidden="true" />
+            연결 끊기
+          </GhostButton>
+        </div>
       )}
 
       <ErrorText>{error}</ErrorText>
@@ -529,164 +378,6 @@ function PendingUploads({ isOwner }) {
   )
 }
 
-/**
- * 담당자 연결(Apps Script 방식). 새 담당자가 세 번의 동작으로 끝내도록 만든 안내 화면이다.
- *   1) 연결 코드 복사: 서버가 새 비밀번호를 채운 완성 코드를 준다. 비밀번호를 직접 만들거나 고치지 않는다.
- *   2) 구글 앱스 스크립트에 붙여넣고 웹 앱으로 배포한 뒤 /exec 주소 복사
- *   3) 주소만 붙여넣고 연결. 이전 연결이 있으면 같은 순간에 끊어서 한 계정만 남긴다.
- */
-function AppsScriptConnect({ ready, hasActive, onDone }) {
-  const [kit, setKit] = useState(null)
-  const [copied, setCopied] = useState(false)
-  const [url, setUrl] = useState('')
-  const [replace, setReplace] = useState(true)
-  const [busy, setBusy] = useState('')
-  const [error, setError] = useState(null)
-  const [result, setResult] = useState(null)
-
-  const copyKit = async () => {
-    setBusy('kit')
-    setError(null)
-    try {
-      const res = await api.get('/admin/drive/relay-kit')
-      await navigator.clipboard.writeText(res.code)
-      setKit(res)
-      setCopied(true)
-    } catch (err) {
-      setError(err.hint ? `${err.message} (${err.hint})` : err.message)
-    } finally {
-      setBusy('')
-    }
-  }
-
-  const submit = async () => {
-    setBusy('connect')
-    setError(null)
-    setResult(null)
-    try {
-      const res = await api.post('/admin/drive/connections/apps-script', {
-        label: '운영위원회 드라이브',
-        script_url: url.trim(),
-        secret: kit.secret,
-        replace: hasActive && replace,
-      })
-      setResult(res.check)
-      setKit(null)
-      setCopied(false)
-      setUrl('')
-      onDone(
-        res.check?.ok
-          ? `연결 완료. 저장 계정: ${res.check?.account?.email || '확인 중'}${res.replaced ? '. 이전 연결은 끊김' : ''}`
-          : '연결 생성 완료, 확인 실패. 아래 항목 점검'
-      )
-    } catch (err) {
-      setError(err.hint ? `${err.message} (${err.hint})` : err.message)
-    } finally {
-      setBusy('')
-    }
-  }
-
-  return (
-    <section id="connect" className={CARD}>
-      <div>
-        <h3 className={H3}>{hasActive ? '다른 계정으로 교체' : '드라이브 연결'}</h3>
-        <p className={`mt-4 ${NOTE}`}>
-          {hasActive
-            ? '담당자가 바뀔 때 새 담당자가 진행. 연결하면 이전 계정은 자동으로 끊김'
-            : '새 담당자의 구글 계정으로 로그인한 상태에서 진행. 세 단계로 끝남'}
-        </p>
-      </div>
-
-      <ol className="flex flex-col gap-24">
-        <li className="flex flex-col gap-12">
-          <p className="text-body-m font-bold text-text-pri">1. 연결 코드 복사</p>
-          <div className="flex flex-wrap items-center gap-12">
-            <PrimaryButton onClick={copyKit} disabled={Boolean(busy) || !ready}>
-              <Copy size={16} aria-hidden="true" />
-              {busy === 'kit' ? '만드는 중' : copied ? '다시 복사' : '연결 코드 복사'}
-            </PrimaryButton>
-            {copied && <span className="text-small-m font-bold text-state-success">복사 완료</span>}
-            {!ready && <span className="text-small-m text-state-error">서버 설정 미완료로 연결 불가. 개발 담당에게 문의</span>}
-          </div>
-          <p className={NOTE}>복사한 뒤 이 화면을 닫으면 처음부터 다시 진행</p>
-        </li>
-        <li className="flex flex-col gap-12">
-          <p className="text-body-m font-bold text-text-pri">2. 구글 앱스 스크립트에 붙여넣고 배포</p>
-          <div>
-            <a
-              href="https://script.google.com/home/projects/create"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-4 text-body-m font-semibold text-text-pri underline underline-offset-4 hover:text-text-meta"
-            >
-              앱스 스크립트 열기 <ExternalLink size={14} aria-hidden="true" />
-            </a>
-          </div>
-          <ol className="list-decimal pl-20 text-small-m leading-[1.9] text-text-sec">
-            <li>기존 코드를 모두 지우고 붙여넣기 후 저장</li>
-            <li>오른쪽 위 ‘배포’ 에서 ‘새 배포’ 선택</li>
-            <li>종류 ‘웹 앱’, 실행 사용자 ‘나’, 접근 권한 ‘모든 사용자’ 선택 후 배포</li>
-            <li>권한 승인 후 표시되는 /exec 주소 복사</li>
-          </ol>
-        </li>
-        <li className="flex flex-col gap-12">
-          <p className="text-body-m font-bold text-text-pri">3. 주소 붙여넣고 연결</p>
-          <div className="flex flex-col gap-12 sm:flex-row sm:items-stretch">
-            <div className="min-w-0 flex-1">
-              <Input
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://script.google.com/macros/s/.../exec"
-                aria-label="연결 주소"
-                disabled={!kit}
-              />
-            </div>
-            <div className="flex shrink-0 items-stretch [&>button]:h-auto [&>button]:min-h-11 [&>button]:w-full sm:[&>button]:w-auto">
-              <PrimaryButton onClick={submit} disabled={Boolean(busy) || !kit || !url.trim()}>
-                <Link2 size={16} aria-hidden="true" />
-                {busy === 'connect' ? '확인 중' : '연결'}
-              </PrimaryButton>
-            </div>
-          </div>
-          {hasActive && (
-            <label className="flex items-center gap-8 text-small-m text-text-sec">
-              <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />
-              연결이 정상이면 이전 계정 자동 해제
-            </label>
-          )}
-          <p className={NOTE}>
-            메일 발송과 매일 백업도 같은 계정을 사용. 연결 후 앱스 스크립트 편집기에서 installBackupTrigger 함수를 한 번 실행
-          </p>
-        </li>
-      </ol>
-
-      {result && (
-        <div className="rounded-sm bg-bg-elev p-16">
-          <p className={`text-body-m font-bold ${result.ok ? 'text-state-success' : 'text-state-error'}`}>
-            {result.ok ? '확인 결과 정상: 파일 수신 가능' : '확인 결과 문제 발견: 아래 항목 점검'}
-          </p>
-          <dl className="mt-12 grid grid-cols-1 gap-x-32 gap-y-12 md:grid-cols-2">
-            {result.account?.email && <Item term="저장 계정">{result.account.email}</Item>}
-            {result.root && (
-              <Item term="저장 폴더">
-                {result.root.name || '이름 없음'} ({result.root.ok ? '쓰기 가능' : result.root.message})
-              </Item>
-            )}
-          </dl>
-          {!result.ok && (
-            <ul className="mt-12 list-disc pl-20 text-small-m leading-[1.8] text-text-sec">
-              <li>배포 접근 권한이 ‘모든 사용자’인지 여부</li>
-              <li>코드를 붙여넣은 뒤 저장하고 ‘새 배포’를 만들었는지 여부</li>
-              <li>1번에서 복사한 코드를 그대로 쓴 것인지 여부 (복사를 다시 하면 이전 코드는 무효)</li>
-            </ul>
-          )}
-        </div>
-      )}
-      <ErrorText>{error}</ErrorText>
-    </section>
-  )
-}
-
 /** 연결이 없거나 이상할 때만 맨 위에 띄우는 알림. 정상일 때는 카드 안의 상태로 충분하다. */
 function ProblemNotice({ connections, loading }) {
   if (loading) return null
@@ -715,7 +406,6 @@ function StorageDriveAdmin() {
   const { data, loading, error, refetch } = useApi('/admin/drive/status')
   const [message, setMessage] = useState(null)
   const [connectError, setConnectError] = useState(null)
-  const [label, setLabel] = useState('')
   const [busy, setBusy] = useState(false)
 
   const connections = data?.connections ?? []
@@ -724,7 +414,7 @@ function StorageDriveAdmin() {
   // 구글 로그인 화면에서 돌아온 결과를 한 번만 읽고 주소에서 지운다.
   useEffect(() => {
     if (params.get('drive') === 'connected') {
-      setMessage('구글 계정 연결 완료. 저장 폴더 지정 후 ‘연결 확인’ 실행')
+      setMessage('Google 계정 연결 완료. 운영위원회 파일 보관함을 사용할 수 있습니다.')
       setParams({}, { replace: true })
       refetch()
     }
@@ -739,7 +429,7 @@ function StorageDriveAdmin() {
     setBusy(true)
     setConnectError(null)
     try {
-      const res = await api.post('/admin/drive/connect-url', { label })
+      const res = await api.post('/admin/drive/connect-url', { replace: true })
       window.location.assign(res.url)
     } catch (err) {
       setConnectError(err.hint ? `${err.message} (${err.hint})` : err.message)
@@ -748,16 +438,7 @@ function StorageDriveAdmin() {
   }
 
   const hasActive = connections.some((c) => c.active)
-  const connectCard = (
-    <AppsScriptConnect
-      ready={Boolean(config.apps_script_ready)}
-      hasActive={hasActive}
-      onDone={(msg) => {
-        setMessage(msg)
-        refetch()
-      }}
-    />
-  )
+
 
   // 구글 로그인 방식은 서버 설정이 끝난 경우에만 보인다. 안 보이는 것이 정상이다.
   const oauthReady = Boolean(config.oauth_app_ready && config.encryption_ready)
@@ -768,20 +449,11 @@ function StorageDriveAdmin() {
         title="파일 보관함 (구글 드라이브)"
         desc="작품 파일 저장 위치"
         actions={
-          isOwner && oauthReady ? (
-            <div className="flex flex-wrap items-center gap-8">
-              <Input
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-                placeholder="연결 이름 (예: 2027 운영위원장 드라이브)"
-                aria-label="연결 이름"
-                className="md:w-72"
-              />
-              <PrimaryButton onClick={connect} disabled={busy}>
-                <HardDrive size={16} aria-hidden="true" />
-                {busy ? '이동 중' : '구글 계정으로 연결'}
-              </PrimaryButton>
-            </div>
+          isOwner ? (
+            <PrimaryButton onClick={connect} disabled={busy || !oauthReady}>
+              <HardDrive size={16} aria-hidden="true" />
+              {busy ? '구글로 이동 중' : connections.some((c) => c.active) ? '다른 Google 계정으로 교체' : 'Google 계정 연결'}
+            </PrimaryButton>
           ) : null
         }
       />
@@ -806,7 +478,7 @@ function StorageDriveAdmin() {
       <ErrorText>{error?.message}</ErrorText>
 
       <div className="flex flex-col gap-24">
-        {connections.map((connection) => (
+        {connections.filter((connection) => connection.active).map((connection) => (
           <ConnectionCard
             key={`${connection.id}-${connection.account_email}`}
             connection={connection}
@@ -817,10 +489,8 @@ function StorageDriveAdmin() {
         ))}
       </div>
 
-      {isOwner && !hasActive && connectCard}
       <FormLinkGuide />
       <PendingUploads isOwner={isOwner} />
-      {isOwner && hasActive && connectCard}
     </section>
   )
 }

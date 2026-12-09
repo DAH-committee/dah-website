@@ -69,9 +69,11 @@ export function envServiceAccount() {
 
 /** OAuth 앱 등록 정보(클라이언트 ID/시크릿/리디렉트). 계정 토큰이 아니라 앱 식별자다 */
 export function oauthAppCredentials() {
-  const clientId = process.env.GOOGLE_DRIVE_CLIENT_ID?.trim()
-  const clientSecret = process.env.GOOGLE_DRIVE_CLIENT_SECRET?.trim()
-  const redirectUri = process.env.GOOGLE_DRIVE_REDIRECT_URI?.trim()
+  // Drive는 사이트 로그인과 같은 OAuth 앱 및 이미 승인된 콜백 주소를 쓴다.
+  // 별도 Drive 클라이언트 설정이나 운영진의 배포 작업은 필요 없다.
+  const clientId = process.env.GOOGLE_CLIENT_ID?.trim() || process.env.GOOGLE_DRIVE_CLIENT_ID?.trim()
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || process.env.GOOGLE_DRIVE_CLIENT_SECRET?.trim()
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI?.trim() || process.env.GOOGLE_DRIVE_REDIRECT_URI?.trim()
   if (!clientId || !clientSecret || !redirectUri) return null
   return { clientId, clientSecret, redirectUri }
 }

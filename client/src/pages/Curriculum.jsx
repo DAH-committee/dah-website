@@ -159,8 +159,9 @@ function fitBlockName(name, maxW) {
 }
 
 function buildDiagramLayout(lanes, items, lang) {
-  const W = 960
-  const colW = W / 4
+  const labelW = 120
+  const colW = 240
+  const W = labelW + colW * 4
   const semW = colW / 2
   const axisH = 40
   const labelH = 28
@@ -190,7 +191,7 @@ function buildDiagramLayout(lanes, items, lang) {
             // 개설 정보(name_ko)와 맞추는 키 — 표시명은 언어에 따라 바뀌므로 국문명을 따로 든다
             ko: course.name,
             display: fitBlockName(nm, w - 12),
-            x: yi * colW + si * semW + 6,
+            x: labelW + yi * colW + si * semW + 6,
             y: top + labelH + ri * rowH,
             w,
             h: rowH - 6,
@@ -201,7 +202,7 @@ function buildDiagramLayout(lanes, items, lang) {
     laneBoxes.push({ label: lane.label, top, blocks })
     y = top + labelH + maxRows * rowH + lanePad
   }
-  return { W, H: y, colW, axisH, lanes: laneBoxes }
+  return { W, H: y, colW, labelW, axisH, lanes: laneBoxes }
 }
 
 // ── H3-4(37_SHEET_ROADMAP) 학기별 개설 과목 ──────────────────────────────
@@ -373,10 +374,18 @@ function Curriculum() {
                 aria-label={t('curriculum.roadmapAria')}
                 className="h-auto w-full"
               >
+                <line
+                  x1={diagram.labelW}
+                  y1="6"
+                  x2={diagram.labelW}
+                  y2={diagram.H}
+                  stroke="currentColor"
+                  className="text-border-strong"
+                />
                 {[0, 1, 2, 3].map((i) => (
                   <g key={i}>
                     <text
-                      x={i * diagram.colW + diagram.colW / 2}
+                      x={diagram.labelW + i * diagram.colW + diagram.colW / 2}
                       y="16"
                       textAnchor="middle"
                       fontSize="13"
@@ -386,7 +395,7 @@ function Curriculum() {
                       {`${t('curriculum.levelPrefix')}${i + 1}`}
                     </text>
                     <text
-                      x={i * diagram.colW + diagram.colW / 4}
+                      x={diagram.labelW + i * diagram.colW + diagram.colW / 4}
                       y="32"
                       textAnchor="middle"
                       fontSize="9"
@@ -396,7 +405,7 @@ function Curriculum() {
                       {t('curriculum.sem1')}
                     </text>
                     <text
-                      x={i * diagram.colW + (diagram.colW * 3) / 4}
+                      x={diagram.labelW + i * diagram.colW + (diagram.colW * 3) / 4}
                       y="32"
                       textAnchor="middle"
                       fontSize="9"
@@ -406,9 +415,9 @@ function Curriculum() {
                       {t('curriculum.sem2')}
                     </text>
                     <line
-                      x1={i * diagram.colW + diagram.colW / 2}
+                      x1={diagram.labelW + i * diagram.colW + diagram.colW / 2}
                       y1={diagram.axisH - 6}
-                      x2={i * diagram.colW + diagram.colW / 2}
+                      x2={diagram.labelW + i * diagram.colW + diagram.colW / 2}
                       y2={diagram.H}
                       stroke="currentColor"
                       strokeDasharray="2 6"
@@ -416,9 +425,9 @@ function Curriculum() {
                     />
                     {i > 0 && (
                       <line
-                        x1={i * diagram.colW}
+                        x1={diagram.labelW + i * diagram.colW}
                         y1="6"
-                        x2={i * diagram.colW}
+                        x2={diagram.labelW + i * diagram.colW}
                         y2={diagram.H}
                         stroke="currentColor"
                         className="text-border-strong"

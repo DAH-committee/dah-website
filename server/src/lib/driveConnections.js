@@ -196,11 +196,12 @@ export async function driveFor(row) {
 }
 
 /**
- * 폼에 저장된 루트 폴더가 있으면 그것을, 없으면 연결 프로필의 루트를 쓴다.
- * 폼에 남아 있는 예전 계정의 폴더 ID도 여기서 그대로 후보가 되고, 접근 가능 여부는 probe가 판정한다.
+ * drive.file 연결은 사이트가 만든 폴더만 접근할 수 있으므로 연결 프로필의 보관함을 우선한다.
+ * 기존 폼에 이전 담당자 드라이브 폴더 ID가 남아 있어도 새 계정 연결 뒤 자동으로 새 보관함을 쓴다.
  */
 export function resolveRootFolderId({ connection, formSettings = {} }) {
-  const fromForm = String(formSettings?.drive_folder_id || '').trim()
+  const appScoped = String(connection?.scope || '').includes('drive.file')
+  const fromForm = appScoped ? '' : String(formSettings?.drive_folder_id || '').trim()
   if (fromForm) return { rootFolderId: fromForm, source: 'form' }
   const fromConnection = String(connection?.root_folder_id || '').trim()
   if (fromConnection) return { rootFolderId: fromConnection, source: 'connection' }
@@ -303,7 +304,10 @@ export async function checkConnection(row, { rootFolderId } = {}) {
   let ok = false
   try {
     const drive = await driveFor(row)
-    account = await aboutAccount(drive)
+    // drive.file 연결은 사용자가 사이트 앱에 허용한 파일만 볼 수 있다. 계정 정보는 동의 토큰에서 확인해 저장한다.
+    account = String(row.scope || '').includes('drive.file')
+      ? { email: row.account_email || '', name: '' }
+      : await aboutAccount(drive)
     if (targetRoot) {
       root = await probeFolder(drive, targetRoot)
       ok = root.ok
@@ -440,13 +444,73 @@ export async function updateConnection(id, { label, rootFolderId, rootFolderName
 export async function disconnectConnection(id) {
   const { rows } = await query(
     `UPDATE google_drive_connections
-        SET refresh_token_enc = NULL, active = FALSE, last_check_ok = NULL,
+        SET label = '이전 드라이브 연결', account_email = NULL, scope = '',
+            root_folder_id = NULL, root_folder_name = NULL, script_url = NULL,
+            refresh_token_enc = NULL, active = FALSE, last_check_ok = NULL,
+            created_by = NULL,
             last_error = '연결이 해제되었습니다. Drive 안의 파일은 그대로 있습니다.', updated_at = now()
       WHERE id = $1
       RETURNING ${CONNECTION_COLUMNS}`,
     [id]
   )
+  await query('DELETE FROM google_drive_folder_bindings WHERE connection_id = $1', [id])
   return rows[0] || null
+}
+
+/**
+ * 기존 폼과 전시 설정이 이전 연결 ID를 가리키면 새 계정으로 전환한다.
+ * 폼의 저장 구조는 유지하고, 이전 개인 Drive 폴더 주소만 제거한다.
+ */
+export async function rebindConnectionReferences({ oldIds = [], newId }) {
+  const ids = [...new Set(oldIds.map(Number).filter((id) => Number.isInteger(id) && id > 0 && id !== Number(newId)))]
+  if (!ids.length || !Number.isInteger(Number(newId))) return { forms: 0, fields: 0, exhibition: 0 }
+
+  const forms = await query(
+    `UPDATE custom_forms AS form
+        SET settings = jsonb_set(
+          (COALESCE(form.settings, '{}'::jsonb) - 'drive_folder_id' - 'drive_connection_id'),
+          '{drive_connection_id}', to_jsonb($1::int), TRUE
+        )
+      WHERE (
+        COALESCE(form.settings->>'drive_connection_id', '') ~ '^[0-9]+$'
+        AND (form.settings->>'drive_connection_id')::int = ANY($2::int[])
+      ) OR EXISTS (
+        SELECT 1 FROM jsonb_array_elements(form.fields) AS item(field)
+        WHERE item.field->'storage'->>'target' = 'drive'
+          AND COALESCE(item.field->'storage'->>'connection_id', '') ~ '^[0-9]+$'
+          AND (item.field->'storage'->>'connection_id')::int = ANY($2::int[])
+      )
+      RETURNING id`,
+    [Number(newId), ids]
+  )
+  const fields = await query(
+    `UPDATE custom_forms AS form
+        SET fields = (
+          SELECT jsonb_agg(
+            CASE
+              WHEN item.field->'storage'->>'target' = 'drive'
+                AND COALESCE(item.field->'storage'->>'connection_id', '') ~ '^[0-9]+$'
+                AND (item.field->'storage'->>'connection_id')::int = ANY($2::int[])
+              THEN jsonb_set(item.field, '{storage,connection_id}', to_jsonb($1::int), TRUE)
+              ELSE item.field
+            END ORDER BY item.ordinality
+          )
+          FROM jsonb_array_elements(form.fields) WITH ORDINALITY AS item(field, ordinality)
+        )
+      WHERE EXISTS (
+        SELECT 1 FROM jsonb_array_elements(form.fields) AS item(field)
+        WHERE item.field->'storage'->>'target' = 'drive'
+          AND COALESCE(item.field->'storage'->>'connection_id', '') ~ '^[0-9]+$'
+          AND (item.field->'storage'->>'connection_id')::int = ANY($2::int[])
+      )
+      RETURNING id`,
+    [Number(newId), ids]
+  )
+  const exhibition = await query(
+    `UPDATE exhibition_settings SET drive_connection_id = $1 WHERE id = 1 AND drive_connection_id = ANY($2::int[]) RETURNING id`,
+    [Number(newId), ids]
+  )
+  return { forms: forms.rowCount || 0, fields: fields.rowCount || 0, exhibition: exhibition.rowCount || 0 }
 }
 
 /** 이 연결을 쓰는 폼 목록 — 관리자 화면의 "영향 범위" 표시용 */

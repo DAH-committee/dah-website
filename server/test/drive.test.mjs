@@ -7,7 +7,7 @@ process.env.NODE_ENV = 'test'
 process.env.DRIVE_TOKEN_ENC_KEY = Buffer.alloc(32, 7).toString('base64')
 process.env.GOOGLE_DRIVE_CLIENT_ID = 'test-client-id'
 process.env.GOOGLE_DRIVE_CLIENT_SECRET = 'test-client-secret'
-process.env.GOOGLE_DRIVE_REDIRECT_URI = 'http://localhost:4000/auth/google/drive/callback'
+process.env.GOOGLE_DRIVE_REDIRECT_URI = 'http://localhost:4000/auth/google/callback'
 delete process.env.DATABASE_URL
 delete process.env.BLOB_READ_WRITE_TOKEN
 delete process.env.GOOGLE_DRIVE_REFRESH_TOKEN
@@ -23,13 +23,14 @@ import { UPLOADS_DIR } from '../src/routes/upload.js'
 import { createApp } from '../src/app.js'
 import {
   ensureFolderPath,
+  oauthAppCredentials,
   probeFolder,
   sanitizeFolderName,
   setDriveClientFactory,
   resetDriveClientFactory,
   withDriveRetry,
 } from '../src/lib/googleDrive.js'
-import { ensurePath } from '../src/lib/driveConnections.js'
+import { ensurePath, resolveRootFolderId } from '../src/lib/driveConnections.js'
 import { seal } from '../src/lib/secretBox.js'
 import { normalizeFileStorage, resolveCourse } from '../src/lib/formStorage.js'
 
@@ -268,8 +269,15 @@ function makeDb({ forms = [driveForm()], connections = [{ ...CONNECTION }], offe
       const row = state.connections.find((c) => String(c.id) === String(params[params.length - 1]))
       if (!row) return { rows: [] }
       if (q.includes('refresh_token_enc = NULL')) {
+        row.label = '이전 드라이브 연결'
+        row.account_email = null
+        row.scope = ''
+        row.root_folder_id = null
+        row.root_folder_name = null
+        row.script_url = null
         row.refresh_token_enc = null
         row.active = false
+        row.created_by = null
       }
       if (q.includes('last_check_at = now()')) {
         row.last_check_at = new Date().toISOString()
@@ -279,6 +287,10 @@ function makeDb({ forms = [driveForm()], connections = [{ ...CONNECTION }], offe
       return { rows: [pub(row)] }
     }
 
+    if (q.startsWith('DELETE FROM google_drive_folder_bindings WHERE connection_id')) {
+      state.bindings = state.bindings.filter((b) => b.connection_id !== params[0])
+      return { rows: [] }
+    }
     if (q.includes('FROM google_drive_folder_bindings WHERE connection_id')) {
       return { rows: state.bindings.filter((b) => b.connection_id === params[0] && b.path_key === params[1]) }
     }
@@ -745,6 +757,36 @@ test('(15) storage가 없는 예전 폼은 폼 전역 Drive 설정을 그대로 
 
 // ── 권한·비밀값 ────────────────────────────────────────────
 
+test('(새 연결) 사이트 Google OAuth 설정을 Drive 연결에 재사용한다', () => {
+  const old = {
+    clientId: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    redirectUri: process.env.GOOGLE_REDIRECT_URI,
+  }
+  process.env.GOOGLE_CLIENT_ID = 'site-google-client'
+  process.env.GOOGLE_CLIENT_SECRET = 'site-google-secret'
+  process.env.GOOGLE_REDIRECT_URI = 'http://localhost:4000/auth/google/callback'
+  assert.deepEqual(oauthAppCredentials(), {
+    clientId: 'site-google-client',
+    clientSecret: 'site-google-secret',
+    redirectUri: 'http://localhost:4000/auth/google/callback',
+  })
+  if (old.clientId === undefined) delete process.env.GOOGLE_CLIENT_ID
+  else process.env.GOOGLE_CLIENT_ID = old.clientId
+  if (old.clientSecret === undefined) delete process.env.GOOGLE_CLIENT_SECRET
+  else process.env.GOOGLE_CLIENT_SECRET = old.clientSecret
+  if (old.redirectUri === undefined) delete process.env.GOOGLE_REDIRECT_URI
+  else process.env.GOOGLE_REDIRECT_URI = old.redirectUri
+})
+
+test('(새 연결) drive.file 권한은 기존 폼의 담당자 폴더 경로를 새 보관함으로 전환한다', () => {
+  const result = resolveRootFolderId({
+    connection: { scope: 'openid email https://www.googleapis.com/auth/drive.file', root_folder_id: 'NEW_ROOT' },
+    formSettings: { drive_folder_id: 'OLD_OWNER_FOLDER' },
+  })
+  assert.deepEqual(result, { rootFolderId: 'NEW_ROOT', source: 'connection' })
+})
+
 test('(16) Drive 연결 설정은 owner 전용이고 manager는 선택만 할 수 있다', async () => {
   const db = makeDb()
   const app = createApp({ db: { query: db.query } })
@@ -769,6 +811,9 @@ test('(16) Drive 연결 설정은 owner 전용이고 manager는 선택만 할 �
     .send({ label: '2027 운영위원장 Drive' })
   assert.equal(ownerConnect.status, 200)
   assert.match(ownerConnect.body.url, /accounts\.google\.com/)
+  const authUrl = new URL(ownerConnect.body.url)
+  assert.equal(authUrl.searchParams.get('redirect_uri'), 'http://localhost:4000/auth/google/callback')
+  assert.match(authUrl.searchParams.get('scope'), /drive\.file/)
 
   const anon = await request(app).get('/admin/drive/status')
   assert.equal(anon.status, 401)
@@ -793,14 +838,20 @@ test('(17) 어떤 응답에도 refresh token과 암호문이 나오지 않는다
   restore()
 })
 
-test('(18) 연결 해제는 토큰만 폐기하고 Drive 파일은 지우지 않는다', async () => {
+test('(18) 연결 해제는 개인 계정 정보를 지우고 Drive 파일은 보존한다', async () => {
   const db = makeDb()
+  db.bindings.push({ connection_id: 1, path_key: 'old', folder_id: 'personal-folder' })
   const app = createApp({ db: { query: db.query } })
   const res = await request(app).delete('/admin/drive/connections/1').set('Cookie', staffCookie('owner', 2))
   assert.equal(res.status, 200)
   assert.equal(res.body.files_kept, true)
   assert.equal(db.connections[0].refresh_token_enc, null)
   assert.equal(db.connections[0].active, false)
+  assert.equal(db.connections[0].account_email, null)
+  assert.equal(db.connections[0].root_folder_id, null)
+  assert.equal(db.connections[0].script_url, null)
+  assert.equal(db.connections[0].label, '이전 드라이브 연결')
+  assert.equal(db.bindings.length, 0)
 })
 
 // ── 미리보기·준비·공개 사전검사 ──────────────────────────────
