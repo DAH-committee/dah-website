@@ -13,7 +13,7 @@ import { Router } from 'express'
 import crypto from 'node:crypto'
 import jwt from 'jsonwebtoken'
 import { query } from '../db.js'
-import { jwtSecret, baseCookieOpts, cookieOpts, setAuthCookies } from '../middleware/auth.js'
+import { jwtSecret, baseCookieOpts, cookieOpts, setAuthCookies, clearAuthCookies } from '../middleware/auth.js'
 import {
   requirePublicAuth,
   setPublicAuthCookies,
@@ -106,11 +106,16 @@ router.post(
     for (const [k, exp] of usedHandoffs) if (exp < now) usedHandoffs.delete(k)
     if (usedHandoffs.has(p.jti)) return res.status(400).json({ error: 'handoff already used', hint: '이미 사용된 로그인 확인입니다. 다시 로그인하세요.' })
     usedHandoffs.set(p.jti, now + HANDOFF_TTL_SEC * 1000 + 5000)
+    // 구글 로그인은 계정을 통째로 바꾼다. 이번 계정에 없는 예전 로그인(다른 사람의 관리자 로그인, 다른 구글 계정)은 지운다.
+    // 지우지 않으면 "다른 계정 추가" 뒤에도 예전 계정이 남아 권한과 목록이 두 계정 것으로 섞였다
+    let staffSet = false
     if (p.staffId) {
       const staff = (await query('SELECT id, email, name, role, must_set_pw FROM users WHERE id = $1', [p.staffId])).rows[0]
-      if (staff) setAuthCookies(res, staff)
+      if (staff) { setAuthCookies(res, staff); staffSet = true }
     }
+    if (!staffSet) clearAuthCookies(res)
     if (p.pub) setPublicAuthCookies(res, p.pub)
+    else clearPublicAuthCookies(res)
     res.json({ ok: true })
   })
 )
@@ -263,6 +268,7 @@ router.get(
     )
     const pub = { id: rows[0].id, email: rows[0].email, name: rows[0].name, wsOnly: rows[0].ws_only }
     setPublicAuthCookies(res, pub) // 서버 주소로 직접 접속하는 환경(개발)을 위해 쿠키도 함께 심는다
+    if (!staffIn) clearAuthCookies(res)
     handoffRedirect(res, statePayload.next, { staffId: staffIn ? staff.id : null, pub })
   })
 )

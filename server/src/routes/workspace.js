@@ -10,6 +10,8 @@ import { optionalAuth } from '../middleware/auth.js'
 import { GENERAL, ROLES, TEAM_ROLES, authorOf, canDeleteFile, canManageTrash, daysLeft, fileRow, identityOf, isOwnerOf, levelFor, newToken, purgeExpired, purgeFile, restoreFile, teamRoleOf, touchRecent, trashFile, accessHints } from '../lib/wsAccess.js'
 import { DOC_TEMPLATES, SHEET_TEMPLATES, DOC_TEMPLATE_META, SHEET_TEMPLATE_META } from '../lib/workspaceTemplates.js'
 import { sanitizeHtml } from '../lib/safeHtml.js'
+import { sendMail } from '../lib/mailer.js'
+import { SITE_URL } from '../lib/seoRender.js'
 
 const router = Router()
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next)
@@ -646,6 +648,8 @@ router.post(
     if (emails.length > 50) return res.status(400).json({ error: 'too many' })
     const bad = emails.filter((e) => !EMAIL_RE.test(e))
     if (bad.length) return res.status(400).json({ error: 'invalid email', emails: bad })
+    const before = new Set((await query('SELECT lower(email) AS e FROM ws_shares WHERE ws_id = $1', [file.id])).rows.map((r) => r.e))
+    const added = []
     for (const e of emails) {
       if (file.owner_email && lower(file.owner_email) === e) continue
       await query(
@@ -653,6 +657,22 @@ router.post(
          ON CONFLICT (ws_id, email) DO UPDATE SET role = EXCLUDED.role`,
         [file.id, e, role, authorOf(req)]
       )
+      if (!before.has(e)) added.push(e)
+    }
+    // 새로 추가한 사람에게 알림 메일(구글 독스처럼 기본으로 보낸다. notify:false 면 보내지 않는다)
+    if (req.body?.notify !== false && added.length) {
+      const path = String(req.body?.path || '')
+      const safePath = /^\/(?:docs|handover|sheets|boards|slides|hwp)\/\d+$|^\/form\/\d+\/edit$/.test(path) ? path : '/workspace'
+      const url = `${SITE_URL}${safePath}`
+      const who = authorOf(req)
+      const roleKo = role === 'editor' ? '편집자' : '뷰어'
+      for (const to of added) {
+        sendMail({
+          to,
+          subject: `[디인예 워크스페이스] ${who}님이 "${file.title}" 파일을 공유했습니다`,
+          text: `${who}님이 "${file.title}" 파일을 ${roleKo} 권한으로 공유했습니다.\n\n열기: ${url}\n\n이 이메일 주소(${to})의 구글 계정으로 로그인하면 열 수 있습니다.`,
+        }).catch((err) => console.error('[share-mail] 실패:', err.message))
+      }
     }
     res.status(201).json({ ...(await shareState(file, await identityOf(req, res))), level: 'editor' })
   })

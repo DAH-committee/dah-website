@@ -4,7 +4,7 @@
 //   입력은 밑줄 한 줄, 선택은 동그라미(라디오)와 네모(체크)다.
 // 색은 .reading-scope(index.css)가 다크 토큰을 읽기 표면 값으로 다시 연결해 주므로 토큰 클래스를 그대로 쓴다.
 import { useEffect, useState } from 'react'
-import { AlertCircle, Check, Copy } from 'lucide-react'
+import { Check, Copy } from 'lucide-react'
 import GoogleLoginButton from '../auth/GoogleLoginButton'
 
 const CARD = 'rounded-md bg-bg-panel shadow-glass'
@@ -141,7 +141,6 @@ export function QuestionCard({ label, required = false, hint, error, children, a
       {children}
       {error && (
         <span role="alert" className="flex items-start gap-8 text-small-m text-state-error">
-          <AlertCircle size={16} aria-hidden="true" className="mt-2 shrink-0" />
           <span className="whitespace-pre-line">{error}</span>
         </span>
       )}

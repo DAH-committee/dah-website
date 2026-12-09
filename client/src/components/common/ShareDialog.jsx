@@ -104,6 +104,7 @@ export default function ShareDialog({ fileId, title, linkPath, onClose, onChange
   const [chips, setChips] = useState([])
   const [text, setText] = useState('')
   const [role, setRole] = useState('viewer')
+  const [notify, setNotify] = useState(true)
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
   const panel = useRef(null)
@@ -166,7 +167,7 @@ export default function ShareDialog({ fileId, title, linkPath, onClose, onChange
     }
     if (!list.length) return
     apply(async () => {
-      const r = await api.post(`/workspace/files/${fileId}/share/people`, { emails: [...new Set(list)], role })
+      const r = await api.post(`/workspace/files/${fileId}/share/people`, { emails: [...new Set(list)], role, notify, path: linkPath || window.location.pathname })
       setChips([])
       setText('')
       return r
@@ -279,6 +280,7 @@ export default function ShareDialog({ fileId, title, linkPath, onClose, onChange
                 {adding && (
                   <div className="share__addbar">
                     <Menu value={role} options={[{ id: 'viewer', label: '뷰어' }, { id: 'editor', label: '편집자' }]} onChange={setRole} align="left" label="추가할 사용자의 권한" />
+                    <label className="share__notify"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /> 알림 메일 보내기</label>
                     <span className="share__spacer" />
                     <button type="button" className="share__btn" onClick={() => { setChips([]); setText(''); setError('') }}>취소</button>
                     <button type="button" className="share__btn share__btn--on" disabled={busy} onClick={addPeople}>추가</button>
@@ -361,18 +363,21 @@ export default function ShareDialog({ fileId, title, linkPath, onClose, onChange
                 )
               )}
             </div>
-            {state.kind === 'form' && ['major', 'public'].includes(g.id) && (
-              <p className="share__warn">이 설문지를 열 수 있는 사람은 응답(이름과 학번 등 개인정보 포함)도 볼 수 있습니다. 응답을 모으는 설문지는 제한됨이나 팀을 권장합니다.</p>
+            {state.kind === 'form' && (g.id === 'major' || (g.id === 'public' && state.general_role === 'editor')) && (
+              <p className="share__warn">열 수 있는 사람은 응답(이름, 학번 포함)도 볼 수 있습니다.</p>
+            )}
+            {state.kind === 'form' && g.id === 'public' && state.general_role !== 'editor' && (
+              <p className="share__warn">링크로 연 뷰어는 응답을 볼 수 없습니다.</p>
             )}
             {g.id === 'public' && state.general_role === 'editor' && (
-              <p className="share__warn">링크가 있는 사람은 로그인 없이 이 파일을 고칠 수 있습니다. 링크를 아는 사람에게만 전달하세요.</p>
+              <p className="share__warn">링크가 있으면 로그인 없이 고칠 수 있습니다.</p>
             )}
 
             {canEdit && g.id === 'restricted' && !(state.people || []).length && (
               <p className="share__warn">
-                지금은 나만 열 수 있어 링크를 받은 사람은 열지 못합니다.{' '}
-                <button type="button" className="share__btn share__btn--text" onClick={() => apply(() => api.put(`/workspace/files/${fileId}/share`, { general_access: 'public', general_role: 'viewer' }))}>
-                  링크가 있는 모든 사용자(뷰어)로 바꾸기
+                링크를 받은 사람은 열 수 없습니다.{' '}
+                <button type="button" className="share__inline" onClick={() => apply(() => api.put(`/workspace/files/${fileId}/share`, { general_access: 'public', general_role: 'viewer' }))}>
+                  링크 공유 켜기
                 </button>
               </p>
             )}

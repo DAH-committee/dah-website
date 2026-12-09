@@ -12,7 +12,7 @@ import { api, API_BASE } from '../../hooks/useApi'
 import { hwpCreate, hwpUpload } from '../hwpfile/hwpApi'
 import { errorText as hwpErrorText } from '../hwpfile/hwpCore'
 import { useAuth } from '../../context/AuthContext'
-import AccountMenu, { GoogleG, startGoogleLogin, useMe } from '../../components/common/AccountMenu'
+import AccountMenu, { startGoogleLogin, useMe } from '../../components/common/AccountMenu'
 import WorkspaceToggle from '../../components/layout/WorkspaceToggle'
 import { alertDialog, confirmDialog, promptDialog } from '../../components/common/AppDialog'
 import { ICONS, KINDS } from './icons'
@@ -747,7 +747,7 @@ export default function WorkspaceHub() {
             <h2>{K.name}에 로그인</h2>
             <p>구글 계정으로 로그인하면 누구나 새 {NOUN[kind]}를 만들고, 팀을 만들어 함께 쓰고, 공유받은 파일을 열 수 있습니다.</p>
             <div className="ws-signin__btns">
-              <button type="button" className="gbtn" onClick={() => startGoogleLogin()}><GoogleG size={22} /> 구글 계정으로 로그인</button>
+              <button type="button" className="gbtn" onClick={() => startGoogleLogin()}>구글 계정으로 로그인</button>
             </div>
           </div>
         </section>

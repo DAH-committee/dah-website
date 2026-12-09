@@ -15,7 +15,7 @@
 import { Router } from 'express'
 import { query } from '../db.js'
 import { optionalAuth, hasRole } from '../middleware/auth.js'
-import { canDeleteFile, canManageTrash, daysLeft, formFile, identityOf, isOwnerOf, levelFor, purgeExpired, teamRoleOf, touchRecent, trashFile } from '../lib/wsAccess.js'
+import { FILE_COLS, accessHints, canDeleteFile, canManageTrash, daysLeft, formFile, identityOf, isOwnerOf, levelFor, purgeExpired, teamRoleOf, touchRecent, trashFile } from '../lib/wsAccess.js'
 import { requirePublicAuth, optionalPublicAuth } from '../middleware/publicAuth.js'
 import { submitLimiter } from '../middleware/rateLimit.js'
 import { wrap } from './content.js'
@@ -58,6 +58,12 @@ async function requireResultsAccess(req, res, next) {
   const { rows } = await query('SELECT settings FROM custom_forms WHERE id = $1', [req.params.id])
   if (rows[0] && resultsOwnerOnly(rows[0].settings) && !(req.user && hasRole(req.user, 'owner'))) {
     return res.status(403).json({ error: 'owner only', hint: '이 폼의 결과는 사이트 오너만 볼 수 있습니다.' })
+  }
+  // 응답에는 이름과 학번 같은 개인정보가 있다. 링크만으로 들어온 뷰어는 설문지 내용은 보되 응답은 못 본다.
+  // 이메일, 팀, 한림대 계정으로 받은 권한이나 편집자 권한이 있으면 지금처럼 볼 수 있다
+  if (req.formLevel !== 'editor' && req.formWs) {
+    const direct = await levelFor(req, res, req.formWs, { ignoreLink: true })
+    if (!direct) return res.status(403).json({ error: 'responses hidden', hint: '링크로 받은 보기 권한으로는 응답을 볼 수 없습니다. 소유자에게 이메일로 권한을 요청하세요.' })
   }
   next()
 }
@@ -477,19 +483,28 @@ router.get(
       `SELECT f.*, (SELECT COUNT(*)::int FROM custom_form_responses r WHERE r.form_id = f.id) AS response_count
        FROM custom_forms f ORDER BY f.updated_at DESC, f.created_at DESC, f.id DESC`
     )
-    const recent = new Set((await query('SELECT ws_id FROM ws_recent WHERE email = ANY($1::text[])', [idn.emails])).rows.map((r) => r.ws_id))
+    // 공유 설정 행을 한 번에 읽고, 없는 예전 폼만 하나씩 만든다(폼 수만큼 질의가 늘던 문제)
+    const wsByForm = new Map()
+    if (rows.length) {
+      const found = await query(`SELECT ${FILE_COLS} FROM ws_files WHERE form_id = ANY($1::int[])`, [rows.map((f) => f.id)])
+      for (const w of found.rows) wsByForm.set(w.form_id, w)
+    }
+    for (const f of rows) if (!wsByForm.has(f.id)) wsByForm.set(f.id, await formFile(f.id))
+    const hints = await accessHints([...wsByForm.values()].filter(Boolean).map((w) => w.id), idn.emails)
+    const recent = hints.seen
     const items = []
     for (const f of rows) {
-      const ws = await formFile(f.id)
+      const ws = wsByForm.get(f.id)
+      if (!ws) continue
       if (Boolean(ws.deleted_at) !== trash) continue
       if (team && ws.team_id !== team) continue
       const probe = { ...ws, deleted_at: null }
       if (trash && !canManageTrash(idn, req.user, probe)) continue
-      const level = await levelFor(req, res, probe)
+      const level = await levelFor(req, res, probe, hints)
       if (!level) continue
       if (!team) {
         const mine = isOwnerOf(idn, ws)
-        const shared = (await query('SELECT 1 FROM ws_shares WHERE ws_id = $1 AND lower(email) = ANY($2::text[]) LIMIT 1', [ws.id, idn.emails])).rows[0]
+        const shared = hints.shares.has(ws.id)
         const opened = !trash && recent.has(ws.id)
         if (!mine && !shared && !opened) continue
       }

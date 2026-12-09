@@ -7,7 +7,7 @@ import { tiptapToIR, collectImageSrcs } from '../../lib/docIR/tiptapToIR'
 import { irToTiptap } from '../../lib/docIR/irToTiptap'
 import { isStandard, metricsOf, normHwp } from '../hwp/hwpDoc'
 import { chipText, fillTokens } from '../hwp/hwpVars'
-import { API_BASE } from '../../hooks/useApi'
+import { API_BASE, shareHeaders } from '../../hooks/useApi'
 
 const MODULES = import.meta.glob(['../../lib/docIR/writeDocx.js', '../../lib/docIR/writeHwpx.js', '../../lib/docIR/readDocx.js', '../../lib/docIR/readHwpx.js'])
 const loadModule = async (name) => {
@@ -155,7 +155,7 @@ export async function previewDocument({ editor, hwp, page, title }) {
   const bytes = await writer.writeHwpx(ir, { title })
   const fd = new FormData()
   fd.append('file', new Blob([bytes], { type: FORMATS.hwpx.mime }), 'preview.hwpx')
-  const res = await fetch(`${API_BASE}/hwpx/render`, { method: 'POST', credentials: 'include', body: fd })
+  const res = await fetch(`${API_BASE}/hwpx/render`, { method: 'POST', credentials: 'include', headers: shareHeaders(), body: fd })
   if (!res.ok) {
     let msg = `요청 실패 (${res.status})`
     try { const j = await res.json(); msg = j?.error?.message || j?.error || msg } catch { /* 본문 없음 */ }

@@ -228,7 +228,7 @@ async function uploadToServer(fd) {
     }
     res = await fetch(`${ENV_API}/upload`, { method: 'POST', credentials: 'omit', headers, body: fd })
   } else {
-    res = await fetch(`${API_BASE}/upload`, { method: 'POST', credentials: 'include', body: fd })
+    res = await fetch(`${API_BASE}/upload`, { method: 'POST', credentials: 'include', headers: shareHeaders(), body: fd })
   }
   // 같은 주소 배포에서 413은 Vercel의 4.5MB 본문 한도에 걸린 것(응답 본문이 JSON이 아닐 수 있다)
   if (res.status === 413 && SAME_ORIGIN_API) throw uploadError(TOO_LARGE_MSG, 413)

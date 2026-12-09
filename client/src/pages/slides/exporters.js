@@ -1,5 +1,5 @@
 // 내보내기: 화면 밖에 1920x1080으로 그린 슬라이드를 html2canvas로 찍어 PDF·PNG·한글(HWPX)로 만든다. PPTX는 pptx.js.
-import { API_BASE } from '../../hooks/useApi'
+import { API_BASE, shareHeaders } from '../../hooks/useApi'
 import { plainText } from './sanitize'
 
 export function download(blob, name) {
@@ -127,7 +127,7 @@ export async function exportHwpx(nodes, slides, title, onProgress) {
     res = await fetch(`${API_BASE}/hwpx/generate`, {
       method: 'POST',
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
+      headers: shareHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ title: safeName(title), preset: '보고서', markdown: md.join('\n'), images }),
     })
   } catch {

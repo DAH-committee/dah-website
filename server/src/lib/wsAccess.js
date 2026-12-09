@@ -98,7 +98,7 @@ export async function levelFor(req, res, file, hint = null) {
   const role = ROLES.includes(file.general_role) ? file.general_role : 'viewer'
   if (file.general_access === 'team' && teamRoleOf(id, file.team_id)) level = best(level, role)
   if (file.general_access === 'major' && id.hallym) level = best(level, role)
-  if (file.general_access === 'public') {
+  if (file.general_access === 'public' && !hint?.ignoreLink) {
     const key = req.get?.('x-share-key') || req.query?.k
     if (key && file.share_token && key === file.share_token) level = best(level, role)
     else if (id.emails.length && level !== 'editor') {
@@ -122,6 +122,21 @@ export async function accessHints(ids, emails) {
   const v = await query('SELECT DISTINCT ws_id FROM ws_recent WHERE ws_id = ANY($1::int[]) AND lower(email) = ANY($2::text[])', [ids, emails])
   for (const r of v.rows) seen.add(r.ws_id)
   return { shares, seen }
+}
+
+/**
+ * 로그인하지 않은 사람이 보낸 링크 키가 지금 살아 있는 "링크가 있는 모든 사용자" 파일의 키인가.
+ * needEditor 면 그 링크가 편집자 권한일 때만 true. 이미지 올리기, HWPX 내보내기처럼 파일 id 없이 오는 요청에 쓴다
+ */
+export async function linkKeyGrants(req, needEditor = false) {
+  const key = req.get?.('x-share-key') || req.query?.k
+  if (!key || typeof key !== 'string' || key.length > 64) return false
+  const { rows } = await query(
+    "SELECT general_role FROM ws_files WHERE share_token = $1 AND general_access = 'public' AND deleted_at IS NULL AND NOT owner_only LIMIT 1",
+    [key]
+  )
+  if (!rows[0]) return false
+  return needEditor ? rows[0].general_role === 'editor' : true
 }
 
 /** 파일 id로 바로 권한을 구한다 (파일 없음 → null) */

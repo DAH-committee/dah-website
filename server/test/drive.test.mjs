@@ -917,7 +917,7 @@ test('(25) 이름이 같은 폴더가 이미 두 개면 가장 먼저 만들어�
   assert.deepEqual(result.duplicates[0].ids, ['id-1', 'id-2'])
 })
 
-test('(문서 이미지) 구글 로그인 사용자는 문서용 이미지를 올릴 수 있고, 문서 파일과 비로그인 업로드는 막힌다', async () => {
+test('(문서 이미지) 구글 로그인 사용자는 문서용 이미지와 문서 파일을 올릴 수 있고, 비로그인 업로드는 막힌다', async () => {
   const savedBlob = process.env.BLOB_READ_WRITE_TOKEN
   delete process.env.BLOB_READ_WRITE_TOKEN
   const app = createApp({ db: { query: async () => ({ rows: [] }) } })
@@ -927,7 +927,10 @@ test('(문서 이미지) 구글 로그인 사용자는 문서용 이미지를 �
   const local = ok.body.url.split('/uploads/')[1]
   if (local) fs.rmSync(path.join(UPLOADS_DIR, local), { force: true })
   const doc = await request(app).post('/upload').set('Cookie', publicCookie()).field('usage', 'general').attach('file', Buffer.from('%PDF-1.4'), 'a.pdf')
-  assert.equal(doc.status, 403)
+  // 2026-12-09: 구글 로그인 사용자도 문서 파일(4MB 이하)을 첨부할 수 있다(4MB 넘는 파일은 이미 허용되던 것과 맞춤)
+  assert.equal(doc.status, 201)
+  const docLocal = String(doc.body.url || '').split('/uploads/')[1]
+  if (docLocal) fs.rmSync(path.join(UPLOADS_DIR, docLocal), { force: true })
   const anon = await request(app).post('/upload').field('usage', 'general').attach('file', PNG, 'shot.png')
   assert.equal(anon.status, 403)
   if (savedBlob) process.env.BLOB_READ_WRITE_TOKEN = savedBlob

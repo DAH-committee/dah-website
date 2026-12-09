@@ -1,7 +1,7 @@
 // 문서(Tiptap JSON) → 한글(HWPX) 요청 본문. 서버 /api/hwpx/generate 계약(server/src/routes/hwpx.js 머리말)을 따른다.
 // 굵게와 기울임은 마크다운으로, 그 밖의 글자 모양(크기, 색, 밑줄, 취소선, 형광펜, 한글 글꼴, 장평, 자간)은 ⟪sN⟫글⟪/⟫ 표지와 spans 로,
 // 문단 모양(정렬, 줄 간격, 쪽 나눔)은 ⟪pN⟫ 표지와 paras 로 보낸다. 자료값은 지금 값의 글로 바뀌어 들어간다.
-import { API_BASE } from '../../hooks/useApi'
+import { API_BASE, shareHeaders } from '../../hooks/useApi'
 import { hwpFontOf, isStandard } from './hwpDoc'
 import { fillTokens, resolveVars } from './hwpVars'
 
@@ -261,7 +261,7 @@ export async function buildRequest(json, settings, title) {
 }
 
 async function post(path, body) {
-  const res = await fetch(`${API_BASE}${path}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  const res = await fetch(`${API_BASE}${path}`, { method: 'POST', credentials: 'include', headers: shareHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) })
   if (!res.ok) {
     let msg = `요청 실패 (${res.status})`
     try { const j = await res.json(); msg = j?.error?.message || j?.error || msg } catch { /* 본문 없음 */ }
@@ -284,7 +284,7 @@ export async function lintHwp(text, preset) {
 export async function parseHwpFile(file) {
   const fd = new FormData()
   fd.append('file', file, file.name)
-  const res = await fetch(`${API_BASE}/hwpx/parse`, { method: 'POST', credentials: 'include', body: fd })
+  const res = await fetch(`${API_BASE}/hwpx/parse`, { method: 'POST', credentials: 'include', headers: shareHeaders(), body: fd })
   const j = await res.json().catch(() => null)
   if (!res.ok) throw new Error(j?.error?.message || `가져오기 실패 (${res.status})`)
   return j

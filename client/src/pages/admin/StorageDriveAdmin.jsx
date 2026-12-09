@@ -9,7 +9,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
-  AlertTriangle,
   Check,
   ChevronDown,
   ExternalLink,
@@ -279,7 +278,6 @@ function ConnectionCard({ connection, isOwner, onChanged, onMessage }) {
 
       {connection.last_error && (
         <p className="flex items-start gap-8 rounded-sm border-state-error/40 bg-state-error/5 p-12 text-small-m text-state-error">
-          <AlertTriangle size={16} className="mt-2 shrink-0" aria-hidden="true" />
           {connection.last_error}
         </p>
       )}
@@ -646,7 +644,6 @@ function ProblemNotice({ connections, loading }) {
   const none = active.length === 0
   return (
     <div className="flex items-start gap-12 rounded-md border-state-error/40 bg-state-error/5 p-20">
-      <AlertTriangle size={20} className="mt-2 shrink-0 text-state-error" aria-hidden="true" />
       <div>
         <p className="text-body-l-m font-bold text-state-error md:text-body-l-d">{none ? '연결된 드라이브 없음' : '확인 필요'}</p>
         <p className={`mt-4 ${NOTE}`}>

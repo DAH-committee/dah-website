@@ -1,7 +1,7 @@
 // 액세스 권한이 없을 때 보여 주는 화면(구글 독스의 "액세스 권한 필요" 화면과 같은 구성).
 // 다른 계정으로 로그인하거나 계정을 바꿀 수 있다.
 import { Link, useLocation } from 'react-router-dom'
-import AccountMenu, { GoogleG, startGoogleLogin, useMe } from './AccountMenu'
+import AccountMenu, { startGoogleLogin, useMe } from './AccountMenu'
 import { HOME_BY_FILE_KIND, ICON_BY_FILE_KIND } from '../../pages/workspace/icons'
 import './noAccess.css'
 
@@ -31,7 +31,7 @@ export default function NoAccess({ kind = 'doc', notFound = false, hub = false, 
           <p className="noacc__hint">지금 <strong>{me.user.email}</strong> 계정으로 로그인되어 있습니다. 공유받은 이메일과 다르면 오른쪽 위 프로필에서 계정을 바꾸세요.</p>
         )}
         {me && !me.user && !notFound && (
-          <button type="button" className="gbtn" onClick={() => startGoogleLogin()}><GoogleG size={22} /> 구글 계정으로 로그인</button>
+          <button type="button" className="gbtn" onClick={() => startGoogleLogin()}>구글 계정으로 로그인</button>
         )}
         {!(me?.user?.email && !notFound) && <p className="noacc__hint">오른쪽 위 프로필에서 다른 계정으로 로그인할 수 있습니다.</p>}
       </div>

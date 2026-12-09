@@ -27,10 +27,6 @@ export async function startGoogleLogin(hint) {
   window.location.href = `${API_BASE}/auth/google/login?next=${next}${hint ? `&hint=${encodeURIComponent(hint)}` : ''}`
 }
 
-/** 구글 로고(4색) 대신 쓰는 단색 G 표시 */
-export function GoogleG({ size = 18 }) {
-  return <span className="acct-g" style={{ width: size, height: size, fontSize: Math.round(size * 0.75) }} aria-hidden="true">G</span>
-}
 const STORE = 'dah.accounts'
 
 let cache = { at: 0, me: undefined, pending: null }
@@ -154,7 +150,7 @@ export default function AccountMenu({ size = 40, className = '' }) {
               <Avatar size={72} />
               <h3>로그인하지 않았습니다</h3>
               <p>구글 계정으로 로그인하세요.</p>
-              <button type="button" className="acct-pill acct-pill--on" onClick={() => googleLogin()}><GoogleG /> 구글 계정으로 로그인</button>
+              <button type="button" className="acct-pill acct-pill--on" onClick={() => googleLogin()}>구글 계정으로 로그인</button>
             </div>
           )}
         </div>

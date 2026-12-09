@@ -51,6 +51,7 @@ import {
 import { wrap } from './content.js'
 import { driveFileName, driveSegments, exhibitionDriveConnection, fileKind, inDeadlineGrace, randomPart } from '../lib/exhibitionPipeline.js'
 import { admitUpload } from '../lib/uploadLoad.js'
+import { linkKeyGrants } from '../lib/wsAccess.js'
 
 const router = Router()
 
@@ -625,7 +626,9 @@ async function handleGeneralUpload(req, res) {
   const usage = String(req.body?.usage || req.query.usage || 'general')
   // 사이트 관리자(req.user)뿐 아니라 구글 로그인한 DAH Docs 사용자(req.publicUser)도 문서에 넣을 이미지를 올릴 수 있다.
   // 문서 파일(hwp, pdf 등)은 아래에서 계속 관리자만 허용한다.
-  if (!req.user && !req.publicUser && !PUBLIC_USAGES.includes(usage)) {
+  // 로그인하지 않았어도 "링크가 있는 모든 사용자(편집자)" 링크로 들어온 사람은 문서에 넣을 이미지를 올릴 수 있다
+  const linkEditor = !req.user && !req.publicUser && (await linkKeyGrants(req, true))
+  if (!req.user && !req.publicUser && !linkEditor && !PUBLIC_USAGES.includes(usage)) {
     return res.status(403).json({ error: 'login required for this upload usage', allowed: PUBLIC_USAGES })
   }
   if (req.file.size > DEFAULT_MAX_BYTES) {
@@ -643,7 +646,8 @@ async function handleGeneralUpload(req, res) {
         error: `unsupported file type — allowed: ${[...IMAGE_EXTS, ...DOC_EXTS].join(', ')}`,
       })
     }
-    if (!req.user) return res.status(403).json({ error: 'login required for document uploads' })
+    // 문서 파일(pdf, 오피스, 한글)은 로그인한 사람(관리자, 구글 로그인 사용자)만 올린다
+    if (!req.user && !req.publicUser) return res.status(403).json({ error: 'login required for document uploads' })
     const contentType = contentTypeFor(srcExt, req.file.mimetype)
     const buf = req.file.buffer
     const name = `document/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${srcExt}`

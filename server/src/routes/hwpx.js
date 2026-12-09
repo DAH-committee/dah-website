@@ -48,7 +48,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { optionalAuth } from '../middleware/auth.js'
-import { identityOf } from '../lib/wsAccess.js'
+import { identityOf, linkKeyGrants } from '../lib/wsAccess.js'
 import { applyHwpxStyles, stripMarks } from '../lib/hwpxStyle.js'
 
 const router = Router()
@@ -90,13 +90,13 @@ async function loadZip() {
   return zipP
 }
 
-// 로그인한 사용자만
+// 로그인한 사용자, 또는 살아 있는 공유 링크로 들어온 사람(링크로 연 문서를 HWPX로 내보낼 수 있게)
 router.use('/hwpx', optionalAuth)
 router.use(
   '/hwpx',
   wrap(async (req, res, next) => {
     const idn = await identityOf(req, res)
-    if (!idn.emails.length) return res.status(401).json({ error: { code: 'LOGIN', message: '로그인이 필요합니다' } })
+    if (!idn.emails.length && !(await linkKeyGrants(req))) return res.status(401).json({ error: { code: 'LOGIN', message: '로그인이 필요합니다' } })
     next()
   })
 )

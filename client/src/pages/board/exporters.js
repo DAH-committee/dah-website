@@ -1,7 +1,7 @@
 // 보드 내보내기: 캔버스·프레임을 그림으로 찍고(html2canvas) PNG, PDF(jspdf), 한글(HWPX, 서버 변환), DAH Slides로 보낸다.
 // 그림은 화면의 캔버스(.bd-stage)를 복제한 문서에서 찍는다. 복제본에서 화면 위치를 찍을 영역으로 옮기고 떠 있는 도구는 숨긴다.
 // 영상·임베드(iframe)는 그림에 담기지 않아 회색 자리로 바꾼다.
-import { API_BASE, api } from '../../hooks/useApi'
+import { API_BASE, api, shareHeaders } from '../../hooks/useApi'
 import { plainText } from './sanitize'
 import { boundsOf, rectInside } from './geometry'
 
@@ -177,7 +177,7 @@ export async function exportHwpx(stageEl, canvas, title, regions) {
   const body = JSON.stringify({ title, preset: '보고서', markdown, images: images.map(({ name, dataUrl }) => ({ name, dataUrl })) })
   let res
   try {
-    res = await fetch(`${API_BASE}/hwpx/generate`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body })
+    res = await fetch(`${API_BASE}/hwpx/generate`, { method: 'POST', credentials: 'include', headers: shareHeaders({ 'Content-Type': 'application/json' }), body })
   } catch {
     throw new ExportError('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요')
   }
