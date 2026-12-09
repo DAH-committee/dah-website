@@ -1,7 +1,7 @@
 // StorageDriveAdmin.jsx — 관리 > 파일 보관함 (구글 드라이브)
 //
 // 기준: 개발을 모르는 운영진이 설명 없이도 끝낼 수 있는 화면.
-//   1) 위계: 현재 상태(가장 크게) > 설정 변경, 신청 폼 연결, 미제출 파일 > 담당자 교체, 드라이브 연결(연결이 없으면 위, 있으면 아래)
+//   1) 위계: 현재 상태(가장 크게) > 설정 변경, 신청 폼 연결, 담당자 교체, 드라이브 연결(연결이 없으면 위, 있으면 아래)
 //   2) 문장: 제목, 항목명, 안내는 명사형으로 짧게. 기술 용어, 가운뎃점, 줄표 금지.
 //   3) 정렬: 입력칸과 버튼은 같은 높이의 한 줄. 설명은 줄 아래. 위험한 버튼은 접힌 '연결 관리' 안.
 // 로그인 정보는 화면에 오지 않는다. 서버가 암호화해 보관하고 여기서는 연결 상태만 본다.
@@ -14,7 +14,6 @@ import {
   ExternalLink,
   HardDrive,
   RefreshCw,
-  Trash2,
 } from 'lucide-react'
 import { api, useApi } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
@@ -303,81 +302,6 @@ function FormLinkGuide() {
   )
 }
 
-/** 제출 미완료 파일: 자동 삭제하지 않고 관리자 확인으로만 지운다 */
-function PendingUploads({ isOwner }) {
-  const { data, loading, error, refetch } = useApi('/admin/drive/uploads', { params: { status: 'pending' } })
-  const [busy, setBusy] = useState(0)
-  const items = data?.items ?? []
-
-  const remove = async (row, purge) => {
-    const label = purge
-      ? '목록에서 지우고 드라이브의 파일도 휴지통으로 옮깁니다. 계속할까요?'
-      : '목록에서만 지웁니다. 드라이브의 파일은 그대로 남습니다. 계속할까요?'
-    if (!(await confirmDialog({ message: label, tone: 'danger', confirmLabel: purge ? '지우기' : '목록에서 지우기' }))) return
-    setBusy(row.id)
-    try {
-      await api.del(`/admin/drive/uploads/${row.id}${purge ? '?purge=true' : ''}`)
-      refetch()
-    } finally {
-      setBusy(0)
-    }
-  }
-
-  return (
-    <Fold title={`제출 미완료 파일 (${items.length}건)`} note="업로드 후 신청서를 제출하지 않은 파일. 평소에는 열지 않아도 됨">
-      <div>
-        <GhostButton onClick={refetch}>
-          <RefreshCw size={16} aria-hidden="true" />
-          새로고침
-        </GhostButton>
-      </div>
-      {loading && <p className={NOTE}>불러오는 중</p>}
-      <ErrorText>{error?.message}</ErrorText>
-      {!loading && items.length === 0 && <p className="text-body-m font-semibold text-text-meta">해당 파일 없음</p>}
-      {items.length > 0 && (
-        <ul className="flex flex-col gap-8">
-          {items.map((row) => (
-            <li
-              key={row.id}
-              className="flex flex-wrap items-center justify-between gap-12 rounded-sm bg-bg-elev p-16"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-body-m font-semibold text-text-pri">{row.original_name || row.stored_name}</p>
-                <p className={`mt-4 ${NOTE}`}>
-                  {[row.form_title || '폼 불명', formatBytes(row.bytes), formatDate(row.created_at), row.submitter_email || '제출자 불명'].join(', ')}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-8">
-                {row.file_url && (
-                  <a
-                    href={row.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-4 text-small-m text-text-sec underline underline-offset-4 hover:text-text-pri"
-                  >
-                    파일 보기 <ExternalLink size={13} aria-hidden="true" />
-                  </a>
-                )}
-                {isOwner && (
-                  <>
-                    <GhostButton onClick={() => remove(row, false)} disabled={busy === row.id}>
-                      목록에서만 삭제
-                    </GhostButton>
-                    <GhostButton onClick={() => remove(row, true)} disabled={busy === row.id} className={DANGER_BTN}>
-                      <Trash2 size={16} aria-hidden="true" />
-                      파일도 휴지통
-                    </GhostButton>
-                  </>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Fold>
-  )
-}
-
 /** 연결이 없거나 이상할 때만 맨 위에 띄우는 알림. 정상일 때는 카드 안의 상태로 충분하다. */
 function ProblemNotice({ connections, loading }) {
   if (loading) return null
@@ -490,7 +414,6 @@ function StorageDriveAdmin() {
       </div>
 
       <FormLinkGuide />
-      <PendingUploads isOwner={isOwner} />
     </section>
   )
 }
