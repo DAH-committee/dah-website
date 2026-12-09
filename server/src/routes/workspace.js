@@ -637,6 +637,16 @@ router.put(
   })
 )
 
+const shareMailLog = new Map()
+function shareMailAllowed(ip, n) {
+  const now = Date.now()
+  const hour = (shareMailLog.get(ip) || []).filter((t) => now - t < 3600 * 1000)
+  if (hour.length + n > 60) { shareMailLog.set(ip, hour); return false }
+  for (let i = 0; i < n; i++) hour.push(now)
+  shareMailLog.set(ip, hour)
+  return true
+}
+
 router.post(
   '/workspace/files/:id/share/people',
   wrap(async (req, res) => {
@@ -660,17 +670,21 @@ router.post(
       if (!before.has(e)) added.push(e)
     }
     // 새로 추가한 사람에게 알림 메일(구글 독스처럼 기본으로 보낸다. notify:false 면 보내지 않는다)
-    if (req.body?.notify !== false && added.length) {
+    // 알림 메일은 한 사람(IP)당 1시간 60통까지(여러 주소로 메일을 뿌리는 용도로 쓰지 못하게)
+    if (req.body?.notify !== false && added.length && shareMailAllowed(req.ip, added.length)) {
       const path = String(req.body?.path || '')
       const safePath = /^\/(?:docs|handover|sheets|boards|slides|hwp)\/\d+$|^\/form\/\d+\/edit$/.test(path) ? path : '/workspace'
       const url = `${SITE_URL}${safePath}`
-      const who = authorOf(req)
+      // 제목에 줄바꿈이 섞이면 메일 머리글이 깨질 수 있어 한 줄로 만든다
+      const oneLine = (v, n) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n)
+      const who = oneLine(authorOf(req), 40)
+      const title = oneLine(file.title, 100)
       const roleKo = role === 'editor' ? '편집자' : '뷰어'
       for (const to of added) {
         sendMail({
           to,
-          subject: `[디인예 워크스페이스] ${who}님이 "${file.title}" 파일을 공유했습니다`,
-          text: `${who}님이 "${file.title}" 파일을 ${roleKo} 권한으로 공유했습니다.\n\n열기: ${url}\n\n이 이메일 주소(${to})의 구글 계정으로 로그인하면 열 수 있습니다.`,
+          subject: `[디인예 워크스페이스] ${who}님이 "${title}" 파일을 공유했습니다`,
+          text: `${who}님이 "${title}" 파일을 ${roleKo} 권한으로 공유했습니다.\n\n열기: ${url}\n\n이 이메일 주소(${to})의 구글 계정으로 로그인하면 열 수 있습니다.`,
         }).catch((err) => console.error('[share-mail] 실패:', err.message))
       }
     }
