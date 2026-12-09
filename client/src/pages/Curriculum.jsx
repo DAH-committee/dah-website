@@ -36,8 +36,9 @@ function courseName(course, lang) {
 function SemesterTable({ trackKey, semester, lang, t, offeredNames }) {
   const rows = coursesOf(trackKey, semester)
   if (rows.length === 0) return null
+  const semesterColumn = semester === 2 ? 'md:col-start-2' : 'md:col-start-1'
   return (
-    <div className="min-w-0 overflow-hidden rounded-md shadow-glass ">
+    <div className={`min-w-0 overflow-hidden rounded-md shadow-glass ${semesterColumn}`}>
       <p className="border-b border-border-subtle bg-bg-elev px-16 py-12 font-mono text-label-m uppercase tracking-label text-text-sec md:text-label-d">
         {t(`curriculum.sem${semester}`)}
       </p>
@@ -199,8 +200,9 @@ function buildDiagramLayout(lanes, items, lang) {
         })
       })
     })
-    laneBoxes.push({ label: lane.label, top, blocks })
-    y = top + labelH + maxRows * rowH + lanePad
+    const height = labelH + maxRows * rowH + lanePad
+    laneBoxes.push({ label: lane.label, top, height, blocks })
+    y = top + height
   }
   return { W, H: y, colW, labelW, axisH, lanes: laneBoxes }
 }
@@ -447,8 +449,10 @@ function Curriculum() {
                       className="text-border-subtle"
                     />
                     <text
-                      x="0"
-                      y={lane.top + 16}
+                      x={diagram.labelW / 2}
+                      y={lane.top + lane.height / 2}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
                       fontSize="11"
                       fill="currentColor"
                       className="font-sans font-bold text-text-pri"
