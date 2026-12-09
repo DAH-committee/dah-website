@@ -20,7 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px;
+  padding: 12px 16px;
 }
 .ar-bar__left {
   display: flex;
@@ -33,7 +33,7 @@
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 4px;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -52,7 +52,7 @@
 .ar-bar__brand {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: inherit;
 }
@@ -75,12 +75,12 @@
 .ar-bar__chap {
   font-size: 12px;
   color: rgb(var(--dah-text-sec));
-  margin-right: 6px;
+  margin-right: 4px;
 }
 .ar-btn {
   height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
+  padding: 0 12px;
+  border-radius: 4px;
   border: 1px solid rgb(var(--dah-text-pri) / 0.2);
   background: rgb(var(--dah-text-pri) / 0.06);
   color: inherit;
@@ -143,7 +143,7 @@
   translate: 0 -50%;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 4px;
   border: 1px solid rgb(var(--dah-text-pri) / 0.2);
   background: rgb(var(--dah-bg-base) / 0.7);
   backdrop-filter: blur(8px);
@@ -173,8 +173,8 @@
   display: grid;
   grid-template-columns: 76px 1fr 110px;
   align-items: center;
-  gap: 14px;
-  padding: 10px 22px 16px;
+  gap: 12px;
+  padding: 8px 20px 16px;
   font-family: inherit;
   font-size: 11px;
   color: rgb(var(--dah-text-sec));
@@ -197,7 +197,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  border-radius: 99px;
+  border-radius: 4px;
 }
 .ar-range__track {
   background: rgb(var(--dah-text-pri) / 0.18);
@@ -259,7 +259,7 @@
   width: min(400px, 92vw);
   height: 100%;
   overflow-y: auto;
-  padding: 28px 22px;
+  padding: 28px 20px;
   background: rgb(var(--dah-bg-elev));
   border-left: 1px solid rgb(var(--dah-text-pri) / 0.12);
   transform: translateX(28px);
@@ -274,7 +274,7 @@
   opacity: 1;
 }
 .ar-toc__panel h2 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 18px;
 }
 .ar-toc ol {
@@ -289,7 +289,7 @@
   align-items: baseline;
   row-gap: 4px;
   gap: 8px;
-  padding: 13px 8px;
+  padding: 12px 8px;
   border: 0;
   border-bottom: 1px solid rgb(var(--dah-text-pri) / 0.1);
   background: transparent;
@@ -306,7 +306,7 @@
   grid-column: 2 / 4;
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 10px;
+  gap: 4px 8px;
   font-size: 11.5px;
   line-height: 1.5;
   color: rgb(var(--dah-text-sec));

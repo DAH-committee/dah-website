@@ -1,3 +1,4 @@
+/* allow-space-file: 600 x 800 고정 판형이라 간격을 바꾸면 쪽 넘침과 구운 이미지, 인디자인 원본과 어긋남이 생긴다 */
 /* 애뉴얼 리포트 쪽 디자인. 한 쪽은 600 x 800 px 고정 판형이고 렌더 화면에서 배율만 키워 이미지로 굽는다.
    색은 사이트 디자인 토큰(읽기 표면과 공식 보라)만 쓰고, 글꼴은 Pretendard 한 계열만 쓴다.
    자간은 본문 -0.01em, 제목 -0.02em에서 -0.03em, 행간은 1.6에서 1.7을 지킨다. */
@@ -353,7 +354,7 @@
   left: 8px;
   bottom: 8px;
   padding: 3px 8px;
-  border-radius: 3px;
+  border-radius: 4px;
   background: rgb(var(--dah-bg-base) / 0.78);
   color: rgb(var(--dah-text-pri));
   font-size: 10px;
@@ -375,7 +376,7 @@
 }
 .ap-cell__img {
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--subtle);
 }
 .ap-cell figcaption {
@@ -527,7 +528,7 @@
 .ap-pull {
   margin-top: auto;
   padding: 18px 20px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--tint);
   font-size: 13px;
   font-weight: 700;
@@ -551,7 +552,7 @@
 .ap-roster__photo {
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--subtle);
 }
 .ap-roster__photo .ap-img {
@@ -597,7 +598,7 @@
 .ap-prof__photo {
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--subtle);
 }
 .ap-prof h3 {
@@ -688,7 +689,7 @@
 }
 .ap-feats section {
   padding: 20px 20px 18px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--tint);
   display: flex;
   flex-direction: column;
@@ -728,7 +729,7 @@
   align-self: start;
   margin-top: 1px;
   padding: 2px 0;
-  border-radius: 3px;
+  border-radius: 4px;
   text-align: center;
   font-size: 10.5px;
   font-weight: 700;
@@ -780,7 +781,7 @@
   width: 100%;
   aspect-ratio: 1 / 1.4142;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 4px;
   background: var(--subtle);
   box-shadow: 0 1px 2px rgb(33 26 49 / 0.18), 0 6px 18px rgb(33 26 49 / 0.12);
 }
@@ -796,7 +797,7 @@
 .ap-aw__g {
   align-self: flex-start;
   padding: 1px 9px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 10.5px;
   font-weight: 700;
   color: var(--accent-strong);
@@ -903,7 +904,7 @@
   margin-top: auto;
 }
 .ap-club__imgs .ap-cell__img {
-  border-radius: 2px;
+  border-radius: 4px;
   box-shadow: 0 1px 2px rgb(33 26 49 / 0.18), 0 6px 14px rgb(33 26 49 / 0.1);
 }
 
@@ -1094,7 +1095,7 @@
   margin-top: 16px;
   padding: 4px 14px;
   border: 1px solid rgb(var(--dah-purple-primary));
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 11px;
   font-weight: 500;
   color: rgb(var(--dah-purple-deep));
