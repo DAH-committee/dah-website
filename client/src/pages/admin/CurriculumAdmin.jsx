@@ -409,18 +409,18 @@ function CurriculumAdmin() {
         {loading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
         {!loading && !courses.length && <EmptyNote />}
         {courses.length > 0 && (
-          <ul className="grid grid-cols-1 gap-x-24 lg:grid-cols-2">
+          <ul className="flex min-w-0 flex-col">
             {courses.map((item) => {
               if (editing === item.id && form) {
                 return (
-                  <li key={item.id} className="border-b border-border-subtle py-12 lg:col-span-2">
+                  <li key={item.id} className="border-b border-border-subtle py-12">
                     {formPanel}
                   </li>
                 )
               }
               const placed = offeredIds.has(item.id)
               return (
-                <li key={item.id} className="flex min-w-0 items-center gap-4 border-b border-border-subtle py-8">
+                <li key={item.id} className="flex min-w-0 items-center gap-4 border-b border-border-subtle py-8 first:border-t">
                   <span className="min-w-0 truncate text-body-m text-text-pri md:text-body-d">{item.name_ko}</span>
                   <button
                     type="button"
