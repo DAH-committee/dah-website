@@ -1,7 +1,7 @@
 // StorageDriveAdmin.jsx — 관리 > 파일 보관함 (구글 드라이브)
 //
 // 기준: 개발을 모르는 운영진이 설명 없이도 끝낼 수 있는 화면.
-//   1) 위계: 현재 상태(가장 크게) > 설정 변경, 신청 폼 연결, 미제출 파일 > 담당자 교체, 새 계정 연결(접힘)
+//   1) 위계: 현재 상태(가장 크게) > 설정 변경, 신청 폼 연결, 미제출 파일 > 담당자 교체, 드라이브 연결(연결이 없으면 위, 있으면 아래)
 //   2) 문장: 제목, 항목명, 안내는 명사형으로 짧게. 기술 용어, 가운뎃점, 줄표 금지.
 //   3) 정렬: 입력칸과 버튼은 같은 높이의 한 줄. 설명은 줄 아래. 위험한 버튼은 접힌 '연결 관리' 안.
 // 로그인 정보는 화면에 오지 않는다. 서버가 암호화해 보관하고 여기서는 연결 상태만 본다.
@@ -11,6 +11,7 @@ import { useSearchParams } from 'react-router-dom'
 import {
   Check,
   ChevronDown,
+  Copy,
   ExternalLink,
   FolderPlus,
   HardDrive,
@@ -25,7 +26,6 @@ import { useTitle } from '../../hooks/useTitle'
 import { useAuth } from '../../context/AuthContext'
 import {
   ErrorText,
-  Field,
   GhostButton,
   Input,
   PageHead,
@@ -475,17 +475,13 @@ function PendingUploads({ isOwner }) {
   }
 
   return (
-    <section className={CARD}>
-      <header className="flex flex-wrap items-start justify-between gap-16">
-        <div>
-          <h3 className={H3}>제출 미완료 파일</h3>
-          <p className={`mt-4 ${NOTE}`}>업로드 후 신청서를 제출하지 않은 파일. 자동 삭제 없음, 필요 없으면 직접 삭제</p>
-        </div>
+    <Fold title={`제출 미완료 파일 (${items.length}건)`} note="업로드 후 신청서를 제출하지 않은 파일. 평소에는 열지 않아도 됨">
+      <div>
         <GhostButton onClick={refetch}>
           <RefreshCw size={16} aria-hidden="true" />
           새로고침
         </GhostButton>
-      </header>
+      </div>
       {loading && <p className={NOTE}>불러오는 중</p>}
       <ErrorText>{error?.message}</ErrorText>
       {!loading && items.length === 0 && <p className="text-body-m font-semibold text-text-meta">해당 파일 없음</p>}
@@ -529,85 +525,140 @@ function PendingUploads({ isOwner }) {
           ))}
         </ul>
       )}
-    </section>
+    </Fold>
   )
 }
 
-/** 새 계정 연결(Apps Script 방식). 계정을 바꿀 때만 쓰므로 접어 둔다. */
-function AppsScriptConnect({ ready, onDone }) {
-  const [label, setLabel] = useState('')
+/**
+ * 담당자 연결(Apps Script 방식). 새 담당자가 세 번의 동작으로 끝내도록 만든 안내 화면이다.
+ *   1) 연결 코드 복사: 서버가 새 비밀번호를 채운 완성 코드를 준다. 비밀번호를 직접 만들거나 고치지 않는다.
+ *   2) 구글 앱스 스크립트에 붙여넣고 웹 앱으로 배포한 뒤 /exec 주소 복사
+ *   3) 주소만 붙여넣고 연결. 이전 연결이 있으면 같은 순간에 끊어서 한 계정만 남긴다.
+ */
+function AppsScriptConnect({ ready, hasActive, onDone }) {
+  const [kit, setKit] = useState(null)
+  const [copied, setCopied] = useState(false)
   const [url, setUrl] = useState('')
-  const [secret, setSecret] = useState('')
-  const [root, setRoot] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [replace, setReplace] = useState(true)
+  const [busy, setBusy] = useState('')
   const [error, setError] = useState(null)
   const [result, setResult] = useState(null)
 
+  const copyKit = async () => {
+    setBusy('kit')
+    setError(null)
+    try {
+      const res = await api.get('/admin/drive/relay-kit')
+      await navigator.clipboard.writeText(res.code)
+      setKit(res)
+      setCopied(true)
+    } catch (err) {
+      setError(err.hint ? `${err.message} (${err.hint})` : err.message)
+    } finally {
+      setBusy('')
+    }
+  }
+
   const submit = async () => {
-    setBusy(true)
+    setBusy('connect')
     setError(null)
     setResult(null)
     try {
       const res = await api.post('/admin/drive/connections/apps-script', {
-        label,
+        label: '운영위원회 드라이브',
         script_url: url.trim(),
-        secret: secret.trim(),
-        root_folder_id: root.trim(),
+        secret: kit.secret,
+        replace: hasActive && replace,
       })
       setResult(res.check)
-      setSecret('')
+      setKit(null)
+      setCopied(false)
+      setUrl('')
       onDone(
         res.check?.ok
-          ? `새 계정 연결 완료. 저장 계정: ${res.check?.account?.email || '확인 중'}`
+          ? `연결 완료. 저장 계정: ${res.check?.account?.email || '확인 중'}${res.replaced ? '. 이전 연결은 끊김' : ''}`
           : '연결 생성 완료, 확인 실패. 아래 항목 점검'
       )
     } catch (err) {
       setError(err.hint ? `${err.message} (${err.hint})` : err.message)
     } finally {
-      setBusy(false)
+      setBusy('')
     }
   }
 
   return (
-    <Fold title="새 계정 연결" note="파일 수신 계정을 바꿀 때만 사용. 평소에는 열지 않아도 됨">
-      <ol className="list-decimal pl-20 text-body-m leading-[1.9] text-text-sec">
-        <li>파일 수신 계정으로 script.google.com 접속, ‘새 프로젝트’ 생성</li>
-        <li>
-          연결용 코드 붙여넣기 (파일: <code className="font-mono text-small-m">server/scripts/apps-script/drive-relay.gs</code>)
-          <span className={`block ${NOTE}`}>코드 맨 위 비밀번호를 32자 이상의 임의 문자로 변경</span>
+    <section id="connect" className={CARD}>
+      <div>
+        <h3 className={H3}>{hasActive ? '다른 계정으로 교체' : '드라이브 연결'}</h3>
+        <p className={`mt-4 ${NOTE}`}>
+          {hasActive
+            ? '담당자가 바뀔 때 새 담당자가 진행. 연결하면 이전 계정은 자동으로 끊김'
+            : '새 담당자의 구글 계정으로 로그인한 상태에서 진행. 세 단계로 끝남'}
+        </p>
+      </div>
+
+      <ol className="flex flex-col gap-24">
+        <li className="flex flex-col gap-12">
+          <p className="text-body-m font-bold text-text-pri">1. 연결 코드 복사</p>
+          <div className="flex flex-wrap items-center gap-12">
+            <PrimaryButton onClick={copyKit} disabled={Boolean(busy) || !ready}>
+              <Copy size={16} aria-hidden="true" />
+              {busy === 'kit' ? '만드는 중' : copied ? '다시 복사' : '연결 코드 복사'}
+            </PrimaryButton>
+            {copied && <span className="text-small-m font-bold text-state-success">복사 완료</span>}
+            {!ready && <span className="text-small-m text-state-error">서버 설정 미완료로 연결 불가. 개발 담당에게 문의</span>}
+          </div>
+          <p className={NOTE}>복사한 뒤 이 화면을 닫으면 처음부터 다시 진행</p>
         </li>
-        <li>
-          ‘배포’ 에서 ‘새 배포’ 선택
-          <span className={`block ${NOTE}`}>종류 ‘웹 앱’, 실행 사용자 ‘나’, 접근 권한 ‘모든 사용자’</span>
+        <li className="flex flex-col gap-12">
+          <p className="text-body-m font-bold text-text-pri">2. 구글 앱스 스크립트에 붙여넣고 배포</p>
+          <div>
+            <a
+              href="https://script.google.com/home/projects/create"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-4 text-body-m font-semibold text-text-pri underline underline-offset-4 hover:text-text-meta"
+            >
+              앱스 스크립트 열기 <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
+          <ol className="list-decimal pl-20 text-small-m leading-[1.9] text-text-sec">
+            <li>기존 코드를 모두 지우고 붙여넣기 후 저장</li>
+            <li>오른쪽 위 ‘배포’ 에서 ‘새 배포’ 선택</li>
+            <li>종류 ‘웹 앱’, 실행 사용자 ‘나’, 접근 권한 ‘모든 사용자’ 선택 후 배포</li>
+            <li>권한 승인 후 표시되는 /exec 주소 복사</li>
+          </ol>
         </li>
-        <li>
-          배포 후 표시되는 <code className="font-mono text-small-m">/exec</code> 주소와 2번의 비밀번호를 아래에 입력
+        <li className="flex flex-col gap-12">
+          <p className="text-body-m font-bold text-text-pri">3. 주소 붙여넣고 연결</p>
+          <div className="flex flex-col gap-12 sm:flex-row sm:items-stretch">
+            <div className="min-w-0 flex-1">
+              <Input
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://script.google.com/macros/s/.../exec"
+                aria-label="연결 주소"
+                disabled={!kit}
+              />
+            </div>
+            <div className="flex shrink-0 items-stretch [&>button]:h-auto [&>button]:min-h-11 [&>button]:w-full sm:[&>button]:w-auto">
+              <PrimaryButton onClick={submit} disabled={Boolean(busy) || !kit || !url.trim()}>
+                <Link2 size={16} aria-hidden="true" />
+                {busy === 'connect' ? '확인 중' : '연결'}
+              </PrimaryButton>
+            </div>
+          </div>
+          {hasActive && (
+            <label className="flex items-center gap-8 text-small-m text-text-sec">
+              <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />
+              연결이 정상이면 이전 계정 자동 해제
+            </label>
+          )}
+          <p className={NOTE}>
+            메일 발송과 매일 백업도 같은 계정을 사용. 연결 후 앱스 스크립트 편집기에서 installBackupTrigger 함수를 한 번 실행
+          </p>
         </li>
       </ol>
-      <p className={NOTE}>처음 한 번만 필요한 작업. 어려우면 개발 담당과 함께 진행</p>
-
-      <div className="grid grid-cols-1 gap-x-24 gap-y-20 md:grid-cols-2">
-        <Field label="연결 이름" hint="예: 2027 운영위원장 드라이브">
-          <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="2027 운영위원장 드라이브" />
-        </Field>
-        <Field label="저장 폴더 주소" hint="미입력 가능, 연결 후 지정">
-          <Input value={root} onChange={(e) => setRoot(e.target.value)} placeholder="https://drive.google.com/drive/folders/..." />
-        </Field>
-        <Field label="연결 주소" hint="배포 후 표시된 /exec 주소">
-          <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://script.google.com/macros/s/.../exec" />
-        </Field>
-        <Field label="연결 비밀번호" hint="코드 맨 위 비밀번호와 동일하게 입력, 저장 후 재표시 없음">
-          <Input type="password" value={secret} onChange={(e) => setSecret(e.target.value)} autoComplete="off" />
-        </Field>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-12">
-        <PrimaryButton onClick={submit} disabled={busy || !ready || !url.trim() || secret.trim().length < 16}>
-          <Link2 size={16} aria-hidden="true" />
-          {busy ? '확인 중' : '새 계정 연결'}
-        </PrimaryButton>
-        {!ready && <span className="text-small-m text-state-error">서버 설정 미완료로 연결 불가. 개발 담당에게 문의</span>}
-      </div>
 
       {result && (
         <div className="rounded-sm bg-bg-elev p-16">
@@ -625,14 +676,14 @@ function AppsScriptConnect({ ready, onDone }) {
           {!result.ok && (
             <ul className="mt-12 list-disc pl-20 text-small-m leading-[1.8] text-text-sec">
               <li>배포 접근 권한이 ‘모든 사용자’인지 여부</li>
-              <li>코드의 비밀번호와 입력한 비밀번호의 일치 여부</li>
-              <li>코드 수정 후 ‘새 배포’ 재생성 여부 (미생성 시 수정 내용 미적용)</li>
+              <li>코드를 붙여넣은 뒤 저장하고 ‘새 배포’를 만들었는지 여부</li>
+              <li>1번에서 복사한 코드를 그대로 쓴 것인지 여부 (복사를 다시 하면 이전 코드는 무효)</li>
             </ul>
           )}
         </div>
       )}
       <ErrorText>{error}</ErrorText>
-    </Fold>
+    </section>
   )
 }
 
@@ -648,7 +699,7 @@ function ProblemNotice({ connections, loading }) {
         <p className="text-body-l-m font-bold text-state-error md:text-body-l-d">{none ? '연결된 드라이브 없음' : '확인 필요'}</p>
         <p className={`mt-4 ${NOTE}`}>
           {none
-            ? '맨 아래 ‘새 계정 연결’에서 파일 수신 계정 연결'
+            ? '아래 ‘드라이브 연결’의 세 단계로 파일 수신 계정 연결'
             : '마지막 확인에서 정상 결과 없음. 아래 카드의 ‘연결 확인’ 실행'}
         </p>
       </div>
@@ -695,6 +746,18 @@ function StorageDriveAdmin() {
       setBusy(false)
     }
   }
+
+  const hasActive = connections.some((c) => c.active)
+  const connectCard = (
+    <AppsScriptConnect
+      ready={Boolean(config.apps_script_ready)}
+      hasActive={hasActive}
+      onDone={(msg) => {
+        setMessage(msg)
+        refetch()
+      }}
+    />
+  )
 
   // 구글 로그인 방식은 서버 설정이 끝난 경우에만 보인다. 안 보이는 것이 정상이다.
   const oauthReady = Boolean(config.oauth_app_ready && config.encryption_ready)
@@ -754,27 +817,10 @@ function StorageDriveAdmin() {
         ))}
       </div>
 
+      {isOwner && !hasActive && connectCard}
       <FormLinkGuide />
       <PendingUploads isOwner={isOwner} />
-
-      <Fold title="담당자 교체 절차" note="운영진이 바뀔 때 순서대로 진행">
-        <ol className="list-decimal pl-20 text-body-m leading-[1.9] text-text-sec">
-          <li>새 담당자의 대표 관리자 계정 로그인</li>
-          <li>
-            파일 수신 계정 결정
-            <span className={`block ${NOTE}`}>기존 폴더 계속 사용 시, 이전 담당자가 폴더를 새 계정에 ‘편집자’ 권한으로 공유</span>
-          </li>
-          <li>맨 아래 ‘새 계정 연결’ 진행</li>
-          <li>
-            동작 확인
-            <span className={`block ${NOTE}`}>‘연결 확인’ 후 ‘시험 파일 업로드’. 시험 파일은 자동 삭제 없음, 드라이브에서 직접 삭제</span>
-          </li>
-          <li>신청 폼 설정 확인: 파일 질문의 저장 위치 ‘구글 드라이브’ 선택, ‘예상 저장 경로’ 확인 후 공개</li>
-          <li>이전 계정 정리: ‘설정 변경’의 ‘연결 끊기’ (드라이브의 파일은 유지)</li>
-        </ol>
-      </Fold>
-
-      {isOwner && <AppsScriptConnect ready={Boolean(config.apps_script_ready)} onDone={(msg) => { setMessage(msg); refetch() }} />}
+      {isOwner && hasActive && connectCard}
     </section>
   )
 }

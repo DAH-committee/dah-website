@@ -17,6 +17,9 @@
 //
 // 토큰·암호문은 어떤 응답에도 넣지 않는다. 연결 정보는 전부 sanitizeConnection()을 통과한 모양만 나간다.
 import { Router } from 'express'
+import { randomBytes } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import jwt from 'jsonwebtoken'
 import { query } from '../db.js'
 import { requireAuth, requireRole, jwtSecret } from '../middleware/auth.js'
@@ -175,7 +178,30 @@ router.post(
 )
 
 /**
+ * 연결 키트 (owner 전용). 다음 담당자가 비밀번호를 직접 만들거나 코드를 고치지 않게,
+ * 서버가 새 비밀번호를 만들어 코드의 SHARED_SECRET 자리에 채운 완성본을 돌려준다.
+ * 비밀번호는 이 응답에만 있고 서버에는 연결을 등록할 때 암호화해 저장한다.
+ */
+router.get(
+  '/admin/drive/relay-kit',
+  requireAuth,
+  requireRole('owner'),
+  wrap(async (req, res) => {
+    const file = fileURLToPath(new URL('../../scripts/apps-script/drive-relay.gs', import.meta.url))
+    const source = await readFile(file, 'utf8')
+    const secret = randomBytes(24).toString('base64url')
+    const code = source.replace(/var SHARED_SECRET = '[^']*';/, `var SHARED_SECRET = '${secret}';`)
+    if (code === source) {
+      return res.status(500).json({ error: '연결 코드 형식이 바뀌어 비밀번호를 채울 수 없습니다. 개발 담당에게 알려 주세요.' })
+    }
+    res.json({ code, secret })
+  })
+)
+
+/**
  * Apps Script 릴레이 연결 등록 (owner 전용).
+ * replace가 true이고 새 연결 점검이 정상이면, 이전 연결은 같은 요청에서 끊는다(담당자 교체).
+ * 새 연결이 실패하면 이전 연결은 그대로 둔다.
  * GCP 콘솔 작업 없이 Drive에 저장하는 경로다. 배포한 Apps Script 웹앱 주소와 공유 비밀키만 받는다.
  * 등록 직후 실제로 통신해 계정 이메일과 루트 폴더 접근을 확인한다 — 잘못된 주소가 조용히 저장되지 않는다.
  */
@@ -217,7 +243,16 @@ router.post(
     // 등록과 동시에 점검한다. 실패해도 연결은 남기고(수정 가능) 결과를 그대로 알려준다.
     const check = await checkConnection(await getConnectionRow(row.id), { rootFolderId })
     const fresh = await getConnectionRow(row.id)
+    let replaced = 0
+    if (req.body?.replace === true && check.ok) {
+      for (const old of await listConnections()) {
+        if (old.id === row.id || old.id === ENV_CONNECTION_ID || !old.active) continue
+        await disconnectConnection(old.id)
+        replaced += 1
+      }
+    }
     res.status(201).json({
+      replaced,
       connection: sanitizeConnection(fresh),
       check: {
         ok: check.ok,

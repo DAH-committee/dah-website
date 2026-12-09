@@ -360,8 +360,8 @@ function ExhibitionAdmin() {
                     active ? 'bg-purple-primary text-text-pri' : 'bg-bg-elev text-text-sec hover:text-text-pri'
                   }`}
                 >
-                  {r.ordinal ? `제${r.ordinal}회 ` : ''}{r.label}
-                  <span className="font-mono text-caption-m">{r.status === 'current' ? '진행 중' : `${r.entry_count}건`}</span>
+                  <span className="leading-none">{r.ordinal ? `제${r.ordinal}회 ` : ''}{r.label}</span>
+                  <span className="text-small-m font-semibold leading-none">{r.status === 'current' ? '진행 중' : `${r.entry_count}건`}</span>
                 </button>
               </li>
             )

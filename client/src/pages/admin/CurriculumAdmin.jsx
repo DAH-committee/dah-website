@@ -1,14 +1,10 @@
 // CurriculumAdmin.jsx — 교과목 대시보드 (H3-1~H3-3, 37_SHEET_ROADMAP)
-// 좌: 전체 과목 목록(과목명 바로 옆에 편집·삭제) / 우: 학기 박스(그 학기 개설 과목).
-// 좌→우 드래그는 "복사"다(원본 유지). 개설 정보는 semester_offerings에만 쌓이고
-// curriculum(과목 원본)은 건드리지 않는다. 학기 전환·추가는 G3 SegmentControl.
-//
-// 터치 기기(pointer: coarse)에서는 draggable을 아예 걸지 않는다 — iOS Safari가
-// draggable 요소 안의 버튼 탭을 삼킨다(DragHandle.jsx 주석 참조). 대신 각 행의
-// "추가" 버튼이 드래그와 같은 동작을 한다(터치·키보드 공용 경로).
+// 위: 학기 탭(개설 이력이 있는 학기가 서버 데이터로 자동 생성) / 가운데: 그 학기 개설 과목 /
+// 아래: 전체 과목(각 행의 "개설 추가" 버튼으로 선택 학기에 개설).
+// 끌어 놓기는 없다. 개설 정보는 semester_offerings에만 쌓이고 curriculum(과목 원본)은 건드리지 않는다.
 
 import { useMemo, useState } from 'react'
-import { Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Check, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { api, useApi } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
 import SegmentControl from '../../components/common/SegmentControl'
@@ -84,14 +80,11 @@ function sortFn(a, b) {
 const semKey = (s) => `${s.year}-${s.term}`
 const semLabel = (s) => `${s.year}년 ${s.term}학기`
 
-// 기본 선택 학기 — 상반기(1~6월) 1학기, 하반기 2학기
+// 개설 이력이 하나도 없을 때만 쓰는 기본 학기 — 상반기(1~6월) 1학기, 하반기 2학기
 function defaultSemester() {
   const now = new Date()
   return { year: now.getFullYear(), term: now.getMonth() + 1 >= 7 ? 2 : 1 }
 }
-
-const coarsePointer =
-  typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
 
 function CurriculumAdmin() {
   useTitle('교과목 관리')
@@ -108,11 +101,26 @@ function CurriculumAdmin() {
   const [saveError, setSaveError] = useState(null)
   const canSaveCourse = Boolean(form?.name_ko?.trim())
 
-  const [selected, setSelected] = useState(defaultSemester)
+  const [picked, setPicked] = useState(null) // 사용자가 직접 고른 학기. 없으면 가장 최근 개설 학기
   const [addedSemesters, setAddedSemesters] = useState([]) // 아직 개설 과목이 없는 신규 학기
   const [newSemester, setNewSemester] = useState(null) // { year, term } 입력 중
 
   const { data: semData, refetch: refetchSemesters } = useApi('/offerings/semesters')
+
+  // 서버에 개설 이력이 있는 학기 + 화면에서 추가한 학기. 최근 학기가 맨 앞이다.
+  const semesters = useMemo(() => {
+    const map = new Map()
+    for (const s of [...(semData?.items || []), ...addedSemesters]) {
+      const year = Number(s.year)
+      const term = Number(s.term)
+      if (!Number.isInteger(year) || (term !== 1 && term !== 2)) continue
+      map.set(`${year}-${term}`, { year, term })
+    }
+    return [...map.values()].sort((a, b) => b.year - a.year || b.term - a.term)
+  }, [semData, addedSemesters])
+
+  const selected = picked || semesters[0] || defaultSemester()
+  const setSelected = setPicked
   const {
     data: offData,
     loading: offLoading,
@@ -121,18 +129,6 @@ function CurriculumAdmin() {
 
   const offerings = offData?.items || []
   const offeredIds = new Set(offerings.map((o) => o.curriculum_id))
-
-  // 서버에 개설 이력이 있는 학기 + 화면에서 추가한 학기 + 현재 선택 학기
-  const semesters = useMemo(() => {
-    const map = new Map()
-    for (const s of [...(semData?.items || []), ...addedSemesters, selected]) {
-      const year = Number(s.year)
-      const term = Number(s.term)
-      if (!Number.isInteger(year) || (term !== 1 && term !== 2)) continue
-      map.set(`${year}-${term}`, { year, term })
-    }
-    return [...map.values()].sort((a, b) => b.year - a.year || b.term - a.term)
-  }, [semData, addedSemesters, selected])
 
   const openNew = () => {
     setSaveError(null)
@@ -181,7 +177,7 @@ function CurriculumAdmin() {
     }
   }
 
-  // 좌 → 우 배치(복사). 같은 학기 중복은 서버 유니크 제약 + 여기서 선차단.
+  // 선택 학기에 개설 추가. 같은 학기 중복은 서버 유니크 제약 + 여기서 선차단.
   const addOffering = async (course) => {
     if (!course) return
     if (offeredIds.has(course.id)) {
@@ -212,48 +208,6 @@ function CurriculumAdmin() {
       toast(err.message)
     }
   }
-
-  // 드래그(마우스 전용). 터치는 rowProps가 빈 객체라 draggable이 걸리지 않는다.
-  const [dragId, setDragId] = useState(null)
-  const [dropOver, setDropOver] = useState(false)
-
-  const dragProps = (course) => {
-    if (coarsePointer) return {}
-    return {
-      draggable: true,
-      onDragStart: (e) => {
-        setDragId(course.id)
-        e.dataTransfer.effectAllowed = 'copy'
-        e.dataTransfer.setData('text/plain', String(course.id))
-      },
-      onDragEnd: () => {
-        setDragId(null)
-        setDropOver(false)
-      },
-    }
-  }
-
-  const dropProps = coarsePointer
-    ? {}
-    : {
-        onDragOver: (e) => {
-          if (dragId === null) return
-          e.preventDefault()
-          e.dataTransfer.dropEffect = 'copy'
-          if (!dropOver) setDropOver(true)
-        },
-        onDragLeave: (e) => {
-          if (e.currentTarget.contains(e.relatedTarget)) return
-          setDropOver(false)
-        },
-        onDrop: (e) => {
-          e.preventDefault()
-          const id = Number(e.dataTransfer.getData('text/plain')) || dragId
-          setDragId(null)
-          setDropOver(false)
-          addOffering(courses.find((c) => c.id === id))
-        },
-      }
 
   const commitNewSemester = () => {
     const year = Number(newSemester?.year)
@@ -365,167 +319,153 @@ function CurriculumAdmin() {
       {error && <ErrorText>{error.message}</ErrorText>}
       {editing === 'new' && formPanel}
 
-      {/* H3-1: 좌 과목 목록 / 우 학기 박스 — 데스크탑 절반씩 */}
-      <div className="grid grid-cols-1 items-start gap-24 lg:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-12">
-          <h3 className="font-mono text-label-m uppercase tracking-label text-text-meta">
-            전체 과목 {courses.length > 0 && `(${courses.length})`}
-          </h3>
-          {loading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
-          {!loading && !courses.length && <EmptyNote />}
-          {courses.length > 0 && (
-            <ul className="flex min-w-0 flex-col">
-              {courses.map((item) => {
-                if (editing === item.id && form) {
-                  return (
-                    <li key={item.id} className="border-b border-border-subtle py-12 first:border-t">
-                      {formPanel}
-                    </li>
-                  )
-                }
-                const placed = offeredIds.has(item.id)
+      {/* 학기 탭: 개설 이력이 있는 학기가 서버 데이터로 만들어진다. 학기를 더 열려면 오른쪽 버튼 */}
+      <div className="flex min-w-0 items-center gap-12">
+        <div className="min-w-0 flex-1 overflow-x-auto">
+          <SegmentControl
+            mode="segment"
+            options={[
+              ...semesters.map((s) => ({ value: semKey(s), label: semLabel(s) })),
+              ...(semesters.some((s) => semKey(s) === semKey(selected))
+                ? []
+                : [{ value: semKey(selected), label: semLabel(selected) }]),
+            ]}
+            value={semKey(selected)}
+            onChange={(v) => {
+              const [year, term] = v.split('-')
+              setSelected({ year: Number(year), term: Number(term) })
+            }}
+            aria-label="대상 학기"
+          />
+        </div>
+        <GhostButton
+          onClick={() => setNewSemester((prev) => (prev ? null : { year: selected.year, term: '1' }))}
+        >
+          <Plus size={16} aria-hidden="true" />
+          학기 추가
+        </GhostButton>
+      </div>
+
+      {newSemester && (
+        <div className="flex flex-wrap items-end gap-12 rounded-md bg-glass-bg p-16">
+          <div className="w-36">
+            <Field label="연도">
+              <Input
+                type="number"
+                value={newSemester.year}
+                onChange={(e) => setNewSemester((p) => ({ ...p, year: e.target.value }))}
+              />
+            </Field>
+          </div>
+          <SegmentControl
+            mode="segment"
+            options={TERMS}
+            value={String(newSemester.term)}
+            onChange={(v) => setNewSemester((p) => ({ ...p, term: v }))}
+            aria-label="추가할 학기"
+          />
+          <PrimaryButton onClick={commitNewSemester}>확인</PrimaryButton>
+        </div>
+      )}
+
+      {/* 선택 학기 개설 과목 */}
+      <div className="flex min-w-0 flex-col gap-12 rounded-glass border border-glass-line bg-glass-bg p-24">
+        <h3 className="font-mono text-label-m uppercase tracking-label text-text-meta">
+          {semLabel(selected)} 개설 과목 ({offerings.length})
+        </h3>
+        {offLoading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
+        {!offLoading && !offerings.length && (
+          <p className="py-16 font-mono text-caption-m text-text-meta">
+            이 학기에 개설된 과목이 없습니다. 아래 전체 과목에서 ‘개설 추가’를 누르세요
+          </p>
+        )}
+        {offerings.length > 0 && (
+          <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {offerings.map((o) => (
+              <li key={o.id} className="flex min-w-0 items-center gap-8 rounded-sm bg-bg-elev px-12 py-8">
+                <span className="min-w-0 truncate text-body-m text-text-pri md:text-body-d">{o.name_ko}</span>
+                <span className="ml-auto shrink-0 font-mono text-caption-m text-text-meta">
+                  수준 {o.grade} / {TRACK_LABEL[o.track] || o.track}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => removeOffering(o)}
+                  aria-label={`${o.name_ko} 개설 해제`}
+                  className={ICON_BTN}
+                >
+                  <X size={14} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* 전체 과목 */}
+      <div className="flex min-w-0 flex-col gap-12">
+        <h3 className="font-mono text-label-m uppercase tracking-label text-text-meta">
+          전체 과목 {courses.length > 0 && `(${courses.length})`}
+        </h3>
+        {loading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
+        {!loading && !courses.length && <EmptyNote />}
+        {courses.length > 0 && (
+          <ul className="grid grid-cols-1 gap-x-24 lg:grid-cols-2">
+            {courses.map((item) => {
+              if (editing === item.id && form) {
                 return (
-                  <li
-                    key={item.id}
-                    {...(editing === null ? dragProps(item) : {})}
-                    className={`flex min-w-0 items-center gap-4 border-b border-border-subtle py-8 transition duration-fast ease-out first:border-t ${
-                      dragId === item.id ? 'opacity-40' : ''
-                    }`}
-                  >
-                    {/* H3-1: 과목명 바로 옆에 편집·삭제 — 이름과 버튼 사이 간격 최소화 */}
-                    <span className="min-w-0 truncate text-body-m text-text-pri md:text-body-d">
-                      {item.name_ko}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => openEdit(item)}
-                      aria-label={`${item.name_ko} 수정`}
-                      className={ICON_BTN}
-                    >
-                      <Pencil size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => removeCourse(item)}
-                      aria-label={`${item.name_ko} 삭제`}
-                      className={ICON_BTN}
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                    <span className="ml-auto shrink-0 pl-8 font-mono text-caption-m text-text-meta">
-                      수준 {item.grade} / {TRACK_LABEL[item.track] || item.track}
-                      {item.credit ? ` / ${item.credit}` : ''}
-                    </span>
-                    {/* H3-2: 터치·키보드용 동일 동작 경로 */}
-                    <button
-                      type="button"
-                      onClick={() => addOffering(item)}
-                      disabled={placed}
-                      aria-label={`${item.name_ko}을(를) ${semLabel(selected)}에 추가`}
-                      className={`${ICON_BTN} disabled:cursor-default disabled:opacity-30`}
-                    >
-                      <Plus size={14} />
-                    </button>
+                  <li key={item.id} className="border-b border-border-subtle py-12 lg:col-span-2">
+                    {formPanel}
                   </li>
                 )
-              })}
-            </ul>
-          )}
-        </div>
-
-        {/* H3-2·H3-3: 학기 박스 — 드롭 대상. 상호작용에 크기가 변하지 않게 테두리 두께 고정
-            A0(38_UI_FIX_BATCH): 좌측 과목 목록이 길어도 드롭 박스가 화면에서 사라지지 않게
-            sticky. 상위 그리드가 items-start라 이 열의 높이가 내용만큼이고, 조상(main·
-            Container·section)에 overflow가 없어 sticky가 실제로 걸린다. top은 고정 헤더
-            높이(spacing.header) + 여백 24 — AdminLayout 사이드바(top-96)와 같은 선.
-            박스가 뷰포트보다 길어지면 안쪽에서만 스크롤한다(사이드바와 동일 패턴).
-            z-10은 sticky 층 — 드롭다운(30)·모달(100)보다 낮다. */}
-        <div
-          {...dropProps}
-          className={`flex min-h-72 min-w-0 flex-col gap-16 rounded-glass border bg-glass-bg p-24 transition-colors duration-fast ease-out lg:sticky lg:top-[calc(theme(spacing.header)+theme(spacing.24))] lg:z-10 lg:max-h-[calc(100vh-theme(spacing.128))] lg:overflow-y-auto ${
-            dropOver ? 'border-border-focus' : 'border-glass-line'
-          }`}
-        >
-          <div className="flex flex-wrap items-center gap-8">
-            <SegmentControl
-              mode="single"
-              options={semesters.map((s) => ({ value: semKey(s), label: semLabel(s) }))}
-              value={semKey(selected)}
-              onChange={(v) => {
-                const [year, term] = v.split('-')
-                setSelected({ year: Number(year), term: Number(term) })
-              }}
-              aria-label="대상 학기"
-            />
-            <GhostButton
-              onClick={() =>
-                setNewSemester((prev) => (prev ? null : { year: selected.year, term: '1' }))
               }
-            >
-              <Plus size={16} aria-hidden="true" />
-              학기 추가
-            </GhostButton>
-          </div>
-
-          {newSemester && (
-            <div className="flex flex-wrap items-end gap-12 rounded-md bg-glass-bg p-16">
-              <div className="w-36">
-                <Field label="연도">
-                  <Input
-                    type="number"
-                    value={newSemester.year}
-                    onChange={(e) => setNewSemester((p) => ({ ...p, year: e.target.value }))}
-                  />
-                </Field>
-              </div>
-              <SegmentControl
-                mode="segment"
-                options={TERMS}
-                value={String(newSemester.term)}
-                onChange={(v) => setNewSemester((p) => ({ ...p, term: v }))}
-                aria-label="추가할 학기"
-              />
-              <PrimaryButton onClick={commitNewSemester}>확인</PrimaryButton>
-            </div>
-          )}
-
-          <p className="font-mono text-caption-m text-text-meta">
-            {semLabel(selected)} 개설 {offerings.length}과목
-            {!coarsePointer && '. 왼쪽 과목을 끌어 놓으세요'}
-          </p>
-
-          {offLoading && <p className="font-mono text-caption-m text-text-meta">불러오는 중</p>}
-          {!offLoading && !offerings.length && (
-            <p className="py-24 font-mono text-caption-m text-text-meta">
-              이 학기에 개설된 과목이 없습니다
-            </p>
-          )}
-          {offerings.length > 0 && (
-            <ul className="flex min-w-0 flex-col gap-8">
-              {offerings.map((o) => (
-                <li
-                  key={o.id}
-                  className="flex min-w-0 items-center gap-8 rounded-sm bg-bg-elev px-12 py-8"
-                >
-                  <span className="min-w-0 truncate text-body-m text-text-pri md:text-body-d">
-                    {o.name_ko}
-                  </span>
-                  <span className="ml-auto shrink-0 font-mono text-caption-m text-text-meta">
-                    수준 {o.grade} / {TRACK_LABEL[o.track] || o.track}
+              const placed = offeredIds.has(item.id)
+              return (
+                <li key={item.id} className="flex min-w-0 items-center gap-4 border-b border-border-subtle py-8">
+                  <span className="min-w-0 truncate text-body-m text-text-pri md:text-body-d">{item.name_ko}</span>
+                  <button
+                    type="button"
+                    onClick={() => openEdit(item)}
+                    aria-label={`${item.name_ko} 수정`}
+                    className={ICON_BTN}
+                  >
+                    <Pencil size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeCourse(item)}
+                    aria-label={`${item.name_ko} 삭제`}
+                    className={ICON_BTN}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                  <span className="ml-auto shrink-0 pl-8 font-mono text-caption-m text-text-meta">
+                    수준 {item.grade} / {TRACK_LABEL[item.track] || item.track}
+                    {item.credit ? ` / ${item.credit}` : ''}
                   </span>
                   <button
                     type="button"
-                    onClick={() => removeOffering(o)}
-                    aria-label={`${o.name_ko} 개설 해제`}
-                    className={ICON_BTN}
+                    onClick={() => addOffering(item)}
+                    disabled={placed}
+                    aria-label={`${item.name_ko}을(를) ${semLabel(selected)}에 개설 추가`}
+                    className="inline-flex h-11 min-w-72 shrink-0 cursor-pointer items-center justify-center gap-4 rounded-sm px-8 text-small-m font-semibold text-text-sec transition duration-fast ease-out hover:bg-glass-strong hover:text-text-pri disabled:cursor-default disabled:text-state-success disabled:hover:bg-transparent md:h-32"
                   >
-                    <X size={14} />
+                    {placed ? (
+                      <>
+                        <Check size={14} aria-hidden="true" />
+                        개설
+                      </>
+                    ) : (
+                      <>
+                        <Plus size={14} aria-hidden="true" />
+                        추가
+                      </>
+                    )}
                   </button>
                 </li>
-              ))}
-            </ul>
-          )}
-        </div>
+              )
+            })}
+          </ul>
+        )}
       </div>
     </section>
   )
