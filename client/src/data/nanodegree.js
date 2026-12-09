@@ -25,7 +25,7 @@
  */
 export const nanodegree = {
   intro:
-    '디지털인문예술에서는 전공 심화역량 함양과 전공별 현장 실무 중심의 역량 배양을 위하여 운영하는 집중 교육과정인 4개의 나노디그리 과정이 운영되고 있습니다.',
+    '디지털인문예술에서는 전공 심화역량 함양과 전공별 현장 실무 중심의 역량 배양을 위하여 운영하는 집중 교육과정인 3개의 나노디그리 과정이 운영되고 있습니다.',
   cert: '각 과정별 인정 교과목 9학점 취득 시 이수증 발급',
   programs: [
     {
@@ -39,18 +39,6 @@ export const nanodegree = {
         { name: 'AI 서비스 기획과 프로토타이핑', credit: '3-3-0' },
         { name: 'AI 크리에이터 스튜디오 1', credit: '3-3-0' },
         { name: 'AI 크리에이터 스튜디오 2', credit: '3-3-0' },
-      ],
-    },
-    {
-      name: 'UX 디자인',
-      criteria: '9학점',
-      partner: 'H9',
-      completion: '4과목 중 3과목 이수하면 수료',
-      courses: [
-        { name: 'UX디자인', credit: '3-2-2' },
-        { name: '서비스디자인', credit: '3-3-0' },
-        { name: 'UI 디자인', credit: '3-2-2' },
-        { name: '경험디자인특강', credit: '3-3-0' },
       ],
     },
     {
@@ -78,7 +66,7 @@ export const nanodegree = {
     },
   ],
   introEn:
-    'Digital Arts and Humanities runs four nanodegree programs, intensive curricula designed to deepen major competencies and build field-oriented practical skills for each track.',
+    'Digital Arts and Humanities runs three nanodegree programs, intensive curricula designed to deepen major competencies and build field-oriented practical skills for each track.',
   certEn: 'A certificate is issued upon earning 9 credits from the recognized courses of each program.',
   programsEn: [
     {
@@ -92,18 +80,6 @@ export const nanodegree = {
         { name: 'AI Service Planning and Prototyping', credit: '3-3-0' },
         { name: 'AI Creator Studio 1', credit: '3-3-0' },
         { name: 'AI Creator Studio 2', credit: '3-3-0' },
-      ],
-    },
-    {
-      name: 'UX Design',
-      criteria: '9 credits',
-      partner: 'H9',
-      completion: 'Complete 3 of the 4 courses to finish',
-      courses: [
-        { name: 'UX Design', credit: '3-2-2' },
-        { name: 'Service Design', credit: '3-3-0' },
-        { name: 'UI Design', credit: '3-2-2' },
-        { name: 'Special Topics in Experience Design', credit: '3-3-0' },
       ],
     },
     {

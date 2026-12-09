@@ -53,8 +53,8 @@ export const PAGE_SEO = {
     description: '타과 교과목의 디지털인문예술전공 인정 기준과 코드쉐어링 절차를 안내합니다.',
   },
   '/curriculum/nanodegree': {
-    title: '디지털인문예술전공 나노디그리 | AI 디자인과 UX 디자인 과정',
-    description: 'AI 디자인, UX 디자인, 디지털 디자인, AI와 길 정보 구축 나노디그리 과정을 안내합니다.',
+    title: '디지털인문예술전공 나노디그리 | AI 디자인과 디지털 디자인 과정',
+    description: 'AI 디자인과 디지털 디자인, AI와 길 정보 구축 나노디그리 과정을 안내합니다.',
   },
   '/programs/exhibitions': {
     title: '한림대학교 디지털인문예술전공 프로젝트 전시회 아카이브',
