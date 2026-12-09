@@ -20,10 +20,6 @@ import { RequireRole, useAuth } from '../../context/AuthContext'
 // 시스템·오너 전용(전시회 설정·사이트 설정·상담·사용자)은 IA에 없으므로 별도 그룹으로 둔다.
 const NAV_GROUPS = [
   {
-    label: 'OWNER',
-    items: [{ to: '/admin/easter-egg/hyunho', label: '주현호 이스터에그', role: 'owner', hyunhoOnly: true }],
-  },
-  {
     label: 'USERS',
     items: [{ to: '/admin/users', label: '사용자', role: 'manager' }],
   },
@@ -45,7 +41,7 @@ const NAV_GROUPS = [
   {
     label: 'ABOUT',
     items: [
-      { to: '/admin/about', label: '전공 소개와 연혁', role: 'manager' },
+      { to: '/admin/about', label: '전공 소개/연혁', role: 'manager' },
       { to: '/admin/professors', label: '교수진', role: 'manager' },
       { to: '/admin/mentors', label: '멘토', role: 'manager' },
       { to: '/admin/ci', label: 'CI', role: 'manager' },
@@ -85,6 +81,10 @@ const NAV_GROUPS = [
   {
     label: 'RESOURCES',
     items: [{ to: '/admin/posts/resource', label: '자료실', role: 'manager' }],
+  },
+  {
+    label: 'OWNER',
+    items: [{ to: '/admin/easter-egg/hyunho', label: '주현호 이스터에그', role: 'owner', hyunhoOnly: true }],
   },
 ]
 

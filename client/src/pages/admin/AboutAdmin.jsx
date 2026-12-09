@@ -84,7 +84,7 @@ function AboutAdmin() {
   }
   return (
     <section className="flex flex-col gap-32">
-      <PageHead title="전공 소개와 연혁" desc="전공 소개 수정" />
+      <PageHead title="전공 소개/연혁" desc="전공 소개 수정" />
       {result.error && <ErrorText>{result.error.message}</ErrorText>}
       {!ready ? <p className="font-mono text-caption-m text-text-meta">불러오는 중</p> : <form onSubmit={save} className="flex flex-col gap-24">
         {['ko', 'en'].map((lang) => <div key={lang} className={PANEL}>
@@ -98,6 +98,7 @@ function AboutAdmin() {
         <div className={PANEL}>
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">연혁</h3>
           <p className="text-small-m text-text-meta">항목마다 날짜, 국문 내용, 영문 내용을 한 줄씩 입력합니다. 날짜와 국문 내용이 비어 있는 줄은 저장되지 않습니다. 최신 항목은 화면에서 자동으로 위에 표시됩니다.</p>
+          <div><GhostButton onClick={addHistory}>연혁 추가</GhostButton></div>
           <ul className="flex flex-col gap-12">
             {history.map((row, index) => (
               <li key={row.key} className="grid min-w-0 gap-8 rounded-md bg-bg-elev p-16 md:grid-cols-[160px_minmax(0,1fr)_auto] md:items-end md:gap-x-12 md:gap-y-12">
@@ -108,7 +109,6 @@ function AboutAdmin() {
               </li>
             ))}
           </ul>
-          <div><GhostButton onClick={addHistory}>연혁 추가</GhostButton></div>
         </div>
         <ErrorText>{error}</ErrorText>{saved && <p className="font-mono text-caption-m text-text-meta">저장 완료</p>}
         <SaveBar><PrimaryButton type="submit" disabled={busy}>{busy ? '저장 중' : '저장'}</PrimaryButton></SaveBar>

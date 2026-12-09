@@ -173,7 +173,7 @@ function About() {
 
       <div className="pb-section-m md:pb-section-d">
         <Container className="pt-page-start-m md:pt-page-start-d">
-          <EditPencil type="settings" to="/admin/about" label="전공 소개와 연혁 편집" />
+          <EditPencil type="settings" to="/admin/about" label="전공 소개/연혁 편집" />
         </Container>
         {/* 01 개요 — What is DAH / Why DAH를 좌우 번갈아 배치. 원문 재배치만이고 문구 추가·삭제 없음 */}
         <Container as="section" className="pt-page-start-m md:pt-page-start-d">
