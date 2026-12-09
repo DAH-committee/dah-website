@@ -17,7 +17,7 @@ import {
   Phone, Plus, PlusCircle, Rows3, Save, SlidersHorizontal, SquareCheck, Table2, Text, TextCursorInput,
   Trash2, Upload, UploadCloud, X, Cloud, Lock, Grid3x3, Star, ListChecks,
 } from 'lucide-react'
-import { API_BASE, useApi, api } from '../../hooks/useApi'
+import { API_BASE, useApi, api, shareHeaders } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
 import FormRenderer from '../../components/forms/FormRenderer'
 import { HeaderCard } from '../../components/forms/respondent'
@@ -1278,7 +1278,7 @@ function ResponsesTab({ formId, fields, resp, settings }) {
     setBusy(true)
     setDlError(null)
     try {
-      const res = await fetch(`${API_BASE}/admin/forms/${formId}/responses/export`, { credentials: 'include' })
+      const res = await fetch(`${API_BASE}/admin/forms/${formId}/responses/export`, { credentials: 'include', headers: shareHeaders() })
       if (!res.ok) throw new Error(`내려받지 못했습니다 (${res.status})`)
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
@@ -1313,7 +1313,7 @@ function ResponsesTab({ formId, fields, resp, settings }) {
             <p className={`text-h2-m font-bold md:text-h2-d ${INK}`}>{loading ? '불러오는 중' : `${items.length}건`}</p>
           </div>
           <div className="flex flex-wrap items-center gap-8">
-            <a href={`/form/${formId}/responses`} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-8 rounded-sm bg-purple-primary px-24 text-body-m font-semibold text-button-primaryText transition hover:bg-purple-deep">
+            <a href={`/form/${formId}/responses${window.location.search}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-8 rounded-sm bg-purple-primary px-24 text-body-m font-semibold text-button-primaryText transition hover:bg-purple-deep">
               <Table2 size={16} aria-hidden="true" /> 표로 보기
             </a>
             <GhostButton onClick={download} disabled={busy || !items.length} className="border-border-subtle text-text-pri">

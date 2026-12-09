@@ -22,7 +22,7 @@ import { Copy, Download, RefreshCw, Rows3, Trash2 } from 'lucide-react'
 import ColumnFilter from '../../components/common/ColumnFilter'
 import NoAccess from '../../components/common/NoAccess'
 import { useToast } from '../../components/common/Toast'
-import { API_BASE, api } from '../../hooks/useApi'
+import { API_BASE, api, shareHeaders } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
 import { confirmDialog } from '../../components/common/AppDialog'
 import { cellValue, expandColumns, quizOn } from '../../components/forms/formLogic'
@@ -268,6 +268,7 @@ function FormResponsesSheet() {
     try {
       const res = await fetch(`${API_BASE}/admin/forms/${id}/responses/export`, {
         credentials: 'include',
+        headers: shareHeaders(),
       })
       if (!res.ok) throw new Error(`요청 실패 (${res.status})`)
       const url = URL.createObjectURL(await res.blob())

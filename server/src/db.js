@@ -9,16 +9,33 @@ import { DRIVE_SCHEMA_STATEMENTS } from './lib/driveSchema.js'
 let pool = null
 let injected = null // 테스트 주입용 { query(text, params) }
 
-if (process.env.DATABASE_URL) {
-  const url = process.env.DATABASE_URL
-  pool = new pg.Pool({
-    connectionString: url,
-    // Neon 등 원격 Postgres는 SSL 필수. 로컬(localhost)만 평문 허용
-    ssl: /localhost|127\.0\.0\.1/.test(url) ? false : { rejectUnauthorized: false },
-    max: 5,
-  })
+/** DB 주소의 종류(비밀값 없이 호스트 이름만 보고 판단). /health/db 와 로그에 쓴다 */
+export function dbKind(url = process.env.DATABASE_URL || '') {
+  if (!url) return 'none'
+  if (/supabase\.(co|com)/.test(url)) return /:6543\//.test(url) ? 'supabase-transaction-pooler' : /pooler\.supabase/.test(url) ? 'supabase-session-pooler' : 'supabase-direct'
+  if (/neon\.tech/.test(url)) return 'neon'
+  if (/localhost|127\.0\.0\.1/.test(url)) return 'local'
+  return 'other'
 }
 
+if (process.env.DATABASE_URL) {
+  const url = process.env.DATABASE_URL
+  const max = parseInt(process.env.DB_POOL_MAX || '', 10)
+  pool = new pg.Pool({
+    connectionString: url,
+    // 원격 Postgres(Supabase, Neon)는 SSL 필수. 로컬(localhost)만 평문 허용
+    ssl: /localhost|127\.0\.0\.1/.test(url) ? false : { rejectUnauthorized: false },
+    // Supabase 무료 풀러는 동시 연결 수가 작다. 기본 5, 필요하면 DB_POOL_MAX로 조정
+    max: Number.isInteger(max) && max > 0 ? max : 5,
+    // 풀러가 오래 쉰 연결을 먼저 끊기 전에 이쪽에서 정리하고, 연결이 막히면 10초 안에 실패로 돌려준다
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 10000,
+    keepAlive: true,
+    application_name: 'dah-server',
+  })
+  // 풀러가 쉬는 연결을 끊으면 pg가 'error'를 낸다. 처리하지 않으면 서버 프로세스가 통째로 죽는다
+  pool.on('error', (err) => console.error('[db] 쉬는 연결이 끊김(다음 요청에서 새로 연결):', err.message))
+}
 export function isConfigured() {
   return Boolean(injected || pool)
 }
@@ -28,6 +45,15 @@ export function setDb(mock) {
   injected = mock
 }
 
+// 연결이 끊겨 실패한 읽기 요청은 한 번만 다시 시도한다(쓰기는 두 번 반영될 수 있어 다시 하지 않는다)
+const TRANSIENT = new Set(['ECONNRESET', 'ETIMEDOUT', 'EPIPE', '57P01', '57P03', '08006', '08003', '08001'])
+export function isTransientDbError(err) {
+  if (!err) return false
+  if (TRANSIENT.has(err.code)) return true
+  return /Connection terminated|connection timeout|terminating connection|Client has encountered a connection error/i.test(err.message || '')
+}
+const isReadOnly = (text) => /^\s*(SELECT|WITH)\b/i.test(String(text || '')) && !/\b(INSERT|UPDATE|DELETE|ALTER|CREATE|DROP|TRUNCATE)\b/i.test(String(text || ''))
+
 export async function query(text, params) {
   const impl = injected || pool
   if (!impl) {
@@ -35,7 +61,20 @@ export async function query(text, params) {
     err.code = 'DB_NOT_CONFIGURED'
     throw err
   }
-  return impl.query(text, params)
+  try {
+    return await impl.query(text, params)
+  } catch (err) {
+    if (impl !== pool || !isTransientDbError(err) || !isReadOnly(text)) throw err
+    console.warn('[db] 연결 끊김으로 읽기 요청을 한 번 더 시도:', err.message)
+    return impl.query(text, params)
+  }
+}
+
+/** DB에 실제로 붙는지와 왕복 시간(ms). /health/db 에서 쓴다 */
+export async function pingDb() {
+  const t = Date.now()
+  await query('SELECT 1')
+  return Date.now() - t
 }
 
 // 41_AUTH_CONTRACT: 공개(구글) 로그인이 의존하는 스키마를 부팅 시 멱등 보장한다.
@@ -199,6 +238,8 @@ export const HANDOVER_SCHEMA_STATEMENTS = [
      UNIQUE (ws_id, email)
    )`,
   'CREATE INDEX IF NOT EXISTS ws_shares_email_idx ON ws_shares (lower(email))',
+  // 목록 질의(내 파일, 링크로 열어 본 파일)가 표 전체를 훑지 않게 한다
+  'CREATE INDEX IF NOT EXISTS ws_files_owner_email_idx ON ws_files (lower(owner_email))',
   'ALTER TABLE users ADD COLUMN IF NOT EXISTS picture TEXT',
   // 디인예 폼도 같은 공유 설정을 쓰도록 폼마다 ws_files(kind=form) 행을 하나 둔다
   'ALTER TABLE ws_files ADD COLUMN IF NOT EXISTS form_id INTEGER',
@@ -226,6 +267,7 @@ export const HANDOVER_SCHEMA_STATEMENTS = [
      opened_at TIMESTAMPTZ NOT NULL DEFAULT now(),
      PRIMARY KEY (email, ws_id)
    )`,
+  'CREATE INDEX IF NOT EXISTS ws_recent_ws_idx ON ws_recent (ws_id)',
   'ALTER TABLE ws_files ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ',
   'ALTER TABLE ws_files ADD COLUMN IF NOT EXISTS deleted_by TEXT',
   'ALTER TABLE ws_files ADD COLUMN IF NOT EXISTS trash_meta JSONB',

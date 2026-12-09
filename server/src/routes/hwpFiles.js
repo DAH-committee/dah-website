@@ -34,7 +34,11 @@ router.use(
   '/hwp',
   wrap(async (req, res, next) => {
     const idn = await identityOf(req, res)
-    if (!idn.emails.length) return send(res, 401, 'LOGIN', '로그인이 필요합니다')
+    // 링크 키를 가진 사람은 로그인 없이 그 파일을 열 수 있다(공유 창의 "링크가 있는 모든 사용자" 약속과 같게).
+    // 실제 권한은 loadHwp → levelFor 가 파일의 키와 비교해 정한다. 목록, 새로 만들기, 가져오기는 여전히 로그인이 필요하다
+    const linkKey = req.get('x-share-key') || req.query?.k
+    const fileRoute = /^\/hwp\/files\/\d+(\/|$)/.test(req.originalUrl.split('?')[0].replace(/^\/api/, ''))
+    if (!idn.emails.length && !(linkKey && fileRoute)) return send(res, 401, 'LOGIN', '로그인이 필요합니다')
     await ensureHwpSchema().catch(() => {})
     next()
   })

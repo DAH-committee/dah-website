@@ -81,14 +81,17 @@ export function teamRoleOf(id, teamId) {
 }
 
 /** 요청자가 이 파일에서 갖는 권한: 'editor' | 'viewer' | null */
-export async function levelFor(req, res, file) {
+// hint: 목록처럼 파일 여러 개를 한 번에 볼 때 미리 모아 둔 값 { shares: Map<ws_id, role>, seen: Set<ws_id> }.
+// 있으면 파일마다 DB를 다시 묻지 않는다(파일 수만큼 질의가 늘던 문제).
+export async function levelFor(req, res, file, hint = null) {
   if (!file) return null
   const id = await identityOf(req, res)
   if (file.deleted_at) return null // 휴지통에 있는 파일은 복원하기 전까지 아무도 열 수 없다
   if (file.owner_only) return file.owner_email && id.emails.includes(lower(file.owner_email)) ? 'editor' : null
   if (isOwnerOf(id, file)) return 'editor'
   let level = null
-  if (id.emails.length) {
+  if (hint?.shares) level = best(level, hint.shares.get(file.id) || null)
+  else if (id.emails.length) {
     const { rows } = await query('SELECT role FROM ws_shares WHERE ws_id = $1 AND lower(email) = ANY($2::text[])', [file.id, id.emails])
     for (const r of rows) level = best(level, r.role)
   }
@@ -100,11 +103,25 @@ export async function levelFor(req, res, file) {
     if (key && file.share_token && key === file.share_token) level = best(level, role)
     else if (id.emails.length && level !== 'editor') {
       // 링크로 한 번 연 로그인 사용자는 다음부터 목록에서 키 없이도 연다(링크를 새로 만들면 이 기록이 지워진다)
-      const seen = await query('SELECT 1 FROM ws_recent WHERE ws_id = $1 AND email = ANY($2::text[]) LIMIT 1', [file.id, id.emails])
-      if (seen.rows.length) level = best(level, role)
+      const seen = hint?.seen
+        ? hint.seen.has(file.id)
+        : (await query('SELECT 1 FROM ws_recent WHERE ws_id = $1 AND lower(email) = ANY($2::text[]) LIMIT 1', [file.id, id.emails])).rows.length > 0
+      if (seen) level = best(level, role)
     }
   }
   return level
+}
+
+/** 목록용: 여러 파일의 이메일 공유 권한과 링크로 열어 본 기록을 질의 두 번으로 모은다 */
+export async function accessHints(ids, emails) {
+  const shares = new Map()
+  const seen = new Set()
+  if (!ids.length || !emails.length) return { shares, seen }
+  const s = await query('SELECT ws_id, role FROM ws_shares WHERE ws_id = ANY($1::int[]) AND lower(email) = ANY($2::text[])', [ids, emails])
+  for (const r of s.rows) shares.set(r.ws_id, best(shares.get(r.ws_id) || null, r.role))
+  const v = await query('SELECT DISTINCT ws_id FROM ws_recent WHERE ws_id = ANY($1::int[]) AND lower(email) = ANY($2::text[])', [ids, emails])
+  for (const r of v.rows) seen.add(r.ws_id)
+  return { shares, seen }
 }
 
 /** 파일 id로 바로 권한을 구한다 (파일 없음 → null) */

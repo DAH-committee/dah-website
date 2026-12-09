@@ -368,6 +368,14 @@ export default function ShareDialog({ fileId, title, linkPath, onClose, onChange
               <p className="share__warn">링크가 있는 사람은 로그인 없이 이 파일을 고칠 수 있습니다. 링크를 아는 사람에게만 전달하세요.</p>
             )}
 
+            {canEdit && g.id === 'restricted' && !(state.people || []).length && (
+              <p className="share__warn">
+                지금은 나만 열 수 있어 링크를 받은 사람은 열지 못합니다.{' '}
+                <button type="button" className="share__btn share__btn--text" onClick={() => apply(() => api.put(`/workspace/files/${fileId}/share`, { general_access: 'public', general_role: 'viewer' }))}>
+                  링크가 있는 모든 사용자(뷰어)로 바꾸기
+                </button>
+              </p>
+            )}
             {error && <p className="share__err" role="alert">{error}</p>}
 
             <div className="share__foot">

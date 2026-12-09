@@ -198,7 +198,8 @@ export default function SheetWorkspace({
   )
 
   useEffect(() => {
-    if (!uiLoaded || saveState !== 'dirty') return undefined
+    // 보기 전용이면 열 너비 같은 화면 상태를 서버에 저장하지 않는다(편집자만 저장할 수 있어 저장 오류가 뜨던 문제)
+    if (readOnly || !uiLoaded || saveState !== 'dirty') return undefined
     const t = setTimeout(async () => {
       setSaveState('saving')
       try {
@@ -210,7 +211,7 @@ export default function SheetWorkspace({
       }
     }, SAVE_DELAY_MS)
     return () => clearTimeout(t)
-  }, [allUi, saveState, uiLoaded, statePath])
+  }, [allUi, saveState, uiLoaded, statePath, readOnly])
 
   // ── 열과 행 ────────────────────────────────────────────────
   const rawCols = useMemo(() => {

@@ -1,6 +1,6 @@
 // 한글 파일 서버 호출(계약: server/src/routes/hwpFiles.README.md). 오류 본문은 { error:{code,message,...} } 라서
 // 공용 api 헬퍼(문자열 error 를 가정)를 쓰지 않고 여기서 따로 읽는다.
-import { API_BASE } from '../../hooks/useApi'
+import { API_BASE, shareHeaders } from '../../hooks/useApi'
 
 export class HwpError extends Error {
   constructor(code, message, status, body) {
@@ -8,15 +8,6 @@ export class HwpError extends Error {
     this.code = code
     this.status = status
     this.body = body
-  }
-}
-
-function shareHeaders(base = {}) {
-  try {
-    const k = new URLSearchParams(window.location.search).get('k')
-    return k ? { ...base, 'X-Share-Key': k } : base
-  } catch {
-    return base
   }
 }
 

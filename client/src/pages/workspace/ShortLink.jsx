@@ -8,6 +8,7 @@ export default function ShortLink() {
   const { code } = useParams()
   const navigate = useNavigate()
   const [missing, setMissing] = useState(false)
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     let live = true
@@ -17,10 +18,16 @@ export default function ShortLink() {
         if (!r?.path) return setMissing(true)
         navigate(r.k ? `${r.path}?k=${encodeURIComponent(r.k)}` : r.path, { replace: true })
       })
-      .catch(() => live && setMissing(true))
+      .catch((err) => {
+        if (!live) return
+        // 요청이 몰렸거나(429) 연결이 잠깐 끊긴 경우는 "없는 파일"이 아니다
+        if (err?.status === 404) setMissing(true)
+        else setBusy(true)
+      })
     return () => { live = false }
   }, [code, navigate])
 
   if (missing) return <NoAccess notFound />
+  if (busy) return <NoAccess notFound title="잠시 뒤 다시 열어 주세요" message="지금 연결이 원활하지 않습니다. 잠시 뒤 새로고침하면 열립니다." />
   return null
 }

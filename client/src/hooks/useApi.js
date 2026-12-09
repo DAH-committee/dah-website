@@ -145,6 +145,7 @@ export function useApi(path, { params, timeoutMs } = {}) {
 
     fetch(`${API_BASE}${path}${query}`, {
       credentials: 'include',
+      headers: shareHeaders(),
       signal: controller.signal,
     })
       .then(parseResponse)
@@ -180,13 +181,24 @@ export function useApi(path, { params, timeoutMs } = {}) {
  * api — 뮤테이션 헬퍼. JSON 본문 + credentials 'include', 실패 시 Error({message, status, hint}) throw.
  */
 // 링크로 공유된 문서·시트는 주소의 ?k=키 를 요청 헤더로 함께 보낸다(전체 공개 링크 확인용).
-function shareHeaders(base = {}) {
+// 주소에서 ?k 가 빠지는 이동(탭 전환, 새로고침 뒤 다른 화면)이 있어도 같은 창에서는 키를 기억해 계속 보낸다.
+// 키는 이 창(sessionStorage)에만 남고, 서버는 그 파일의 키와 같을 때만 받아들인다.
+const SHARE_KEY_STORE = 'dah-share-key'
+export function currentShareKey() {
   try {
     const k = new URLSearchParams(window.location.search).get('k')
-    return k ? { ...base, 'X-Share-Key': k } : base
+    if (k) {
+      try { window.sessionStorage.setItem(SHARE_KEY_STORE, k) } catch { /* 저장 불가 브라우저 */ }
+      return k
+    }
+    return window.sessionStorage.getItem(SHARE_KEY_STORE) || null
   } catch {
-    return base
+    return null
   }
+}
+export function shareHeaders(base = {}) {
+  const k = currentShareKey()
+  return k ? { ...base, 'X-Share-Key': k } : base
 }
 
 // 파일 업로드

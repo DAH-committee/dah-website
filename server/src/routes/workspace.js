@@ -7,7 +7,7 @@ import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
 import { query } from '../db.js'
 import { optionalAuth } from '../middleware/auth.js'
-import { GENERAL, ROLES, TEAM_ROLES, authorOf, canDeleteFile, canManageTrash, daysLeft, fileRow, identityOf, isOwnerOf, levelFor, newToken, purgeExpired, purgeFile, restoreFile, teamRoleOf, touchRecent, trashFile } from '../lib/wsAccess.js'
+import { GENERAL, ROLES, TEAM_ROLES, authorOf, canDeleteFile, canManageTrash, daysLeft, fileRow, identityOf, isOwnerOf, levelFor, newToken, purgeExpired, purgeFile, restoreFile, teamRoleOf, touchRecent, trashFile, accessHints } from '../lib/wsAccess.js'
 import { DOC_TEMPLATES, SHEET_TEMPLATES, DOC_TEMPLATE_META, SHEET_TEMPLATE_META } from '../lib/workspaceTemplates.js'
 import { sanitizeHtml } from '../lib/safeHtml.js'
 
@@ -135,7 +135,7 @@ router.get(
       : `(lower(f.owner_email) = ANY($3::text[])
           OR (f.owner_email IS NULL AND f.created_by = $4::text)
           OR EXISTS (SELECT 1 FROM ws_shares s WHERE s.ws_id = f.id AND lower(s.email) = ANY($3::text[]))
-          OR (NOT $2::boolean AND EXISTS (SELECT 1 FROM ws_recent r WHERE r.ws_id = f.id AND r.email = ANY($3::text[]))))`
+          OR (NOT $2::boolean AND EXISTS (SELECT 1 FROM ws_recent r WHERE r.ws_id = f.id AND lower(r.email) = ANY($3::text[]))))`
     const { rows } = await query(
       `SELECT f.id, f.kind, f.title, f.gated, f.created_by, f.owner_email, f.general_access, f.general_role, f.share_token, f.created_at, f.opened_at, f.owner_only, f.deleted_at, f.team_id,
               t.name AS team_name,
@@ -161,13 +161,14 @@ router.get(
       team ? [kind, trash, team] : [kind, trash, idn.emails, idn.staff?.name || '']
     )
     const items = []
+    const hints = await accessHints(rows.map((r) => r.id), idn.emails)
     for (const r of rows) {
       const { first_content: fc, first_html: fh, sheet_content: sc, first_slide: fs, deck_colors: dc, share_token: _tok, ...rest } = r // eslint-disable-line no-unused-vars
       const probe = { ...r, deleted_at: null }
       if (trash) {
         if (!canManageTrash(idn, req.user, probe)) continue
       }
-      const level = await levelFor(req, res, probe)
+      const level = await levelFor(req, res, probe, hints)
       if (!level) continue
       const base = {
         ...rest, my_role: level, mine: isOwnerOf(idn, probe),
@@ -336,7 +337,8 @@ router.post(
     const file = await loadFile(req, res)
     if (!file) return
     await touchRecent(req, res, file)
-    await query('UPDATE ws_files SET opened_at = now() WHERE id = $1', [file.id])
+    // 목록 정렬(최근 연 순서)은 고칠 수 있는 사람이 열 때만 바꾼다. 보기만 하는 사람이 열어도 소유자 목록 순서가 흔들리지 않게
+    if (req.fileLevel === 'editor') await query('UPDATE ws_files SET opened_at = now() WHERE id = $1', [file.id])
     res.json({ ok: true })
   })
 )
@@ -531,7 +533,7 @@ router.post(
     if (file.general_access !== 'public') return res.status(409).json({ error: '링크가 있는 모든 사용자 공유일 때만 짧은 주소를 만듭니다' })
     const cur = (await query('SELECT short_code FROM ws_files WHERE id = $1', [file.id])).rows[0]
     if (cur?.short_code) {
-      await query('UPDATE ws_files SET short_path = $1 WHERE id = $2', [path, file.id])
+      // 이미 보낸 짧은 주소가 다른 탭으로 바뀌지 않게, 연결된 탭이 지워졌을 때만 새 경로로 옮긴다(나머지는 /s/ 열 때 첫 탭으로 대신 연다)
       return res.json({ code: cur.short_code })
     }
     for (let i = 0; i < 5; i++) {
@@ -547,7 +549,8 @@ router.post(
   })
 )
 
-const shortLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false })
+// 한 강의실(같은 학교 와이파이 IP)에서 수십 명이 동시에 열어도 막히지 않게 넉넉히 둔다
+const shortLimiter = rateLimit({ windowMs: 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false })
 router.get(
   '/workspace/s/:code',
   shortLimiter,
@@ -585,6 +588,8 @@ router.get(
       state.share_token = state.general_access === 'public' ? state.share_token : null
       state.short_code = state.general_access === 'public' ? state.short_code : null
       state.my_teams = []
+      // 보기 권한인 사람(링크로만 들어온 사람 포함)에게는 공유받은 사람들의 이메일을 보여 주지 않는다
+      state.people = []
     }
     res.json({ ...state, level: req.fileLevel })
   })

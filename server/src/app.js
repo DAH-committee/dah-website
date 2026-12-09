@@ -6,7 +6,7 @@ import exhibitionSiteRouter from './routes/exhibitionSite.js'
 import exhibitionRoundsRoutes from './routes/exhibitionRounds.js'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
-import { isConfigured, setDb } from './db.js'
+import { isConfigured, setDb, dbKind, pingDb } from './db.js'
 import authRoutes from './routes/auth.js'
 import googleAuthRoutes from './routes/googleAuth.js'
 import contentRoutes from './routes/content.js'
@@ -60,6 +60,15 @@ export function createApp(options = {}) {
   app.get('/health', (req, res) => {
     res.json({ status: 'ok', service: 'dah-server', uptime: process.uptime(), db: isConfigured() })
   })
+  // DB가 실제로 응답하는지(종류와 왕복 시간만, 주소와 비밀값은 내보내지 않는다). 외부 핑이 Supabase 일시 정지를 막는 데도 쓴다
+  app.get('/health/db', async (req, res) => {
+    if (!isConfigured()) return res.status(503).json({ ok: false, kind: dbKind() })
+    try {
+      res.set('Cache-Control', 'no-store').json({ ok: true, kind: dbKind(), ms: await pingDb() })
+    } catch (err) {
+      res.status(503).json({ ok: false, kind: dbKind(), error: err.code || 'db error' })
+    }
+  })
 
   // Blob 토큰 없는 개발 환경의 로컬 업로드 산출물 서빙
   app.use('/uploads', express.static(UPLOADS_DIR))
@@ -69,7 +78,7 @@ export function createApp(options = {}) {
     if (isConfigured()) return next()
     res.status(503).json({
       error: 'DATABASE_URL not configured',
-      hint: 'server/.env에 DATABASE_URL(Neon Postgres)을 설정하고 scripts/schema.sql 적용 후 재기동하세요. DB 없이 동작하는 경로는 /health 뿐입니다.',
+      hint: 'server/.env에 DATABASE_URL(Supabase Postgres 풀러 주소)을 설정하고 scripts/schema.sql 적용 후 재기동하세요. DB 없이 동작하는 경로는 /health 뿐입니다.',
     })
   })
 
