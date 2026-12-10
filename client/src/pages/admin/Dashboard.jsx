@@ -36,6 +36,8 @@ const COUNT_TARGETS = [
   { type: 'codesharing', label: '코드쉐어링', to: '/admin/codesharing', role: 'manager' },
   { type: 'nanodegree', label: '나노디그리', to: '/admin/nanodegree', role: 'manager' },
   { type: 'ci', label: 'CI', to: '/admin/ci', role: 'manager' },
+  // 브랜딩은 DB 글이 없는 고정 페이지라 건수 대신 '페이지'로 표시하고, 누르면 공개 페이지를 연다
+  { type: 'branding', label: '브랜딩', to: '/about/branding', role: 'manager', fixedPage: true },
   { type: 'council', label: '운영위원회', to: '/admin/council', role: 'manager' },
   { type: 'careers', label: '취업 현황', to: '/admin/careers', role: 'manager' },
 ]
@@ -61,6 +63,7 @@ const DEFAULT_VISIBILITY = {
   codesharing: true,
   nanodegree: true,
   ci: true,
+  branding: true,
   council: true,
   careers: true,
 }
@@ -98,7 +101,7 @@ function Dashboard() {
     let alive = true
     setCountError(null)
     Promise.all(
-      targets.map((t) =>
+      targets.filter((t) => !t.fixedPage).map((t) =>
         api
           .get(`/admin/content/${t.type}`, { page: 1, pageSize: 1 })
           .then((r) => [t.type, r?.total ?? 0])
@@ -106,6 +109,7 @@ function Dashboard() {
       )
     ).then((pairs) => {
       if (!alive) return
+      if (!pairs.length) return
       const next = Object.fromEntries(pairs)
       setCounts(next)
       if (pairs.every(([, v]) => v === null)) {
@@ -213,7 +217,7 @@ function Dashboard() {
               >
                 <span className="font-mono text-caption-m text-text-meta">{t.label}</span>
                 <span className="font-display text-h3-m font-bold tracking-display text-text-pri md:text-h1-m">
-                  {counts[t.type] ?? '-'}
+                  {t.fixedPage ? '페이지' : counts[t.type] ?? '-'}
                 </span>
               </Link>
               {/* Y3-3: 공개/비공개 — 끄면 공개 사이트에서 해당 섹션·메뉴가 숨는다 */}

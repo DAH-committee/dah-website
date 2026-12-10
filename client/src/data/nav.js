@@ -31,7 +31,7 @@ export const nav = [
       { label: '교수진', labelEn: 'Faculty', to: '/about/people', visibilityKey: 'professors' },
       { label: '멘토', labelEn: 'Mentors', to: '/about/people#mentors', visibilityKey: 'mentors' },
       { label: 'CI', labelEn: 'CI', to: '/about/ci', visibilityKey: 'ci' },
-      { label: '브랜딩', labelEn: 'Branding', to: '/about/branding' },
+      { label: '브랜딩', labelEn: 'Branding', to: '/about/branding', visibilityKey: 'branding' },
     ],
   },
   {

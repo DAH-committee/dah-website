@@ -17,6 +17,7 @@
  */
 export const ROUTE_VISIBILITY = {
   '/about/ci': ['ci'],
+  '/about/branding': ['branding'],
   '/about/people': ['professors', 'mentors'],
   '/curriculum': ['curriculum'],
   '/curriculum/codesharing': ['codesharing'],

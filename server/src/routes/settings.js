@@ -55,6 +55,7 @@ export const DEFAULT_VISIBILITY = {
   codesharing: true,
   nanodegree: true,
   ci: true,
+  branding: true,
   council: true,
   careers: true,
 }
