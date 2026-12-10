@@ -32,6 +32,15 @@ export const colors = {
     deep: cssColor('purple-deep'),
     deepDark: cssColor('purple-deep-dark'),
   },
+  // 외부 원본 CI 탐색 페이지에서만 사용하는 디인예 브랜드 팔레트.
+  // 일반 DAH 화면의 색상 체계는 변경하지 않고, 출처 CI의 고유색을 전용 명칭으로 관리한다.
+  diinye: {
+    ink: cssColor('brand-diinye-ink'),
+    silver: cssColor('brand-diinye-silver'),
+    steel: cssColor('brand-diinye-steel'),
+    line: cssColor('brand-diinye-line'),
+    blue: cssColor('brand-diinye-blue'),
+  },
   // 보더 (헤어라인 시스템, CI 4.2)
   border: {
     subtle: cssVar('border-subtle'),     // Hairline White 10% — 기본 카드/구분선

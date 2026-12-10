@@ -42,6 +42,7 @@ import NewsDetail from './pages/NewsDetail'
 import Resources from './pages/Resources'
 import ResourceDetail from './pages/ResourceDetail'
 import CI from './pages/CI'
+import Branding from './pages/Branding'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import NotFound from './pages/NotFound'
@@ -117,6 +118,7 @@ const PUBLIC_ROUTES = [
   { path: '/about', element: <About /> },
   { path: '/about/people', element: <People /> },
   { path: '/about/ci', element: <CI /> },
+  { path: '/about/branding', element: <Branding /> },
   { path: '/curriculum', element: <Curriculum /> },
   { path: '/curriculum/codesharing', element: <CodeSharing /> },
   { path: '/curriculum/nanodegree', element: <Nanodegree /> },

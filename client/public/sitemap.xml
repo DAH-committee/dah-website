@@ -21,6 +21,11 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://dah-hallym.vercel.app/about/branding</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://dah-hallym.vercel.app/curriculum</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -84,6 +89,16 @@
     <loc>https://dah-hallym.vercel.app/resources</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dah-hallym.vercel.app/resources/annual-report-2026</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://dah-hallym.vercel.app/annual-report</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://dah-hallym.vercel.app/privacy</loc>

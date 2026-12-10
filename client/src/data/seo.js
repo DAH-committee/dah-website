@@ -43,6 +43,10 @@ export const PAGE_SEO = {
     title: '디지털인문예술전공 CI | 한림대학교',
     description: '한림대학교 디지털인문예술전공의 브랜드 아이덴티티, 로고, 전용색상과 활용 가이드를 안내합니다.',
   },
+  '/about/branding': {
+    title: '디지털인문예술전공 브랜딩 | 한림대학교',
+    description: '디지털인문예술전공 10주년 브랜드 아이덴티티의 포스터, 로고, 색상, 서체 원리와 브랜드 북을 살펴봅니다.',
+  },
   '/curriculum': {
     title: '디지털인문예술전공 교육과정 | 디자인/AI/엔터컬쳐 트랙',
     description:

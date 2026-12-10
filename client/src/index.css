@@ -20,6 +20,12 @@
   --dah-purple-mid: 162 134 233;
   --dah-purple-deep: 104 68 196;
   --dah-purple-deep-dark: 75 45 153;
+  /* /about/branding 전용: 원본 디인예 CI 팔레트. 나머지 DAH 화면에는 적용하지 않는다. */
+  --dah-brand-diinye-ink: 13 14 16;
+  --dah-brand-diinye-silver: 233 235 238;
+  --dah-brand-diinye-steel: 138 143 152;
+  --dah-brand-diinye-line: 36 39 45;
+  --dah-brand-diinye-blue: 61 91 255;
   --dah-border-subtle: rgb(255 255 255 / 0.10);
   --dah-border-strong: rgb(255 255 255 / 0.16);
   --dah-border-purple: rgb(200 185 242 / 0.15);
