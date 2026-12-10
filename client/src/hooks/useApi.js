@@ -114,6 +114,44 @@ export function firstItem(data) {
   return data
 }
 
+// 공개 조회 공유 캐시. 한 화면에서 헤더와 본문이 같은 주소(/settings/public 등)를 따로 불러
+// 홈 한 번에 요청이 13번까지 나가던 문제를 줄인다. 진행 중인 요청은 하나로 합치고, 응답은 60초 동안 재사용한다.
+// 관리자(/admin) 조회와 로그인 상태에 따라 달라지는 조회는 대상이 아니며, 쓰기 요청(api.post 등)이 성공하면 비운다.
+const CACHE_TTL_MS = 60000
+const apiCache = new Map()
+const cacheable = (path) => /^\/(content\/|settings\/public|tags)/.test(path)
+export function clearApiCache() {
+  apiCache.clear()
+}
+function freshEntry(key) {
+  const e = apiCache.get(key)
+  return e && e.data !== undefined && Date.now() - e.ts < CACHE_TTL_MS ? e : null
+}
+function loadShared(key, limit, force) {
+  const prev = apiCache.get(key)
+  if (prev?.promise && !force) return prev.promise
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), limit)
+  const promise = fetch(`${API_BASE}${key}`, {
+    credentials: 'include',
+    headers: shareHeaders(),
+    signal: controller.signal,
+  })
+    .then(parseResponse)
+    .then((json) => {
+      apiCache.set(key, { data: json, ts: Date.now(), promise: null })
+      return json
+    })
+    .catch((err) => {
+      const cur = apiCache.get(key)
+      if (cur?.promise === promise) apiCache.set(key, { data: cur.data, ts: cur.ts, promise: null })
+      throw err
+    })
+    .finally(() => clearTimeout(timer))
+  apiCache.set(key, { data: prev?.data, ts: prev?.ts ?? 0, promise })
+  return promise
+}
+
 /**
  * useApi — 조회 전용 훅.
  * @param {string|null} path - '/content/notice' 형태. null이면 조회하지 않음
@@ -122,14 +160,15 @@ export function firstItem(data) {
  *   offline true → 스냅샷 폴백 렌더 중. 상위에서 "실시간 동기화 대기 중" 배지 노출 가능
  */
 export function useApi(path, { params, timeoutMs } = {}) {
-  const [state, setState] = useState({
-    data: null,
-    loading: Boolean(path),
-    error: null,
-    offline: false,
+  const query = buildQuery(params)
+  const shared = Boolean(path) && cacheable(path)
+  const [state, setState] = useState(() => {
+    const hit = shared ? freshEntry(`${path}${query}`) : null
+    return hit
+      ? { data: hit.data, loading: false, error: null, offline: false }
+      : { data: null, loading: Boolean(path), error: null, offline: false }
   })
   const [tick, setTick] = useState(0)
-  const query = buildQuery(params)
   // G3: /admin 경로는 기본 타임아웃을 길게 (프리필 GET이 3초 abort로 빈 폼이 되던 버그)
   const limit = timeoutMs ?? (path && path.startsWith('/admin') ? ADMIN_TIMEOUT_MS : TIMEOUT_MS)
 
@@ -141,14 +180,28 @@ export function useApi(path, { params, timeoutMs } = {}) {
     let alive = true
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), limit)
+    const key = `${path}${query}`
+    if (shared && tick === 0) {
+      const hit = freshEntry(key)
+      if (hit) {
+        setState({ data: hit.data, loading: false, error: null, offline: false })
+        clearTimeout(timer)
+        return () => {
+          alive = false
+        }
+      }
+    }
     setState((s) => ({ ...s, loading: true, error: null }))
 
-    fetch(`${API_BASE}${path}${query}`, {
-      credentials: 'include',
-      headers: shareHeaders(),
-      signal: controller.signal,
-    })
-      .then(parseResponse)
+    const request = shared
+      ? loadShared(key, limit, tick > 0)
+      : fetch(`${API_BASE}${path}${query}`, {
+          credentials: 'include',
+          headers: shareHeaders(),
+          signal: controller.signal,
+        }).then(parseResponse)
+
+    request
       .then((json) => {
         if (alive) setState({ data: json, loading: false, error: null, offline: false })
       })
@@ -170,7 +223,7 @@ export function useApi(path, { params, timeoutMs } = {}) {
       clearTimeout(timer)
       controller.abort()
     }
-  }, [path, query, tick, limit])
+  }, [path, query, tick, limit, shared])
 
   const refetch = useCallback(() => setTick((t) => t + 1), [])
 
@@ -260,6 +313,12 @@ async function uploadDirectToBlob(file) {
   return { url: json.url, name: file.name, type: ticket.contentType, bytes: file.size, format: ext, storage: 'blob' }
 }
 
+// 쓰기가 성공하면 공유 캐시를 비워, 저장 직후 열리는 공개 화면이 옛 내용을 보이지 않게 한다
+const afterWrite = (json) => {
+  apiCache.clear()
+  return json
+}
+
 export const api = {
   get: (path, params) =>
     fetch(`${API_BASE}${path}${buildQuery(params)}`, { credentials: 'include', headers: shareHeaders() }).then(
@@ -271,20 +330,20 @@ export const api = {
       credentials: 'include',
       headers: shareHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(body ?? {}),
-    }).then(parseResponse),
+    }).then(parseResponse).then(afterWrite),
   put: (path, body) =>
     fetch(`${API_BASE}${path}`, {
       method: 'PUT',
       credentials: 'include',
       headers: shareHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify(body ?? {}),
-    }).then(parseResponse),
+    }).then(parseResponse).then(afterWrite),
   del: (path) =>
     fetch(`${API_BASE}${path}`, {
       method: 'DELETE',
       credentials: 'include',
       headers: shareHeaders(),
-    }).then(parseResponse),
+    }).then(parseResponse).then(afterWrite),
   /**
    * 파일 업로드 — POST /upload (multipart, 필드명 file). 응답 { url } 기대.
    * @param {File} file
