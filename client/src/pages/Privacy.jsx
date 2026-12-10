@@ -15,7 +15,7 @@ import { site } from '../data/site.js'
 //   - 이벤트: server/src/routes/easterEgg.js(이름, 학번, 연락처, 동의 필수)
 //   - 취업 현황과 포트폴리오: schema.sql(careers, portfolios)
 //   - 전시 사이트 공개 응답: server/src/routes/exhibitionSite.js(이름, 학번, 전공만, 이메일과 연락처 제외)
-//   - 호스팅과 저장소: README.md 배포 절(Vercel, Render, Neon, Vercel Blob, Google Drive)
+//   - 호스팅과 저장소: README.md 배포 절(Vercel, Render, Supabase, Vercel Blob, Google Drive)
 //   - 분석 도구: Google Analytics(GA4, client/src/utils/analytics.js), 관리자 세션은 전송 제외
 // 접수 정보 보유 기간은 1년으로 정했다(2026-12-10 운영진 결정). 문구를 바꿀 일이 생기면 아래 상수와 SECTIONS만 교체한다.
 const ORG = `한림대학교 ${site.nameKr}`
@@ -78,7 +78,7 @@ const SECTIONS = [
       '본 전공은 웹사이트 운영을 위해 아래 업체의 서비스를 이용하며, 이용자의 개인정보가 해당 업체의 서버에 저장되거나 처리됩니다.',
       'Vercel Inc.(미국): 웹사이트 배포와 이미지, 첨부파일 저장',
       'Render Services, Inc.(미국): 로그인과 접수를 처리하는 서버 운영',
-      'Neon, Inc.(미국): 접수 내용과 계정 정보를 저장하는 데이터베이스 운영',
+      'Supabase, Inc.(미국): 접수 내용과 계정 정보를 저장하는 데이터베이스 운영',
       'Google LLC(미국): 구글 로그인, 접수 파일 저장(Google Drive), 접수 확인과 공유 알림 메일 발송, 방문 통계(Google Analytics)',
       '이전 시점과 방법: 이용자가 로그인하거나 신청과 제출을 할 때마다 암호화된 통신(HTTPS)으로 전송합니다.',
       '이전을 원하지 않는 경우 해당 기능 이용을 중단하거나 아래 문의처로 삭제를 요청할 수 있으며, 이 경우 로그인과 접수 등 해당 기능은 이용할 수 없습니다.',

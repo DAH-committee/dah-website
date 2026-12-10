@@ -46,7 +46,7 @@
 | --- | --- | --- |
 | 사용자 화면과 관리자 화면 | React + Vite | 웹사이트와 CMS 화면 |
 | API 서버 | Node.js + Express, Render | 로그인, 권한, 콘텐츠와 접수 처리 |
-| 데이터베이스 | Neon PostgreSQL | 사용자, 콘텐츠, 접수, 공개 상태 저장 |
+| 데이터베이스 | Supabase PostgreSQL | 사용자, 콘텐츠, 접수, 공개 상태 저장 |
 | 이미지와 첨부파일 | Vercel Blob / Google Drive | 일반 콘텐츠는 Blob, 행사 폼의 지정 파일은 폼별 Drive 폴더 |
 | 프론트엔드 배포 | Vercel | 공개 웹사이트 배포. 검색 봇 요청은 서버가 만든 완성 HTML로 넘김 |
 | 검색과 방문 분석 | Google Search Console, Google Analytics | 색인 현황과 방문 흐름 확인 |
@@ -110,7 +110,7 @@ npm run dev
 | 코드 저장소 | 학교 GitHub 조직 | `DAH-committee/dah-website` (운영 기준) |
 | 프론트엔드 | Vercel (전공 공용) | https://dah-hallym.vercel.app |
 | API 서버 | Render (전공 공용, `인예's workspace`) | 서비스 `dah-website`, https://dah-website-72a4.onrender.com |
-| DB | Neon (전공 공용) | `DATABASE_URL` |
+| DB | Supabase (전공 공용) | `DATABASE_URL` |
 | 전시회 원본 보관 | 담당자 개인 Google 계정 | Drive 폴더 (용량 사용) |
 
 Render 서비스의 빌드 소스는 `DAH-committee/dah-website`, 브랜치 `main`, Root Directory `server`이고 Auto-Deploy는 On Commit입니다. `hyunho2378/dah-website`는 과거 사본이라 운영 배포 기준이 아닙니다. `.github/workflows/deploy-render.yml`은 Render webhook이 깨졌을 때만 쓰는 백업 트리거입니다.
@@ -273,7 +273,7 @@ Render 서비스의 빌드 소스는 `DAH-committee/dah-website`, 브랜치 `mai
 - 학교 GitHub 조직의 저장소 접근 권한을 받은 구성원은 변경사항을 올릴 수 있습니다.
 - 작은 수정은 바로 반영할 수 있지만, 구조 변경과 DB 변경, 배포 설정 변경은 Pull Request 또는 담당자 검토를 권장합니다.
 - 작업 전후에는 사이트의 로그인, 주요 목록과 상세 페이지, 이미지, 첨부파일, 관리자 저장 기능을 확인합니다.
-- 담당자가 바뀔 때는 GitHub, Vercel, Render, Neon, Vercel Blob, Google Search Console, Google Analytics의 학교 계정 접근 권한을 함께 인계합니다.
+- 담당자가 바뀔 때는 GitHub, Vercel, Render, Supabase, Vercel Blob, Google Search Console, Google Analytics의 학교 계정 접근 권한을 함께 인계합니다.
 - 개인 계정에만 권한이나 비밀값이 남지 않도록 학교 계정과 조직을 기준으로 운영합니다.
 
 ## 문제가 생겼을 때
