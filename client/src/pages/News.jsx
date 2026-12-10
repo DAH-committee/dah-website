@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
 import BoardList from '../components/board/BoardList'
+import TagFilter from '../components/board/TagFilter'
 import { AddButton } from '../components/content/EditControls'
 import { useApi } from '../hooks/useApi'
 import { useTitle } from '../hooks/useTitle'
@@ -110,31 +111,17 @@ function News() {
         nebulaY="18%"
       />
       <Container as="section" className="pb-section-m pt-page-start-m lg:pb-section-d lg:pt-page-start-d">
-        <div className="flex flex-wrap items-center justify-between gap-12">
-          <div role="group" aria-label={t('aria.tagFilter')} className="flex flex-wrap gap-8">
-            {tagDefs.map((def) => {
-              const isActive = def.value === tag
-              return (
-                <button
-                  key={def.value}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    setTag(def.value)
-                    setPage(1)
-                  }}
-                  className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border px-12 py-4 font-mono text-caption-m transition-colors duration-fast ease-out ${
-                    isActive
-                      ? 'border-border-strong bg-glass-strong text-text-pri'
-                      : 'border-border-subtle text-text-sec hover:border-border-strong hover:text-text-pri'
-                  }`}
-                >
-                  {def.key ? t(`news.tags.${def.key}`) : def.value}
-                </button>
-              )
-            })}
-          </div>
-        </div>
+        <TagFilter
+          defs={tagDefs.map((def) => ({
+            value: def.value,
+            label: def.key ? t(`news.tags.${def.key}`) : def.value,
+          }))}
+          value={tag}
+          onChange={(next) => {
+            setTag(next)
+            setPage(1)
+          }}
+        />
         {offline && (
           <p className="mt-16 font-mono text-caption-m text-text-meta">
             {t('common.offline')}

@@ -1,6 +1,7 @@
 import Reveal from '../common/Reveal'
 import GlassCard from '../common/GlassCard'
 import Tag from '../common/Tag'
+import Link from '../common/LangLink'
 import ArrowLink from '../common/ArrowLink'
 import Container from '../layout/Container'
 import { useLang } from '../../i18n/LangContext'
@@ -36,6 +37,12 @@ function TracksSection() {
                 glow
                 className="flex h-full flex-col p-24 transition-colors duration-base ease-out md:p-32"
               >
+                {/* 카드 어디를 눌러도 그 트랙의 교육과정 구역(/curriculum#track-n)으로 간다 */}
+                <Link
+                  to={`/curriculum#${track.id}`}
+                  aria-label={t(`tracks.${track.id}`)}
+                  className="absolute inset-0 z-10 cursor-pointer"
+                />
                 <h3 className="text-h3-m font-bold text-text-pri lg:text-h3-d">
                   {t(`tracks.${track.id}`)}
                 </h3>

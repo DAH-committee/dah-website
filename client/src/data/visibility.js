@@ -51,7 +51,7 @@ export const ROUTE_PREFIX_VISIBILITY = [
 
 /** 홈 섹션 → 그 섹션이 다루는 유형들. 전부 비공개면 섹션 자체를 렌더하지 않는다. */
 export const HOME_SECTION_VISIBILITY = {
-  programs: ['exhibitions', 'contest', 'lecture', 'showcase'],
+  programs: ['exhibitions', 'contest', 'lecture'],
   achievements: ['achievement'],
   news: ['notice'],
 };

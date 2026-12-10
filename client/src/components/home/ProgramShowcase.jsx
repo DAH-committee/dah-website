@@ -17,7 +17,6 @@ const CATEGORIES = [
   { key: 'exhibitions', no: '01', to: '/programs/exhibitions', api: '/content/exhibitions', visibilityKey: 'exhibitions' },
   { key: 'contests', no: '02', to: '/programs/contests', api: '/content/contest', visibilityKey: 'contest' },
   { key: 'lectures', no: '03', to: '/programs/lectures', api: '/content/lecture', visibilityKey: 'lecture' },
-  { key: 'showcase', no: '04', to: '/showcase', api: '/content/showcase', visibilityKey: 'showcase' },
 ]
 
 // API 응답(배열 또는 {items}) → 최신 3건 제목 리스트. 실패·미기동 시 빈 배열(P6: 리스트만 생략)
@@ -77,16 +76,14 @@ function ProgramShowcase() {
   // 표시 목록에 없으면 첫 노출 항목으로 되돌린다(상태는 두고 파생값만 보정).
   const activeKey = shown.some((c) => c.key === active) ? active : shown[0]?.key
 
-  // 최신 항목 4소스 — 서버 미기동 시 data null → 리스트 생략, 설명+VIEW MORE는 유지
+  // 최신 항목 3소스 — 서버 미기동 시 data null → 리스트 생략, 설명+VIEW MORE는 유지
   const exhibitions = useApi(CATEGORIES[0].api)
   const contests = useApi(CATEGORIES[1].api)
   const lectures = useApi(CATEGORIES[2].api)
-  const showcase = useApi(CATEGORIES[3].api)
   const latest = {
     exhibitions: normalizeLatest(exhibitions.data, lang === 'en'),
     contests: normalizeLatest(contests.data, lang === 'en'),
     lectures: normalizeLatest(lectures.data, lang === 'en'),
-    showcase: normalizeLatest(showcase.data, lang === 'en'),
   }
 
   return (
