@@ -20,7 +20,7 @@ import { site } from '../data/site.js'
 // 접수 정보 보유 기간은 1년으로 정했다(2026-12-10 운영진 결정). 문구를 바꿀 일이 생기면 아래 상수와 SECTIONS만 교체한다.
 const ORG = `한림대학교 ${site.nameKr}`
 const ADDRESS = '강원특별자치도 춘천시 한림대학길 1'
-const CONTACT_EMAIL = 'de46141@hallym.ac.kr'
+const CONTACT_EMAIL = 'sh47584@hallym.ac.kr'
 const CONTACT_TEL = '033-248-3556'
 
 const EFFECTIVE_DATE = '2026년 12월 17일'

@@ -9,7 +9,7 @@ import { site } from '../data/site.js'
 // 워크스페이스, 이벤트와 접수 내역 수정)만 규정한다. 존재하지 않는 유료 서비스, 회원 등급, 제휴를 만들지 않는다.
 // 문구 교체는 아래 상수와 SECTIONS만.
 const ORG = `한림대학교 ${site.nameKr}`
-const CONTACT_EMAIL = 'de46141@hallym.ac.kr'
+const CONTACT_EMAIL = 'sh47584@hallym.ac.kr'
 const CONTACT_TEL = '033-248-3556'
 
 const EFFECTIVE_DATE = '2026년 12월 17일'
