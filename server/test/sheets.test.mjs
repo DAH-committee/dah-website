@@ -41,6 +41,8 @@ test('접수 칸 고치기: 허용한 칸만 얕게 합치고 SQL에는 JSON으�
 
 test('파일 목록, 팀원 목록, 객체 값, 이상한 키는 이 화면에서 고칠 수 없다', () => {
   assert.ok(cleanFieldPatch({ original_files: [] }).error)
+  assert.deepEqual(cleanFieldPatch({ links: [{ label: '웹사이트', url: 'https://example.com/a' }, { url: 'javascript:alert(1)' }] }).value, { links: [{ label: '웹사이트', url: 'https://example.com/a' }] })
+  assert.ok(cleanFieldPatch({ links: 'https://example.com' }).error)
   assert.ok(cleanFieldPatch({ members: [] }).error)
   assert.ok(cleanFieldPatch({ name: { a: 1 } }).error)
   assert.ok(cleanFieldPatch({ 'a b; drop': 'x' }).error)

@@ -12,6 +12,7 @@ import { requireAuth, requireRole } from '../middleware/auth.js'
 import { wrap } from './content.js'
 import { driveFor, resolveConnection } from '../lib/driveConnections.js'
 import { createGoogleSheet } from '../lib/sheetExport.js'
+import { sanitizeLinks } from './submit.js'
 
 const router = Router()
 
@@ -29,6 +30,12 @@ export function cleanFieldPatch(raw) {
   for (const [key, value] of Object.entries(raw)) {
     if (!KEY_RE.test(key)) return { error: `invalid field key: ${key}` }
     if (key === 'original_files' || key === 'members') return { error: `${key} cannot be edited here` }
+    // 작품 링크는 [{label, url}] 배열. 전시 사이트가 버튼으로 보여 주며, http(s)만 최대 3개 받는다
+    if (key === 'links') {
+      if (!Array.isArray(value)) return { error: 'links must be an array' }
+      out.links = sanitizeLinks(value)
+      continue
+    }
     if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
       return { error: `field ${key} must be text` }
     }
