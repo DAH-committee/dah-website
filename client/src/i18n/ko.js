@@ -54,6 +54,7 @@ export const ko = {
     missionVision: '미션과 비전',
     history: '연혁',
     graduate: '대학원 안내',
+    timetable: '2027학년도 1학기 시간표',
     roadmap: '수준별 교육 과정',
     relatedCourses: '관련 교과목',
     procedure: '승인 절차',

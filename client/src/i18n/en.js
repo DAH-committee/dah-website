@@ -52,6 +52,7 @@ export const en = {
     missionVision: 'Mission & Vision',
     history: 'History',
     graduate: 'Graduate Program',
+    timetable: '2027 Semester 1 Timetable',
     roadmap: 'Curriculum by Year',
     relatedCourses: 'Courses',
     procedure: 'Approval Process',

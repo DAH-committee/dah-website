@@ -3,6 +3,7 @@ import PageBanner from '../components/layout/PageBanner'
 import Container from '../components/layout/Container'
 import Reveal from '../components/common/Reveal'
 import SegmentControl from '../components/common/SegmentControl'
+import Timetable from '../components/curriculum/Timetable'
 import { EditPencil } from '../components/content/EditControls'
 import { useApi } from '../hooks/useApi'
 import { useTitle } from '../hooks/useTitle'
@@ -345,11 +346,22 @@ function Curriculum() {
       />
 
       <div className="pb-section-m md:pb-section-d">
-        {/* 수준별 교육 과정은 페이지의 첫 내용으로 둔다. 전체 구조를 먼저 본 뒤
-            공통기초·트랙별 상세 표로 내려가는 흐름이다. */}
+        {/* 이번 학기 시간표가 페이지의 첫 내용이다. 그 아래에 수준별 교육 과정 로드맵과
+            공통기초·트랙별 상세 표가 이어진다. */}
+        <Container as="section" className="pt-page-start-m md:pt-page-start-d">
+          <Reveal>
+            <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
+              {t('sections.timetable')}
+            </h2>
+          </Reveal>
+          <div className="mt-24 md:mt-32">
+            <Timetable lang={lang === 'en' ? 'en' : 'ko'} />
+          </div>
+        </Container>
+
         {/* 4년 로드맵 — 학기 반영 SVG (md 미만은 표가 이미 학기별 정보를 제공해 숨김) */}
         {curriculum.length > 0 && (
-          <Container as="section" className="pt-page-start-m md:pt-page-start-d">
+          <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
               <div className="mt-24 flex flex-wrap items-center gap-12 md:mt-32">
                 <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
