@@ -33,6 +33,9 @@ const COUNT_TARGETS = [
   { type: 'professors', label: '교수진', to: '/admin/professors', role: 'manager' },
   { type: 'mentors', label: '멘토', to: '/admin/mentors', role: 'manager' },
   { type: 'curriculum', label: '교과목', to: '/admin/curriculum', role: 'manager' },
+  // 교과목 화면 안의 표시 항목. 건수 대신 이름만 두고 공개 여부만 바꾼다
+  { type: 'roadmap', label: '수준별 교육 과정', to: '/curriculum', role: 'manager', fixedPage: true, fixedLabel: '도표' },
+  { type: 'credit', label: '학점-강의-실습', to: '/curriculum', role: 'manager', fixedPage: true, fixedLabel: '표기' },
   { type: 'codesharing', label: '코드쉐어링', to: '/admin/codesharing', role: 'manager' },
   { type: 'nanodegree', label: '나노디그리', to: '/admin/nanodegree', role: 'manager' },
   { type: 'ci', label: 'CI', to: '/admin/ci', role: 'manager' },
@@ -60,6 +63,8 @@ const DEFAULT_VISIBILITY = {
   professors: true,
   mentors: true,
   curriculum: true,
+  roadmap: false,
+  credit: false,
   codesharing: true,
   nanodegree: true,
   ci: true,
@@ -217,7 +222,7 @@ function Dashboard() {
               >
                 <span className="font-mono text-caption-m text-text-meta">{t.label}</span>
                 <span className="font-display text-h3-m font-bold tracking-display text-text-pri md:text-h1-m">
-                  {t.fixedPage ? '페이지' : counts[t.type] ?? '-'}
+                  {t.fixedPage ? t.fixedLabel || '페이지' : counts[t.type] ?? '-'}
                 </span>
               </Link>
               {/* Y3-3: 공개/비공개 — 끄면 공개 사이트에서 해당 섹션·메뉴가 숨는다 */}

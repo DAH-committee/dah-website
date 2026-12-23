@@ -22,7 +22,7 @@ for (const t of TYPES) {
 }
 const s = await get('/settings/public')
 const st = s.settings || s
-snap.settings = { about: st.about, history: st.history, exhibitionOrdinal: st.exhibitionOrdinal, exhibitionSemester: st.exhibitionSemester, exhibitionSubjects: st.exhibitionSubjects }
+snap.settings = { aboutContent: st.aboutContent, history: st.history, exhibitionOrdinal: st.exhibitionOrdinal, exhibitionSemester: st.exhibitionSemester, exhibitionSubjects: st.exhibitionSubjects }
 
 // 개인 연락처가 될 수 있는 필드는 남기지 않는다(교수 이메일은 사이트 공개값이라 유지)
 for (const k of ['achievement', 'contest', 'club', 'lecture']) for (const it of snap[k]) delete it.created_by

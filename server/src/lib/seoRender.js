@@ -278,7 +278,7 @@ const LIVE = {
   '/students/careers': { types: ['careers', 'portfolios'], heading: { careers: '졸업생 진로', portfolios: '포트폴리오' } },
   '/students/portfolios': { types: ['portfolios'], title: `재학생 포트폴리오 | ${SITE_NAME}`, description: `${SITE_NAME} 재학생 포트폴리오를 소개합니다.` },
 }
-const SKIP_KEY = /^(id|sort|has_bg|published|pinned|status|created_at|updated_at|created_by|seed_key|type|hex|depts_id|hwp_url|attachments|gallery|tag)$|(_url|url|image|img|logo|poster|photo|picture|src|href|link)$/i
+const SKIP_KEY = /^(id|sort|has_bg|published|pinned|status|created_at|updated_at|created_by|seed_key|type|hex|depts_id|hwp_url|attachments|gallery|tag|credit)$|(_url|url|image|img|logo|poster|photo|picture|src|href|link)$/i
 const NAME_KEYS = ['title_ko', 'title', 'name', 'grad_name', 'company', 'year_label']
 
 function genericHtml(v, depth = 0) {
@@ -357,7 +357,7 @@ export function aboutHtml(fb, settings = {}) {
     `<h1>전공소개</h1>` +
     `<h2>What is DAH</h2>${para(copy.what)}` +
     `<h2>Why DAH</h2>${para(copy.whyStatement)}${para(copy.whyLead)}` +
-    `<h2>Mission &amp; Vision</h2>${para(copy.missionKr)}` +
+    `<h2>비전</h2>${para(copy.missionKr)}<h2>인재상</h2>` +
     (copy.vision || []).map((v) => `<h3>${esc(v.title)}</h3>${para(v.desc)}`).join('') +
     (sorted.length ? `<h2>연혁</h2><ol>${sorted.map((h) => `<li>${esc(h.date)} ${esc(h.text)}</li>`).join('')}</ol>` : '')
   )

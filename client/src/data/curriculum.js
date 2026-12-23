@@ -2,7 +2,7 @@
  * curriculum.js — 교과목 (J10, 20_PHASE8 사용자 제공 원문 전면 교체)
  *
  * 원문 계약: 학년(year)=수준, credit="학점-강의-실습". 과목명 원문 한 글자 그대로.
- * track: common(공통기초) | track-1(디자인) | track-2(AI) | track-3(엔터컬쳐)
+ * track: common(공통기초) | track-1(디자인) | track-2(AI) | track-3(엔터컬처)
  * semester: 1 | 2
  * nameEn: J5 영문 대역(정보 증감 없는 번역)
  *
@@ -48,13 +48,13 @@ export const curriculum = [
   { track: 'track-2', semester: 2, year: 3, name: '생성형AI와 지역문화데이터', nameEn: 'Generative AI and Local Culture Data', credit: '3-3-0' },
   { track: 'track-2', semester: 2, year: 4, name: '캡스톤디자인:디인예프로젝트', nameEn: 'Capstone Design: DAH Project', credit: '3-3-0' },
 
-  // 엔터컬쳐 트랙 1학기
+  // 엔터컬처 트랙 1학기
   { track: 'track-3', semester: 1, year: 1, name: '엔터컬처의 생태계', nameEn: 'Entertainment Culture Ecosystem', credit: '3-3-0' },
   { track: 'track-3', semester: 1, year: 2, name: '엔터컬처 비즈니스', nameEn: 'Entertainment Culture Business', credit: '3-3-0' },
   { track: 'track-3', semester: 1, year: 2, name: 'AI 스토리텔링', nameEn: 'AI Storytelling', credit: '3-3-0' },
   { track: 'track-3', semester: 1, year: 3, name: 'AI 크리에이터 스튜디오 1', nameEn: 'AI Creator Studio 1', credit: '3-3-0' },
   { track: 'track-3', semester: 1, year: 3, name: 'K-컬처와 지역콘텐츠', nameEn: 'K-Culture and Local Content', credit: '3-3-0' },
-  // 엔터컬쳐 트랙 2학기
+  // 엔터컬처 트랙 2학기
   { track: 'track-3', semester: 2, year: 2, name: '플랫폼 콘텐츠 기획과 전략', nameEn: 'Platform Content Planning and Strategy', credit: '3-3-0' },
   { track: 'track-3', semester: 2, year: 3, name: 'AI 크리에이터 스튜디오 2', nameEn: 'AI Creator Studio 2', credit: '3-3-0' },
   { track: 'track-3', semester: 2, year: 3, name: '게임과 스포테인먼트 콘텐츠', nameEn: 'Game and Sportainment Content', credit: '3-3-0' },

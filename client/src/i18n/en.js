@@ -97,6 +97,7 @@ export const en = {
     applyExternal: 'Apply',
     applyLecture: 'Register',
     contestPage: 'Contest Page',
+    paperPage: 'Read the Paper',
   },
   common: {
     koreanOnly: 'Korean only',

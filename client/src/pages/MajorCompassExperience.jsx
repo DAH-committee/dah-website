@@ -509,7 +509,7 @@ function MajorCompassExperience() {
               디지털인문예술전공
             </h1>
             <p className="mt-28 max-w-3xl text-deck-body-m leading-[1.7] text-text-sec md:text-deck-body-d">
-              사람과 사회에 대한 질문을 기술과 디자인의 언어로 풀어냅니다.
+              AI 시대 엔터컬처 분야의 융합인재를 양성합니다.
             </p>
           </motion.div>
         </div>
@@ -517,10 +517,10 @@ function MajorCompassExperience() {
     }
 
     if (slide.id === 'about') {
-      const mode = ['핵심 질문', '전공의 정의', '전공의 비전'][stepIndex]
+      const mode = ['인재상', '전공의 정의', '세 가지 준비'][stepIndex]
       return (
         <div className="grid h-full items-center gap-64 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)]">
-          <SlideTitle label={slide.label} title="인문학의 질문을 디지털로 확장합니다." />
+          <SlideTitle label={slide.label} title="엔터컬처를 디자인과 AI로 다룹니다." />
           <motion.div
             initial={false}
             animate={{ opacity: 1, x: 0 }}

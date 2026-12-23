@@ -1,6 +1,6 @@
 {
  "source": "https://dah-website-72a4.onrender.com",
- "fetchedAt": "2026-12-04T06:49:18.290Z",
+ "fetchedAt": "2026-12-22T05:44:45.830Z",
  "professors": [
   {
    "id": 4,
@@ -334,6 +334,26 @@
    "credit": "3-3-0"
   },
   {
+   "id": 76,
+   "grade": 1,
+   "semester": 1,
+   "track": "ai",
+   "name_ko": "AI 활용 업무 혁신",
+   "name_en": "AI-Driven Work Innovation",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 80,
+   "grade": 1,
+   "semester": 1,
+   "track": "culture",
+   "name_ko": "엔터컬처의 생태계",
+   "name_en": "Entertainment Culture Ecosystem",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
    "id": 37,
    "grade": 1,
    "semester": 1,
@@ -371,6 +391,36 @@
    "name_ko": "서브컬처 가이드",
    "name_en": "Guide to Subculture",
    "sort": 4,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 77,
+   "grade": 2,
+   "semester": 1,
+   "track": "ai",
+   "name_ko": "AI와 엔터컬처데이터",
+   "name_en": "AI and Entertainment Culture Data",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 81,
+   "grade": 2,
+   "semester": 1,
+   "track": "culture",
+   "name_ko": "엔터컬처 비즈니스",
+   "name_en": "Entertainment Culture Business",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 82,
+   "grade": 2,
+   "semester": 1,
+   "track": "culture",
+   "name_ko": "AI 스토리텔링",
+   "name_en": "AI Storytelling",
+   "sort": 0,
    "credit": "3-3-0"
   },
   {
@@ -471,6 +521,66 @@
    "name_ko": "플랫폼 콘텐츠 기획과 전략",
    "name_en": "Platform Content Planning and Strategy",
    "sort": 33,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 74,
+   "grade": 3,
+   "semester": 1,
+   "track": "design",
+   "name_ko": "엔터컬처 콘텐츠 디자인",
+   "name_en": "Entertainment Culture Content Design",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 75,
+   "grade": 3,
+   "semester": 1,
+   "track": "design",
+   "name_ko": "데이터 중심 디자인",
+   "name_en": "Data-Driven Design",
+   "sort": 0,
+   "credit": "3-2-2"
+  },
+  {
+   "id": 78,
+   "grade": 3,
+   "semester": 1,
+   "track": "ai",
+   "name_ko": "AI 활용 리서치 1",
+   "name_en": "AI-Driven Research 1",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 79,
+   "grade": 3,
+   "semester": 1,
+   "track": "ai",
+   "name_ko": "AI 서비스와 오디언스 분석",
+   "name_en": "AI Services and Audience Analytics",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 83,
+   "grade": 3,
+   "semester": 1,
+   "track": "culture",
+   "name_ko": "AI 크리에이터 스튜디오 1",
+   "name_en": "AI Creator Studio 1",
+   "sort": 0,
+   "credit": "3-3-0"
+  },
+  {
+   "id": 84,
+   "grade": 3,
+   "semester": 1,
+   "track": "culture",
+   "name_ko": "K-컬처와 지역콘텐츠",
+   "name_en": "K-Culture and Local Content",
+   "sort": 0,
    "credit": "3-3-0"
   },
   {
@@ -644,16 +754,6 @@
    "credit": "3-3-0"
   },
   {
-   "id": 46,
-   "grade": 4,
-   "semester": 1,
-   "track": "design",
-   "name_ko": "캡스톤디자인:디인예프로젝트",
-   "name_en": "Capstone Design: DAH Project",
-   "sort": 10,
-   "credit": "3-3-0"
-  },
-  {
    "id": 53,
    "grade": 4,
    "semester": 2,
@@ -664,16 +764,6 @@
    "credit": "3-3-0"
   },
   {
-   "id": 58,
-   "grade": 4,
-   "semester": 1,
-   "track": "ai",
-   "name_ko": "캡스톤디자인:디인예프로젝트",
-   "name_en": "Capstone Design: DAH Project",
-   "sort": 22,
-   "credit": "3-3-0"
-  },
-  {
    "id": 63,
    "grade": 4,
    "semester": 2,
@@ -681,16 +771,6 @@
    "name_ko": "캡스톤디자인:디인예프로젝트",
    "name_en": "Capstone Design: DAH Project",
    "sort": 27,
-   "credit": "3-3-0"
-  },
-  {
-   "id": 68,
-   "grade": 4,
-   "semester": 1,
-   "track": "culture",
-   "name_ko": "캡스톤디자인:디인예프로젝트",
-   "name_en": "Capstone Design: DAH Project",
-   "sort": 32,
    "credit": "3-3-0"
   },
   {
@@ -708,115 +788,140 @@
   {
    "id": 1,
    "body": {
+    "intro": "디지털인문예술에서는 전공 심화역량 함양과 전공별 현장 실무 중심의 역량 배양을 위하여 운영하는 집중 교육과정인 3개의 나노디그리 과정이 운영되고 있습니다.",
     "cert": "각 과정별 인정 교과목 9학점 취득 시 이수증 발급",
-    "intro": "디지털인문예술에서는 전공 심화역량 함양과 전공별 현장 실무 중심의 역량 배양을 위하여 운영하는 집중 교육과정인 4개의 나노디그리 과정이 운영되고 있습니다.",
     "programs": [
      {
       "name": "AI 디자인",
+      "criteria": "9학점",
+      "partner": "루아흐 스튜디오",
+      "completion": "인정교과목 모두 이수하면 수료",
       "courses": [
        {
-        "code": "713014",
-        "name": "UX디자인",
+        "name": "디지털 디자인 1",
         "credit": "3-2-2"
        },
        {
-        "code": "713037",
-        "name": "AI디자인",
-        "credit": "3-3-0"
+        "name": "서비스 디자인",
+        "credit": "3-2-2"
        },
        {
-        "code": "713031",
-        "name": "서비스디자인",
-        "credit": "3-3-0"
-       },
-       {
-        "code": "713035",
-        "name": "AI 활용 데이터 리터러시",
-        "credit": "3-3-0"
+        "name": "AI 디자인",
+        "credit": "3-2-2"
        }
-      ],
-      "partner": "파이미디어",
-      "criteria": "9학점",
-      "completion": "4과목 중 3과목 이수하면 수료"
+      ]
      },
      {
       "name": "UX 디자인",
-      "courses": [
-       {
-        "code": "713014",
-        "name": "UX디자인",
-        "credit": "3-2-2"
-       },
-       {
-        "code": "713044",
-        "name": "경험디자인의 고급과정1",
-        "credit": "3-2-2"
-       },
-       {
-        "code": "713031",
-        "name": "서비스디자인",
-        "credit": "3-3-0"
-       },
-       {
-        "code": "713033",
-        "name": "경험디자인특강",
-        "credit": "3-3-0"
-       }
-      ],
-      "partner": "H9",
       "criteria": "9학점",
-      "completion": "4과목 중 3과목 이수하면 수료"
-     },
-     {
-      "name": "디지털 디자인",
+      "partner": "H9",
+      "completion": "4과목 중 3과목 이수하면 수료",
       "courses": [
        {
-        "code": "713010",
-        "name": "디지털디자인1",
+        "name": "UX 디자인",
         "credit": "3-2-2"
        },
        {
-        "code": "713007",
-        "name": "디지털디자인2",
+        "name": "서비스 디자인",
         "credit": "3-2-2"
        },
        {
-        "code": "713043",
-        "name": "디지털디자인3",
-        "credit": "3-2-2"
-       },
-       {
-        "code": "713042",
         "name": "UI 디자인",
         "credit": "3-2-2"
+       },
+       {
+        "name": "경험 디자인 특강",
+        "credit": "3-2-2"
        }
-      ],
-      "partner": "루아흐 스튜디오",
-      "criteria": "9학점",
-      "completion": "4과목 중 3과목 이수하면 수료"
+      ]
      },
      {
-      "name": "AI와 길 정보 구축 (HUSS)",
+      "name": "AI와 길 정보 구축",
+      "criteria": "9학점",
+      "partner": "파이미디어",
+      "completion": "인정교과목 모두 이수하면 수료",
       "courses": [
        {
-        "code": "108522",
         "name": "도시의 탄생과 인간 삶의 이해",
+        "credit": ""
+       },
+       {
+        "name": "생성형AI와 지역문화데이터",
+        "credit": ""
+       },
+       {
+        "name": "-",
+        "credit": ""
+       }
+      ]
+     }
+    ],
+    "introEn": "Digital Arts and Humanities runs three nanodegree programs, intensive curricula designed to deepen major competencies and build field-oriented practical skills for each track.",
+    "certEn": "A certificate is issued upon earning 9 credits from the recognized courses of each program.",
+    "programsEn": [
+     {
+      "name": "AI Design",
+      "criteria": "9 credits",
+      "partner": "Ruach Studio",
+      "completion": "Complete all recognized courses to finish",
+      "courses": [
+       {
+        "name": "Digital Design 1",
         "credit": "3-2-2"
        },
        {
-        "code": "713035",
-        "name": "AI 활용 데이터 리터러시",
-        "credit": "3-3-0"
+        "name": "Service Design",
+        "credit": "3-2-2"
        },
        {
-        "code": "713045",
-        "name": "생성형AI와 지역문화데이터",
-        "credit": "3-3-0"
+        "name": "AI Design",
+        "credit": "3-2-2"
        }
-      ],
-      "partner": "파이미디어",
-      "criteria": "9학점",
-      "completion": "인정교과목 모두 이수하면 수료"
+      ]
+     },
+     {
+      "name": "UX Design",
+      "criteria": "9 credits",
+      "partner": "H9",
+      "completion": "Complete 3 of the 4 courses to finish",
+      "courses": [
+       {
+        "name": "UX Design",
+        "credit": "3-2-2"
+       },
+       {
+        "name": "Service Design",
+        "credit": "3-2-2"
+       },
+       {
+        "name": "UI Design",
+        "credit": "3-2-2"
+       },
+       {
+        "name": "Special Topics in Experience Design",
+        "credit": "3-2-2"
+       }
+      ]
+     },
+     {
+      "name": "AI and Route Information Building",
+      "criteria": "9 credits",
+      "partner": "Pi Media",
+      "completion": "Complete all recognized courses to finish",
+      "courses": [
+       {
+        "name": "The Birth of Cities and Understanding Human Life",
+        "credit": ""
+       },
+       {
+        "name": "Generative AI and Local Culture Data",
+        "credit": ""
+       },
+       {
+        "name": "-",
+        "credit": ""
+       }
+      ]
      }
     ]
    }
@@ -879,10 +984,10 @@
  "council": [
   {
    "id": 21,
-   "ordinal": null,
+   "ordinal": 0,
    "name": "제1대 운영위원회 LUCID",
    "logo_url": "https://myp8leihmgceuns7.public.blob.vercel-storage.com/dah/general/1783442883391-ce36a111.webp",
-   "intro": "물감은 섞일수록 어두워지지만, 빛은 섞일수록 밝고 투명해집니다. LUCID는 인문과 기술, 다양한 전공이 모인 이곳에서 나다움을 잃지 않으면서도 서로를 빛내주는 시너지를 만들고자 합니다. 다양한 색이 모여 만드는 가장 눈부신 가능성을 마음껏 펼칠 수 있도록 2026년 한 해 동안 여러분의 길잡이가 되겠습니다.",
+   "intro": "물감은 섞일수록 어두워지지만, 빛은 섞일수록 밝고 투명해집니다. \nLUCID는 인문과 기술, 다양한 전공이 모인 이곳에서 나다움을 잃지 않으면서도 서로를 빛내주는 시너지를 만들고자 합니다. \n다양한 색이 모여 만드는 가장 눈부신 가능성을 마음껏 펼칠 수 있도록 2026년 한 해 동안 여러분의 길잡이가 되겠습니다.",
    "members": [
     {
      "name": "주현호",
@@ -1496,7 +1601,7 @@
    "start_date": "2024-12-03T00:00:00.000Z",
    "end_date": "2024-12-06T00:00:00.000Z",
    "is_featured": false,
-   "ordinal": 14,
+   "ordinal": 15,
    "cta_show": false,
    "cta_label": null,
    "cta_url": null,
@@ -1518,7 +1623,7 @@
    "start_date": "2024-06-03T00:00:00.000Z",
    "end_date": "2024-06-05T00:00:00.000Z",
    "is_featured": false,
-   "ordinal": 13,
+   "ordinal": 14,
    "cta_show": false,
    "cta_label": null,
    "cta_url": null,
@@ -2145,10 +2250,78 @@
    "published": true,
    "pinned": false,
    "created_at": "2026-12-02T12:28:57.198Z",
-   "updated_at": "2026-12-02T12:31:49.088Z",
+   "updated_at": "2026-12-23T11:07:51.397Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -8,
+   "sort": -11,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 217,
+   "type": "achievement",
+   "title_ko": "2026 국제문화기술진흥원 문화기술의 융합 논문 게재",
+   "title_en": "2026 The Journal of the Convergence on Culture Technology – Paper Published",
+   "body": {
+    "desc": "허준희 학생이 국제문화기술진흥원 학술지 문화기술의 융합 제12권 제6호에 논문 「Civic Hacking 관점에서의 대학 수강신청 모바일 앱 UX 개선」을 게재했습니다.\n허준희, 김성우 (2026). 문화기술의 융합, 12(6), 1081-1100.",
+    "year": 2026,
+    "descEn": "Jun Hee Heo published the paper 「A Civic Hacking Approach to Improving the UX of a University Course Registration App」 in The Journal of the Convergence on Culture Technology, Vol. 12, No. 6, pp. 1081-1100, co-authored with Prof. Sung Woo Kim.",
+    "awardees": "허준희",
+    "awardeesEn": "Jun Hee Heo"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE13070963",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-12-23T10:53:16.398Z",
+   "updated_at": "2026-12-23T11:07:51.249Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": -10,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 215,
+   "type": "achievement",
+   "title_ko": "2026 AI 바이브코딩 아이디어 경진대회 및 L-HUSS 크로스 캠퍼스 챌린지 장려상 수상",
+   "title_en": "2026 AI Vibe Coding Idea Competition & L-HUSS Cross-Campus Challenge – Encouragement Award",
+   "body": {
+    "desc": "이수민 학생이 2026년 전주대 인문사회융합인재양성사업단 주최한 2026 AI 바이브코딩 아이디어 경진대회 및 L-HUSS 크로스 캠퍼스 챌린지에서 '전주를 걸으면 전생이 펼쳐지는 AI 역사 여행'을 주제로 장려상을 수상했습니다.",
+    "year": 2026,
+    "descEn": "Su Min Lee received the Encouragement Award at the 2026 AI Vibe Coding Idea Competition & L-HUSS Cross-Campus Challenge, hosted by the Jeonju University Humanities and Social Sciences Convergence Talent Development Project Group.\n\nHer award-winning project, “An AI History Journey Where Your Past Life Unfolds as You Walk Through Jeonju,” proposed an immersive travel experience that combines AI with local history and storytelling to create a more engaging way to explore the city.",
+    "awardees": "이수민",
+    "awardeesEn": "Su Mn Lee"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://dhnews.co.kr/news/view/1065598395474288",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-12-05T22:02:38.957Z",
+   "updated_at": "2026-12-23T11:07:51.827Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": -9,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2173,16 +2346,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.hallym.ac.kr/pr/5865/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGcHIlMkY4NzYlMkYzOTMxMDklMkZhcnRjbFZpZXcuZG8lM0Y%3D",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-11-22T10:10:35.290Z",
-   "updated_at": "2026-11-22T10:10:35.290Z",
+   "updated_at": "2026-12-23T11:07:52.229Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -7,
+   "sort": -8,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2207,16 +2380,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.hallym.ac.kr/pr/5865/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGcHIlMkY4NzYlMkYzOTMxMDklMkZhcnRjbFZpZXcuZG8lM0Y%3D",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-11-22T10:09:59.272Z",
-   "updated_at": "2026-11-22T10:10:07.540Z",
+   "updated_at": "2026-12-23T11:07:52.392Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -6,
+   "sort": -7,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2241,16 +2414,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.nbnnews.co.kr/news/articleView.html?idxno=1070362",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-11-12T20:40:26.182Z",
-   "updated_at": "2026-11-12T20:40:43.684Z",
+   "updated_at": "2026-12-23T11:07:52.555Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -5,
+   "sort": -6,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2275,16 +2448,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.thehallym.com/news/articleView.html?idxno=6483",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-11-07T08:11:48.362Z",
-   "updated_at": "2026-11-07T12:56:42.454Z",
+   "updated_at": "2026-12-23T11:07:52.666Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -4,
+   "sort": -5,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2309,16 +2482,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://ildd.hallym.ac.kr/pr/5865/subview.do;jsessionid=05005F398D61D12341BE0A1C3EB8EBDA?enc=Zm5jdDF8QEB8JTJGYmJzJTJGcHIlMkY4NzYlMkYzOTE1OTUlMkZhcnRjbFZpZXcuZG8lM0Y%3D",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-10-16T10:17:46.319Z",
-   "updated_at": "2026-10-16T15:43:04.945Z",
+   "updated_at": "2026-12-23T11:07:52.809Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -3,
+   "sort": -4,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2343,16 +2516,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.newshyu.com/news/articleView.html?idxno=1026709",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-10-16T10:15:50.436Z",
-   "updated_at": "2026-10-16T10:18:19.763Z",
+   "updated_at": "2026-12-23T11:07:52.949Z",
    "attachments": null,
    "seed_key": null,
-   "sort": -2,
+   "sort": -3,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2383,10 +2556,78 @@
    "published": true,
    "pinned": false,
    "created_at": "2026-10-16T10:11:41.081Z",
-   "updated_at": "2026-10-17T08:03:51.275Z",
+   "updated_at": "2026-12-23T11:07:53.080Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": -2,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 198,
+   "type": "achievement",
+   "title_ko": "2026 앵커 참여 대학(원)생 우수사례 경진대회 최우수상 수상(한국연구재단 이사장상)",
+   "title_en": "2026 ANCHOR Outstanding Student Case Competition – Grand Prize(Chairman’s Award, National Research Foundation of Korea)",
+   "body": {
+    "desc": "주현호 학생이 2026 한국연구재단과 전국 앵커 사업단에서 주최한 앵커 참여 대학(원)생 우수사례 경진대회 참여 후기 영상 공모전 부문에서 '창업 교과목 수강을 통한 지역 산업체 디지털 소외 문제 해결'을 주제로 최우수상을 수상했습니다.",
+    "year": 2026,
+    "descEn": "Hyun Ho Ju received the Grand Prize in the video testimonial category of the 2026 ANCHOR Outstanding Student Case Competition, hosted by the National Research Foundation of Korea and ANCHOR project groups nationwide.\n\nHis award-winning entry, “Addressing Digital Exclusion in Local Industries Through an Entrepreneurship Course,” highlighted his experience of identifying and tackling digital accessibility challenges faced by local businesses through project-based learning and entrepreneurial practice.",
+    "awardees": "주현호",
+    "awardeesEn": "Hyun Ho Ju"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://www.hallym.ac.kr/pr/5865/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGcHIlMkY4NzYlMkYzOTA2MzclMkZhcnRjbFZpZXcuZG8lM0Y%3D",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-09-14T06:51:27.115Z",
+   "updated_at": "2026-12-23T11:07:53.213Z",
    "attachments": null,
    "seed_key": null,
    "sort": -1,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 195,
+   "type": "achievement",
+   "title_ko": "2026 (앵커 AI-Solution) AI 활용 지역문제 현안 해결 경진대회 우수상 수상(한국연구재단 이사장상)",
+   "title_en": "2026 Excellence Award at the AI-Solution Competition for Addressing Regional Challenges Using AI  (Chairman’s Award, National Research Foundation of Korea)",
+   "body": {
+    "desc": "주현호 학생이 2026 한국연구재단과 전국 앵커 사업단에서 개최한 (앵커 AI-Solution) AI 활용 지역문제 현안 해결 경진대회에서 '내 돈이 내 편인 앱, 강릉페이 UX 개선 프로젝트'를 주제로 우수상을 수상했습니다.",
+    "year": 2026,
+    "descEn": "Hyun Ho Ju received the Excellence Award at the 2026 AI-Solution Competition for Addressing Regional Challenges Using AI, organized by the National Research Foundation of Korea and the nationwide ANCHOR project consortium.\n\nHis award-winning project, “GangneungPay UX Improvement Project: An App That Puts My Money on My Side,” proposed an improved user experience for GangneungPay by applying AI-driven approaches to address local community needs.",
+    "awardees": "주현호",
+    "awardeesEn": "Hyun Ho Ju"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://www.hallym.ac.kr/pr/5865/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGcHIlMkY4NzYlMkYzOTA2MzclMkZhcnRjbFZpZXcuZG8lM0Y%3D",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-08-29T13:05:39.398Z",
+   "updated_at": "2026-12-23T11:07:53.344Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": 0,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2417,10 +2658,10 @@
    "published": true,
    "pinned": false,
    "created_at": "2026-09-28T15:31:47.293Z",
-   "updated_at": "2026-10-10T16:43:09.066Z",
+   "updated_at": "2026-12-23T11:07:53.488Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 0,
+   "sort": 1,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2451,78 +2692,10 @@
    "published": true,
    "pinned": false,
    "created_at": "2026-09-28T15:30:56.625Z",
-   "updated_at": "2026-10-10T16:43:08.912Z",
-   "attachments": null,
-   "seed_key": null,
-   "sort": 1,
-   "has_bg": false,
-   "body_en": null,
-   "site_url": null,
-   "semester_label": null,
-   "period": null,
-   "host": null,
-   "category": null,
-   "category_etc": null
-  },
-  {
-   "id": 198,
-   "type": "achievement",
-   "title_ko": "2026 앵커 참여 대학(원)생 우수사례 경진대회 최우수상 수상(한국연구재단 이사장상)",
-   "title_en": "2026 ANCHOR Outstanding Student Case Competition – Grand Prize(Chairman’s Award, National Research Foundation of Korea)",
-   "body": {
-    "desc": "주현호 학생이 2026 한국연구재단과 전국 앵커 사업단에서 주최한 앵커 참여 대학(원)생 우수사례 경진대회 참여 후기 영상 공모전 부문에서 '창업 교과목 수강을 통한 지역 산업체 디지털 소외 문제 해결'을 주제로 최우수상을 수상했습니다.",
-    "year": 2026,
-    "descEn": "Hyun Ho Ju received the Grand Prize in the video testimonial category of the 2026 ANCHOR Outstanding Student Case Competition, hosted by the National Research Foundation of Korea and ANCHOR project groups nationwide.\n\nHis award-winning entry, “Addressing Digital Exclusion in Local Industries Through an Entrepreneurship Course,” highlighted his experience of identifying and tackling digital accessibility challenges faced by local businesses through project-based learning and entrepreneurial practice.",
-    "awardees": "주현호",
-    "awardeesEn": "Hyun Ho Ju"
-   },
-   "tag": "2026",
-   "poster_url": null,
-   "gallery": null,
-   "external_url": null,
-   "event_start": null,
-   "event_end": null,
-   "published": true,
-   "pinned": false,
-   "created_at": "2026-09-14T06:51:27.115Z",
-   "updated_at": "2026-10-10T16:43:08.850Z",
+   "updated_at": "2026-12-23T11:07:53.605Z",
    "attachments": null,
    "seed_key": null,
    "sort": 2,
-   "has_bg": false,
-   "body_en": null,
-   "site_url": null,
-   "semester_label": null,
-   "period": null,
-   "host": null,
-   "category": null,
-   "category_etc": null
-  },
-  {
-   "id": 195,
-   "type": "achievement",
-   "title_ko": "2026 (앵커 AI-Solution) AI 활용 지역문제 현안 해결 경진대회 우수상 수상(한국연구재단 이사장상)",
-   "title_en": "2026 Excellence Award at the AI-Solution Competition for Addressing Regional Challenges Using AI  (Chairman’s Award, National Research Foundation of Korea)",
-   "body": {
-    "desc": "주현호 학생이 2026 한국연구재단과 전국 앵커 사업단에서 개최한 (앵커 AI-Solution) AI 활용 지역문제 현안 해결 경진대회에서 '내 돈이 내 편인 앱, 강릉페이 UX 개선 프로젝트'를 주제로 우수상을 수상했습니다.",
-    "year": 2026,
-    "descEn": "Hyun Ho Ju received the Excellence Award at the 2026 AI-Solution Competition for Addressing Regional Challenges Using AI, organized by the National Research Foundation of Korea and the nationwide ANCHOR project consortium.\n\nHis award-winning project, “GangneungPay UX Improvement Project: An App That Puts My Money on My Side,” proposed an improved user experience for GangneungPay by applying AI-driven approaches to address local community needs.",
-    "awardees": "주현호",
-    "awardeesEn": "Hyun Ho Ju"
-   },
-   "tag": "2026",
-   "poster_url": null,
-   "gallery": null,
-   "external_url": null,
-   "event_start": null,
-   "event_end": null,
-   "published": true,
-   "pinned": false,
-   "created_at": "2026-08-29T13:05:39.398Z",
-   "updated_at": "2026-10-10T16:43:09.180Z",
-   "attachments": null,
-   "seed_key": null,
-   "sort": 3,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2553,10 +2726,10 @@
    "published": true,
    "pinned": false,
    "created_at": "2026-09-06T01:30:26.752Z",
-   "updated_at": "2026-10-10T16:43:08.910Z",
+   "updated_at": "2026-12-23T11:07:53.735Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 4,
+   "sort": 3,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2581,16 +2754,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://news.unn.net/news/articleView.html?idxno=595390",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-27T09:48:31.670Z",
-   "updated_at": "2026-10-10T16:43:08.904Z",
+   "updated_at": "2026-12-23T11:07:53.863Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 5,
+   "sort": 4,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2615,16 +2788,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.gwanchor.or.kr/bbs/bbsView?bbsId=14&postNo=327&mid=603006000000&pageIndex=2&srchListCnt=10&srchCond=&srchKeyWd=&srchYear=&srchMonth=",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-27T10:28:06.979Z",
-   "updated_at": "2026-10-10T16:43:09.070Z",
+   "updated_at": "2026-12-23T11:07:54.020Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 6,
+   "sort": 5,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2649,16 +2822,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.gwanchor.or.kr/bbs/bbsView?bbsId=14&postNo=295&mid=603006000000",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:09.042Z",
+   "updated_at": "2026-12-23T11:07:54.130Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 7,
+   "sort": 6,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2683,16 +2856,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.gwanchor.or.kr/bbs/bbsView?bbsId=14&postNo=295&mid=603006000000",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:10.175Z",
+   "updated_at": "2026-12-23T11:07:54.263Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 8,
+   "sort": 7,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2717,16 +2890,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.gwanchor.or.kr/bbs/bbsView?bbsId=14&postNo=295&mid=603006000000",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:09.919Z",
+   "updated_at": "2026-12-23T11:07:54.409Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 9,
+   "sort": 8,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2751,16 +2924,152 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.gwanchor.or.kr/bbs/bbsView?bbsId=14&postNo=295&mid=603006000000",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:09.035Z",
+   "updated_at": "2026-12-23T11:07:54.517Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": 9,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 216,
+   "type": "achievement",
+   "title_ko": "2026 한국게임학회 논문지 논문 게재",
+   "title_en": "2026 Journal of Korea Game Society – Paper Published",
+   "body": {
+    "desc": "이도희 학생이 한국게임학회 논문지 제26권 제3호에 논문 「텍스트 마이닝을 활용한 한국 게임 산업 뉴스 동향 분석」을 게재했습니다.\n이도희, 한수미 (2026). 한국게임학회 논문지, 26(3), 105-114.",
+    "year": 2026,
+    "descEn": "Do Hee Lee published the paper 「텍스트 마이닝을 활용한 한국 게임 산업 뉴스 동향 분석」 (Analysis of Korean Game Industry News Trends Using Text Mining) in the Journal of Korea Game Society, Vol. 26, No. 3, pp. 105-114, co-authored with Prof. Soo Mi Han.",
+    "awardees": "이도희",
+    "awardeesEn": "Do Hee Lee"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003346271",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-12-23T10:53:16.235Z",
+   "updated_at": "2026-12-23T11:07:54.658Z",
    "attachments": null,
    "seed_key": null,
    "sort": 10,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 149,
+   "type": "achievement",
+   "title_ko": "2026 지역사회 문제해결 PBL 경진대회 대상 수상",
+   "title_en": "Grand Prize at the 2026 Community Problem-Solving PBL Competition",
+   "body": {
+    "desc": "최나연 학생이 2026년 개최된 지역사회 문제해결 PBL 경진대회에서 '로컬문화관광콘텐츠론'을 주제로 대상을 수상했습니다.",
+    "year": 2026,
+    "descEn": "Na Yeon Choi won the Grand Prize at the Community Problem-Solving PBL Competition held in 2026, on the theme of 'Local Cultural Tourism Content Studies'.",
+    "awardees": "최나연",
+    "awardeesEn": "Na Yeon Choi"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://huss.hallym.ac.kr/bbs/pr/876/386463/artclView.do",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-07-08T15:53:19.050Z",
+   "updated_at": "2026-12-23T11:07:54.785Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": 11,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 148,
+   "type": "achievement",
+   "title_ko": "2026 지역사회 문제해결 PBL 경진대회 최우수상 수상",
+   "title_en": "First Prize at the 2026 Community Problem-Solving PBL Competition",
+   "body": {
+    "desc": "주현호 학생이 2026년 개최된 지역사회 문제해결 PBL 경진대회에서 '기업가 정신과 디자인 씽킹'을 주제로 최우수상을 수상했습니다.",
+    "year": 2026,
+    "descEn": "Hyun Ho Ju won the First Prize at the Community Problem-Solving PBL Competition held in 2026, on the theme of 'Entrepreneurship and Design Thinking'.",
+    "awardees": "주현호",
+    "awardeesEn": "Hyun Ho Ju"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://huss.hallym.ac.kr/bbs/pr/876/386463/artclView.do",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-07-08T15:53:19.050Z",
+   "updated_at": "2026-12-23T11:07:54.920Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": 12,
+   "has_bg": false,
+   "body_en": null,
+   "site_url": null,
+   "semester_label": null,
+   "period": null,
+   "host": null,
+   "category": null,
+   "category_etc": null
+  },
+  {
+   "id": 147,
+   "type": "achievement",
+   "title_ko": "2026 지역사회 문제해결 PBL 경진대회 우수상 수상",
+   "title_en": "Excellence Award at the 2026 Community Problem-Solving PBL Competition",
+   "body": {
+    "desc": "주현호, 윤현아, 조영은, 김성경, 김호진 학생이 2026년 개최된 지역사회 문제해결 PBL 경진대회에서 'UX 디자인'을 주제로 우수상을 수상했습니다.",
+    "year": 2026,
+    "descEn": "Hyun Ho Ju, Hyun A Yoon, Young Eun Cho, Sung Kyung Kim, and Ho Jin Kim won the Excellence Award at the Community Problem-Solving PBL Competition held in 2026, on the theme of 'UX Design'.",
+    "awardees": "주현호, 윤현아, 조영은, 김성경, 김호진",
+    "awardeesEn": "Hyun Ho Ju, Hyun A Yoon"
+   },
+   "tag": "2026",
+   "poster_url": null,
+   "gallery": null,
+   "external_url": "https://huss.hallym.ac.kr/bbs/pr/876/386463/artclView.do",
+   "event_start": null,
+   "event_end": null,
+   "published": true,
+   "pinned": false,
+   "created_at": "2026-07-08T15:53:19.050Z",
+   "updated_at": "2026-12-23T11:07:55.047Z",
+   "attachments": null,
+   "seed_key": null,
+   "sort": 13,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2785,16 +3094,16 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://ai.hallym.ac.kr/contests/1",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.802Z",
+   "updated_at": "2026-12-23T11:07:55.181Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 11,
+   "sort": 14,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2825,10 +3134,10 @@
    "published": true,
    "pinned": false,
    "created_at": "2026-08-04T04:20:09.496Z",
-   "updated_at": "2026-10-10T16:43:09.058Z",
+   "updated_at": "2026-12-23T11:07:55.318Z",
    "attachments": null,
    "seed_key": null,
-   "sort": 12,
+   "sort": 15,
    "has_bg": false,
    "body_en": null,
    "site_url": null,
@@ -2853,115 +3162,13 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.veritas-a.com/news/articleView.html?idxno=612946",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:09.007Z",
-   "attachments": null,
-   "seed_key": null,
-   "sort": 13,
-   "has_bg": false,
-   "body_en": null,
-   "site_url": null,
-   "semester_label": null,
-   "period": null,
-   "host": null,
-   "category": null,
-   "category_etc": null
-  },
-  {
-   "id": 147,
-   "type": "achievement",
-   "title_ko": "2026 지역사회 문제해결 PBL 경진대회 우수상 수상",
-   "title_en": "Excellence Award at the 2026 Community Problem-Solving PBL Competition",
-   "body": {
-    "desc": "주현호, 윤현아, 조영은, 김성경, 김호진 학생이 2026년 개최된 지역사회 문제해결 PBL 경진대회에서 'UX 디자인'을 주제로 우수상을 수상했습니다.",
-    "year": 2026,
-    "descEn": "Hyun Ho Ju, Hyun A Yoon, Young Eun Cho, Sung Kyung Kim, and Ho Jin Kim won the Excellence Award at the Community Problem-Solving PBL Competition held in 2026, on the theme of 'UX Design'.",
-    "awardees": "주현호, 윤현아, 조영은, 김성경, 김호진",
-    "awardeesEn": "Hyun Ho Ju, Hyun A Yoon"
-   },
-   "tag": "2026",
-   "poster_url": null,
-   "gallery": null,
-   "external_url": null,
-   "event_start": null,
-   "event_end": null,
-   "published": true,
-   "pinned": false,
-   "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.785Z",
-   "attachments": null,
-   "seed_key": null,
-   "sort": 14,
-   "has_bg": false,
-   "body_en": null,
-   "site_url": null,
-   "semester_label": null,
-   "period": null,
-   "host": null,
-   "category": null,
-   "category_etc": null
-  },
-  {
-   "id": 148,
-   "type": "achievement",
-   "title_ko": "2026 지역사회 문제해결 PBL 경진대회 최우수상 수상",
-   "title_en": "First Prize at the 2026 Community Problem-Solving PBL Competition",
-   "body": {
-    "desc": "주현호 학생이 2026년 개최된 지역사회 문제해결 PBL 경진대회에서 '기업가 정신과 디자인 씽킹'을 주제로 최우수상을 수상했습니다.",
-    "year": 2026,
-    "descEn": "Hyun Ho Ju won the First Prize at the Community Problem-Solving PBL Competition held in 2026, on the theme of 'Entrepreneurship and Design Thinking'.",
-    "awardees": "주현호",
-    "awardeesEn": "Hyun Ho Ju"
-   },
-   "tag": "2026",
-   "poster_url": null,
-   "gallery": null,
-   "external_url": null,
-   "event_start": null,
-   "event_end": null,
-   "published": true,
-   "pinned": false,
-   "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.899Z",
-   "attachments": null,
-   "seed_key": null,
-   "sort": 15,
-   "has_bg": false,
-   "body_en": null,
-   "site_url": null,
-   "semester_label": null,
-   "period": null,
-   "host": null,
-   "category": null,
-   "category_etc": null
-  },
-  {
-   "id": 149,
-   "type": "achievement",
-   "title_ko": "2026 지역사회 문제해결 PBL 경진대회 대상 수상",
-   "title_en": "Grand Prize at the 2026 Community Problem-Solving PBL Competition",
-   "body": {
-    "desc": "최나연 학생이 2026년 개최된 지역사회 문제해결 PBL 경진대회에서 '로컬문화관광콘텐츠론'을 주제로 대상을 수상했습니다.",
-    "year": 2026,
-    "descEn": "Na Yeon Choi won the Grand Prize at the Community Problem-Solving PBL Competition held in 2026, on the theme of 'Local Cultural Tourism Content Studies'.",
-    "awardees": "최나연",
-    "awardeesEn": "Na Yeon Choi"
-   },
-   "tag": "2026",
-   "poster_url": null,
-   "gallery": null,
-   "external_url": null,
-   "event_start": null,
-   "event_end": null,
-   "published": true,
-   "pinned": false,
-   "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.796Z",
+   "updated_at": "2026-12-23T11:07:55.443Z",
    "attachments": null,
    "seed_key": null,
    "sort": 16,
@@ -2989,13 +3196,13 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://nfrt.hallym.ac.kr/fund/6011/subview.do;jsessionid=D44268C8C11FC88033E709C96A3A0AD2?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZnVuZCUyRjg4OSUyRjM4Nzc5MiUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:09.036Z",
+   "updated_at": "2026-12-23T11:07:55.567Z",
    "attachments": null,
    "seed_key": null,
    "sort": 17,
@@ -3023,13 +3230,13 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://nfrt.hallym.ac.kr/fund/6011/subview.do;jsessionid=D44268C8C11FC88033E709C96A3A0AD2?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZnVuZCUyRjg4OSUyRjM4Nzc5MiUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.790Z",
+   "updated_at": "2026-12-23T11:07:55.696Z",
    "attachments": null,
    "seed_key": null,
    "sort": 18,
@@ -3057,13 +3264,13 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.instagram.com/kdm_plus_gangwon/?hl=ko",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.911Z",
+   "updated_at": "2026-12-23T11:07:55.842Z",
    "attachments": null,
    "seed_key": null,
    "sort": 19,
@@ -3091,13 +3298,13 @@
    "tag": "2026",
    "poster_url": null,
    "gallery": null,
-   "external_url": null,
+   "external_url": "https://www.hallym.ac.kr/bbs/pr/876/380996/artclView.do",
    "event_start": null,
    "event_end": null,
    "published": true,
    "pinned": false,
    "created_at": "2026-07-08T15:53:19.050Z",
-   "updated_at": "2026-10-10T16:43:08.709Z",
+   "updated_at": "2026-12-23T11:07:55.994Z",
    "attachments": null,
    "seed_key": null,
    "sort": 20,
@@ -3883,28 +4090,6 @@
   }
  ],
  "settings": {
-  "about": {
-   "why": "앞으로는 한 전문 영역의 경계를 넘어 다방면의 지식을 통섭할 수 있어야 합니다. 디지털인문예술에서는 개개인의 삶의 질을 높이고 사회의 발전을 이끌고자 인문사회학적 지성에 기술과 디자인을 융합하여 혁신을 창안하는 역량을 키우고자 합니다.",
-   "what": "한림대학교 디지털인문예술전공은 AI와 디지털 트랜스포메이션과 같이 글로벌 혁신을 주도하는 디지털·정보통신기술, 인간을 위한 가치를 구현하는 디자인, 그리고 사람과 사회를 이해하는 인문사회학적 소양이 융합하여 미래의 주역이 될 인재를 양성하는 새로운 융합 프로그램입니다.",
-   "vision": [
-    {
-     "body": "인문학적 통찰력과 예술적 상상력을 바탕으로 디지털 시대의 새로운 미래를 이끌어갈 인재를 키웁니다.",
-     "title": "미래를 디자인하는 창의적 리더 양성"
-    },
-    {
-     "body": "기술과 인문학, 예술이 만나는 접점에서 사회적 가치를 창출하는 혁신적인 지식과 프로젝트를 만들어갑니다.",
-     "title": "가치 기반의 융합 지식 창출"
-    },
-    {
-     "body": "사람과 기술이 조화롭게 공존하는 지속가능한 디지털 환경을 조성하고, 모두에게 이로운 기술의 확산을 주도합니다.",
-     "title": "지속가능한 디지털 생태계 구축"
-    }
-   ],
-   "mission": {
-    "en": "We combine human insight and digital creativity to build a better future.",
-    "kr": "인간에 대한 깊은 이해와 창의적인 디지털 역량을 결합하여, 세상에 없던 새로운 가치를 창조한다."
-   }
-  },
   "history": [
    {
     "date": "2017.03.01.",
@@ -3955,8 +4140,8 @@
     "text": "전공주임교수 김용수 교수 취임"
    }
   ],
-  "exhibitionOrdinal": 19,
-  "exhibitionSemester": 2,
+  "exhibitionOrdinal": 20,
+  "exhibitionSemester": 1,
   "exhibitionSubjects": [
    {
     "name": "서비스 디자인",
@@ -3991,7 +4176,7 @@
     "semester": 2
    },
    {
-    "name": "엔터컬쳐와 K-콘텐츠",
+    "name": "엔터컬처와 K-콘텐츠",
     "semester": 2
    },
    {
@@ -4070,6 +4255,66 @@
     "name": "자율",
     "semester": 1
    }
-  ]
+  ],
+  "aboutContent": {
+   "ko": {
+    "what": "디지털인문예술은 엔터컬처를 디자인과 AI로 다루는 융합 전공입니다. 엔터컬처 산업에서 무엇(What)을 다룰지 정하고 디자인과 인공지능으로 어떻게(How) 풀지 배웁니다. 기획부터 제작까지 혼자서 해내는 AI 솔로프리너를 목표로 합니다.",
+    "whyStatement": "디자인 사고와 AI 활용 역량으로 가치를 만드는 AI 솔로프리너 융합인재",
+    "whyLead": "엔터컬처 산업을 무대로 디자인과 AI를 배웁니다. 수업마다 엔터컬처 프로젝트와 사례를 다룹니다.",
+    "missionKr": "AI 시대 엔터컬처 분야의 융합인재를 양성한다",
+    "whatKeywords": [
+     "디자인",
+     "엔터컬처",
+     "AI"
+    ],
+    "whyKeywords": [
+     "엔터컬처 산업",
+     "디자인과 AI"
+    ],
+    "vision": [
+     {
+      "title": "Career Ready",
+      "desc": "모든 교과목을 졸업 후 진로와 연결해 설계합니다."
+     },
+     {
+      "title": "AI Ready",
+      "desc": "모든 수업에서 다양한 생성형 AI를 직접 다룹니다."
+     },
+     {
+      "title": "Change Ready",
+      "desc": "매 학기 산업 변화를 반영해 교과목을 바꿉니다."
+     }
+    ]
+   },
+   "en": {
+    "what": "Digital Arts and Humanities is a convergence major that approaches EnterCulture through design and AI. Students decide what to address in the EnterCulture industry and learn how to solve it with design and artificial intelligence. The goal is to become an AI Solopreneur who can carry a project alone from planning to production.",
+    "whyStatement": "AI Solopreneurs who create value through design thinking and AI capability",
+    "whyLead": "Students learn design and AI with the EnterCulture industry as their stage. Every class works with EnterCulture projects and cases.",
+    "missionKr": "Educating convergence talent for EnterCulture in the age of AI",
+    "whatKeywords": [
+     "design",
+     "EnterCulture",
+     "AI"
+    ],
+    "whyKeywords": [
+     "EnterCulture industry",
+     "design and AI"
+    ],
+    "vision": [
+     {
+      "title": "Career Ready",
+      "desc": "Every course is designed in connection with careers after graduation."
+     },
+     {
+      "title": "AI Ready",
+      "desc": "Every class works hands-on with a range of generative AI."
+     },
+     {
+      "title": "Change Ready",
+      "desc": "Courses are updated every semester to reflect changes in industry."
+     }
+    ]
+   }
+  }
  }
 }

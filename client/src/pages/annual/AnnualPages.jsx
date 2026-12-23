@@ -3,6 +3,7 @@
 // 사이트 데이터는 라이브 API 스냅샷(siteSnapshot.json, scripts/annual-snapshot.mjs로 갱신)만 쓴다.
 // 트랙 요약과 키워드는 사이트 홈과 교육과정 화면이 직접 렌더하는 data/tracks.js를 그대로 쓴다.
 import snap from './siteSnapshot.json'
+import { toYearOrder } from './achOrder'
 import { tocMetrics } from './annualToc'
 import { history as siteHistory } from '../../data/history'
 import { tracks, codeSharing as csData } from '../../data/tracks'
@@ -55,7 +56,7 @@ import {
   channelEngage,
 } from '../../data/annualContent'
 
-const about = snap.settings.about
+const about = snap.settings.aboutContent.ko
 const history = siteHistory
 const councils = [...snap.council].sort((a, b) => Number(b.year_label) - Number(a.year_label))
 const council2026 = councils.find((c) => c.year_label === '2026')
@@ -66,16 +67,16 @@ const professors = [...snap.professors].filter((p) => p.active !== false).sort((
 const ch = (id) => chapters.find((c) => c.id === id)
 const src = (s) => (s.startsWith('/') ? s : `${IMG}/${s}`)
 
-const Img = ({ s, alt = '', style, className = '' }) => <img src={src(s)} alt={alt} className={`ap-img ${className}`} style={style} draggable="false" />
+export const Img = ({ s, alt = '', style, className = '' }) => <img src={src(s)} alt={alt} className={`ap-img ${className}`} style={style} draggable="false" />
 
-const Head = ({ title, sub }) => (
+export const Head = ({ title, sub }) => (
   <header className="ap-head">
     <h2 className="ap-title">{title}</h2>
     {sub && <p className="ap-sub">{sub}</p>}
   </header>
 )
 
-const H3 = ({ children, en }) => (
+export const H3 = ({ children, en }) => (
   <h3 className="ap-h3">
     {children}
     {en && <em>{en}</em>}
@@ -92,7 +93,7 @@ const gridCol = (w) => {
 }
 // 열 너비는 격자 칸에 맞추고 가장 넓은 열이 남는 폭을 받는다
 const flexCol = (cols) => cols.reduce((m, w, i) => (parseFloat(w) > parseFloat(cols[m]) ? i : m), 0)
-const Table = ({ head, rows, cols, small, dense }) => (
+export const Table = ({ head, rows, cols, small, dense }) => (
   <table className={`ap-table ${small ? 'is-small' : ''} ${dense ? 'is-dense' : ''}`}>
     {cols && (
       <colgroup>
@@ -123,7 +124,7 @@ const Table = ({ head, rows, cols, small, dense }) => (
 )
 
 // 이름 목록: "주현호, 조영은" 같은 값을 반점 없이 간격으로 나눠 보여 준다
-const Names = ({ v }) => {
+export const Names = ({ v }) => {
   const list = Array.isArray(v) ? v : String(v || '').split(/\s*,\s*/).filter(Boolean)
   return (
     <span className="ap-names">
@@ -134,7 +135,7 @@ const Names = ({ v }) => {
   )
 }
 
-const Bullets = ({ items }) => (
+export const Bullets = ({ items }) => (
   <ul className="ap-bullets">
     {items.map((t) => (
       <li key={t}>{t}</li>
@@ -142,7 +143,7 @@ const Bullets = ({ items }) => (
   </ul>
 )
 
-const Numbered = ({ items }) => (
+export const Numbered = ({ items }) => (
   <ol className="ap-numbered">
     {items.map(([t, d], i) => (
       <li key={t}>
@@ -180,14 +181,14 @@ const Opener = ({ id, lead }) => {
 }
 
 // 사진 한 장. shot이면 화면 캡처(위쪽 기준 정렬로 머리글이 잘리지 않게 한다)
-const Photo = ({ s, h, cap, alt, shot, contain }) => (
+export const Photo = ({ s, h, cap, alt, shot, contain }) => (
   <figure className={`ap-photo ${shot ? 'ap-photo--shot' : ''}`} style={{ height: Math.round(h / 8) * 8 }}>
     <Img s={s} alt={alt || cap || ''} className={contain ? 'ap-img--contain' : ''} />
     {cap && <figcaption>{cap}</figcaption>}
   </figure>
 )
 
-const Cell = ({ s, cap, sub, ratio = '3 / 4', contain }) => (
+export const Cell = ({ s, cap, sub, ratio = '3 / 4', contain }) => (
   <figure className="ap-cell">
     <div className="ap-cell__img" style={{ aspectRatio: ratio }}>
       <Img s={s} className={contain ? 'ap-img--contain' : ''} />
@@ -198,7 +199,7 @@ const Cell = ({ s, cap, sub, ratio = '3 / 4', contain }) => (
 )
 
 // 격자: 열 사이 16px(12열 격자의 열 사이와 같음). 2, 3, 4, 6열만 12열 격자와 맞는다.
-const Grid = ({ cols, children, style, dense }) => (
+export const Grid = ({ cols, children, style, dense }) => (
   <div className={`ap-grid ${dense ? 'is-dense' : ''}`} style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 16, ...style }}>
     {children}
   </div>
@@ -332,7 +333,7 @@ const courseRows = (track) =>
   curriculum
     .filter((c) => c.track === track)
     .sort((a, b) => a.semester - b.semester || a.grade - b.grade || a.sort - b.sort)
-    .map((c) => [`${c.semester}학기`, track === 'common' ? '공통' : `${c.grade}수준`, c.name_ko, c.credit])
+    .map((c) => [`${c.semester}학기`, track === 'common' ? '공통' : `${c.grade}수준`, c.name_ko])
 const commonNames = (sem) =>
   curriculum
     .filter((c) => c.track === 'common' && c.semester === sem)
@@ -342,7 +343,23 @@ const commonNames = (sem) =>
 const deptList = snap.codesharing[0].depts || csData.departments
 const deptRows = Array.from({ length: Math.ceil(deptList.length / 3) }, (_, r) => [0, 1, 2].map((k) => deptList[r * 3 + k] || ''))
 
-const SiteShot = ({ k, cap, h = 296 }) => <Photo s={`site/${k}.webp`} h={h} cap={cap} shot />
+// 2026 학생 성과: 전공 웹사이트 학생 성과 데이터가 원본. annualContent의 정리 문구가 있으면 쓰고, 새로 등록된 항목은 본문에서 만든다
+const achAll = toYearOrder(
+  snap.achievement
+    .filter((a) => a.published !== false && a.body?.year === 2026)
+    .sort((a, b) => (a.sort || 0) - (b.sort || 0) || String(b.created_at).localeCompare(String(a.created_at)))
+).map(
+    (a) =>
+      studentAchievements.find((x) => x.id === a.id) || {
+        t: a.title_ko.replace(/^2026(년)?\s*/, '').replace(/\s*수상(?=$|\()/, ''),
+        w: a.body.awardees,
+        k: (a.body.desc.match(/「([^」]+)」/) || [])[1],
+        h: a.host || (a.body.desc.match(/\(20\d\d\)\. (.+?)\.?$/m) || [])[1],
+        paper: /논문/.test(a.title_ko),
+      }
+  )
+
+export const SiteShot = ({ k, cap, h = 296 }) => <Photo s={`site/${k}.webp`} h={h} cap={cap} shot />
 
 // 쪽 정의 ---------------------------------------------------------------------------------
 // ch: 장 id, tone: paper | dark | opener | cover, alt: 접근성 대체 문구
@@ -403,8 +420,8 @@ export const pages = [
         <Photo s="gaechong/5.webp" h={250} cap="2026.03.11 개강 총회" />
         <H3 en="What is DAH?">전공 정의</H3>
         <p className="ap-body">{about.what}</p>
-        <H3 en="Why is DAH?">설립 취지</H3>
-        <p className="ap-body">{about.why}</p>
+        <H3 en="Why is DAH?">교육 방식</H3>
+        <p className="ap-body">{about.whyLead}</p>
         <div className="ap-stats">
           <div>
             <b>2017</b>
@@ -449,13 +466,13 @@ export const pages = [
   {
     id: 'about-mission',
     ch: 'about',
-    alt: '미션',
+    alt: '비전',
     render: () => (
       <>
-        <Head title="미션" />
+        <Head title="비전" />
         <div className="ap-mission">
-          <p className="ap-mission__kr">{about.mission.kr}</p>
-          <p className="ap-mission__en">{about.mission.en}</p>
+          <p className="ap-mission__kr">{about.missionKr}</p>
+          <p className="ap-mission__en">Becoming an AI Solopreneur</p>
         </div>
       </>
     ),
@@ -463,17 +480,17 @@ export const pages = [
   {
     id: 'about-vision',
     ch: 'about',
-    alt: '비전',
+    alt: '인재상',
     render: () => (
       <>
-        <Head title="비전" />
+        <Head title="인재상" sub={about.whyStatement} />
         <ol className="ap-vision">
           {about.vision.map((v, i) => (
             <li key={v.title}>
               <span>{i + 1}</span>
               <div>
                 <strong>{v.title}</strong>
-                <p>{v.body}</p>
+                <p>{v.desc}</p>
               </div>
             </li>
           ))}
@@ -508,25 +525,25 @@ export const pages = [
     alt: '교과목 편성표 공통기초와 디자인 트랙',
     render: () => (
       <>
-        <Head title="교과목 편성표" sub="트랙별 과목 (학점-강의-실습)" />
+        <Head title="교과목 편성표" sub="트랙별 과목" />
         <H3>공통기초</H3>
-        <Table head={['학기', '수준', '과목명', '학점-강의-실습']} cols={['16%', '16%', '52%', '16%']} dense rows={courseRows('common')} small />
+        <Table head={['학기', '수준', '과목명']} cols={['18%', '18%', '64%']} dense rows={courseRows('common')} small />
         <H3>디자인 트랙</H3>
-        <Table head={['학기', '수준', '과목명', '학점-강의-실습']} cols={['16%', '16%', '52%', '16%']} dense rows={courseRows('design')} small />
+        <Table head={['학기', '수준', '과목명']} cols={['18%', '18%', '64%']} dense rows={courseRows('design')} small />
       </>
     ),
   },
   {
     id: 'curr-2',
     ch: 'curriculum',
-    alt: '교과목 편성표 AI 트랙과 엔터컬쳐 트랙',
+    alt: '교과목 편성표 AI 트랙과 엔터컬처 트랙',
     render: () => (
       <>
-        <Head title="교과목 편성표" sub="트랙별 과목 (학점-강의-실습)" />
+        <Head title="교과목 편성표" sub="트랙별 과목" />
         <H3>AI 트랙</H3>
-        <Table head={['학기', '수준', '과목명', '학점-강의-실습']} cols={['16%', '16%', '52%', '16%']} dense rows={courseRows('ai')} small />
-        <H3>엔터컬쳐 트랙</H3>
-        <Table head={['학기', '수준', '과목명', '학점-강의-실습']} cols={['16%', '16%', '52%', '16%']} dense rows={courseRows('culture')} small />
+        <Table head={['학기', '수준', '과목명']} cols={['18%', '18%', '64%']} dense rows={courseRows('ai')} small />
+        <H3>엔터컬처 트랙</H3>
+        <Table head={['학기', '수준', '과목명']} cols={['18%', '18%', '64%']} dense rows={courseRows('culture')} small />
       </>
     ),
   },
@@ -543,7 +560,7 @@ export const pages = [
           rows={[
             ['미래융합디자인 트랙', '디자인 트랙'],
             ['AI디지털인문학 트랙', 'AI 트랙'],
-            ['문화예술콘텐츠 트랙', '엔터컬쳐 트랙'],
+            ['문화예술콘텐츠 트랙', '엔터컬처 트랙'],
           ]}
         />
         <H3>공통기초 교과목</H3>
@@ -597,9 +614,9 @@ export const pages = [
       <>
         <Head title="나노디그리" sub="과정별 인정 교과목" />
         <Table
-          head={['과정', '교과목명', '학점']}
-          cols={['28%', '16%', '42%', '14%']}
-          rows={nanodegree.programs.flatMap((p, i) => p.courses.map((c, k) => [k === 0 ? `${i + 1}  ${p.name}` : '', c.name, c.credit]))}
+          head={['과정', '교과목명']}
+          cols={['36%', '64%']}
+          rows={nanodegree.programs.flatMap((p, i) => p.courses.map((c, k) => [k === 0 ? `${i + 1}  ${p.name}` : '', c.name]))}
           small
           dense
         />
@@ -644,9 +661,9 @@ export const pages = [
         <Head title="코드쉐어링" sub="인정 교과목과 인정 학과" />
         <H3>타과교과목 인정형 교과목</H3>
         <Table
-          head={['학기', '번호', '과목명', '학점', '전공']}
-          cols={['56px', '56px', '210px', '56px', '120px']}
-          rows={csData.recognizedCourses.map((c) => [c.semester, c.code, c.name, c.credit, c.major])}
+          head={['학기', '번호', '과목명', '전공']}
+          cols={['64px', '64px', '240px', '130px']}
+          rows={csData.recognizedCourses.map((c) => [c.semester, c.code, c.name, c.major])}
           small
           dense
         />
@@ -1818,7 +1835,7 @@ export const pages = [
     alt: '대표 성과',
     render: () => (
       <>
-        <Head title="대표 성과" sub="전공 웹사이트에 2026년으로 올라 있는 학생 성과 29건" />
+        <Head title="대표 성과" sub={`전공 웹사이트에 2026년으로 올라 있는 학생 성과 ${snap.achievement.filter((a) => a.published !== false && a.body?.year === 2026).length}건`} />
         <div className="ap-feats">
           <section>
             <b>4년 연속</b>
@@ -1845,36 +1862,36 @@ export const pages = [
     [8, 12],
     [12, 16],
     [16, 20],
-    [20, 23],
-    [23, 26],
-    [26, 29],
+    [20, 24],
+    [24, 28],
+    [28, 32],
   ].map(([a, b], i) => ({
     id: `ach-${i + 1}`,
     ch: 'achievements',
     alt: `2026 학생 성과 ${a + 1}번부터 ${b}번`,
     render: () => (
       <>
-        <Head title="학생 성과" sub={`2026년 ${a + 1}~${b} / ${studentAchievements.length}`} />
+        <Head title="학생 성과" sub={`2026년 ${a + 1}~${b} / ${achAll.length}`} />
         <ol className="ap-ach">
-          {studentAchievements.slice(a, b).map((x, k) => (
+          {achAll.slice(a, b).map((x, k) => (
             <li key={x.t + x.w}>
               <span className="ap-ach__no">{String(a + k + 1).padStart(2, '0')}</span>
               <div>
                 <strong>{x.t}</strong>
                 <dl>
-                  <dt>수상자</dt>
+                  <dt>{x.paper ? '저자' : '수상자'}</dt>
                   <dd>
                     <Names v={x.w} />
                   </dd>
                   {x.k && (
                     <>
-                      <dt>작품과 주제</dt>
+                      <dt>{x.paper ? '논문' : '작품과 주제'}</dt>
                       <dd>{x.k}</dd>
                     </>
                   )}
                   {x.h && (
                     <>
-                      <dt>주최</dt>
+                      <dt>{x.paper ? '게재지' : '주최'}</dt>
                       <dd>{x.h}</dd>
                     </>
                   )}
@@ -1997,8 +2014,8 @@ export const pages = [
 ]
 
 // 표지 타일: 5열 4행 정사각, 사진 없이 공식 보라 단색과 흰 선의 기하 패턴
-const TILE = ['diag', 'half-r', 'solid', 'quarter', 'vstripe', 'solid', 'tri', 'grid4', 'circle', 'hstripe', 'quarter-b', 'vstripe', 'half-b', 'diag-r', 'solid', 'hstripe', 'solid', 'arch', 'tri-d', 'split']
-function Tile({ k }) {
+export const TILE = ['diag', 'half-r', 'solid', 'quarter', 'vstripe', 'solid', 'tri', 'grid4', 'circle', 'hstripe', 'quarter-b', 'vstripe', 'half-b', 'diag-r', 'solid', 'hstripe', 'solid', 'arch', 'tri-d', 'split']
+export function Tile({ k }) {
   const L = { stroke: '#fff', strokeWidth: 1.4, fill: 'none' }
   const n = Array.from({ length: 7 }, (_, i) => (i + 1) * 12.5)
   const body = {

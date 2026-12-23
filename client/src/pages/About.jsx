@@ -16,7 +16,7 @@ import { motion } from '../styles/tokens'
 // KR 원문은 source_content.md 이관본 그대로(교정 제외 대상).
 export { ABOUT_COPY }
 
-const MISSION_EN = 'We combine human insight and digital creativity to build a better future.'
+const VISION_EN = 'Becoming an AI Solopreneur'
 
 // 원문은 한 글자도 바꾸지 않고, 지정 구절만 <strong>으로 감싸 위계만 준다.
 // 문자열을 자르지 않고 split의 캡처 그룹으로 나누므로 원문 순서·문자가 그대로 보존된다.
@@ -63,7 +63,7 @@ function DesktopPhraseBreak({ text, phrase }) {
   )
 }
 
-// 비전 아이콘 3종 — 48×48 공통 그리드에 맞춰 직접 그린 전용 SVG다.
+// 인재상 아이콘 3종: 48×48 공통 그리드에 맞춰 직접 그린 전용 SVG다.
 // 복잡한 교차선과 외부 아이콘 의존성을 없애고, 2px 단선·라운드 마감·정사각 비율을 공유한다.
 const visionIconProps = {
   viewBox: '0 0 48 48',
@@ -76,7 +76,7 @@ const visionIconProps = {
   className: 'h-48 w-48 shrink-0 text-text-sec',
 }
 
-// 창의적 리더 — 한 사람과 위로 열린 세 방향의 발상.
+// Career Ready: 한 사람과 위로 열린 세 방향의 발상.
 function IconLeader() {
   return (
     <svg {...visionIconProps}>
@@ -89,19 +89,18 @@ function IconLeader() {
   )
 }
 
-// 융합 지식 — 서로 다른 두 지식의 면이 하나의 중심축에서 합쳐지는 열린 책.
-function IconKnowledge() {
+// AI Ready: 칩 하나와 사방으로 이어지는 단자.
+function IconAi() {
   return (
     <svg {...visionIconProps}>
-      <path d="M6 11.5c6.5-1.7 12.4-.2 18 4.2V40c-5.6-4.4-11.5-5.9-18-4.2V11.5Z" />
-      <path d="M42 11.5c-6.5-1.7-12.4-.2-18 4.2V40c5.6-4.4 11.5-5.9 18-4.2V11.5Z" />
-      <path d="M10.5 17c3.4-.4 6.5.4 9.5 2.2" />
-      <path d="M37.5 17c-3.4-.4-6.5.4-9.5 2.2" />
+      <rect x="13" y="13" width="22" height="22" rx="4" />
+      <rect x="20" y="20" width="8" height="8" rx="1" />
+      <path d="M19 13V6M29 13V6M19 42v-7M29 42v-7M13 19H6M13 29H6M42 19h-7M42 29h-7" />
     </svg>
   )
 }
 
-// 지속가능한 디지털 생태계 — 세계를 감싸며 이어지는 두 개의 순환 흐름.
+// Change Ready: 세계를 감싸며 이어지는 두 개의 순환 흐름.
 function IconEcosystem() {
   return (
     <svg {...visionIconProps}>
@@ -116,7 +115,7 @@ function IconEcosystem() {
   )
 }
 
-const VISION_ICONS = [IconLeader, IconKnowledge, IconEcosystem]
+const VISION_ICONS = [IconLeader, IconAi, IconEcosystem]
 
 // About 전용 조각 — 연혁 타임라인 (수직: 좌측 헤어라인 세로선 + 좌 mono 날짜 + 우 내용)
 function HistoryTimeline({ items, lang }) {
@@ -201,7 +200,7 @@ function About() {
             </div>
             <div className="flex min-w-0 flex-col gap-24 md:order-1">
               <p className="text-h3-m font-medium leading-snug text-text-pri md:text-h3-d">
-                <DesktopPhraseBreak text={copy.whyStatement} phrase="다방면의" />
+                <DesktopPhraseBreak text={copy.whyStatement} phrase="가치를" />
               </p>
               <p className="text-body-l-m leading-[1.8] text-text-sec md:text-body-l-d">
                 <Highlight text={copy.whyLead} keywords={copy.whyKeywords} />
@@ -210,26 +209,20 @@ function About() {
           </Reveal>
         </Container>
 
-        {/* 02 미션·비전 */}
+        {/* 02 비전과 인재상 */}
         <Container as="section" className="pt-section-m md:pt-section-d">
           <Reveal>
             <div className="mt-32 md:mt-40">
-              <p className="text-small-m font-semibold text-text-sec md:text-small-d">미션</p>
-              {/* 폭 상한(max-w-4xl=896px)이 "better" 뒤를 끊고 있었다 — 상한을 풀어
-                  데스크탑에서 한 줄로 흐르게 하고 좁은 화면에서만 자연 줄바꿈되게 한다 */}
+              <p className="text-small-m font-semibold text-text-sec md:text-small-d">{lang === 'en' ? 'Vision' : '비전'}</p>
               <h2 className="mt-16 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
-                {MISSION_EN}
+                {copy.missionKr}
               </h2>
-              {lang !== 'en' && (
-                <p className="mt-24 max-w-lead text-body-l-m leading-[1.8] text-text-sec md:text-body-l-d">
-                  {copy.missionKr}
-                </p>
-              )}
+              <p className="mt-24 max-w-lead text-body-l-m leading-[1.8] text-text-sec md:text-body-l-d">{VISION_EN}</p>
             </div>
           </Reveal>
 
           <div className="mt-32 md:mt-40">
-            <p className="text-small-m font-semibold text-text-sec md:text-small-d">비전</p>
+            <p className="text-small-m font-semibold text-text-sec md:text-small-d">{lang === 'en' ? 'Who we educate' : '인재상'}</p>
             <div className="mt-24 grid gap-32 md:grid-cols-3">
               {copy.vision.map((item, i) => {
                 const Icon = VISION_ICONS[i]
@@ -237,7 +230,7 @@ function About() {
                 // T2: key는 언어 무관 index — 언어 전환 시 리마운트·재애니메이션 방지
                 <Reveal key={i} delay={i < 6 ? i * motion.stagger : 0}>
                   <div className="border-t border-border-subtle pt-24">
-                    {/* 창의성 · 융합 · 지속가능성. 같은 그리드로 직접 그린 전용 아이콘 */}
+                    {/* 같은 그리드로 직접 그린 전용 아이콘 */}
                     {Icon && (
                       <div className="mb-20">
                         <Icon />

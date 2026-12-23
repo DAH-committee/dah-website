@@ -33,7 +33,7 @@ export const timetableRooms = [
 
 // 범례와 칸 색. 보라 단계 셋과 무채색 하나로만 가른다.
 export const timetableTracks = [
-  { key: 'enter', labelKey: 'tracks.track-3', ko: '엔터컬쳐 트랙', en: 'Enter-Culture Track' },
+  { key: 'enter', labelKey: 'tracks.track-3', ko: '엔터컬처 트랙', en: 'Enter-Culture Track' },
   { key: 'design', labelKey: 'tracks.track-1', ko: '디자인 트랙', en: 'Design Track' },
   { key: 'ai', labelKey: 'tracks.track-2', ko: 'AI 트랙', en: 'AI Track' },
   { key: 'odyssey', labelKey: null, ko: '오디세이세미나', en: 'Odyssey Seminar' },

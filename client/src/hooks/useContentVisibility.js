@@ -22,6 +22,8 @@ export const DEFAULT_VISIBILITY = {
   professors: true,
   mentors: true,
   curriculum: true,
+  roadmap: false,
+  credit: false,
   codesharing: true,
   nanodegree: true,
   ci: true,

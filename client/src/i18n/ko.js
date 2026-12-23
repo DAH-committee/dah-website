@@ -74,7 +74,7 @@ export const ko = {
   tracks: {
     'track-1': '디자인 트랙',
     'track-2': 'AI 트랙',
-    'track-3': '엔터컬쳐 트랙',
+    'track-3': '엔터컬처 트랙',
     common: '공통기초',
   },
   programs: {
@@ -100,6 +100,7 @@ export const ko = {
     applyExternal: '접수 페이지',
     applyLecture: '신청 페이지',
     contestPage: '관련 기사',
+    paperPage: '논문 보기',
   },
   common: {
     koreanOnly: 'Korean only',

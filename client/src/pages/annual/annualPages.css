@@ -2013,3 +2013,10 @@
 }
 
 
+
+/* 교과목 편성표 두 쪽: 27줄이 쪽 번호와 겹치지 않게 줄 높이 18px */
+.ap-sheet[data-pid='curr-1'] .ap-table.is-dense td,
+.ap-sheet[data-pid='curr-2'] .ap-table.is-dense td {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}

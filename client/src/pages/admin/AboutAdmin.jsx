@@ -92,8 +92,8 @@ function AboutAdmin() {
           <Field label="What is DAH"><TextArea rows={5} value={content[lang].what} onChange={(e) => setField(lang, 'what', e.target.value)} /></Field>
           <Field label="Why DAH 첫 문장"><TextArea rows={3} value={content[lang].whyStatement} onChange={(e) => setField(lang, 'whyStatement', e.target.value)} /></Field>
           <Field label="Why DAH 본문"><TextArea rows={5} value={content[lang].whyLead} onChange={(e) => setField(lang, 'whyLead', e.target.value)} /></Field>
-          <Field label="Mission"><TextArea rows={3} value={content[lang].missionKr} onChange={(e) => setField(lang, 'missionKr', e.target.value)} /></Field>
-          <Field label="Vision 3개" hint="한 줄에 ‘제목 | 설명’ 형식으로 입력합니다."><TextArea rows={7} value={visionText(content[lang].vision)} onChange={(e) => setField(lang, 'vision', parseVision(e.target.value))} /></Field>
+          <Field label="비전"><TextArea rows={3} value={content[lang].missionKr} onChange={(e) => setField(lang, 'missionKr', e.target.value)} /></Field>
+          <Field label="인재상 3개" hint="한 줄에 ‘제목 | 설명’ 형식으로 입력합니다."><TextArea rows={7} value={visionText(content[lang].vision)} onChange={(e) => setField(lang, 'vision', parseVision(e.target.value))} /></Field>
         </div>)}
         <div className={PANEL}>
           <h3 className="text-h3-m font-bold text-text-pri md:text-h3-d">연혁</h3>

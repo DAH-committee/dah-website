@@ -6,6 +6,7 @@ import Tag from '../components/common/Tag'
 import Table from '../components/common/Table'
 import { EditPencil } from '../components/content/EditControls'
 import { useApi, firstItem } from '../hooks/useApi'
+import { useContentVisibility } from '../hooks/useContentVisibility'
 import { useTitle } from '../hooks/useTitle'
 import { useLang, KoreanOnlyBadge } from '../i18n/LangContext'
 import { codeSharing } from '../data/tracks'
@@ -20,6 +21,7 @@ const HWP_HREF = '/files/codesharing.hwp'
 
 function CodeSharing() {
   const { lang, t } = useLang()
+  const showCredit = useContentVisibility().isPublic('credit')
   useTitle(t('titles.codesharing'))
 
   // DB 단일 문서(있으면) → 시드 폴백. GET /content/codesharing 은 목록형이라 firstItem으로 언랩.
@@ -189,7 +191,7 @@ function CodeSharing() {
                   { key: 'semester', label: t('codesharing.thSemester') },
                   { key: 'code', label: t('codesharing.thCode'), mono: true },
                   { key: 'name', label: t('codesharing.thCourse') },
-                  { key: 'credit', label: t('codesharing.thCredit'), mono: true, nowrap: true },
+                  ...(showCredit ? [{ key: 'credit', label: t('codesharing.thCredit'), mono: true, nowrap: true }] : []),
                   { key: 'major', label: t('codesharing.thMajor') },
                 ]}
                 rows={recognizedCourses}

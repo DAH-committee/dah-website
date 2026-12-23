@@ -8,6 +8,7 @@ import GlassCard from '../components/common/GlassCard'
 import Table from '../components/common/Table'
 import { EditPencil } from '../components/content/EditControls'
 import { useApi, firstItem } from '../hooks/useApi'
+import { useContentVisibility } from '../hooks/useContentVisibility'
 import { useTitle } from '../hooks/useTitle'
 import { useLang } from '../i18n/LangContext'
 import { nanodegree } from '../data/nanodegree'
@@ -15,6 +16,7 @@ import { motion } from '../styles/tokens'
 
 function Nanodegree() {
   const { lang, t } = useLang()
+  const showCredit = useContentVisibility().isPublic('credit')
   useTitle(t('titles.nanodegree'))
 
   // DB 문서가 있으면 body 우선(K1 데이터 계약), 미기동·미등록이면 정적 원문.
@@ -110,7 +112,7 @@ function Nanodegree() {
                     <Table
                       columns={[
                         { key: 'name', label: t('nanodegree.thCourse') },
-                        { key: 'credit', label: t('nanodegree.thCredit'), mono: true, nowrap: true },
+                        ...(showCredit ? [{ key: 'credit', label: t('nanodegree.thCredit'), mono: true, nowrap: true }] : []),
                       ]}
                       rows={program.courses ?? []}
                     />

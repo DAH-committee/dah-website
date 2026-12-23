@@ -8,7 +8,7 @@ export const PROOF = ['한국어 NLP 툴 성능 평가 논문','고고학 빅데
 export const NUMBERS = [
   { to: 2017, from: 1990, label: '시작' },
   { to: 18, label: '프로젝트 전시회' },
-  { to: 3, label: '트랙, 디자인과 AI, 엔터컬쳐' },
+  { to: 3, label: '트랙, 디자인과 AI, 엔터컬처' },
   { to: 50, suffix: '+', label: '수상과 논문, 선발 기록' },
   { to: 4, label: '년 연속 KDM+ 선발' },
   { to: 13, suffix: '+', label: '개 전공과 만났다' },

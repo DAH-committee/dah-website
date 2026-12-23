@@ -18,6 +18,9 @@ import { useAuth } from '../../context/AuthContext'
 import { useLang } from '../../i18n/LangContext'
 import { achievements } from '../../data/achievements'
 
+// 논문 주소면 링크 이름을 '논문 보기'로 바꾼다
+const PAPER_HOST = /\/\/([\w-]+\.)*(kci\.go\.kr|dbpia\.co\.kr|doi\.org|riss\.kr)\//i
+
 // 연도 판정 — normalize와 드래그 정렬(원본 행 그룹화)이 같은 규칙을 쓰도록 분리
 function yearOf(post) {
   const body = post.body && typeof post.body === 'object' ? post.body : {}
@@ -107,7 +110,7 @@ function AwardItem({ item, isEn, sorting = false, t }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-4 font-mono text-caption-m text-text-sec transition-colors duration-fast ease-out hover:text-text-pri"
         >
-          {t('actions.contestPage')}
+          {t(PAPER_HOST.test(item.url) ? 'actions.paperPage' : 'actions.contestPage')}
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       )}

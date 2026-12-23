@@ -275,7 +275,7 @@ export const exAwards262 = [
   {
     "id": "42",
     "grade": "우수상",
-    "course": "엔터컬쳐와 K-콘텐츠",
+    "course": "엔터컬처와 K-콘텐츠",
     "title": "돌에 새긴 시간",
     "team": "불상하지만괜찮아",
     "members": [

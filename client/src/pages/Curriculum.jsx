@@ -6,6 +6,7 @@ import SegmentControl from '../components/common/SegmentControl'
 import Timetable from '../components/curriculum/Timetable'
 import { EditPencil } from '../components/content/EditControls'
 import { useApi } from '../hooks/useApi'
+import { useContentVisibility } from '../hooks/useContentVisibility'
 import { useTitle } from '../hooks/useTitle'
 import { useLang } from '../i18n/LangContext'
 import { tracks } from '../data/tracks'
@@ -17,7 +18,8 @@ import { colors } from '../styles/tokens'
 // 표 컬럼: 수준 | 과목명 | 학점-강의-실습. 디자인은 토큰만(radius 4, 헤어라인, 다크).
 // 4수준 로드맵 SVG는 과목의 개설 학기(1·2학기)를 학기 서브컬럼에 반영, 공통기초 최상단.
 
-const LANE_KEYS = ['common', 'track-1', 'track-2', 'track-3']
+const NO_OFFERINGS = new Set()
+const LANE_KEYS = ['common', 'track-3', 'track-1', 'track-2']
 
 // A0(38_UI_FIX_BATCH) 개설 과목 ↔ 교과목 원문 매칭 키.
 // 서버 개설 정보(name_ko)와 data/curriculum.js 과목명은 표기 공백이 다를 수 있어
@@ -34,7 +36,7 @@ function courseName(course, lang) {
 
 // J10: 학기 표 — 수준 | 과목명 | 학점-강의-실습
 // A0: 선택 학기에 개설된 과목 행은 면 자체를 state.semesterActive로 은은히 틴트한다.
-function SemesterTable({ trackKey, semester, lang, t, offeredNames }) {
+function SemesterTable({ trackKey, semester, lang, t, offeredNames, showCredit }) {
   const rows = coursesOf(trackKey, semester)
   if (rows.length === 0) return null
   const semesterColumn = semester === 2 ? 'md:col-start-2' : 'md:col-start-1'
@@ -59,12 +61,14 @@ function SemesterTable({ trackKey, semester, lang, t, offeredNames }) {
             >
               {t('curriculum.course')}
             </th>
-            <th
-              scope="col"
-              className="w-128 whitespace-nowrap px-16 py-8 text-right font-mono text-caption-m font-semibold text-text-meta"
-            >
-              {t('curriculum.credit')}
-            </th>
+            {showCredit && (
+              <th
+                scope="col"
+                className="w-128 whitespace-nowrap px-16 py-8 text-right font-mono text-caption-m font-semibold text-text-meta"
+              >
+                {t('curriculum.credit')}
+              </th>
+            )}
           </tr>
         </thead>
         <tbody className="divide-y divide-border-subtle">
@@ -81,9 +85,11 @@ function SemesterTable({ trackKey, semester, lang, t, offeredNames }) {
               <td className="min-w-0 break-keep px-8 py-12 text-body-m text-text-pri md:text-body-d">
                 {courseName(course, lang)}
               </td>
-              <td className="px-16 py-12 text-right font-mono text-small-m text-text-sec md:text-small-d">
-                {course.credit}
-              </td>
+              {showCredit && (
+                <td className="px-16 py-12 text-right font-mono text-small-m text-text-sec md:text-small-d">
+                  {course.credit}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -93,7 +99,7 @@ function SemesterTable({ trackKey, semester, lang, t, offeredNames }) {
 }
 
 // 트랙 블록: 헤딩(+트랙 소개) + 1·2학기 표 2열
-function LaneSection({ trackKey, lang, t, offeredNames }) {
+function LaneSection({ trackKey, lang, t, offeredNames, showCredit }) {
   const track = tracks.find((tr) => tr.id === trackKey) ?? null
   const displayName = track ? t(`tracks.${track.id}`) : t('tracks.common')
   const summary =
@@ -125,6 +131,7 @@ function LaneSection({ trackKey, lang, t, offeredNames }) {
           lang={lang}
           t={t}
           offeredNames={offeredNames}
+          showCredit={showCredit}
         />
         <SemesterTable
           trackKey={trackKey}
@@ -132,6 +139,7 @@ function LaneSection({ trackKey, lang, t, offeredNames }) {
           lang={lang}
           t={t}
           offeredNames={offeredNames}
+          showCredit={showCredit}
         />
       </div>
     </Container>
@@ -325,6 +333,11 @@ function Curriculum() {
   const { lang, t } = useLang()
   useTitle(t('titles.curriculum'))
   const semester = useSemesterSelection()
+  // 수준별 교육 과정 도표와 학점 표기는 대시보드에서 켜고 끈다. 도표를 끄면 학기 선택도 함께 숨으므로 표의 학기 색 표시도 뺀다
+  const { isPublic } = useContentVisibility()
+  const showRoadmap = isPublic('roadmap')
+  const showCredit = isPublic('credit')
+  const offeredNames = showRoadmap ? semester.offeredNames : NO_OFFERINGS
 
   const lanes = [
     { key: 'common', label: t('tracks.common') },
@@ -350,9 +363,12 @@ function Curriculum() {
             공통기초·트랙별 상세 표가 이어진다. */}
         <Container as="section" className="pt-page-start-m md:pt-page-start-d">
           <Reveal>
-            <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
-              {t('sections.timetable')}
-            </h2>
+            <div className="flex flex-wrap items-center gap-12">
+              <h2 className="text-h1-m font-extrabold leading-tight tracking-display text-text-pri md:text-h1-d">
+                {t('sections.timetable')}
+              </h2>
+              {!showRoadmap && <EditPencil type="curriculum" to="/admin/curriculum" />}
+            </div>
           </Reveal>
           <div className="mt-24 md:mt-32">
             <Timetable lang={lang === 'en' ? 'en' : 'ko'} />
@@ -360,7 +376,7 @@ function Curriculum() {
         </Container>
 
         {/* 4년 로드맵 — 학기 반영 SVG (md 미만은 표가 이미 학기별 정보를 제공해 숨김) */}
-        {curriculum.length > 0 && (
+        {showRoadmap && curriculum.length > 0 && (
           <Container as="section" className="pt-section-m md:pt-section-d">
             <Reveal>
               <div className="mt-24 flex flex-wrap items-center gap-12 md:mt-32">
@@ -516,7 +532,8 @@ function Curriculum() {
             trackKey={key}
             lang={lang}
             t={t}
-            offeredNames={semester.offeredNames}
+            offeredNames={offeredNames}
+            showCredit={showCredit}
           />
         ))}
       </div>
