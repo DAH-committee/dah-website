@@ -29,7 +29,7 @@ export default function AnnualRender() {
     window.__arShow = (i) => setOnly(i)
     // 누르면 이동하는 영역 모으기: 굽기 직전에 한 번 호출해 쪽별 {x,y,w,h(쪽 너비와 높이에 대한 비율), href 또는 goto}를 돌려준다
     window.__arLinks = () => {
-      const exId = Object.fromEntries(snap.exhibitions.map((e) => [e.semester_label, e.id]))
+      const exId = Object.fromEntries(snap.exhibitions.map((e) => [e.semester_label, e.site_url || '/programs/exhibitions']))
       const chPage = Object.fromEntries(toc.map((c) => [c.id, c.page]))
       const out = {}
       document.querySelectorAll('.ap-sheet').forEach((sh) => {
@@ -51,7 +51,7 @@ export default function AnnualRender() {
         }
         // 항목별 링크(먼저 놓아야 쪽 제목보다 위에 온다)
         if (pid === 'toc') sh.querySelectorAll('.ap-toc li[data-goto]').forEach((el) => add(el, { goto: Number(el.dataset.goto) }, el.innerText))
-        if (pid === 'ex-archive') sh.querySelectorAll('.ap-cell').forEach((el) => { const k = el.querySelector('figcaption')?.innerText.trim(); if (exId[k]) add(el, { href: `/programs/exhibitions/${exId[k]}` }, `전시회 ${k}`) })
+        if (pid === 'ex-archive') sh.querySelectorAll('.ap-cell').forEach((el) => { const k = el.querySelector('figcaption')?.innerText.trim(); if (exId[k]) add(el, { href: exId[k] }, `전시회 ${k}`) })
         if (/^fac-/.test(pid)) sh.querySelectorAll('.ap-roster article, .ap-prof').forEach((el) => add(el, { href: '/about/people' }, el.innerText))
         if (/^ex-262-award/.test(pid)) sh.querySelectorAll('.ap-aw, .ap-awone').forEach((el) => add(el, { href: 'https://26-2-dah-exhibition.vercel.app/' }, el.querySelector('h3')?.innerText))
         if (/^ex-award/.test(pid)) sh.querySelectorAll('.ap-aw, .ap-awone').forEach((el) => add(el, { href: 'https://26-1-dah-exhibition.vercel.app/' }, el.querySelector('h3')?.innerText))

@@ -1,6 +1,5 @@
 // /programs/exhibitions — 전시회 아카이브 (상단 피처드 히어로 + 포스터 그리드, 2017~)
 // 포스터는 원색 유지(grayscale 금지 — 전시 포스터 정체성). ImageFrame(2:3)로 통일.
-import Link from '../../components/common/LangLink'
 import PageBanner from '../../components/layout/PageBanner'
 import Container from '../../components/layout/Container'
 import GlassCard from '../../components/common/GlassCard'
@@ -113,28 +112,38 @@ function FeaturedExhibition({ item }) {
 function PosterCard({ item }) {
   const { lang, t } = useLang()
   const title = (lang === 'en' && item.title_en) || item.title
-  return (
-    <Link to={`/programs/exhibitions/${item.id}`} className="group block h-full">
+  const card = (
+    <GlassCard hover={Boolean(item.site_url)} glow={Boolean(item.site_url)} className="flex h-full flex-col gap-12 p-12">
       {/* H2: 포스터 축소 원복 — 여백은 그리드 간격+소패딩(p-12)으로만, 포스터는 크게(2:3) */}
-      <GlassCard hover glow className="flex h-full flex-col gap-12 p-12">
-        <ImageFrame
-          src={item.poster_url}
-          alt={`${title} ${t('aria.poster')}`}
-          ratio="2/3"
-          placeholder={item.semester_label || title}
-        />
-        <div className="flex min-w-0 flex-col gap-4">
-          {item.semester_label && (
-            <p className="font-mono text-caption-m text-text-meta">
-              {item.semester_label}
-            </p>
-          )}
-          <h3 className="min-w-0 text-body-l-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-body-l-d">
-            {title}
-          </h3>
-        </div>
-      </GlassCard>
-    </Link>
+      <ImageFrame
+        src={item.poster_url}
+        alt={`${title} ${t('aria.poster')}`}
+        ratio="2/3"
+        placeholder={item.semester_label || title}
+      />
+      <div className="flex min-w-0 flex-col gap-4">
+        {item.semester_label && (
+          <p className="font-mono text-caption-m text-text-meta">
+            {item.semester_label}
+          </p>
+        )}
+        <h3 className="min-w-0 text-body-l-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-body-l-d">
+          {title}
+        </h3>
+      </div>
+    </GlassCard>
+  )
+  // 포스터를 누르면 상세 페이지를 거치지 않고 그 학기 전시회 사이트로 간다. 사이트가 없는 전시회는 누를 수 없다
+  if (!item.site_url) return card
+  return (
+    <a
+      href={item.site_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block h-full"
+    >
+      {card}
+    </a>
   )
 }
 

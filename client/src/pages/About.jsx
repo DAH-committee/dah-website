@@ -117,6 +117,42 @@ function IconEcosystem() {
 
 const VISION_ICONS = [IconLeader, IconAi, IconEcosystem]
 
+// 리플렛의 전공 구성 도형: 디자인, 엔터컬처, AI 원 3개가 서로 겹친다.
+const FIELDS = [
+  { x: 96, en: 'Design', ko: '디자인' },
+  { x: 256, en: 'EnterCulture', ko: '엔터컬처' },
+  { x: 416, en: 'AI', ko: '인공지능' },
+]
+
+function FieldCircles({ lang }) {
+  const [design, culture, ai] = FIELDS
+  return (
+    <svg
+      viewBox="0 0 512 192"
+      role="img"
+      aria-label={FIELDS.map((f) => (lang === 'en' ? f.en : f.ko)).join(', ')}
+      className="block h-auto w-full"
+    >
+      <circle cx={culture.x} cy="96" r="95" className="fill-purple-primary" />
+      {[design, ai].map((f) => (
+        <circle key={f.en} cx={f.x} cy="96" r="95" fill="none" strokeWidth="1.5" className="stroke-text-pri" />
+      ))}
+      {FIELDS.map((f) => (
+        <g key={f.en} textAnchor="middle" className="fill-text-pri">
+          <text x={f.x} y={lang === 'en' ? 102 : 94} fontSize="18" fontWeight="700">
+            {f.en}
+          </text>
+          {lang !== 'en' && (
+            <text x={f.x} y="117" fontSize="14">
+              {f.ko}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 // About 전용 조각 — 연혁 타임라인 (수직: 좌측 헤어라인 세로선 + 좌 mono 날짜 + 우 내용)
 function HistoryTimeline({ items, lang }) {
   if (items.length === 0) return null
@@ -159,7 +195,7 @@ function About() {
   return (
     <>
       <PageBanner
-        titleKo="전공소개"
+        titleKo="전공 소개"
         titleEn="ABOUT"
         breadcrumb={[
           { label: t('nav.home'), to: '/' },
@@ -212,12 +248,15 @@ function About() {
         {/* 02 비전과 인재상 */}
         <Container as="section" className="pt-section-m md:pt-section-d">
           <Reveal>
-            <div className="mt-32 md:mt-40">
-              <p className="text-small-m font-semibold text-text-sec md:text-small-d">{lang === 'en' ? 'Vision' : '비전'}</p>
-              <h2 className="mt-16 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
-                {copy.missionKr}
-              </h2>
-              <p className="mt-24 max-w-lead text-body-l-m leading-[1.8] text-text-sec md:text-body-l-d">{VISION_EN}</p>
+            <div className="mt-32 grid gap-32 md:mt-40 md:grid-cols-2 md:items-center">
+              <div className="min-w-0">
+                <p className="text-small-m font-semibold text-text-sec md:text-small-d">{lang === 'en' ? 'Vision' : '비전'}</p>
+                <h2 className="mt-16 text-h2-m font-extrabold leading-snug tracking-display text-text-pri md:text-h2-d">
+                  {copy.missionKr}
+                </h2>
+                <p className="mt-24 max-w-lead text-body-l-m leading-[1.8] text-text-sec md:text-body-l-d">{VISION_EN}</p>
+              </div>
+              <FieldCircles lang={lang} />
             </div>
           </Reveal>
 

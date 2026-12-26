@@ -1,4 +1,4 @@
-// aboutCopy.js: 전공소개 기본 문구(관리자 화면 /admin/about에서 저장한 값이 없을 때 쓰는 기본값)
+// aboutCopy.js: 전공 소개 기본 문구(관리자 화면 /admin/about에서 저장한 값이 없을 때 쓰는 기본값)
 // 2026-2 전공 리플렛 문장을 그대로 옮겼다. About 화면, 관리자 편집 화면, 검색 크롤러용 HTML(빌드 때 자동 추출)이 같은 원본을 쓴다.
 // 저장 키는 예전 이름을 유지한다: missionKr = 비전 문장, vision = 인재상 3항목
 export const ABOUT_COPY = {

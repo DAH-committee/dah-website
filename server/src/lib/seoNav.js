@@ -1,6 +1,6 @@
 // 크롤러가 따라갈 주요 메뉴(검색엔진이 사이트 전체를 발견하는 통로). seoRender와 메인 페이지 블록이 함께 쓴다
 export const NAV = [
-  ['/about', '전공소개'],
+  ['/about', '전공 소개'],
   ['/about/people', '교수진·멘토'],
   ['/curriculum', '교육과정'],
   ['/programs/exhibitions', '프로젝트 전시회'],

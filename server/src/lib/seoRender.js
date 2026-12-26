@@ -11,7 +11,7 @@
 //
 // 내용 출처(모두 자동으로 최신):
 //  - 관리자 화면에서 고치는 글(전시, 공모전, 특강, 공지, 자료, 동아리, 교수진, 교육과정, 운영위원회, 학생 성과, 진로)은 DB에서 바로 읽는다.
-//  - 전공소개(소개 문구, 연혁)와 CI는 "코드의 기본값 + 관리자 화면에서 저장한 값"을 화면과 같은 규칙으로 합친다.
+//  - 전공 소개(소개 문구, 연혁)와 CI는 "코드의 기본값 + 관리자 화면에서 저장한 값"을 화면과 같은 규칙으로 합친다.
 //    코드의 기본값, 페이지 제목·설명은 배포 때 자동으로 만들어지는 seo-fallback.json(client/scripts/vite-seo-plugin.mjs)에서 읽는다.
 //    그래서 복사본을 따로 갱신할 일이 없다.
 import { getTypeConfig } from '../content-config.js'
@@ -135,7 +135,7 @@ function safeJson(s) {
   }
 }
 
-// 배포 때 자동으로 만들어지는 기본값(제목·설명, 전공소개 기본 문구, 연혁, CI 기본값, 트랙)
+// 배포 때 자동으로 만들어지는 기본값(제목·설명, 전공 소개 기본 문구, 연혁, CI 기본값, 트랙)
 let fbCache = { json: null, at: 0 }
 async function loadFallback() {
   if (fbCache.json && Date.now() - fbCache.at < 10 * 60 * 1000) return fbCache.json
@@ -336,7 +336,7 @@ async function liveSection(path, hidden) {
   return parts.join('')
 }
 
-// ── 전공소개·CI: 코드 기본값 + 관리자 화면 저장값을 화면(About.jsx, CI.jsx)과 같은 규칙으로 합친다 ──
+// ── 전공 소개·CI: 코드 기본값 + 관리자 화면 저장값을 화면(About.jsx, CI.jsx)과 같은 규칙으로 합친다 ──
 const para = (text) =>
   String(text || '')
     .split(/\n{2,}/)
@@ -354,7 +354,7 @@ export function aboutHtml(fb, settings = {}) {
   const items = Array.isArray(settings.aboutHistory) && settings.aboutHistory.length > 0 ? settings.aboutHistory : fb.history || []
   const sorted = [...items].sort((a, b) => String(b.date).localeCompare(String(a.date)))
   return (
-    `<h1>전공소개</h1>` +
+    `<h1>전공 소개</h1>` +
     `<h2>What is DAH</h2>${para(copy.what)}` +
     `<h2>Why DAH</h2>${para(copy.whyStatement)}${para(copy.whyLead)}` +
     `<h2>비전</h2>${para(copy.missionKr)}<h2>인재상</h2>` +
@@ -438,7 +438,7 @@ export async function renderPage(rawPath) {
       .map((it) => {
         const poster = posterOf(it)
         const sub = [it.semester_label, it.host, it.category_etc || it.category].filter(Boolean).join(' · ')
-        return `<li><a href="${path}/${it.id}">${poster ? `<img src="${esc(poster)}" alt="${esc(titleOf(it))}">` : ''}<h2>${esc(titleOf(it))}</h2></a>${sub ? `<p>${esc(sub)}</p>` : ''}${it.intro ? `<p>${esc(oneLine(it.intro, 200))}</p>` : ''}</li>`
+        return `<li><a href="${esc(section.type === 'exhibitions' ? it.site_url || path : section.type === 'contest' ? it.external_url || path : `${path}/${it.id}`)}">${poster ? `<img src="${esc(poster)}" alt="${esc(titleOf(it))}">` : ''}<h2>${esc(titleOf(it))}</h2></a>${sub ? `<p>${esc(sub)}</p>` : ''}${it.intro ? `<p>${esc(oneLine(it.intro, 200))}</p>` : ''}</li>`
       })
       .join('')
     const title = meta.title || `${section.label} | ${SITE_NAME}`

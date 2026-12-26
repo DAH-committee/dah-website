@@ -2,7 +2,6 @@
 // 51_CONTEST_SPLIT: 공모전 1건 = post 1건(= 옛 회차 하나). 이전에는 한 post의 body.editions를
 // 풀어 카드를 그렸으나, 이제 목록 응답 자체가 카드 하나에 대응한다.
 // 정렬은 서버가 학기 라벨 내림차순으로 내려준다(content-config의 contest orderBy).
-import Link from '../../components/common/LangLink'
 import Container from '../../components/layout/Container'
 import GlassCard from '../../components/common/GlassCard'
 import ImageFrame from '../../components/common/ImageFrame'
@@ -13,6 +12,7 @@ import { useApi } from '../../hooks/useApi'
 import { useTitle } from '../../hooks/useTitle'
 import { useLang } from '../../i18n/LangContext'
 import { semesterLabelOf } from '../../utils/format'
+import { contestSiteUrl } from '../../data/contestLinks'
 import { CONTEST_CATEGORY, CONTEST_CATEGORY_ORDER } from '../../data/contestCategory'
 
 const staggerDelay = (index) => (index < 6 ? index * 80 : 0)
@@ -33,32 +33,43 @@ function titleLines(title) {
 function ContestCard({ item, isEn }) {
   const title = (isEn && item.title_en) || item.title_ko || item.title
   // 카드는 [학기 → 제목] 두 줄로만 통일한다. 상세 기간은 카드에 내지 않는다 —
-  // 일부 공모전만 날짜를 갖고 있어 카드마다 줄 수가 달라 보이던 문제를 없앤다(기간은 상세에서).
+  // 일부 공모전만 날짜를 갖고 있어 카드마다 줄 수가 달라 보이던 문제를 없앤다(기간은 공모전 사이트에서).
   const semester = semesterLabelOf(item)
 
+  const site = contestSiteUrl(item)
+  const card = (
+    <GlassCard hover={Boolean(site)} className="flex h-full flex-col gap-12 p-12">
+      <ImageFrame
+        src={item.poster_url}
+        alt={`${title} 포스터`}
+        ratio="2/3"
+        placeholder={item.semester_label || title}
+      />
+      <div className="flex min-w-0 flex-col gap-4">
+        {semester && (
+          <p className="font-mono text-caption-m text-text-meta">{semester}</p>
+        )}
+        <h3 className="min-w-0 text-body-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-body-d">
+          {titleLines(title).map((line) => (
+            <span key={line} className="block min-w-0">
+              {line}
+            </span>
+          ))}
+        </h3>
+      </div>
+    </GlassCard>
+  )
+  // 포스터를 누르면 상세 페이지를 거치지 않고 공모전 사이트로 간다. 사이트가 없으면 누를 수 없다
+  if (!site) return card
   return (
-    <Link to={`/programs/contests/${item.id}`} className="group block h-full">
-      <GlassCard hover className="flex h-full flex-col gap-12 p-12">
-        <ImageFrame
-          src={item.poster_url}
-          alt={`${title} 포스터`}
-          ratio="2/3"
-          placeholder={item.semester_label || title}
-        />
-        <div className="flex min-w-0 flex-col gap-4">
-          {semester && (
-            <p className="font-mono text-caption-m text-text-meta">{semester}</p>
-          )}
-          <h3 className="min-w-0 text-body-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-body-d">
-            {titleLines(title).map((line) => (
-              <span key={line} className="block min-w-0">
-                {line}
-              </span>
-            ))}
-          </h3>
-        </div>
-      </GlassCard>
-    </Link>
+    <a
+      href={site}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block h-full"
+    >
+      {card}
+    </a>
   )
 }
 

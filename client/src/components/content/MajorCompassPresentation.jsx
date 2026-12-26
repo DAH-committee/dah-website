@@ -11,6 +11,7 @@ import { achievements } from '../../data/achievements'
 import { careers } from '../../data/careers'
 import { councils } from '../../data/council'
 import { clubs as fallbackClubs } from '../../data/clubs'
+import { contestSiteUrl } from '../../data/contestLinks'
 
 const EXHIBITION_FALLBACKS = [
   { id: '2026-1', title: 'Against Flow', semester_label: '2026-1', poster_url: '/images/exhibitions/2026-1.webp' },
@@ -127,7 +128,7 @@ function MajorCompassPresentation() {
     })),
     {
       label: 'PROJECT EXHIBITION',
-      content: <div className="w-full"><h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">수업의 결과는 전시로 이어집니다.</h2><p className="mt-12 max-w-lead text-body-m leading-relaxed text-text-sec md:text-body-d">기획과 리서치, 디자인과 구현을 거친 결과물을 매 학기 전시로 공개합니다.</p><div className="mt-24 grid grid-cols-3 gap-12 md:gap-16">{exhibitions.map((item) => <a key={item.id} href={item.site_url || `/programs/exhibitions/${item.id}`} target={item.site_url ? '_blank' : undefined} rel={item.site_url ? 'noopener noreferrer' : undefined} className="group min-w-0"><ImageFrame src={item.poster_url} alt={`${item.title} 전시 포스터`} ratio="2/3" placeholder={item.title} /><p className="mt-8 text-small-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-small-d">{item.title}</p></a>)}</div></div>,
+      content: <div className="w-full"><h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">수업의 결과는 전시로 이어집니다.</h2><p className="mt-12 max-w-lead text-body-m leading-relaxed text-text-sec md:text-body-d">기획과 리서치, 디자인과 구현을 거친 결과물을 매 학기 전시로 공개합니다.</p><div className="mt-24 grid grid-cols-3 gap-12 md:gap-16">{exhibitions.map((item) => <a key={item.id} href={item.site_url || '/programs/exhibitions'} target={item.site_url ? '_blank' : undefined} rel={item.site_url ? 'noopener noreferrer' : undefined} className="group min-w-0"><ImageFrame src={item.poster_url} alt={`${item.title} 전시 포스터`} ratio="2/3" placeholder={item.title} /><p className="mt-8 text-small-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-small-d">{item.title}</p></a>)}</div></div>,
     },
     {
       label: 'FEATURED WORKS',
@@ -135,7 +136,7 @@ function MajorCompassPresentation() {
     },
     {
       label: 'CONTESTS & ACHIEVEMENTS',
-      content: <div className="grid w-full grid-cols-1 gap-24 lg:grid-cols-2"><div className="grid grid-cols-2 gap-16">{contests.map((item) => <a key={item.id} href={`/programs/contests/${item.id}`} className="group min-w-0"><ImageFrame src={item.poster_url} alt={`${item.title} 포스터`} ratio="2/3" placeholder={item.title} /><p className="mt-8 text-small-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-small-d">{item.title}</p></a>)}</div><div className="flex flex-col justify-center gap-12"><h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">교실 밖에서도 결과를 만듭니다.</h2>{achievements.slice(0, 4).map((item) => <div key={item.id} className="flex gap-12 border-b border-border-subtle pb-8"><span className="font-mono text-caption-m text-text-meta">{item.year}</span><p className="text-small-m leading-relaxed text-text-pri md:text-small-d">{item.title}</p></div>)}</div></div>,
+      content: <div className="grid w-full grid-cols-1 gap-24 lg:grid-cols-2"><div className="grid grid-cols-2 gap-16">{contests.map((item) => <a key={item.id} href={contestSiteUrl(item) || '/programs/contests'} target={contestSiteUrl(item) ? '_blank' : undefined} rel={contestSiteUrl(item) ? 'noopener noreferrer' : undefined} className="group min-w-0"><ImageFrame src={item.poster_url} alt={`${item.title} 포스터`} ratio="2/3" placeholder={item.title} /><p className="mt-8 text-small-m font-bold leading-snug text-text-pri underline-offset-4 group-hover:underline md:text-small-d">{item.title}</p></a>)}</div><div className="flex flex-col justify-center gap-12"><h2 className="text-h2-m font-bold leading-snug text-text-pri md:text-h2-d">교실 밖에서도 결과를 만듭니다.</h2>{achievements.slice(0, 4).map((item) => <div key={item.id} className="flex gap-12 border-b border-border-subtle pb-8"><span className="font-mono text-caption-m text-text-meta">{item.year}</span><p className="text-small-m leading-relaxed text-text-pri md:text-small-d">{item.title}</p></div>)}</div></div>,
     },
     {
       label: 'CAREERS',
